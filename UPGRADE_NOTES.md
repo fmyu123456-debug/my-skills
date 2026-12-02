@@ -89,3 +89,9 @@
 - 웹 조사로 references/benchmark.md(Aitana Lopez·Lil Miquela·Imma, 국내 AI 꾸안꾸 릴스의 '정보' 댓글→DM·AI 제작 표기, 고르기 질문, 키워드 DM 자동화, 출처 URL) 작성, 편집 관찰은 '원본 선택 기준으로만' 쓰도록 명시.
 - 번호 단계 체크리스트·금지 모음·완료 체크리스트 추가. 원문의 폐기 방식, 프롬프트, job id, 드라이브 id, 11-30 결정은 모두 그대로.
 - claude.ai 메모리 경로·SendUserFile·갤러리 위젯·Google Drive·인계 시트 아티팩트에 대한 Claude Code 대체 메모를 넣었다.
+
+## romance-video — lovevid.py 수정 (2026-12-02)
+- CHAR에 "N"(나은: 29살 회사원, 검은 단발·오른쪽 빨간 머리핀·아이보리 니트·베이지 바지·빨간 미니 가방, 정색) 추가 → 프롬프트에 {N}
+- 모든 컷 medias에 기존 시트 + 나은 시트(f4cbcbfd-…) 함께 넣음
+- voice: TEMPO 자동 계산(초당 5.8 한글 음절 목표, 0.8~2.0), 결과 syl/sec 출력, story.json "tempo"로 수동 지정 가능
+- scripts/lovevid.py 실제 파일 추가. 합성 음성으로 prompts·voice 테스트 통과(5.77음절/초)

@@ -3,8 +3,8 @@
 프로젝트 zip '연애영상_프로젝트.zip'에 들어 있다. 없으면 아래 내용을 그대로 lovevid.py로 저장한다(1편과 똑같이 재현되는 것 확인함).
 
 - 명령: `prompts` / `contact` / `voice` / `test` / `render` (쓰는 순서는 SKILL.md 단계 표 참고)
-- 2026-11-30 결정에 따라 CHAR에 "N"(나은 설명)을 추가하고, 나은 시트 job f4cbcbfd-17ea-4721-afdf-f47a745188c6 도 medias에 함께 넣어야 한다 — 아래 코드는 1편 당시 그대로라 이 두 가지가 아직 반영돼 있지 않다. 고칠 때는 코드 나머지는 건드리지 않는다.
-- 2026-11-30 결정의 TEMPO(초당 약 5.8음절에 맞추기)도 아래 기본값 1.2에서 편마다 조정한다.
+- 2026-12-02 반영 완료: CHAR에 "N"(나은 설명) 추가 → 프롬프트에 {N}으로 쓴다. 모든 컷 medias에 기존 시트(68d4c7fa-…)와 나은 시트(f4cbcbfd-17ea-4721-afdf-f47a745188c6)를 함께 넣는다. 나머지 코드는 1편 그대로.
+- 2026-12-02 반영 완료: `voice`가 TEMPO를 자동 계산해 초당 약 5.8 한글 음절(TARGET_SPS)이 되게 맞추고, 결과 속도(syl/sec)를 출력한다(0.8~2.0 범위로 제한). 편마다 직접 정하려면 story.json에 "tempo": 1.25 처럼 넣는다.
 
 ```python
 #!/usr/bin/env python3
@@ -13,15 +13,19 @@ import sys, os, re, json, subprocess
 from PIL import Image, ImageDraw, ImageFont
 HERE = os.path.dirname(os.path.abspath(__file__))
 REF_SHEET = "68d4c7fa-b6bf-414a-888c-701e8cdd070b"
+NAEUN_SHEET = "f4cbcbfd-17ea-4721-afdf-f47a745188c6"  # 나은 캐릭터 시트 (2026-11-30)
 CHAR = {"A": "the black-haired man in the black knit sweater (narrator)",
         "B": "the woman with long wavy chestnut-brown hair in the cream cardigan",
-        "C": "the man with ash-brown two-block hair, round glasses and navy checked shirt"}
+        "C": "the man with ash-brown two-block hair, round glasses and navy checked shirt",
+        "N": ("Naeun, a 29-year-old office worker woman with a black bob haircut, a red hairpin on the right side, "
+              "ivory knit sweater, beige pants and a small red mini bag, usually with a deadpan straight face")}
 SUF_CHAR = (" Use the reference sheet ONLY for character design and art style; do not copy its lineup pose "
             "and do not add anyone not described. Dynamic pose, closer framing, cozy detailed background, no text.")
 SUF_OBJ = " Same chibi webtoon art style as the reference sheet. No people, no text."
 W, H, FPS = 1080, 1920, 30
 STEP = 1.1
 GAP, TEMPO = 0.14, 1.2
+TARGET_SPS = 5.8  # 내레이션 목표 속도: 초당 한글 음절 (5.5~6.0). story.json의 "tempo"가 있으면 그 값을 그대로 쓴다
 def fontp(name):
     for d in ['/root/.fonts', os.path.expanduser('~/.fonts'), HERE, '/usr/share/fonts']:
         p = os.path.join(d, name)
@@ -39,7 +43,8 @@ def cmd_prompts(sp):
     for i, l in enumerate(s['lines'], 1):
         reqs.append({"index": i, "params": {"model": "gpt_image_2_6", "aspect_ratio": "1:1",
                      "prompt": l['p'].rstrip('.') + '.' + (SUF_OBJ if l.get('obj') else SUF_CHAR),
-                     "medias": [{"value": REF_SHEET, "role": "image_references"}]}})
+                     "medias": [{"value": REF_SHEET, "role": "image_references"},
+                                {"value": NAEUN_SHEET, "role": "image_references"}]}})
     for k in range(0, len(reqs), 8):
         fn = f'reqs_{k // 8}.json'; json.dump(reqs[k:k + 8], open(fn, 'w'), ensure_ascii=False); print(fn)
 def cmd_contact(folder='img'):
@@ -87,6 +92,8 @@ def cmd_voice(raw, sp):
     for k, (a, b) in enumerate(segs):
         a2, b2 = max(0, a - 0.03), min(dur, b + 0.06)
         parts.append((a2, b2)); mp.append((a2, b2, t)); t += (b2 - a2) + (GAP if k < len(segs) - 1 else 0)
+    syl = sum(len(re.findall(r'[가-힣]', n)) for n in N)
+    TEMPO = float(s.get('tempo') or 0) or (min(2.0, max(0.8, t * TARGET_SPS / syl)) if syl else 1.2)
     def m(x):
         for a2, b2, t0 in mp:
             if x <= b2: return t0 + max(0, x - a2)
@@ -102,7 +109,9 @@ def cmd_voice(raw, sp):
                     '-ac', '1', '-ar', '44100', '-b:a', '160k', 'narr.mp3'], check=True)
     ns = [m(x) / TEMPO for x in starts]; ns[0] = 0.0
     json.dump({'starts': ns, 'dur': probe('narr.mp3')}, open('timing.json', 'w'))
-    print('raw', round(dur, 1), 's -> narr.mp3', round(probe('narr.mp3'), 1), 's, segments', len(segs), '/ lines', len(N))
+    nd = probe('narr.mp3')
+    print('raw', round(dur, 1), 's -> narr.mp3', round(nd, 1), 's, segments', len(segs), '/ lines', len(N))
+    print('tempo', round(TEMPO, 3), '| syllables', syl, '| syl/sec', round(syl / nd, 2) if nd else 0, '(target', TARGET_SPS, ')')
 class R:
     def __init__(self, sp):
         self.s = load(sp); self.L = self.s['lines']

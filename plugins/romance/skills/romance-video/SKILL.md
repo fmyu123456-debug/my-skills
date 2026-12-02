@@ -81,7 +81,7 @@ description: "'연애 영상' 프로젝트 — 첫 만남 리허설(@first.meet.
 ## 6. lovevid.py
 - 전체 코드는 [references/lovevid-py.md](references/lovevid-py.md)로 옮겼다(1편과 똑같이 재현되는 것 확인함). zip에 없으면 그 코드를 그대로 lovevid.py로 저장한다.
 - 명령 요약: `prompts story.json`(8개씩 reqs_*.json) / `contact img`(contact.jpg) / `voice narr_raw.mp3 story.json`(narr.mp3·timing.json) / `test story.json 초…`(test_초.png) / `render story.json 결과.mp4`.
-- 9절 반영 시 CHAR에 "N"(나은 설명) 추가, 나은 시트 job을 medias에 추가.
+- 9절 반영 완료(2026-12-02): CHAR에 "N"(나은) 추가, 모든 컷 medias에 기존 시트+나은 시트 둘 다 들어감, `voice`가 TEMPO를 초당 약 5.8음절로 자동 계산하고 결과 속도를 출력(story.json "tempo"로 직접 지정 가능). 바로 쓸 파일: [scripts/lovevid.py](scripts/lovevid.py).
 
 ## 7. 캡션·댓글 (복붙용, 순서 고정)
 인스타 → 유튜브(제목·설명·태그) → 네이버클립(태그 최대 5개) → 틱톡.

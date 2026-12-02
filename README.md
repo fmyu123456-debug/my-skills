@@ -33,6 +33,6 @@ claude.ai에 고정해 둔 개인 플러그인 스킬 14개를 분야별 플러�
 
 로컬 폴더로 바로 쓰려면: `/plugin marketplace add ./my-skills-marketplace`
 
-## claude.ai에도 업그레이드본 반영
+## 참고
 
-`dist/` 안의 스킬별 zip을 claude.ai → 설정 → Capabilities → Skills에서 같은 이름 스킬에 업로드해 교체.
+claude.ai 대화창의 기존 스킬은 건드리지 않는다. 이 마켓플레이스는 Claude Code에 새로 등록하는 용도다.
