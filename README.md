@@ -36,3 +36,7 @@ claude.ai에 고정해 둔 개인 플러그인 스킬 14개를 분야별 플러�
 ## 참고
 
 claude.ai 대화창의 기존 스킬은 건드리지 않는다. 이 마켓플레이스는 Claude Code에 새로 등록하는 용도다.
+
+## 사용 가이드
+
+스킬별 버튼(말할 문장), 진행 순서, 멈추는 지점: https://claude.ai/artifact/1obC3LwpztqqW5xbhkbMaw (원본: guide/skill-remote.html)
