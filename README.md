@@ -16,10 +16,10 @@ claude.ai에 고정해 둔 개인 플러그인 스킬 14개를 분야별 플러�
 
 ## Claude Code에 설치
 
-1. 이 폴더를 GitHub 저장소로 올린다 (예: `내아이디/my-skills`).
+1. 이 폴더를 GitHub 저장소로 올린다 (`fmyu123456-debug/my-skills`, 업로드 완료).
 2. Claude Code에서:
    ```
-   /plugin marketplace add 내아이디/my-skills
+   /plugin marketplace add fmyu123456-debug/my-skills
    /plugin install crested-gecko@my-skills
    /plugin install pokemon@my-skills
    /plugin install romance@my-skills
