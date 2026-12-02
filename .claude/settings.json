@@ -1,0 +1,15 @@
+{
+  "extraKnownMarketplaces": {
+    "my-skills": { "source": { "source": "github", "repo": "fmyu123456-debug/my-skills" } }
+  },
+  "enabledPlugins": {
+    "crested-gecko@my-skills": true,
+    "pokemon@my-skills": true,
+    "romance@my-skills": true,
+    "fashion@my-skills": true,
+    "gaepalja@my-skills": true,
+    "plantae-blog@my-skills": true,
+    "content-ops@my-skills": true,
+    "productivity@my-skills": true
+  }
+}
