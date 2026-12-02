@@ -1,0 +1,9 @@
+{"name":"my-skills","owner":{"name":"me"},"plugins":[
+{"name":"crested-gecko","source":"./plugins/crested-gecko","description":"크레스티드게코 정보·새방식 영상","version":"1.1.0"},
+{"name":"pokemon","source":"./plugins/pokemon","description":"몬스터파크 포켓몬 숏폼","version":"1.1.0"},
+{"name":"romance","source":"./plugins/romance","description":"첫 만남 리허설 연애·소개팅 썰 영상","version":"1.1.0"},
+{"name":"fashion","source":"./plugins/fashion","description":"예원 꾸안꾸 패션 영상","version":"1.1.0"},
+{"name":"gaepalja","source":"./plugins/gaepalja","description":"개팔자 연구소 견종 캐러셀","version":"1.1.0"},
+{"name":"plantae-blog","source":"./plugins/plantae-blog","description":"플랜테갤러리·몬스터파크 블로그/카페 글","version":"1.1.0"},
+{"name":"content-ops","source":"./plugins/content-ops","description":"릴스 분석·영상 편집 공통 도구","version":"1.1.0"},
+{"name":"productivity","source":"./plugins/productivity","description":"기획 점검·스킬 찾기","version":"1.1.0"}]}
