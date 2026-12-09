@@ -40,3 +40,6 @@ claude.ai 대화창의 기존 스킬은 건드리지 않는다. 이 마켓플레
 ## 사용 가이드
 
 스킬별 버튼(말할 문장), 진행 순서, 멈추는 지점: https://claude.ai/artifact/1obC3LwpztqqW5xbhkbMaw (원본: guide/skill-remote.html)
+
+## 공용 자료
+모든 스킬은 홍보 자료가 필요하면 [shared/DRIVE_ASSETS.md](shared/DRIVE_ASSETS.md)의 구글드라이브 지도부터 본다.
