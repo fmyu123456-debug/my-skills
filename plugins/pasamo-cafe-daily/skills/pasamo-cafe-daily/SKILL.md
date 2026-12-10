@@ -92,3 +92,7 @@ description: 파사모 네이버 카페 제품 홍보글 하루치 — 자료 �
 - 위 본문의 메모리 경로(`/preferences.md`, `/areas/*.md`)는 claude.ai 쪽 메모리다. Claude Code 세션에서는 바로 읽히지 않으니, 못 읽으면 추측하지 말고 Claude Code 메모리(memory_list)와 구글 드라이브를 먼저 찾아 보고, 그래도 없으면 "메모리 파일 없음"이라고 보고에 적는다.
 - 위 본문에서 부르는 다른 스킬은 같은 my-skills 마켓플레이스 플러그인에 있다(예: romance-video, fashion-video, pokemon-fact-short, crested-gecko-info-video, gaepalja-breed-carousel, plantaegallery-blog-post).
 - 필요한 커넥터: Google Drive·Docs, higgsfield, ElevenLabs, Unsplash, Claude_Docs 등 원본 작업이 쓰던 것. 세션에 없으면 그 단계는 멈추고 알린다.
+
+## 대표 썸네일은 주제 사진으로 (2026-12-11 대표 지적)
+- 01번 대표 썸네일 사진은 제목 주제를 바로 보여줘야 한다. 예: 꼬리 글 = 크레 꼬리가 보이는 사진, 탈출 글 = 사육장 밖에 나온 크레. 빈 사육장·백스크린처럼 주제와 상관없는 사진 금지.
+- 만든 뒤 썸네일만 모아 한 장으로 보고 "사진만 보고 주제를 알 수 있나" 확인. 주의: 사진팩 크레사진의 xkx886RGjkM.jpg는 크레가 아니라 Uroplatus라 쓰지 않는다.
