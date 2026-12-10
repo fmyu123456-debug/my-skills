@@ -36,3 +36,6 @@ E. 끝나면 "피클 인수인계 완료"로 시작하는 짧은 메시지로 �
 - 위 본문의 메모리 경로(`/preferences.md`, `/areas/*.md`)는 claude.ai 쪽 메모리다. Claude Code 세션에서는 바로 읽히지 않으니, 못 읽으면 추측하지 말고 Claude Code 메모리(memory_list)와 구글 드라이브를 먼저 찾아 보고, 그래도 없으면 "메모리 파일 없음"이라고 보고에 적는다.
 - 위 본문에서 부르는 다른 스킬은 같은 my-skills 마켓플레이스 플러그인에 있다(예: romance-video, fashion-video, pokemon-fact-short, crested-gecko-info-video, gaepalja-breed-carousel, plantaegallery-blog-post).
 - 필요한 커넥터: Google Drive·Docs, higgsfield, ElevenLabs, Unsplash, Claude_Docs 등 원본 작업이 쓰던 것. 세션에 없으면 그 단계는 멈추고 알린다.
+
+## 업로드 썸네일 (2026-12-10 대표 지시, 모든 영상)
+- 영상을 올릴 때는 그 영상에 맞는 썸네일을 꼭 같이 만든다: 인스타 릴스 커버 1080x1920(가운데 1080x1440 안에 제목), 유튜브 쇼츠 1080x1920. 가장 눈에 띄는 장면 + 굵은 큰 제목 5~11자 + 글씨 아래 띠·그라데이션(guide/poster-guide.md). 업로드 때 커버로 지정하고, 지정이 안 되면 파일을 같이 주고 앱에서 커버 바꾸기를 안내한다. 자동 프레임으로 잡혔으면 수정한다.
