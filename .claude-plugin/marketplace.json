@@ -13,8 +13,8 @@
   {
    "name": "pokemon",
    "source": "./plugins/pokemon",
-   "description": "몬스터파크 포켓몬 숏폼",
-   "version": "1.7.0"
+   "description": "몬스터파크 포켓몬 숏폼·실사화",
+   "version": "1.8.0"
   },
   {
    "name": "romance",
@@ -105,6 +105,12 @@
    "source": "./plugins/yewon-fashion-daily",
    "description": "예원 패션 영상",
    "version": "1.3.0"
+  },
+  {
+   "name": "naver-blog-rich-post",
+   "source": "./plugins/naver-blog-rich-post",
+   "description": "네이버 블로그 사진·스티커·포스터 + 서식째 복붙 페이지",
+   "version": "1.0.0"
   }
  ]
 }

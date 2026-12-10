@@ -6,7 +6,7 @@ claude.ai에 고정해 둔 개인 플러그인 스킬 14개를 분야별 플러�
 | 플러그인 | 스킬 |
 |---|---|
 | crested-gecko | crested-gecko-info-video, crested-gecko-new-format |
-| pokemon | pokemon-fact-short, pokemon-new-format-short |
+| pokemon | pokemon-fact-short, pokemon-new-format-short, pokemon-live-action |
 | romance | romance-video, romance-new-format-video, first-meet-ssul-reel |
 | fashion | fashion-video |
 | gaepalja | gaepalja-breed-carousel |

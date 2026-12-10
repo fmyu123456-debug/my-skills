@@ -1,0 +1,6 @@
+{
+  "name": "naver-blog-rich-post",
+  "version": "1.0.0",
+  "description": "네이버 블로그 글을 알찬 사진·스티커·포스터 + 서식째 복붙 페이지로 만들어 주는 기술 (어느 블로그든)",
+  "author": { "name": "me" }
+}
