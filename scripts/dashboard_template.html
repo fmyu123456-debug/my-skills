@@ -83,14 +83,14 @@ function ddraw(){$('#donebox').innerHTML=DONE.length?DONE.map(w=>`<div class="wi
 $('#donebtn').textContent='✅ 완료됨 '+DONE.length;
 $('#donebtn').onclick=()=>{const b=$('#done');b.hidden=!b.hidden;if(!b.hidden){ddraw();b.scrollIntoView({behavior:'smooth'})}};
 // 브랜드(카테고리)별 색과 순서 — 같은 브랜드끼리 묶어서 보여 준다
-const BR=[['몬스터파크','#d0563a'],['플랜테갤러리','#3f8f5a'],['파사모','#2f8c8c'],['사주 160+','#c99a2e'],['개팔자','#9a6b45'],['연애','#c4587d'],['패션','#7a63b5'],['기타','#7d8790']];
+const BR=[['몬스터파크','#d0563a'],['플랜테갤러리','#3f8f5a'],['사주 160+','#c99a2e'],['개팔자','#9a6b45'],['연애','#c4587d'],['패션','#7a63b5'],['기타','#7d8790']];
 const brandOf=w=>{const a=(w.brand||'')+' '+(w.account||'')+' '+(w.title||'');
- if(/몬스터|monster|포켓몬|피카츄|이브이/i.test(a))return '몬스터파크';if(/파사모/.test(a))return '파사모';
- if(/플랜테|plantae|크레|fmyu23/i.test(a))return '플랜테갤러리';if(/사주|160/.test(a))return '사주 160+';
+ if(/몬스터|monster|포켓몬|피카츄|이브이/i.test(a))return '몬스터파크';
+ if(/플랜테|plantae|크레|fmyu23|파사모/i.test(a))return '플랜테갤러리';if(/사주|160/.test(a))return '사주 160+';
  if(/개팔자|강아지/.test(a))return '개팔자';if(/연애|로맨스|그린라이트|썰/.test(a))return '연애';if(/패션|예원/.test(a))return '패션';return '기타'};
 const KO=['영상','블로그','카페','포스터'];
 // 하위 카테고리(종류)별 색 — 배지와 소제목에만 쓴다
-const KC={'영상':['#5b5bd6','인스타·유튜브 영상'],'블로그':['#03a94e','네이버 블로그'],'카페':['#d98a1c','네이버 카페'],'포스터':['#8a6bb8','포스터']};
+const KC={'영상':['#5b5bd6','인스타·유튜브 영상'],'블로그':['#03a94e','네이버 블로그'],'카페':['#d98a1c','파사모 카페'],'포스터':['#8a6bb8','포스터']};
 const kc=k=>KC[k]||['#7d8790',k];
 const kb=k=>`<span class="kb" style="--k:${kc(k)[0]}">${k==='영상'?'▶ ':k==='블로그'?'B ':k==='카페'?'☕ ':''}${esc(k)}</span>`;
 const card=w=>{const b=BR.find(x=>x[0]===brandOf(w));const step=(lab,v,on)=>`<span class="${on?'on':''}">${lab} ${v?esc(v):'—'}</span>`;
