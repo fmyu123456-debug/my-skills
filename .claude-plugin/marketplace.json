@@ -111,6 +111,12 @@
    "source": "./plugins/naver-blog-rich-post",
    "description": "네이버 블로그 사진·스티커·포스터 + 서식째 복붙 페이지",
    "version": "1.0.0"
+  },
+  {
+   "name": "saju-cat-anime",
+   "source": "./plugins/saju-cat-anime",
+   "description": "160+ 사주냥이 치이카와식 애니 릴스 (힉스필드 + 어그로체 자막 + 노란 엔딩)",
+   "version": "1.0.0"
   }
  ]
 }
