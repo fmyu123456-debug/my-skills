@@ -2,6 +2,42 @@
  "_설명": "작업 현황판 데이터. 영상·글을 완성하거나 업로드 신청·예약·업로드할 때마다 Claude가 한 줄을 고치거나 더하고 build_dashboard.py로 대시보드를 다시 만든다. 시간은 한국 시간(KST). status: 제작중 | 완성 | 업로드대기 | 업로드신청 | 예약 | 업로드됨 | 확인필요 | 폐기 · 영상은 upload 칸(ai_label 켜기/끄기, thumbnail 링크, caption=인스타·유튜브 캡션 txt 링크, file=고화질 원본 링크, note)을 채운다 — 기준은 guide/upload-settings.md. open 링크(드라이브 미리보기)는 압축본이라 업로드에 쓰지 않는다. · 대표가 \"인수인계해\"라고 하면 guide/upload-settings.md 0절(뮤즈 인수인계)대로 썸네일·캡션·업로드 세팅을 준비하고 status를 업로드대기로.",
  "items": [
   {
+   "id": "fm-greenlight-21-drunk",
+   "kind": "영상",
+   "account": "첫 만남 리허설 (인스타 @first.meet.kr)",
+   "title": "새벽 1:40 \"보고 싶다\", 12시간 뒤 \"취해서 미안\"… 그린? 레드? (주제 21 · RED)",
+   "status": "완성",
+   "made": "2026-12-11 05:05",
+   "requested": "",
+   "scheduled": "2026-12-12 23:00",
+   "uploaded": "",
+   "open": "",
+   "open_label": "영상 보기",
+   "platforms": [
+    {
+     "name": "인스타",
+     "status": "대기",
+     "note": ""
+    },
+    {
+     "name": "유튜브",
+     "status": "대기",
+     "note": ""
+    }
+   ],
+   "credits": {
+    "힉스필드": 0,
+    "ElevenLabs": 130
+   },
+   "upload": {
+    "ai_label": "켜기 (AI 그림 나은 + TTS)",
+    "thumbnail": "/tmp/claude-0/s/628460031059/scratchpad/romance_20261211/gl21/thumbnail_cover_1080x1920.jpg",
+    "caption": "/tmp/claude-0/s/628460031059/scratchpad/romance_20261211/gl21/captions_insta_youtube.txt",
+    "file": "/tmp/claude-0/s/628460031059/scratchpad/romance_20261211/gl21/greenlight21_drunk_업로드용.mp4",
+    "note": "27.5초 · -14.0 LUFS · 가상 상황 · 알고리즘형(0초 훅·투표·공유 카드·루프) · 인스타 음악 추가 금지"
+   }
+  },
+  {
    "id": "fm-greenlight-16-photo",
    "kind": "영상",
    "account": "첫 만남 리허설 (인스타 @first.meet.kr)",
