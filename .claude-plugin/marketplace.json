@@ -14,7 +14,7 @@
    "name": "pokemon",
    "source": "./plugins/pokemon",
    "description": "몬스터파크 포켓몬 숏폼",
-   "version": "1.3.0"
+   "version": "1.4.0"
   },
   {
    "name": "romance",
@@ -38,7 +38,7 @@
    "name": "plantae-blog",
    "source": "./plugins/plantae-blog",
    "description": "플랜테갤러리·몬스터파크 블로그/카페 글",
-   "version": "1.3.0"
+   "version": "1.4.0"
   },
   {
    "name": "content-ops",
@@ -68,25 +68,25 @@
    "name": "monsterpark-blog-daily",
    "source": "./plugins/monsterpark-blog-daily",
    "description": "몬스터파크 네이버 블로그(dolmoa_) 하루치 포스팅",
-   "version": "1.2.0"
+   "version": "1.3.0"
   },
   {
    "name": "monsterpark-video-daily",
    "source": "./plugins/monsterpark-video-daily",
    "description": "몬스터파크 포켓몬 괴담·도감 숏폼 한 편(팬텀 방식 표준)",
-   "version": "1.2.0"
+   "version": "1.3.0"
   },
   {
    "name": "pasamo-cafe-daily",
    "source": "./plugins/pasamo-cafe-daily",
    "description": "파사모 네이버 카페 제품 홍보글 하루치",
-   "version": "1.2.0"
+   "version": "1.3.0"
   },
   {
    "name": "plantae-blog-daily",
    "source": "./plugins/plantae-blog-daily",
    "description": "플랜테갤러리 네이버 블로그(fmyu23) 하루치 포스팅",
-   "version": "1.2.0"
+   "version": "1.3.0"
   },
   {
    "name": "plantae-video-daily",
