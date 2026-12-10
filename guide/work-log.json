@@ -248,7 +248,7 @@
    "status": "업로드대기",
    "made": "2026-12-11 02:09",
    "requested": "2026-12-11 02:18",
-   "scheduled": "2026-12-11 17:00",
+   "scheduled": "2026-12-11 20:30",
    "uploaded": "",
    "open": "https://drive.google.com/file/d/1FZ1Rrwb5-CXCAZzz10Bp689z8v6TwO-2/view",
    "open_label": "영상 보기",
@@ -268,9 +268,10 @@
    "upload": {
     "ai_label": true,
     "thumbnail": "https://drive.google.com/file/d/152ssm1YPiITfc-5ilyIYZXs_eaO5k0Mt/view",
-    "file_note": "원본 plantae_크레탈피_허물실종사건_v3d_20261210_업로드용.mp4 (25MB, 1080×1920 6.9Mbps) — 드라이브 커넥터 한도로 못 올림, 채팅으로 받은 파일 사용",
-    "note": "대표 \"크레영상은 ㅇㅋ, 오후 5시 업로드로 인수인계\" · AI로 그린 낙서체 → AI 표기 켜기",
-    "caption": "https://drive.google.com/file/d/1i1GwopbFoarEO5oE77GLrlMk7MT9M-XC/view"
+    "file_note": "드라이브용(화질 유지 압축 7.0MB, SSIM 0.992): https://drive.google.com/file/d/1Bp2LFUM6rWoDy3V2atQdZcvE03uAyAy7/view",
+    "note": "v3e(2026-12-11): 1/2 투표 → 저장 필수 + 댓글 '탈피' 체크리스트 DM 교체, 29.6초 · -14.3 LUFS. 20:30 업로드(저녁 20~22시 릴스 시청 집중, 시츄 18:00과 2시간 30분 간격). v3·v3b·v3c·v3d 미리보기와 구 캡션은 휴지통",
+    "caption": "https://drive.google.com/file/d/1dE37wkPYF20CqPJArtyIX76ll1SlXI_Q/view",
+    "file": "/tmp/claude-0/s/628460031059/scratchpad/tests/gecko_video_v3/plantae_크레탈피_허물실종사건_v3e_20261211_업로드용.mp4"
    }
   },
   {
