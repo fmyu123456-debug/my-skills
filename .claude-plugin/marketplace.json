@@ -8,103 +8,103 @@
    "name": "crested-gecko",
    "source": "./plugins/crested-gecko",
    "description": "크레스티드게코 정보·새방식 영상",
-   "version": "1.2.0"
+   "version": "1.3.0"
   },
   {
    "name": "pokemon",
    "source": "./plugins/pokemon",
    "description": "몬스터파크 포켓몬 숏폼",
-   "version": "1.2.0"
+   "version": "1.3.0"
   },
   {
    "name": "romance",
    "source": "./plugins/romance",
    "description": "첫 만남 리허설 연애·소개팅 썰 영상",
-   "version": "1.2.0"
+   "version": "1.3.0"
   },
   {
    "name": "fashion",
    "source": "./plugins/fashion",
    "description": "예원 꾸안꾸 패션 영상",
-   "version": "1.2.0"
+   "version": "1.3.0"
   },
   {
    "name": "gaepalja",
    "source": "./plugins/gaepalja",
    "description": "개팔자 연구소 견종 캐러셀",
-   "version": "1.2.0"
+   "version": "1.3.0"
   },
   {
    "name": "plantae-blog",
    "source": "./plugins/plantae-blog",
    "description": "플랜테갤러리·몬스터파크 블로그/카페 글",
-   "version": "1.2.0"
+   "version": "1.3.0"
   },
   {
    "name": "content-ops",
    "source": "./plugins/content-ops",
    "description": "릴스 분석·영상 편집 공통 도구",
-   "version": "1.2.0"
+   "version": "1.3.0"
   },
   {
    "name": "productivity",
    "source": "./plugins/productivity",
    "description": "기획 점검·스킬 찾기",
-   "version": "1.1.0"
+   "version": "1.2.0"
   },
   {
    "name": "saju160-blog",
    "source": "./plugins/saju160-blog",
    "description": "160+ 사주냥이 연구소 네이버 블로그 하루 4편 운영",
-   "version": "1.1.0"
+   "version": "1.2.0"
   },
   {
    "name": "gaepalja-daily",
    "source": "./plugins/gaepalja-daily",
    "description": "개팔자 연구소 인스타 견종 공감 캐러셀 8장 한 편을 끝까지 제작",
-   "version": "1.1.0"
+   "version": "1.2.0"
   },
   {
    "name": "monsterpark-blog-daily",
    "source": "./plugins/monsterpark-blog-daily",
    "description": "몬스터파크 네이버 블로그(dolmoa_) 하루치 포스팅",
-   "version": "1.1.0"
+   "version": "1.2.0"
   },
   {
    "name": "monsterpark-video-daily",
    "source": "./plugins/monsterpark-video-daily",
    "description": "몬스터파크 포켓몬 괴담·도감 숏폼 한 편(팬텀 방식 표준)",
-   "version": "1.1.0"
+   "version": "1.2.0"
   },
   {
    "name": "pasamo-cafe-daily",
    "source": "./plugins/pasamo-cafe-daily",
    "description": "파사모 네이버 카페 제품 홍보글 하루치",
-   "version": "1.1.0"
+   "version": "1.2.0"
   },
   {
    "name": "plantae-blog-daily",
    "source": "./plugins/plantae-blog-daily",
    "description": "플랜테갤러리 네이버 블로그(fmyu23) 하루치 포스팅",
-   "version": "1.1.0"
+   "version": "1.2.0"
   },
   {
    "name": "plantae-video-daily",
    "source": "./plugins/plantae-video-daily",
    "description": "플랜테갤러리 크레스티드게코 정보 다큐 숏폼 한 편",
-   "version": "1.1.0"
+   "version": "1.2.0"
   },
   {
    "name": "romance-court-daily",
    "source": "./plugins/romance-court-daily",
    "description": "연애·소개팅 썰 영상(@first.meet.kr) 한 편을 대본 승인 없이 끝까지 제작",
-   "version": "1.0.0"
+   "version": "1.1.0"
   },
   {
    "name": "yewon-fashion-daily",
    "source": "./plugins/yewon-fashion-daily",
    "description": "예원 패션 영상",
-   "version": "1.1.0"
+   "version": "1.2.0"
   }
  ]
 }

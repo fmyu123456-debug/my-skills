@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>스킬 대시보드</title>
+<style>
+:root{--bg:#f4f2ee;--panel:#fff;--ink:#1d1b18;--muted:#6b665d;--line:#ddd7cc;--key:#26231f;--keyink:#fbf8f2;--ok:#2f7a4f;--old:#9a8f80}
+@media (prefers-color-scheme:dark){:root{--bg:#171614;--panel:#211f1c;--ink:#f1ede6;--muted:#a59e92;--line:#38342e;--key:#f1ede6;--keyink:#171614;--ok:#6cc391;--old:#7d7468;color-scheme:dark}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 "Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",system-ui,sans-serif}
+.wrap{max-width:1040px;margin:0 auto;padding:24px 16px 60px;display:flex;flex-direction:column;gap:18px}
+h1{margin:0;font-size:clamp(28px,6vw,40px);letter-spacing:-.5px}
+.sub{color:var(--muted);margin:4px 0 0}
+.stats{display:flex;flex-wrap:wrap;gap:8px}.stat{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:10px 14px}.stat b{font-size:22px;display:block}
+.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+input[type=search]{flex:1;min-width:200px;padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:var(--panel);color:var(--ink);font:inherit}
+.btn{border:0;border-radius:9px;padding:9px 13px;background:var(--key);color:var(--keyink);font:inherit;font-weight:700;cursor:pointer}
+.btn.ghost{background:var(--panel);color:var(--ink);border:1px solid var(--line);font-weight:500}
+.tabs{display:flex;flex-wrap:wrap;gap:6px;position:sticky;top:0;background:var(--bg);padding:8px 0;z-index:3}
+.tab{border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:999px;padding:6px 12px;font:inherit;font-size:14px;cursor:pointer}
+.tab[aria-pressed=true]{background:var(--key);color:var(--keyink);border-color:var(--key)}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:12px}
+.card{background:var(--panel);border:1px solid var(--line);border-top:5px solid var(--c);border-radius:12px;padding:14px;display:flex;flex-direction:column;gap:8px}
+.card.old{opacity:.62}
+.cat{font-size:12px;font-weight:700;color:var(--c)}.card h3{margin:0;font-size:17px;word-break:break-all}
+.card p{margin:0;color:var(--muted);font-size:13.5px}
+.badges{display:flex;flex-wrap:wrap;gap:5px;font-size:12px}.badges span{border:1px solid var(--line);border-radius:6px;padding:1px 7px;color:var(--muted)}
+.badges .up{border-color:var(--ok);color:var(--ok);font-weight:700}.badges .o{border-color:var(--old);color:var(--old)}
+.keys{display:flex;flex-wrap:wrap;gap:6px}.k{background:var(--key);color:var(--keyink);border:0;border-radius:8px;padding:6px 10px;font:inherit;font-size:13.5px;font-weight:700;cursor:pointer}
+.k small{font-weight:400;opacity:.7;margin-left:4px}
+.log{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px 18px}.log h2{margin:0 0 6px;font-size:20px}.log h3{margin:14px 0 4px;font-size:16px}.log ul{margin:0;padding-left:20px}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--key);color:var(--keyink);padding:10px 16px;border-radius:10px;opacity:0;transition:.2s;pointer-events:none}
+.toast.on{opacity:1}
+</style></head><body><div class="wrap">
+<header><h1>스킬 대시보드</h1><p class="sub" id="built"></p></header>
+<div class="stats" id="stats"></div>
+<div class="bar"><input type="search" id="q" placeholder="스킬 이름·부르는 말 검색"><button class="btn" id="upbtn">"업그레이드해" 복사</button><button class="btn ghost" id="logbtn">업그레이드 기록 보기</button></div>
+<nav class="tabs" id="tabs"></nav>
+<section class="cards" id="cards"></section>
+<section class="log" id="log" hidden></section>
+</div><div class="toast" id="toast" role="status"></div>
+<script>
+const D=/*__DATA__*/null;
+const $=s=>document.querySelector(s);let cur='전체';
+function esc(t){return String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
+function toast(t){const e=$('#toast');e.textContent=t;e.classList.add('on');setTimeout(()=>e.classList.remove('on'),1400)}
+async function copy(t){try{await navigator.clipboard.writeText(t);toast('복사했어요: '+t)}catch(e){const a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();try{document.execCommand('copy');toast('복사했어요: '+t)}catch(_){toast('복사가 막혔어요. 직접 입력해 주세요')}a.remove()}}
+$('#built').textContent='마지막 갱신 '+D.built+' · "업그레이드해"라고 말하면 Claude가 스킬을 고친 뒤 이 페이지를 다시 만들어요';
+const n=D.cards.length,up=D.cards.filter(c=>c.up).length,old=D.cards.filter(c=>c.old).length;
+$('#stats').innerHTML=`<div class="stat"><b>${n}</b>전체 스킬</div><div class="stat"><b>${up}</b>12-10 업그레이드</div><div class="stat"><b>${old}</b>예전 방식(쉬는 중)</div><div class="stat"><b>${D.cats.length}</b>분야</div>`;
+const tabs=['전체',...D.cats.map(c=>c[0])];
+$('#tabs').innerHTML=tabs.map(t=>`<button class="tab" aria-pressed="${t===cur}" data-t="${esc(t)}">${esc(t)}</button>`).join('');
+$('#tabs').onclick=e=>{const b=e.target.closest('.tab');if(!b)return;cur=b.dataset.t;document.querySelectorAll('.tab').forEach(x=>x.setAttribute('aria-pressed',x===b));draw()};
+function draw(){const q=$('#q').value.trim().toLowerCase();
+ const list=D.cards.filter(c=>(cur==='전체'||c.cat===cur)&&(!q||(c.name+c.sum+c.trig.join(' ')+c.cat).toLowerCase().includes(q)));
+ $('#cards').innerHTML=list.map(c=>`<article class="card${c.old?' old':''}" style="--c:${c.color}"><div class="cat">${esc(c.cat)}</div><h3>${esc(c.name)}</h3>
+ <div class="badges">${c.up?'<span class="up">12-10 업그레이드</span>':''}${c.old?'<span class="o">예전 방식</span>':''}<span>${esc(c.plugin)} v${esc(c.ver)}</span>${c.last?`<span>최근 결정 ${esc(c.last)}</span>`:''}</div>
+ <p>${esc(c.sum)}</p><div class="keys">${(c.trig.length?c.trig:[c.name]).map(t=>`<button class="k" data-c="${esc(t)}">${esc(t)}<small>복사</small></button>`).join('')}
+ <button class="k" style="background:transparent;color:var(--muted);border:1px solid var(--line)" data-c="${esc(c.path)}">파일 경로<small>복사</small></button></div></article>`).join('')||'<p>찾는 스킬이 없어요.</p>'}
+$('#cards').onclick=e=>{const b=e.target.closest('[data-c]');if(b)copy(b.dataset.c)};
+$('#q').oninput=draw;$('#upbtn').onclick=()=>copy('업그레이드해');
+$('#logbtn').onclick=()=>{const l=$('#log');l.hidden=!l.hidden;$('#logbtn').textContent=l.hidden?'업그레이드 기록 보기':'기록 닫기';if(!l.hidden)l.scrollIntoView({behavior:'smooth'})};
+(function(){let h='<h2>업그레이드 기록</h2>',inUl=false;for(const line of (D.log||'기록 없음').split('\n')){if(/^##\s/.test(line)){if(inUl){h+='</ul>';inUl=false}h+='<h3>'+esc(line.replace(/^#+\s*/,''))+'</h3>'}else if(/^\s*-\s/.test(line)){if(!inUl){h+='<ul>';inUl=true}h+='<li>'+esc(line.replace(/^\s*-\s*/,''))+'</li>'}}if(inUl)h+='</ul>';$('#log').innerHTML=h})();
+draw();
+</script></body></html>

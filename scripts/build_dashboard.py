@@ -1,0 +1,73 @@
+#!/usr/bin/env python3
+"""스킬 대시보드 생성기. 저장소의 모든 SKILL.md와 marketplace.json, guide/CHANGELOG.md를 읽어
+guide/skill-dashboard.html 한 파일을 만든다. '업그레이드해' 할 때마다 다시 돌린다.
+사용법: python3 scripts/build_dashboard.py   (저장소 루트에서)"""
+import json, re, os, html, datetime, glob
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+CATS = [  # (이름, 색, 플러그인들)
+    ('크레·플랜테 영상', '#5c8a3a', ['crested-gecko', 'plantae-video-daily']),
+    ('플랜테 블로그·카페', '#2f7d8c', ['plantae-blog', 'plantae-blog-daily', 'pasamo-cafe-daily']),
+    ('몬스터파크·포켓몬', '#d4a017', ['pokemon', 'monsterpark-video-daily', 'monsterpark-blog-daily']),
+    ('연애 (첫 만남 리허설)', '#d0567a', ['romance', 'romance-court-daily']),
+    ('패션 (예원)', '#7a5fb0', ['fashion', 'yewon-fashion-daily']),
+    ('개팔자 연구소', '#c7743a', ['gaepalja', 'gaepalja-daily']),
+    ('사주냥이', '#b4441f', ['saju160-blog']),
+    ('도구', '#4b5563', ['content-ops', 'productivity']),
+]
+
+def front(path):
+    s = open(path, encoding='utf-8').read()
+    m = re.match(r'---\n(.*?)\n---\n', s, re.S)
+    meta = {}
+    if m:
+        for line in m.group(1).splitlines():
+            k, _, v = line.partition(':')
+            meta[k.strip()] = v.strip().strip('"')
+    body = s[m.end():] if m else s
+    return meta, body
+
+def triggers(desc):
+    qs = re.findall(r"[‘'\"“]([^‘'\"“”’]{2,24})[’'\"”]", desc)
+    out = []
+    for q in qs:
+        q = q.strip()
+        if q and q not in out and not q.startswith('http') and len(out) < 4: out.append(q)
+    return out
+
+def summary(desc):
+    d = re.sub(r"\(예전 방식\)\s*", '', desc)
+    d = re.split(r'트리거[:：]|쓰지 말 것', d)[0]
+    return d[:150] + ('…' if len(d) > 150 else '')
+
+def main():
+    mk = json.load(open(os.path.join(ROOT, '.claude-plugin/marketplace.json'), encoding='utf-8'))
+    ver = {p['name']: p.get('version', '') for p in mk['plugins']}
+    cards = []
+    for cname, color, plugs in CATS:
+        for p in plugs:
+            for f in sorted(glob.glob(os.path.join(ROOT, 'plugins', p, 'skills', '*', 'SKILL.md'))):
+                meta, body = front(f)
+                desc = meta.get('description', '')
+                upd = sorted(set(re.findall(r'2026-\d\d-\d\d', body + desc)))
+                cards.append({
+                    'cat': cname, 'color': color, 'plugin': p, 'ver': ver.get(p, ''),
+                    'name': meta.get('name', os.path.basename(os.path.dirname(f))),
+                    'sum': summary(desc), 'trig': triggers(desc),
+                    'old': desc.startswith('(예전 방식)'),
+                    'up': '2026-12-10 업그레이드' in body or 'greenlight' in f,
+                    'last': upd[-1] if upd else '',
+                    'path': os.path.relpath(f, ROOT),
+                })
+    log = ''
+    cl = os.path.join(ROOT, 'guide', 'CHANGELOG.md')
+    if os.path.exists(cl): log = open(cl, encoding='utf-8').read()
+    now = datetime.datetime.now().strftime('%Y-%m-%d %H:%M')
+    data = json.dumps({'cards': cards, 'cats': [[c[0], c[1]] for c in CATS], 'log': log, 'built': now}, ensure_ascii=False)
+    tpl = open(os.path.join(ROOT, 'scripts', 'dashboard_template.html'), encoding='utf-8').read()
+    out = tpl.replace('/*__DATA__*/null', data.replace('</', '<\\/'))
+    open(os.path.join(ROOT, 'guide', 'skill-dashboard.html'), 'w', encoding='utf-8').write(out)
+    print(f'guide/skill-dashboard.html  스킬 {len(cards)}개  ({now})')
+
+if __name__ == '__main__':
+    main()
