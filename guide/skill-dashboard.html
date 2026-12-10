@@ -32,12 +32,13 @@ input[type=search]{flex:1;min-width:200px;padding:10px 12px;border-radius:10px;b
 .work{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px 16px;display:flex;flex-direction:column;gap:10px}
 .work h2{margin:0;font-size:20px}.wtabs{display:flex;flex-wrap:wrap;gap:6px}
 .wlist{display:flex;flex-direction:column;gap:8px}
-.wi{border:1px solid var(--line);border-left:5px solid var(--s);border-radius:10px;padding:10px 12px;display:grid;grid-template-columns:1fr auto;gap:4px 12px;align-items:center}
-.wi h3{margin:0;font-size:15.5px}.wi .meta{color:var(--muted);font-size:12.5px}.wi .tl{display:flex;flex-wrap:wrap;gap:6px;font-size:12.5px;grid-column:1/-1}
-.wi .tl span{border:1px solid var(--line);border-radius:6px;padding:1px 7px}.wi .tl span.on{border-color:var(--s);color:var(--s);font-weight:700}
-.chip{font-size:12px;font-weight:700;color:#fff;background:var(--s);border-radius:999px;padding:2px 9px;white-space:nowrap}
+.wi{background:var(--panel);border:1px solid var(--line);border-left:4px solid var(--s);border-radius:10px;padding:14px 16px;display:grid;grid-template-columns:1fr auto;gap:6px 14px;align-items:center}
+.wi h3{margin:2px 0 0;font-size:16.5px;line-height:1.45;font-weight:700}.wi .meta{color:var(--muted);font-size:13px}.wi .tl{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13px;grid-column:1/-1;color:var(--muted)}
+.wi .tl span{padding:0}.wi .tl span.on{color:var(--ink);font-weight:600}.wi .tl span.on::before{content:'✓ ';color:var(--ok)}
+.chip{font-size:12px;font-weight:600;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:999px;padding:2px 9px;white-space:nowrap}.chip i{display:inline-block;width:7px;height:7px;border-radius:50%;margin-right:5px;vertical-align:1px}
+.grp{margin:14px 0 2px;font-size:15px;font-weight:700;display:flex;align-items:center;gap:8px}.grp i{width:10px;height:10px;border-radius:50%}.grp .meta{font-weight:400}
 .wi a.open{grid-row:1/3;grid-column:2;text-decoration:none}
-.pf{grid-column:1/-1;font-size:12.5px;color:var(--muted)}.pf b{color:var(--ink)}
+.pf{grid-column:1/-1;font-size:13px;color:var(--muted);line-height:1.5}.pf b{color:var(--ink)}
 </style></head><body><div class="wrap">
 <header><h1>스킬 대시보드</h1><p class="sub" id="built"></p></header>
 <div class="stats" id="stats"></div>
@@ -76,18 +77,18 @@ let wcur='전체';
 const kst=t=>t?new Date(t.replace(' ','T')+':00+09:00'):null;
 const isDone=w=>['업로드됨','포스팅됨'].includes(w.status)&&w.uploaded&&(Date.now()-kst(w.uploaded))>864e5;
 const ALL=D.work||[];const DONE=ALL.filter(isDone);const W=ALL.filter(w=>!isDone(w));
-function ddraw(){$('#donebox').innerHTML=DONE.length?DONE.map(w=>`<div class="wi" style="--s:#2f7a4f"><div><span class="chip">완료됨</span> <span class="meta">${esc(w.kind)} · ${esc(w.account)} · ${esc(w.uploaded)} ${esc(w.status)}</span><h3>${esc(w.title)}</h3></div>${w.open?`<a class="open btn" href="${esc(w.open)}" target="_blank" rel="noopener">${esc(w.open_label||'열기')}</a>`:''}${(w.platforms||[]).map(p=>`<div class="pf"><b>${esc(p.name)}</b> ${esc(p.status)}${p.url?` · <a href="${esc(p.url)}" target="_blank" rel="noopener">보기</a>`:''}</div>`).join('')}</div>`).join(''):'<p class="meta">아직 완료된 작업이 없어요. 업로드·포스팅 1일 뒤 여기로 옮겨져요.</p>'}
+function ddraw(){$('#donebox').innerHTML=DONE.length?DONE.map(w=>`<div class="wi" style="--s:var(--ok)"><div><span class="chip"><i style="background:var(--ok)"></i>완료됨</span> <span class="meta">${esc(w.kind)} · ${esc(w.account)} · ${esc(w.uploaded)} ${esc(w.status)}</span><h3>${esc(w.title)}</h3></div>${w.open?`<a class="open btn" href="${esc(w.open)}" target="_blank" rel="noopener">${esc(w.open_label||'열기')}</a>`:''}${(w.platforms||[]).map(p=>`<div class="pf"><b>${esc(p.name)}</b> ${esc(p.status)}${p.url?` · <a href="${esc(p.url)}" target="_blank" rel="noopener">보기</a>`:''}</div>`).join('')}</div>`).join(''):'<p class="meta">아직 완료된 작업이 없어요. 업로드·포스팅 1일 뒤 여기로 옮겨져요.</p>'}
 $('#donebtn').textContent='✅ 완료됨 '+DONE.length;
 $('#donebtn').onclick=()=>{const b=$('#done');b.hidden=!b.hidden;if(!b.hidden){ddraw();b.scrollIntoView({behavior:'smooth'})}};
 // 브랜드(카테고리)별 색과 순서 — 같은 브랜드끼리 묶어서 보여 준다
-const BR=[['몬스터파크','#e53935','#fdecea'],['플랜테갤러리','#2e7d32','#e8f3e6'],['파사모','#00897b','#e0f2ef'],['사주 160+','#c8452d','#fbefe2'],['개팔자','#8d5a2b','#f3ebe2'],['연애','#d81b60','#fce4ec'],['패션','#5e35b1','#ede7f6'],['기타','#546e7a','#eceff1']];
+const BR=[['몬스터파크','#d0563a'],['플랜테갤러리','#3f8f5a'],['파사모','#2f8c8c'],['사주 160+','#c99a2e'],['개팔자','#9a6b45'],['연애','#c4587d'],['패션','#7a63b5'],['기타','#7d8790']];
 const brandOf=w=>{const a=(w.brand||'')+' '+(w.account||'')+' '+(w.title||'');
  if(/몬스터|monster|포켓몬|피카츄|이브이/i.test(a))return '몬스터파크';if(/파사모/.test(a))return '파사모';
  if(/플랜테|plantae|크레|fmyu23/i.test(a))return '플랜테갤러리';if(/사주|160/.test(a))return '사주 160+';
  if(/개팔자|강아지/.test(a))return '개팔자';if(/연애|로맨스|그린라이트|썰/.test(a))return '연애';if(/패션|예원/.test(a))return '패션';return '기타'};
 const KO=['영상','블로그','카페','포스터'];
 const card=w=>{const b=BR.find(x=>x[0]===brandOf(w));const step=(lab,v,on)=>`<span class="${on?'on':''}">${lab} ${v?esc(v):'—'}</span>`;
- return `<div class="wi" style="--s:${b[1]};background:${b[2]};border-left:8px solid ${b[1]}"><div><span class="chip" style="background:${SC[w.status]||'#888'}">${esc(w.status)}</span> <span class="meta"><b style="color:${b[1]}">${esc(w.kind)}</b> · ${esc(w.account)}</span><h3>${esc(w.title)}</h3></div>
+ return `<div class="wi" style="--s:${b[1]}"><div><span class="chip"><i style="background:${SC[w.status]||'#888'}"></i>${esc(w.status)}</span> <span class="meta">${esc(w.kind)} · ${esc(w.account)}</span><h3>${esc(w.title)}</h3></div>
  ${w.open?`<a class="open btn" href="${esc(w.open)}" target="_blank" rel="noopener">${esc(w.open_label||'열기')}</a>`:'<span class="meta">파일 준비 중</span>'}
  <div class="tl">${step('완성',w.made,!!w.made)}${step('업로드 신청',w.requested,!!w.requested)}${step('예약',w.scheduled,!!w.scheduled)}${step('업로드',w.uploaded,!!w.uploaded)}</div>
  ${(w.platforms||[]).map(p=>`<div class="pf"><b>${esc(p.name)}</b> ${esc(p.status)}${p.url?` · <a href="${esc(p.url)}" target="_blank" rel="noopener">보기</a>`:''}${p.note?' — '+esc(p.note):''}</div>`).join('')}
@@ -96,7 +97,7 @@ function wdraw(){const st=['전체',...Object.keys(SC).filter(k=>W.some(w=>w.sta
  $('#wtabs').innerHTML=st.map(t=>`<button class="tab" aria-pressed="${t===wcur}" data-w="${esc(t)}">${esc(t)}${t==='전체'?'':' '+W.filter(w=>w.status===t).length}</button>`).join('');
  const L=W.filter(w=>wcur==='전체'||w.status===wcur);
  $('#wlist').innerHTML=BR.map(([n,c])=>{const g=L.filter(w=>brandOf(w)===n).sort((a,b)=>(KO.indexOf(a.kind)+9)%9-(KO.indexOf(b.kind)+9)%9);
-  return g.length?`<h3 style="grid-column:1/-1;margin:10px 0 0;color:${c};border-bottom:3px solid ${c};padding-bottom:4px">● ${n} <span class="meta">${g.length}</span></h3>`+g.map(card).join(''):''}).join('')||'<p class="meta">기록된 작업이 없어요.</p>'}
+  return g.length?`<div class="grp"><i style="background:${c}"></i>${n} <span class="meta">${g.length}</span></div>`+g.map(card).join(''):''}).join('')||'<p class="meta">기록된 작업이 없어요.</p>'}
 $('#wtabs').onclick=e=>{const b=e.target.closest('[data-w]');if(!b)return;wcur=b.dataset.w;wdraw()};
 wdraw();ddraw();
 </script>
