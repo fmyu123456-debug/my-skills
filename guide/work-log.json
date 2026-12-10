@@ -112,18 +112,18 @@
       "kind": "영상",
       "account": "사주냥이 (인스타 @160plus.saju)",
       "title": "크리스마스에 산타 기다렸는데 카드값 왔다 🎄💳 INFP × ISTJ (사주냥이 19편 v2 — 띵동·고지서·서로 뻑큐·궁합 0%)",
-      "status": "완성",
+      "status": "업로드대기",
       "made": "2026-12-11 04:05",
       "requested": "",
       "scheduled": "2026-12-11 19:00",
       "uploaded": "",
-      "open": "",
+      "open": "https://drive.google.com/file/d/1uVcvnJgsJ8KD5oMQdS3x1H6pdbov3JXG/view",
       "open_label": "영상 보기",
       "platforms": [
         {
           "name": "인스타",
           "status": "대기",
-          "note": "업로드 시간 미정 — 인수인계 때 결정"
+          "note": "12-11(금) 19:00 · AI 표기 켜기 · 썸네일 v2 · 뮤즈 인수인계 완료"
         }
       ],
       "note": "saju-cat-anime 19편. 29.5초 1080x1920, -14.2 LUFS, Seedance 2.5 480p 9초×3클립(캐시백 81) + 징글벨 오르골 BGM. 캡션 scratchpad/sajucat_20261211/사주냥이19_크리스마스카드값_캡션.txt",
@@ -132,7 +132,10 @@
         "thumbnail": "/tmp/claude-0/s/628460031059/scratchpad/sajucat_20261211/사주냥이19_썸네일_v2.jpg",
         "file": "/tmp/claude-0/s/628460031059/scratchpad/sajucat_20261211/사주냥이19_크리스마스카드값_업로드용원본_v2.mp4",
         "note": "v2(대표 줄거리) 28.9초 · -14.0 LUFS · v1은 쓰지 않음",
-        "caption": "/tmp/claude-0/s/628460031059/scratchpad/sajucat_20261211/사주냥이19_크리스마스카드값_캡션_v2.txt"
+        "caption": "/tmp/claude-0/s/628460031059/scratchpad/sajucat_20261211/사주냥이19_크리스마스카드값_캡션_v2.txt",
+        "drive_file": "https://drive.google.com/file/d/1uVcvnJgsJ8KD5oMQdS3x1H6pdbov3JXG/view",
+        "drive_thumbnail": "https://drive.google.com/file/d/1bmgBzOxFh04Sl24ddR13dq7x0hR3opx4/view",
+        "drive_caption": "https://drive.google.com/file/d/12Et0gF4PG1ya88MW40ev2LkrL1FPDWUw/view"
       },
       "credits": {
         "힉스필드": 81,
@@ -260,14 +263,16 @@
         {
           "name": "인스타",
           "status": "대기",
-          "note": "원래 12-11 오전 10시 예정 → 대표 지시로 vidIQ 예약 시간 지움(초안 82b7cff5…, 자동으로 안 올라감). 올릴 때 이 초안을 쓰거나 새로 만들되 하나만"
+          "note": "12-11(금) 21:00 · AI 표기 켜기 · 기존 vidIQ 초안 하나만 사용 · 뮤즈 인수인계 완료"
         }
       ],
       "note": "메인 폴더 세션에서 만든 saju-cat-anime 스킬 예제(대표 확정 '이거 좋다 좋아'). 13.1초 720p. 캡션은 plugins/saju-cat-anime/skills/saju-cat-anime/examples/ep18_sogaeting/caption.txt",
       "upload": {
         "ai_label": true,
         "file": "https://drive.google.com/file/d/1FEGsT4Y5Rfqt5eSE4v80XxlI2086QMiB/view",
-        "note": "AI 애니(Seedance) → AI 표기 켜기 · 드라이브 파일이 원본(2.4MB)"
+        "note": "AI 애니(Seedance) → AI 표기 켜기 · 드라이브 파일이 원본(2.4MB)",
+        "thumbnail": "https://drive.google.com/file/d/1Hv3VP0cjuH5ywSUE52VW0Px4ROq2waTH/view",
+        "caption": "https://drive.google.com/file/d/1T-imhe6T_7VHE5WDlG9SPm_NZmBFKSA8/view"
       },
       "credits": {},
       "credits_note": "다른 세션에서 제작 — 사용량 기록 없음"
