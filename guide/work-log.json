@@ -5,7 +5,7 @@
       "id": "fm-top5-sogaeting-01",
       "kind": "영상",
       "account": "연애 (인스타 first.meet.kr · 유튜브 쇼츠)",
-      "title": "소개팅할 때 별로인 사람 TOP5",
+      "title": "소개팅할 때 별로인 사람 TOP5 (v2 귀여운 그림체)",
       "status": "업로드대기",
       "made": "2026-12-11",
       "scheduled": "2026-12-12 21:00",
@@ -14,24 +14,25 @@
         {
           "name": "인스타 first.meet.kr",
           "status": "대기",
-          "note": "12-12(토) 21:00 릴스 · AI 정보 끄기 · 커버 지정 · 고정 댓글"
+          "note": "12-12(토) 21:00 릴스 · AI 표기 켜기 · 커버 지정 · 고정 댓글"
         },
         {
           "name": "유튜브 쇼츠",
           "status": "대기",
-          "note": "12-12(토) 21:00 · 공개 · 변경되거나 합성된 콘텐츠: 아니요"
+          "note": "12-12(토) 21:00 · 공개 · 변경되거나 합성된 콘텐츠: 예"
         }
       ],
-      "note": "romance-top5 첫 편 · Unsplash 실사 8장+켄번스 · 애니 1테이크 · 27.6초 · -14.0 LUFS",
+      "note": "romance-top5 v2 · 힉스필드 귀여운 그림체 9장+켄번스 · 애니 1.2배 · 23.0초 · -14.1 LUFS",
       "credits": {
-        "힉스필드": 0,
+        "힉스필드": 18,
         "ElevenLabs": 78
       },
       "upload": {
-        "ai_label": false,
-        "thumbnail": "thumbnail_cover_1080x1920.jpg",
-        "file": "/tmp/claude-0/s/628460031059/scratchpad/romance_20261211/top5_sogaeting/top5_sogaeting_업로드용.mp4",
-        "caption": "/tmp/claude-0/s/628460031059/scratchpad/romance_20261211/top5_sogaeting/captions_insta_youtube.txt"
+        "ai_label": true,
+        "thumbnail": "/tmp/claude-0/s/628460031059/scratchpad/romance_20261211/top5_sogaeting/thumbnail_cover_v2_1080x1920.jpg",
+        "file": "/tmp/claude-0/s/628460031059/scratchpad/romance_20261211/top5_sogaeting/top5_sogaeting_업로드용_v2.mp4",
+        "caption": "/tmp/claude-0/s/628460031059/scratchpad/romance_20261211/top5_sogaeting/captions_insta_youtube_v2.txt",
+        "note": "v2만 사용 · AI 표기 켜기"
       }
     },
     {

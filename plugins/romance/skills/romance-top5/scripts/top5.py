@@ -22,6 +22,7 @@ def photo(name, focus_y=0.5):
     return _cache[name]
 
 def kenburns(name, p, focus_y=0.5, zoom_in=True, dark=0.38):
+    g = spec.get('grad', 1.0)  # 그림체(밝은 일러스트)는 0.5 정도로 낮춘다
     im = photo(name)
     z = 1.0 + 0.10 * (p if zoom_in else 1 - p)
     sw = im.width / z; sh = sw * H / W
@@ -34,7 +35,7 @@ def kenburns(name, p, focus_y=0.5, zoom_in=True, dark=0.38):
     ov = Image.new('L', (1, H))
     for y in range(H):
         t = y / H
-        a = dark + 0.35 * max(0, (0.40 - t) / 0.40) + 0.45 * max(0, (t - 0.62) / 0.38)
+        a = dark + g * (0.35 * max(0, (0.40 - t) / 0.40) + 0.45 * max(0, (t - 0.62) / 0.38))
         ov.putpixel((0, y), int(255 * min(0.92, a)))
     ov = ov.resize((W, H))
     return Image.composite(Image.new('RGB', (W, H), (12, 10, 8)), fr, ov)
@@ -101,7 +102,7 @@ def who_tag(L, y, text, side):
 def render_frame(t):
     seg = next(s for s in spec['segments'] if s['start'] <= t < s['end']) if t < spec['segments'][-1]['end'] else spec['segments'][-1]
     p = (t - seg['start']) / (seg['end'] - seg['start']); lt = t - seg['start']
-    img = kenburns(seg['photo'], p, seg.get('focus_y', 0.5), seg.get('zoom_in', True), seg.get('dark', 0.38)).convert('RGBA')
+    img = kenburns(seg['photo'], p, seg.get('focus_y', 0.5), seg.get('zoom_in', True), seg.get('dark', spec.get('dark_default', 0.38))).convert('RGBA')
     k = seg['kind']
     if k == 'hook':
         L = layer(); card(L, (60, 350, 1020, 620), fill=CREAM)
@@ -124,9 +125,9 @@ def render_frame(t):
         tw, th = tsize(d, seg['title'], ff)
         d.multiline_text((330, 490 - th / 2 - 6), seg['title'], font=ff, fill=INK, spacing=int(ff.size * 0.18))
         pop_layer(img, L, lt / 0.16)
-        y = 1010
+        y = seg.get('bubble_y', 1010)  # 그림에서 얼굴을 가리면 장면별로 내린다
         for i, b in enumerate(seg['bubbles']):
-            bt = 0.55 + i * 0.75
+            bt = spec.get('bubble_t0', 0.55) + i * spec.get('bubble_gap', 0.75)
             if lt >= bt:
                 Lb = layer(); yy = who_tag(Lb, y, b['who'], b['side'])
                 yend = bubble(Lb, yy, b['text'], b['side'], (255, 255, 255) if b['side'] == 'L' else (255, 236, 160))
@@ -144,8 +145,9 @@ def render_frame(t):
         pop_layer(img, L, lt / 0.16)
         # pulsing question mark
         q = layer(); dq = ImageDraw.Draw(q); s = 1 + 0.06 * math.sin(lt * 9)
-        f = BH(int(380 * s)); tw = dq.textlength('?', font=f)
-        dq.text(((W - tw) / 2, 820 - (s - 1) * 200), '?', font=f, fill=YEL, stroke_width=10, stroke_fill=INK)
+        qs, qy = seg.get('q_size', 380), seg.get('q_y', 820)
+        f = BH(int(qs * s)); tw = dq.textlength('?', font=f)
+        dq.text(((W - tw) / 2, qy - (s - 1) * qs / 1.9), '?', font=f, fill=YEL, stroke_width=10, stroke_fill=INK)
         img.alpha_composite(q)
     elif k == 'cta':
         L = layer(); card(L, (60, 350, 1020, 620), fill=CREAM); d = ImageDraw.Draw(L)

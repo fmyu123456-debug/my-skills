@@ -1,20 +1,22 @@
 ---
 name: romance-top5
-description: "@first.meet.kr(첫 만남 리허설) 연애 영상의 기본 컨셉 '연애 TOP5 랭킹' 숏폼 1편을 만든다 — 예: '소개팅할 때 별로인 사람 TOP5'. 5위→1위 카운트다운, 무료 실사 영상·사진 + 큰 순위 숫자 + 굵은 자막 + 애니 나레이션, 22~28초 9:16. 트리거: '연애 영상', '연애 영상 ㄱ', '연애 TOP5', '소개팅 TOP5', '연애 랭킹', 'top5 영상'. 2026-12-11 대표 확정으로 그린라이트 판정 방식을 대신한다. 힉스필드 금지. 쓰지 말 것: 포켓몬·크레·패션 영상."
+description: "@first.meet.kr(첫 만남 리허설) 연애 영상의 기본 컨셉 '연애 TOP5 랭킹' 숏폼 1편을 만든다 — 예: '소개팅할 때 별로인 사람 TOP5'. 5위→1위 카운트다운, 힉스필드 귀여운 그림체 장면 + 큰 순위 숫자 + 굵은 자막 + 애니 나레이션(1.2배), 21~24초 9:16. 트리거: '연애 영상', '연애 영상 ㄱ', '연애 TOP5', '소개팅 TOP5', '연애 랭킹', 'top5 영상'. 2026-12-11 대표 확정으로 그린라이트 판정 방식을 대신한다. 2026-12-11 대표 지시: 그림은 힉스필드 귀여운 그림체(실사 사진 대신), 나레이션 애니 1.2배. 쓰지 말 것: 포켓몬·크레·패션 영상."
 ---
 
 # 연애 TOP5 랭킹 (@first.meet.kr, 2026-12-11 대표 확정 기본 컨셉)
 
-대표: "소개팅할 때 별로인 사람 top5 이런 느낌으로", "top5로 가자", "연애영상은 힉스필드 쓰지마라 별로다".
+대표: "소개팅할 때 별로인 사람 top5 이런 느낌으로", "top5로 가자".
+2026-12-11 대표 지시: "top5 영상 저거 힉스필드 써서 귀여운 그림체 써서 만들어 그리고 속도 1.2배로 애니 목소리로 만들고" → **그림은 힉스필드 귀여운 그림체(실사 사진 대신), 나레이션 애니 1.2배.** (이 스킬에만 해당. 예전 "연애영상 힉스필드 금지"는 이 스킬에서 이 지시로 바뀜 — 다른 연애 스킬 규칙은 그대로.)
 
 ## 절대 규칙
-- **힉스필드 금지.** 화면은 무료 실사 영상·사진(Pexels·Unsplash·Pixabay — 출처 기록, 얼굴 정면 클로즈업은 피함) + 직접 만든 그래픽. 나레이션은 ElevenLabs 애니(voice_id Lb7qkOn5hF8p7qfCDH8q, eleven_v4) 1테이크.
+- **그림 = 힉스필드 귀여운 그림체**(2026-12-11 대표 지시, 실사 사진 대신). 둥글고 통통한 2D 치비·파스텔·굵은 갈색 외곽선, 남녀 소개팅 커플 한 쌍을 전 장면 같은 디자인으로. 그림 안에 글자 금지(글자는 전부 오버레이). 이미지 + 켄번스가 기본(장면 9장 약 20크레딧). 한 편 힉스필드 150크레딧 안쪽.
+- **나레이션 = ElevenLabs 애니**(voice_id Lb7qkOn5hF8p7qfCDH8q, eleven_v4) 1테이크를 **ffmpeg atempo=1.2로 1.2배**. 1.2배가 깨지거나 어색할 때만 다시 생성.
 - 통계·설문 수치 지어내기 금지("100명 조사" 금지). 순위는 공감형 의견으로 쓴다.
 - 각 순위 = 구체적 상황 한 줄 + 실제 대사·행동 예시. 두루뭉실 금지.
-- 22~28초, 1080x1920 30fps, -14 LUFS / TP -1.5, BGM은 numpy로 새로 합성(전편과 다른 곡), 효과음은 순위 바뀔 때만(휙 금지).
+- 21~24초(1.2배 기준), 1080x1920 30fps, -14 LUFS / TP -1.5, BGM은 numpy로 새로 합성(전편과 다른 곡), 효과음은 순위 바뀔 때만(휙 금지).
 - 0~1초 훅, 2~3초마다 새 정보, 1위는 끝까지 궁금하게, 끝에 "너는 몇 위 당해 봤어? 댓글로" + "친구한테 보내기", 마지막이 첫 훅으로 이어지는 루프.
 - 훅·순위 카드는 화면 위쪽 18~32%. 빨간 글씨 규칙은 guide/poster-guide.md 따름.
-- 업로드 설정·시간은 guide/upload-settings.md(11절 연애 계정 시간표). 실사 무료 영상 + TTS면 AI 표기 끄기.
+- 업로드 설정·시간은 guide/upload-settings.md(11절 연애 계정 시간표). 힉스필드 그림을 쓰므로 **AI 표기 켜기**(인스타 is_ai_generated true / 유튜브 '변경되거나 합성된 콘텐츠: 예').
 - 업로드용: `-b:v 10M -minrate 10M -maxrate 10M -bufsize 10M -x264-params nal-hrd=cbr`, AAC 192k. 0.5초 컨택트시트 확인 후 전달.
 
 ## 형식
@@ -33,15 +35,23 @@ description: "@first.meet.kr(첫 만남 리허설) 연애 영상의 기본 컨�
 
 - 화면 고정 요소: 위쪽 먹색 알약 '소개팅 별로인 사람 TOP5'(y 262~330), 순위·훅 카드 y 350~620(18~32%), 말풍선 y 1010~, 오른쪽 아래 '예시 상황', 왼쪽 아래 '@first.meet.kr'(y 1700, 앱 UI 위).
 - 카드 스타일 = poster-guide '스티커 도감'(흰/크림 카드 + 먹 6px 테두리 + 36px 둥근 모서리 + 12px 딱 떨어지는 그림자). 폰트 원티드산스 ExtraBlack(글), 블랙한산스(순위 숫자·TOP 5). 강조 한 단어만 벽돌 #C8452D, 노랑 #FFD640 카드.
-- 배경 사진: 장면마다 다른 사진, 켄번스(1.00→1.10 줌, 장면마다 줌인/줌아웃 번갈아), 위·아래 그라데이션으로 어둡게.
+- 배경 그림: 장면마다 다른 힉스필드 그림, 켄번스(1.00→1.10 줌, 장면마다 줌인/줌아웃 번갈아). 밝은 그림이라 spec에 `"grad": 0.55, "dark_default": 0.04`(그라데이션 약하게), 티저만 dark 0.1.
+- 말풍선 오른쪽(연노랑 '상대')이 그림 속 '별로인 사람' 쪽에 오게 한다 — 반대면 그림을 좌우 반전(PIL ImageOps.mirror)해서 쓴다. 말풍선이 얼굴을 가리면 장면별 `bubble_y`(기본 1010)로 내린다. 티저 '?'는 `q_size`/`q_y`로 얼굴을 피한다(v2: 260 / 1330).
 - 말풍선: 왼쪽 흰색 = 나/직원, 오른쪽 연노랑 = '별로인 사람'(상대). 위에 작은 이름표(나 / 상대 / 상대 → 직원).
 - 1위 직전 티저 장면 + 내레이션 "…" 쉼으로 궁금하게. 1위 대사와 질문 사이에 0.8초 무음을 끼워 넣어 숨 돌리게 한다(ffmpeg atrim+adelay로 내레이션 자르기).
 - 사운드: numpy BGM(124BPM 킥·박수·하이햇·베이스·플럭 코드 I–V–vi–IV) 나레이션 대비 −20dB + sidechaincompress(0.04/3.5/350), 효과음은 순위가 바뀔 때 '딱'(우드블록 1150Hz+1900Hz, 0.12초)만, 마지막 loudnorm 2-pass → alimiter(limit 0.70, 192kHz 오버샘플, +0.3dB)로 TP −1.5 이하.
 - 렌더 스크립트: `scripts/top5.py spec.json outdir [--frames 0.0,3.0,...]`(PIL 프레임 → ffmpeg, 장면은 spec.json의 segments: hook/rank/tease/cta), `scripts/top5_audio.py spec.json outdir`(BGM·딱 합성, '딱'은 rank 장면 시작마다 자동). 첫 편 spec은 `scripts/spec_example.json`.
 - 산출물: `_final.mp4`(crf 16), `_업로드용.mp4`(10M CBR), 0.5초 컨택트시트, `thumbnail_cover_1080x1920.jpg`(크림 카드 "소개팅 / 별로인 **사람**" + 노랑 "TOP 5" + "1위 진짜 다들 공감함", 가운데 1080x1440 안), `captions_insta_youtube.txt`(업로드 세팅·인스타·고정댓글·유튜브 제목/설명/태그·사진 출처).
 
+## 힉스필드 그림 만드는 법 (v2 실측, 2026-12-11)
+1. 캐릭터 시트 1장: `generate_image` model `nano_banana_2_1`(만화·일러스트 캐릭터용), 16:9, 2k(2크레딧). 프롬프트 = "Character reference sheet, cute chibi 2D illustration, rounded chubby proportions, soft pastel colors, clean thick brown outlines, flat cel shading, kawaii Korean webtoon sticker style" + 남(푹신한 검은 머리·하늘색 셔츠·베이지 바지) / 여(갈색 웨이브 단발·분홍 핀·크림 가디건·분홍 치마) + "Absolutely no text, no letters, no labels, no speech bubbles".
+2. 장면 8장: `generate_image_batch`로 한 번에, 9:16 2k(장당 2크레딧), `medias: [{value: 시트 job_id, role: image_references}]`, 프롬프트 첫 줄 "Use the exact two characters and art style from the reference sheet". 장면마다 "Characters in the vertical center of the frame, plain wall in the upper third, table in the lower third"(위 카드·아래 말풍선 자리 비우기) + "No text, no letters, no speech bubbles"(메뉴판·폰 화면·간판도 글자 없이).
+3. '별로인 사람' 역할은 남녀 번갈아(5위 남 · 4위 여 · 3위 남 · 2위 여 · 1위 남) — 한쪽 성별만 나쁘게 그리지 않는다.
+4. 썸네일은 같은 그림(1위 장면)을 배경으로 크림 카드 "소개팅 / 별로인 **사람**" + 노랑 "TOP 5" + 먹색 알약 "1위 진짜 다들 공감함", 인물 얼굴은 가리지 않게 카드 사이에 둔다.
+5. 이미지 투 비디오는 쓰지 않아도 된다(카드·말풍선이 화면을 많이 덮어 움직임 차이가 작다). v2 실제 사용: 시트 1 + 장면 8 = 9장 = 18크레딧.
+
 ## 다음 주제 후보
-- [완료 2026-12-11] 소개팅할 때 별로인 사람 TOP5 (5 아무거나 3번 · 4 직원한테 반말 · 3 폰만 봄 · 2 계산할 때 화장실 · 1 전 애인 얘기)
+- [완료 2026-12-11] 소개팅할 때 별로인 사람 TOP5 (5 아무거나 3번 · 4 직원한테 반말 · 3 폰만 봄 · 2 계산할 때 화장실 · 1 전 애인 얘기) — v1 실사, v2 힉스필드 그림체+1.2배로 다시 만듦(업로드는 v2)
 1. 첫 데이트에서 바로 탈락하는 행동 TOP5
 2. 썸 끝나는 카톡 TOP5 (읽씹 말고 구체 문장: "ㅇㅇ", "ㅋ" 한 글자 등)
 3. 연애 초반 정떨어지는 순간 TOP5
@@ -57,10 +67,13 @@ description: "@first.meet.kr(첫 만남 리허설) 연애 영상의 기본 컨�
 ## 제작 팁
 - 애니 eleven_v4는 초당 약 3.6음절 → 대본 약 100음절 이내.
 - (첫 편 실측) 대본 91음절 → 애니 25.5초(초당 약 3.6음절 맞음). "오 위/사 위"처럼 순위를 한글로 쓰면 또박또박 읽고, "탑 파이브"는 띄어 써야 자연스럽다. 순위 다음 쉼표 하나가 약 0.6초 쉼. "일 위는…" 말줄임표는 약 1초 뜸을 만들어 티저에 좋다.
-- 영상 길이 = 내레이션 + 0.8초(1위 뒤 쉼) + 질문 카드 유지 약 1.2초 → 27.6초. 28초를 넘기지 않으려면 대본 95음절 이하.
-- 무료 영상: Pexels 웹·API는 키가 없으면 막힘(403/401), Pixabay CDN도 403 → **Unsplash MCP(search_photos → download_asset) 사진 + 켄번스**가 바로 된다. download_asset으로 받은 URL 뒤에 `&w=1600`을 붙이면 가볍다. 출처(작가·사진 링크)는 캡션 txt와 유튜브 설명에 적는다.
+- (v1, 1배) 영상 길이 = 내레이션 + 0.8초(1위 뒤 쉼) + 질문 카드 유지 약 1.2초 → 27.6초.
+- (v2, 1.2배) 애니 25.5초 → atempo=1.2로 21.3초, 1위 뒤 쉼 0.6초 + 질문 카드 유지 약 1.1초 → **23.0초**. 장면 경계는 1배 타이밍 ÷ 1.2(silencedetect로 확인: 훅 0~4.08 / 5위 ~7.16 / 4위 ~9.48 / 3위 ~11.84 / 2위 ~14.28 / 티저 ~17.67(t2 15.76) / 1위 ~19.40 / 질문 ~23.0). 1.2배는 말풍선이 빨리 떠야 해서 `"bubble_t0": 0.45, "bubble_gap": 0.62`.
+- 1.2배 나레이션: `ffmpeg -i narr_raw.mp3 -af "atempo=1.2,aresample=48000" -ac 2 narr12.wav` → 1위 대사 뒤 쉼에서 atrim으로 자르고 adelay 600으로 0.6초 끼우기, apad로 영상 길이에 맞춤.
+- (v1 실사 때만) 무료 영상: Pexels 웹·API는 키가 없으면 막힘(403/401), Pixabay CDN도 403 → **Unsplash MCP(search_photos → download_asset) 사진 + 켄번스**가 바로 된다. download_asset으로 받은 URL 뒤에 `&w=1600`을 붙이면 가볍다. 출처(작가·사진 링크)는 캡션 txt와 유튜브 설명에 적는다.
 - 사진 검색어는 짧게 하나씩: "two coffee cups cafe table", "hands holding restaurant menu", "server pouring water restaurant", "hand holding smartphone cafe table", "two people exchanging a credit card at a table", "couple back view window cafe". 'receipt on table'은 엉뚱한 사진이 나와서 '카드 건네기'로 바꿨다.
 - 얼굴: 손·뒷모습·멀리 있는 사람 위주로 고르고, 얼굴 일부가 걸리면 focus_y로 아래쪽을 잘라 쓴다.
 - 미리보기: `--frames`로 13장 정도 뽑아 시트로 보고 글자 잘림을 먼저 확인 → 전체 렌더(828프레임 PIL 약 수 분).
-- 크레딧: 힉스필드 0, 일레븐 약 78(91음절 1테이크).
+- 크레딧: v1 힉스필드 0, 일레븐 약 78(91음절 1테이크). v2 힉스필드 18(nano_banana_2_1 2k 9장), 일레븐 0(v1 테이크 1.2배 재사용).
+- BGM은 전편과 다르게: v2는 top5_audio.py 복사본에서 bpm 128, 코드 vi–IV–I–V(Am F C G), 멜로디 바꿈. 같은 섞기(BGM = 나레이션 −20LU).
 - AAC 192k로 넣으면 true peak가 약 1dB 올라간다(wav −2.2 → mp4 −1.2로 기준 넘김). alimiter limit 0.70 + volume 0.3dB로 하면 mp4에서 −14.0 LUFS / TP −2.2. 꼭 **mp4로 만든 뒤** ebur128=peak=true로 다시 잰다.
