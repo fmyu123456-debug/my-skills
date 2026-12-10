@@ -45,7 +45,7 @@ input[type=search]{flex:1;min-width:200px;padding:10px 12px;border-radius:10px;b
 </style></head><body><div class="wrap">
 <header><h1>스킬 대시보드</h1><p class="sub" id="built"></p></header>
 <div class="stats" id="stats"></div>
-<section class="work" id="work"><div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap"><h2>작업 현황</h2><button class="tab" id="donebtn">✅ 완료됨</button></div><nav class="wtabs" id="wtabs"></nav><div class="wlist" id="wlist"></div><div id="done" hidden><h2 style="margin-top:14px">완료됨 <span class="meta">(업로드·포스팅 1일 지난 것)</span></h2><div class="wlist" id="donebox"></div></div></section>
+<section class="work" id="work"><div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap"><h2>작업 현황</h2><button class="tab" id="donebtn">✅ 완료됨</button></div><div class="meta" id="crtot" style="margin:4px 0 8px"></div><nav class="wtabs" id="wtabs"></nav><div class="wlist" id="wlist"></div><div id="done" hidden><h2 style="margin-top:14px">완료됨 <span class="meta">(업로드·포스팅 1일 지난 것)</span></h2><div class="wlist" id="donebox"></div></div></section>
 <div class="bar"><input type="search" id="q" placeholder="스킬 이름·부르는 말 검색"><button class="btn" id="upbtn">"업그레이드해" 복사</button><button class="btn ghost" id="logbtn">업그레이드 기록 보기</button><button class="btn" id="appbtn" hidden></button></div>
 <nav class="tabs" id="tabs"></nav>
 <section class="cards" id="cards"></section>
@@ -101,8 +101,10 @@ const card=w=>{const b=BR.find(x=>x[0]===brandOf(w));const step=(lab,v,on)=>`<sp
  <div class="tl">${step('완성',w.made,!!w.made)}${step('업로드 신청',w.requested,!!w.requested)}${step('예약',w.scheduled,!!w.scheduled)}${step('업로드',w.uploaded,!!w.uploaded)}</div>
  ${(w.platforms||[]).map(p=>`<div class="pf"><b>${esc(p.name)}</b> ${esc(p.status)}${p.url?` · <a href="${esc(p.url)}" target="_blank" rel="noopener">보기</a>`:''}${p.note?' — '+esc(p.note):''}</div>`).join('')}
  ${w.upload?`<div class="pf"><b>업로드 설정</b> AI 표기 ${w.upload.ai_label?'<b style="color:#c8452d">켜기</b>':'끄기'}${w.upload.thumbnail?` · <a href="${esc(w.upload.thumbnail)}" target="_blank" rel="noopener">썸네일</a>`:''}${w.upload.caption?` · <a href="${esc(w.upload.caption)}" target="_blank" rel="noopener">캡션(인스타·유튜브)</a>`:''}${w.upload.file?` · <a href="${esc(w.upload.file)}" target="_blank" rel="noopener">고화질 원본</a>`:' · 고화질 원본 '+esc(w.upload.file_note||'준비 필요')}${w.upload.note?' — '+esc(w.upload.note):''}</div>`:''}
+ ${w.credits?`<div class="pf"><b>쓴 크레딧</b> ${Object.keys(w.credits).length?Object.entries(w.credits).map(([k,v])=>esc(k)+' '+v).join(' · '):'기록 없음'}${w.credits_note?' — '+esc(w.credits_note):''}</div>`:''}
  ${w.note?`<div class="pf">${esc(w.note)}</div>`:''}</div>`};
-function wdraw(){const st=['전체',...Object.keys(SC).filter(k=>W.some(w=>w.status===k))];
+const crSum=L=>{const t={};L.forEach(w=>Object.entries(w.credits||{}).forEach(([k,v])=>t[k]=(t[k]||0)+v));return Object.entries(t).filter(([k,v])=>v).map(([k,v])=>esc(k)+' '+Math.round(v*10)/10).join(' · ')||'0'};
+function wdraw(){$('#crtot').innerHTML='💳 쓴 크레딧 합계 (현황판 전체): '+crSum(ALL)+' <span style="opacity:.7">— ElevenLabs는 글자 수 = 크레딧</span>';const st=['전체',...Object.keys(SC).filter(k=>W.some(w=>w.status===k))];
  $('#wtabs').innerHTML=st.map(t=>`<button class="tab" aria-pressed="${t===wcur}" data-w="${esc(t)}">${esc(t)}${t==='전체'?'':' '+W.filter(w=>w.status===t).length}</button>`).join('');
  const L=W.filter(w=>wcur==='전체'||w.status===wcur);
  $('#wlist').innerHTML=BR.map(([n,c])=>{const g=L.filter(w=>brandOf(w)===n).sort((a,b)=>(KO.indexOf(a.kind)+9)%9-(KO.indexOf(b.kind)+9)%9);

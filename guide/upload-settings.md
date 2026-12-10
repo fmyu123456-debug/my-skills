@@ -82,3 +82,7 @@
 - YouTube 권장 업로드 인코딩 설정 — https://support.google.com/youtube/answer/1722171
 - TikTok Content Posting API (`is_aigc`) — https://developers.tiktok.com/doc/content-posting-api-reference-direct-post
 - TikTok AI 생성 콘텐츠 안내(판매자 센터) — https://seller-us.tiktok.com/university/essay?knowledge_id=491489038501663&lang=en
+
+## 10. 쓴 크레딧 기록 (2026-12-11 대표 지시)
+- work-log 항목마다 `credits`(서비스별 숫자: 힉스필드·ElevenLabs·Firecrawl·캔바·vidIQ 등, 안 썼으면 0)와 `credits_note`(내역·합산·캐시백 설명)를 적는다. 다시 만든 버전의 크레딧도 합쳐 적고, 버린 구버전에 쓴 것은 note에 따로 남긴다.
+- 대시보드 '작업 현황' 카드에 카드별 크레딧과 맨 위 합계가 자동으로 뜬다. ElevenLabs는 글자 수 = 크레딧.

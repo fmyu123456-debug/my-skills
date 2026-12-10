@@ -31,7 +31,12 @@
     "caption": "/tmp/claude-0/s/628460031059/scratchpad/romance_20261211/gl16/captions_insta_youtube.txt",
     "file": "/tmp/claude-0/s/628460031059/scratchpad/romance_20261211/gl16/greenlight16_photo_업로드용.mp4",
     "note": "28.2초 · -14.0 LUFS · 가상 상황 · BGM 포함(인스타 음악 추가 금지) · 사진 Unsplash(Nam Quach, Fernando Lavin) · 잠수23 편을 대신함(구버전 제거 규칙) · 드라이브 미업로드"
-   }
+   },
+   "credits": {
+    "ElevenLabs": 97,
+    "힉스필드": 0
+   },
+   "credits_note": "이전판 잠수23 편(제거됨)에 힉스필드 3·ElevenLabs 106 별도 사용"
   },
   {
    "id": "saju-cat-christmas-card",
@@ -58,7 +63,11 @@
     "thumbnail": "scratchpad/sajucat_20261211/사주냥이19_썸네일.jpg (드라이브 미업로드)",
     "file": "scratchpad/sajucat_20261211/사주냥이19_크리스마스카드값_업로드용원본.mp4 (드라이브 미업로드)",
     "note": "AI 애니 → AI 표기 켜기"
-   }
+   },
+   "credits": {
+    "힉스필드": 81
+   },
+   "credits_note": "힉스필드 81은 캐시백 크레딧(Seedance 2.5 9초×3클립). ElevenLabs 사용 기록 없음"
   },
   {
    "id": "mp-class-compare-blog",
@@ -73,7 +82,13 @@
    "open": "https://claude.ai/artifact/BsQXtaMwDdyLsp8ZU1jgyp",
    "open_label": "복붙 페이지",
    "platforms": [],
-   "note": "v4: 정규 7 + 크리스마스 4 = 11종(대표 확인 2026-12-11, 크리스마스 가격 확정). 나이 안내는 드라이브 메모 기준(보호자 동반이면 이끼만보·무드등 빼고 전부 가능). 사진 20장, 조각 39개. 드라이브 _v4 zip·txt, v3 휴지통. 확인 필요: 팽도리·리스 개별 나이를 \"혼자 하면\"으로 씀"
+   "note": "v5: 정규 7 + 크리스마스 4 = 11종(가격 대표 확인). 나이: 보호자 동반이면 이끼만보·무드등 빼고 전부 가능, 팽도리 스노우돔 중학생 이상 추천·포켓몬 리스 초등 고학년 이상 추천. 사진 20장, 조각 39개. 드라이브 _v5 zip·txt, v4 휴지통",
+   "credits": {
+    "Firecrawl": 4,
+    "힉스필드": 0,
+    "캔바": 0
+   },
+   "credits_note": "Firecrawl은 2번 퀴즈 글과 합산"
   },
   {
    "id": "mp-winter-quiz-blog",
@@ -88,7 +103,12 @@
    "open": "https://claude.ai/artifact/BsQXtaMwDdyLsp8ZU1jgyp",
    "open_label": "복붙 페이지(2번 글)",
    "platforms": [],
-   "note": "이모저모 퀴즈형, 사진 17장, 포켓몬 공식 그림 있음 → 광고 금지. 같은 드라이브 폴더"
+   "note": "이모저모 퀴즈형, 사진 17장, 포켓몬 공식 그림 있음 → 광고 금지. 같은 드라이브 폴더",
+   "credits": {
+    "힉스필드": 0,
+    "캔바": 0
+   },
+   "credits_note": "Firecrawl은 1번 글에 합산"
   },
   {
    "id": "pl-fts-blog",
@@ -103,7 +123,12 @@
    "open": "https://claude.ai/artifact/MN8Mne6WPPFnaSDZh5aSGC",
    "open_label": "복붙 페이지",
    "platforms": [],
-   "note": "사진 15장·할 일 1칸(관련 글). 드라이브 https://drive.google.com/drive/folders/1ueFzfysDPGuguEVQJNMeKuG_aBkcdgly"
+   "note": "사진 15장·할 일 1칸(관련 글). 드라이브 https://drive.google.com/drive/folders/1ueFzfysDPGuguEVQJNMeKuG_aBkcdgly",
+   "credits": {
+    "Firecrawl": 5,
+    "힉스필드": 0
+   },
+   "credits_note": "Firecrawl 5는 탈출 글과 합산"
   },
   {
    "id": "pl-escape-blog",
@@ -118,7 +143,11 @@
    "open": "https://claude.ai/artifact/MN8Mne6WPPFnaSDZh5aSGC",
    "open_label": "복붙 페이지(2번 탭)",
    "platforms": [],
-   "note": "사진 16장·할 일 2칸(대표 경험, 관련 글). 같은 드라이브 폴더"
+   "note": "사진 16장·할 일 2칸(대표 경험, 관련 글). 같은 드라이브 폴더",
+   "credits": {
+    "힉스필드": 0
+   },
+   "credits_note": "Firecrawl은 꼬리 글에 합산"
   },
   {
    "id": "pa-454560-compare",
@@ -136,7 +165,13 @@
    "note": "비교표형·454560 풀세트·사진 11장, 드라이브 https://drive.google.com/drive/folders/16RyQ9mYMp19Ps4QvJBx6QFdch20Otdzb, 가격은 스마트스토어 확인 후 '할 일' 칸대로 넣기",
    "upload": {
     "note": "가격 430,000원(대표 확인 2026-12-11) 반영, 드라이브 본문_v2.txt"
-   }
+   },
+   "credits": {
+    "Firecrawl": 8,
+    "힉스필드": 0,
+    "캔바": 0
+   },
+   "credits_note": ""
   },
   {
    "id": "saju-cat-sogaeting",
@@ -162,7 +197,9 @@
     "ai_label": true,
     "file": "https://drive.google.com/file/d/1FEGsT4Y5Rfqt5eSE4v80XxlI2086QMiB/view",
     "note": "AI 애니(Seedance) → AI 표기 켜기 · 드라이브 파일이 원본(2.4MB)"
-   }
+   },
+   "credits": {},
+   "credits_note": "다른 세션에서 제작 — 사용량 기록 없음"
   },
   {
    "id": "mp-eevee-tmi",
@@ -193,7 +230,12 @@
     "thumbnail": "https://drive.google.com/file/d/1JP-EfnjGAcCDSqxK2ebn_3OAcIrNNoes/view",
     "file_note": "원본 9.9MB · 드라이브 커넥터 한도(7.5MB) 초과로 대기",
     "note": "공식 아트워크 + 실제 테라리움 사진 + TTS → AI 표기 끄기(필수 아님)"
-   }
+   },
+   "credits": {
+    "ElevenLabs": 367,
+    "힉스필드": 0
+   },
+   "credits_note": ""
   },
   {
    "id": "mp-bulba-blog",
@@ -208,7 +250,12 @@
    "open": "https://claude.ai/artifact/TDYcc7X2nHnS1Tw9TKxKNK",
    "open_label": "복붙 페이지",
    "platforms": [],
-   "note": "대표 포스터 스티커 도감 B(원티드산스)로 교체, 서식 복사, 사실 고침"
+   "note": "대표 포스터 스티커 도감 B(원티드산스)로 교체, 서식 복사, 사실 고침",
+   "credits": {
+    "힉스필드": 0,
+    "캔바": 0
+   },
+   "credits_note": ""
   },
   {
    "id": "pl-decor-blog",
@@ -223,7 +270,12 @@
    "open": "https://claude.ai/artifact/XTNyHUuh3CXSP9BUcRN4vR",
    "open_label": "복붙 페이지",
    "platforms": [],
-   "note": "대표 포스터 스티커 도감 B(원티드산스)로 교체, 서식 복사, 사실 고침"
+   "note": "대표 포스터 스티커 도감 B(원티드산스)로 교체, 서식 복사, 사실 고침",
+   "credits": {
+    "힉스필드": 0,
+    "캔바": 0
+   },
+   "credits_note": ""
   },
   {
    "id": "pa-forest-cafe",
@@ -238,7 +290,12 @@
    "open": "https://claude.ai/artifact/5hSZkbPxMD2Nds1YLRyf66",
    "open_label": "복붙 페이지",
    "platforms": [],
-   "note": "대표 포스터 스티커 도감 B(원티드산스)로 교체, 서식 복사, 사실 고침"
+   "note": "대표 포스터 스티커 도감 B(원티드산스)로 교체, 서식 복사, 사실 고침",
+   "credits": {
+    "힉스필드": 0,
+    "캔바": 0
+   },
+   "credits_note": ""
   },
   {
    "id": "pl-gecko-shed-v2",
@@ -272,7 +329,12 @@
     "note": "v3e(2026-12-11): 1/2 투표 → 저장 필수 + 댓글 '탈피' 체크리스트 DM 교체, 29.6초 · -14.3 LUFS. 20:30 업로드(저녁 20~22시 릴스 시청 집중, 시츄 18:00과 2시간 30분 간격). v3·v3b·v3c·v3d 미리보기와 구 캡션은 휴지통",
     "caption": "https://drive.google.com/file/d/1dE37wkPYF20CqPJArtyIX76ll1SlXI_Q/view",
     "file": "/tmp/claude-0/s/628460031059/scratchpad/tests/gecko_video_v3/plantae_크레탈피_허물실종사건_v3e_20261211_업로드용.mp4"
-   }
+   },
+   "credits": {
+    "힉스필드": 85.5,
+    "ElevenLabs": 390
+   },
+   "credits_note": "v1 힉스필드 42·ElevenLabs 367 + v2 힉스필드 43.5 + v3e 마무리 나레이션 ElevenLabs 23"
   },
   {
    "id": "gp-shihtzu-reel",
@@ -306,7 +368,12 @@
     "note": "실제 사진(Unsplash)+합성 소리, AI 생성물 없음 → AI 표기 끄기 · 12-11 재인수인계: 18:00(저녁 반려견 릴스 시청 집중, 크레 20:30과 2시간 30분 간격) · 구버전 미리보기·캡션 휴지통",
     "caption": "https://drive.google.com/file/d/1FMkxAmwP1YRJa2QxKhQTZlQAh5kstiX3/view",
     "file": "/tmp/claude-0/s/628460031059/scratchpad/tests/gaepalja_reel_v4/개팔자_시츄특_릴스_v4d_업로드용.mp4"
-   }
+   },
+   "credits": {
+    "힉스필드": 0,
+    "ElevenLabs": 0
+   },
+   "credits_note": "Unsplash 사진 + 직접 합성 소리"
   },
   {
    "id": "mp-live-pikachu-v2",
@@ -340,7 +407,12 @@
     "file_note": "원본 피카츄_현실에있다면_5가지_업로드용.mp4 (35MB, 1080×1920 9.9Mbps) — 드라이브 커넥터 한도로 못 올림, 채팅으로 받은 파일 사용",
     "note": "대표 \"금요일 오후 7시 인수인계\" · 실사 같은 AI 영상(Kling) → AI 표기 반드시 켜기 · 포켓몬 영상은 광고 금지 · 2026-12-11 마지막 2초(27.1~29.1s) \"부산 양정 몬스터파크 · 예약은 프로필 링크\" 자막 추가, 대표가 직접 옮김",
     "file": "/home/user/pikachu/edit/피카츄_현실에있다면_5가지_업로드용_v2_예약자막.mp4"
-   }
+   },
+   "credits": {
+    "힉스필드": 91.5,
+    "ElevenLabs": 171
+   },
+   "credits_note": "Nano Banana Pro 12컷 24 + Kling 클립 67.5(막힌 3개 환불 뒤)"
   }
  ]
 }
