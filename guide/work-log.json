@@ -206,23 +206,23 @@
    "kind": "영상",
    "account": "몬스터파크 (인스타 monster.park_ · 유튜브 Detective Mal.P)",
    "title": "이브이 유전자 고장? 사는 곳 따라 몸이 바뀌는 이유 | TMI 도감",
-   "status": "확인필요",
+   "status": "업로드됨",
    "made": "2026-12-11 00:08",
    "requested": "2026-12-11 00:50",
-   "scheduled": "2026-12-11 19:00",
-   "uploaded": "",
+   "scheduled": "",
+   "uploaded": "2026-12-10",
    "open": "https://drive.google.com/file/d/1lY8qzB7VDCiBql5IoW4cM7w8Wllwx6ce/view",
    "open_label": "영상 보기",
    "platforms": [
     {
      "name": "인스타",
-     "status": "확인필요",
-     "note": "업로드 요청이 시간 초과로 끝나 올라갔는지 모름 — 앱에서 확인"
+     "status": "업로드됨",
+     "note": "대표 확인"
     },
     {
      "name": "유튜브",
-     "status": "대기",
-     "note": "Windsor 무료 플랜 하루 1회 한도 소진 — 직접 올리거나 내일 다시"
+     "status": "업로드됨",
+     "note": "대표 확인"
     }
    ],
    "upload": {
@@ -236,7 +236,7 @@
     "힉스필드": 0
    },
    "credits_note": "",
-   "note": " · 인스타 업로드 여부 확인 필요, 유튜브 미업로드분 12/11 19:00"
+   "note": " · 대표 확인: 업로드됨(2026-12-11)"
   },
   {
    "id": "mp-bulba-blog",
