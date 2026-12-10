@@ -173,19 +173,22 @@
       "id": "mp-live-pikachu-v2",
       "kind": "영상",
       "account": "몬스터파크 (인스타 monster.park_ · 유튜브 Detective Mal.P)",
-      "title": "피카츄가 현실에 있다면 생기는 일 5가지 (실사화 스킬 방식 다시)",
-      "status": "제작중",
-      "made": "",
+      "title": "피카츄가 현실에 있다면 생기는 일 5가지 (포켓몬 실사화)",
+      "status": "완성",
+      "made": "2026-12-11 03:24",
       "requested": "",
       "scheduled": "",
       "uploaded": "",
-      "open": "",
+      "open": "https://drive.google.com/file/d/1hP4hG0Vsj7MV0pjN3QXLheAlMd5A5t71/view",
       "open_label": "영상 보기",
       "platforms": [],
-      "note": "대표가 \"TTS로 제작\" 지시 → 도현 나레이션 녹음 중 · 실사화 1편(야생 다큐)·2편(좋은 점 5가지)은 망작이라 작업기록에서 삭제",
+      "note": "실사화 스킬(pokemon-live-action)로 제작 · 도현 나레이션 1테이크(ElevenLabs 171크레딧) 1.2배 · 29.1초 · -14.9 LUFS · 잔잔한 뮤직박스 BGM + 챕터 반짝만(전환 휙 없음) · 01번이 3.0초에 시작(기준 2.2초보다 늦음) · 캡션 txt 드라이브",
       "upload": {
         "ai_label": true,
-        "note": "실사처럼 보이는 AI 영상 → AI 표기 반드시 켜기"
+        "thumbnail": "https://drive.google.com/file/d/1375XOfrdRdl29y8y2H1psfw0L8IXXgjw/view",
+        "caption": "https://drive.google.com/file/d/1GOKRASv2FcJPVjH2UBoJjwzZB-EzwccV/view",
+        "file_note": "원본 피카츄_현실에있다면_5가지_업로드용.mp4 (35MB, 1080×1920 9.9Mbps) — 드라이브 커넥터 한도로 못 올림, 채팅으로 받은 파일 사용",
+        "note": "실사 같은 AI 영상(Kling) → AI 표기 반드시 켜기 · 포켓몬 영상은 광고 금지 · 스킬 기본은 토요일 19:30 예약"
       }
     }
   ]
