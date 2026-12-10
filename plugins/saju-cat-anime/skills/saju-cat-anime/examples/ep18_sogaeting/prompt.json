@@ -1,0 +1,15 @@
+{
+ "job": "higgsfield seedance_2_5",
+ "model": "seedance_2_5",
+ "mode": "omni_reference",
+ "aspect_ratio": "9:16",
+ "resolution": "720p",
+ "duration": 10,
+ "generate_audio": true,
+ "refs": [
+  "0ENFP.webp (갑냥이, 여자)",
+  "6ISTP.webp (경냥이, 남자)"
+ ],
+ "credits": 70,
+ "prompt": "2D cute Korean cartoon animation, thick clean outlines, soft pastel colors, same art style as the reference images. Clearly a romantic BLIND DATE in a pretty cafe: small round table with a single red rose in a vase, a lit candle, two latte cups with heart latte art, pink heart-shaped balloons and fairy lights in the background. Left: the green GIRL cat from image 1 (rainbow overalls, twig sprouts on head, sparkly star eyes, a small pink bow), shy and blushing, fiddling paws, very excited. Right: the grey striped BOY cat from image 2 (silver knight helmet with pink plume, scar on forehead, blue denim overalls, wrench on the table), nervously straightening up, blushing slightly. 0-2s: awkward shy first meeting, both blushing with tiny hearts floating, girl cat leans forward and asks a question in a high squeaky cute babble voice, boy answers with a low short grunt. 2-4s: both hold up a small card with their paws at the same time while counting one-two-three in cute babble. 4-6s: they read each other's card, hearts pop and vanish, both faces freeze instantly, dramatic zoom on their shocked deadpan faces, sparkle eyes go blank, cold wind, silence. 6-8s: at the exact same time both angrily flip each other off with a raised paw middle finger, comic anger marks above heads. 8-10s: both jump off their chairs and storm out in opposite directions, chairs spinning, the rose falls over, empty table left. Voices are cute non-human creature babble sounds like an anime mascot, no human words, no text or letters anywhere on screen, comedic sound effects."
+}

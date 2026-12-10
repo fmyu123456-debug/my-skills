@@ -1,0 +1,26 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 720
+PlayResY: 1280
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: S,SB Aggro Bold,60,&H00FFFFFF,&H00FFFFFF,&H00171C21,&H64000000,0,0,0,0,100,100,0,0,1,7,2,2,36,36,170,1
+Style: H,SB Aggro Bold,54,&H00171C21,&H00FFFFFF,&H00FFFFFF,&H00000000,0,0,0,0,100,100,0,0,3,14,0,8,30,30,70,1
+Style: T,SB Aggro Bold,38,&H00FFFFFF,&H00FFFFFF,&H00171C21,&H64000000,0,0,0,0,100,100,0,0,1,6,0,5,0,0,0,1
+Style: M,SB Aggro Bold,92,&H004AD5FF,&H00FFFFFF,&H00171C21,&H64000000,0,0,0,0,100,100,0,0,1,9,3,5,0,0,0,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.00,0:00:10.04,H,,0,0,0,,소개팅에서 MBTI 까면 생기는 일
+Dialogue: 0,0:00:00.00,0:00:02.30,T,,0,0,0,,{\pos(150,330)}갑냥이 ♀\N(나무)
+Dialogue: 0,0:00:00.00,0:00:02.30,T,,0,0,0,,{\pos(560,330)}경냥이 ♂\N(쇠)
+Dialogue: 0,0:00:01.10,0:00:02.35,S,,0,0,0,,{\fscx40\fscy40\t(0,140,\fscx108\fscy108)\t(140,240,\fscx100\fscy100)}{\c&H4AD5FF&}MBTI{\c&HFFFFFF&} 뭐예요?
+Dialogue: 0,0:00:02.40,0:00:03.75,S,,0,0,0,,{\fscx40\fscy40\t(0,140,\fscx108\fscy108)\t(140,240,\fscx100\fscy100)}하나 둘 셋 하고 {\c&H4AD5FF&}까자갑!{\c&HFFFFFF&}
+Dialogue: 0,0:00:03.80,0:00:04.50,S,,0,0,0,,{\fscx40\fscy40\t(0,140,\fscx108\fscy108)\t(140,240,\fscx100\fscy100)}하나… 둘… {\c&H4AD5FF&}셋!{\c&HFFFFFF&}
+Dialogue: 0,0:00:04.20,0:00:07.20,M,,0,0,0,,{\pos(150,350)}{\fscx40\fscy40\t(0,140,\fscx108\fscy108)\t(140,240,\fscx100\fscy100)}ENFP
+Dialogue: 0,0:00:04.20,0:00:07.20,M,,0,0,0,,{\pos(560,350)}{\fscx40\fscy40\t(0,140,\fscx108\fscy108)\t(140,240,\fscx100\fscy100)}ISTP
+Dialogue: 0,0:00:04.55,0:00:05.80,S,,0,0,0,,{\fscx40\fscy40\t(0,140,\fscx108\fscy108)\t(140,240,\fscx100\fscy100)}…하필 {\c&H4AD5FF&}ENFP{\c&HFFFFFF&}다경
+Dialogue: 0,0:00:05.85,0:00:07.20,S,,0,0,0,,{\fscx40\fscy40\t(0,140,\fscx108\fscy108)\t(140,240,\fscx100\fscy100)}…하필 {\c&H4AD5FF&}ISTP{\c&HFFFFFF&}갑…
+Dialogue: 0,0:00:07.25,0:00:08.30,S,,0,0,0,,{\fscx40\fscy40\t(0,140,\fscx108\fscy108)\t(140,240,\fscx100\fscy100)}{\c&H4AD5FF&}꺼져!!{\c&HFFFFFF&} 미친X아갑!!
+Dialogue: 0,0:00:08.30,0:00:10.04,S,,0,0,0,,{\fscx40\fscy40\t(0,140,\fscx108\fscy108)\t(140,240,\fscx100\fscy100)}소개팅 {\c&H4AD5FF&}10초 컷{\c&HFFFFFF&}
