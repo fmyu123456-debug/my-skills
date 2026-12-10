@@ -78,7 +78,7 @@
    "id": "saju-cat-christmas-card",
    "kind": "영상",
    "account": "사주냥이 (인스타 @160plus.saju)",
-   "title": "크리스마스에 산타 기다렸는데 카드값 왔다 🎄💳 INFP × ISTJ (사주냥이 애니 19편)",
+   "title": "크리스마스에 산타 기다렸는데 카드값 왔다 🎄💳 INFP × ISTJ (사주냥이 19편 v2 — 띵동·고지서·서로 뻑큐·궁합 0%)",
    "status": "완성",
    "made": "2026-12-11 04:05",
    "requested": "",
@@ -96,12 +96,14 @@
    "note": "saju-cat-anime 19편. 29.5초 1080x1920, -14.2 LUFS, Seedance 2.5 480p 9초×3클립(캐시백 81) + 징글벨 오르골 BGM. 캡션 scratchpad/sajucat_20261211/사주냥이19_크리스마스카드값_캡션.txt",
    "upload": {
     "ai_label": true,
-    "thumbnail": "scratchpad/sajucat_20261211/사주냥이19_썸네일.jpg (드라이브 미업로드)",
-    "file": "scratchpad/sajucat_20261211/사주냥이19_크리스마스카드값_업로드용원본.mp4 (드라이브 미업로드)",
-    "note": "AI 애니 → AI 표기 켜기"
+    "thumbnail": "/tmp/claude-0/s/628460031059/scratchpad/sajucat_20261211/사주냥이19_썸네일_v2.jpg",
+    "file": "/tmp/claude-0/s/628460031059/scratchpad/sajucat_20261211/사주냥이19_크리스마스카드값_업로드용원본_v2.mp4",
+    "note": "v2(대표 줄거리) 28.9초 · -14.0 LUFS · v1은 쓰지 않음",
+    "caption": "/tmp/claude-0/s/628460031059/scratchpad/sajucat_20261211/사주냥이19_크리스마스카드값_캡션_v2.txt"
    },
    "credits": {
-    "힉스필드": 81
+    "힉스필드": 81,
+    "ElevenLabs": 0
    },
    "credits_note": "힉스필드 81은 캐시백 크레딧(Seedance 2.5 9초×3클립). ElevenLabs 사용 기록 없음"
   },
