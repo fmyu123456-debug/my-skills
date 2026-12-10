@@ -13,6 +13,7 @@ claude.ai에 고정해 둔 개인 플러그인 스킬 14개를 분야별 플러�
 | plantae-blog | plantaegallery-blog-post |
 | content-ops | reels-content-pipeline, ffmpeg-video-editor |
 | productivity | grill-me, find-skills |
+| routines | plantae-blog-daily, monsterpark-blog-daily, pasamo-cafe-daily, gaepalja-daily, plantae-video-daily, monsterpark-video-daily, romance-court-daily, yewon-fashion-daily (claude.ai 사이드바 예약 작업 8개 이관, 원본은 `original/routines/`) |
 
 ## Claude Code에 설치
 
@@ -28,6 +29,7 @@ claude.ai에 고정해 둔 개인 플러그인 스킬 14개를 분야별 플러�
    /plugin install plantae-blog@my-skills
    /plugin install content-ops@my-skills
    /plugin install productivity@my-skills
+   /plugin install routines@my-skills
    ```
    또는 `/plugin` 메뉴에서 골라 설치.
 
