@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>스킬 대시보드</title>
+<script type="application/json" id="claude-artifacts-manifest">{"permissions": []}</script>
 <style>
 :root{--bg:#f4f2ee;--panel:#fff;--ink:#1d1b18;--muted:#6b665d;--line:#ddd7cc;--key:#26231f;--keyink:#fbf8f2;--ok:#2f7a4f;--old:#9a8f80}
 @media (prefers-color-scheme:dark){:root{--bg:#171614;--panel:#211f1c;--ink:#f1ede6;--muted:#a59e92;--line:#38342e;--key:#f1ede6;--keyink:#171614;--ok:#6cc391;--old:#7d7468;color-scheme:dark}}
@@ -31,7 +32,7 @@ input[type=search]{flex:1;min-width:200px;padding:10px 12px;border-radius:10px;b
 </style></head><body><div class="wrap">
 <header><h1>스킬 대시보드</h1><p class="sub" id="built"></p></header>
 <div class="stats" id="stats"></div>
-<div class="bar"><input type="search" id="q" placeholder="스킬 이름·부르는 말 검색"><button class="btn" id="upbtn">"업그레이드해" 복사</button><button class="btn ghost" id="logbtn">업그레이드 기록 보기</button></div>
+<div class="bar"><input type="search" id="q" placeholder="스킬 이름·부르는 말 검색"><button class="btn" id="upbtn">"업그레이드해" 복사</button><button class="btn ghost" id="logbtn">업그레이드 기록 보기</button><button class="btn" id="appbtn" hidden></button></div>
 <nav class="tabs" id="tabs"></nav>
 <section class="cards" id="cards"></section>
 <section class="log" id="log" hidden></section>
@@ -59,4 +60,19 @@ $('#q').oninput=draw;$('#upbtn').onclick=()=>copy('업그레이드해');
 $('#logbtn').onclick=()=>{const l=$('#log');l.hidden=!l.hidden;$('#logbtn').textContent=l.hidden?'업그레이드 기록 보기':'기록 닫기';if(!l.hidden)l.scrollIntoView({behavior:'smooth'})};
 (function(){let h='<h2>업그레이드 기록</h2>',inUl=false;for(const line of (D.log||'기록 없음').split('\n')){if(/^##\s/.test(line)){if(inUl){h+='</ul>';inUl=false}h+='<h3>'+esc(line.replace(/^#+\s*/,''))+'</h3>'}else if(/^\s*-\s/.test(line)){if(!inUl){h+='<ul>';inUl=true}h+='<li>'+esc(line.replace(/^\s*-\s*/,''))+'</li>'}}if(inUl)h+='</ul>';$('#log').innerHTML=h})();
 draw();
+</script>
+<script type="module">
+// 컴퓨터 앱으로 설치(작업 표시줄·Dock 고정용). Claude 데스크톱 앱에서만 버튼이 보인다.
+function drawIcon(){const c=document.createElement('canvas');c.width=c.height=256;const g=c.getContext('2d');
+ g.fillStyle='#26231f';g.beginPath();g.roundRect(8,8,240,240,56);g.fill();
+ const cols=['#5c8a3a','#d4a017','#d0567a','#2f7d8c'];cols.forEach((col,i)=>{g.fillStyle=col;g.beginPath();g.roundRect(48+(i%2)*84,48+Math.floor(i/2)*84,76,76,16);g.fill()});
+ return c.toDataURL('image/png')}
+const desktop=await (window.claude?.use?.('desktop')??null);
+const btn=document.getElementById('appbtn');
+if(desktop?.app){desktop.app.dock.setIcon(drawIcon()).catch(console.error)}
+else if(desktop?.install){
+ const offer=st=>{if(st==='opened'||st==='cancelled')return;const open=st==='installed'&&desktop.install.open;
+  if(open||st==='available'){btn.hidden=false;btn.textContent=open?'대시보드 앱 열기':'컴퓨터 앱으로 설치';
+   btn.onclick=()=>desktop.install[open?'open':'request']().then(offer,console.error)}else btn.hidden=true};
+ offer(await desktop.install.state())}
 </script></body></html>
