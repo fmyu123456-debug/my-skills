@@ -1,0 +1,157 @@
+{
+ "segments": [
+  {
+   "kind": "hook",
+   "start": 0.0,
+   "end": 4.92,
+   "t2": 2.2,
+   "photo": "hook.jpg",
+   "focus_y": 0.55
+  },
+  {
+   "kind": "rank",
+   "rank": 5,
+   "start": 4.92,
+   "end": 8.6,
+   "photo": "r5.jpg",
+   "focus_y": 0.72,
+   "title": "메뉴 물으면\n'아무거나'만 3번",
+   "bubbles": [
+    {
+     "side": "L",
+     "who": "나",
+     "text": "뭐 드실래요?"
+    },
+    {
+     "side": "R",
+     "who": "상대",
+     "text": "음... 아무거나요 ㅎㅎ"
+    },
+    {
+     "side": "L",
+     "who": "나",
+     "text": "(벌써 세 번째)"
+    }
+   ]
+  },
+  {
+   "kind": "rank",
+   "rank": 4,
+   "start": 8.6,
+   "end": 11.4,
+   "photo": "r4.jpg",
+   "focus_y": 0.6,
+   "zoom_in": false,
+   "title": "나한텐 존댓말,\n직원한텐 반말",
+   "bubbles": [
+    {
+     "side": "R",
+     "who": "상대 → 직원",
+     "text": "저기, 물 좀 갖다 줘"
+    },
+    {
+     "side": "L",
+     "who": "나",
+     "text": "(갑자기 정 떨어짐)"
+    }
+   ]
+  },
+  {
+   "kind": "rank",
+   "rank": 3,
+   "start": 11.4,
+   "end": 14.2,
+   "photo": "r3.jpg",
+   "focus_y": 0.5,
+   "title": "대화 중에\n폰만 봄",
+   "bubbles": [
+    {
+     "side": "R",
+     "who": "상대",
+     "text": "아 잠깐만요, 카톡 좀..."
+    },
+    {
+     "side": "L",
+     "who": "나",
+     "text": "...또요?"
+    }
+   ]
+  },
+  {
+   "kind": "rank",
+   "rank": 2,
+   "start": 14.2,
+   "end": 17.15,
+   "photo": "r2.jpg",
+   "focus_y": 0.45,
+   "zoom_in": false,
+   "title": "계산할 때\n갑자기 화장실",
+   "bubbles": [
+    {
+     "side": "L",
+     "who": "직원",
+     "text": "계산 도와드릴게요~"
+    },
+    {
+     "side": "R",
+     "who": "상대",
+     "text": "아 저 잠깐 화장실 좀!"
+    }
+   ]
+  },
+  {
+   "kind": "tease",
+   "start": 17.15,
+   "end": 21.2,
+   "t2": 19.0,
+   "photo": "tease.jpg",
+   "dark": 0.5
+  },
+  {
+   "kind": "rank",
+   "rank": 1,
+   "start": 21.2,
+   "end": 23.48,
+   "photo": "r1.jpg",
+   "focus_y": 0.6,
+   "title": "전 애인 얘기\n꺼내기",
+   "bubbles": [
+    {
+     "side": "R",
+     "who": "상대",
+     "text": "제 전 애인은 여기\n싫어했는데 ㅋㅋ"
+    }
+   ]
+  },
+  {
+   "kind": "cta",
+   "start": 23.48,
+   "end": 27.6,
+   "photo": "end.jpg",
+   "dark": 0.45
+  }
+ ],
+ "recap": [
+  [
+   "5",
+   "메뉴 '아무거나' 3번"
+  ],
+  [
+   "4",
+   "직원한테 반말"
+  ],
+  [
+   "3",
+   "대화 중 폰만 봄"
+  ],
+  [
+   "2",
+   "계산할 때 화장실"
+  ],
+  [
+   "1",
+   "전 애인 얘기"
+  ]
+ ],
+ "_note": "photo 경로는 spec.json 기준 상대경로. 첫 편(2026-12-11 소개팅 별로인 사람 TOP5) 실제 값. 전편과 다른 BGM: top5_audio.py의 prog/mel/bpm을 바꿀 것."
+}
