@@ -139,6 +139,46 @@
     "file_note": "원본 19MB · 드라이브 커넥터 한도 초과로 대기",
     "note": "실사처럼 보이는 AI 영상 → AI 표기 반드시 켜기"
    }
+  },
+  {
+   "id": "gp-shihtzu-reel",
+   "kind": "영상",
+   "account": "개팔자 연구소 (인스타 gaepalja.lab)",
+   "title": "시츄는 멍청한 게 아님 → 귀찮을 뿐임 | 시츄 특 릴스",
+   "status": "완성",
+   "made": "2026-12-11 01:34",
+   "requested": "",
+   "scheduled": "",
+   "uploaded": "",
+   "open": "",
+   "open_label": "영상 보기",
+   "platforms": [],
+   "note": "23.2초 · 상위 20개 분석 → v1·v2·v3 고쳐 만든 v3 · 캡션·첫 댓글은 작업 폴더 캡션.txt · 실제 사진(Unsplash)만",
+   "upload": {
+    "ai_label": false,
+    "thumbnail": "https://drive.google.com/file/d/1JMm5_9QFzcCu5HAMvPssx7Uhke2ybWgc/view",
+    "file_note": "원본 8.3MB · 드라이브 커넥터 한도(7.5MB) 초과로 대기",
+    "note": "실제 사진 + 합성 효과음 → AI 표기 끄기"
+   }
+  },
+  {
+   "id": "mp-live-pikachu-v2",
+   "kind": "영상",
+   "account": "몬스터파크 (인스타 monster.park_ · 유튜브 Detective Mal.P)",
+   "title": "피카츄가 현실에 있다면 생기는 일 5가지 (실사화 스킬 방식 다시)",
+   "status": "제작중",
+   "made": "",
+   "requested": "",
+   "scheduled": "",
+   "uploaded": "",
+   "open": "",
+   "open_label": "영상 보기",
+   "platforms": [],
+   "note": "pokemon-live-action 스킬 방식 · 12컷 이미지·Kling 클립 완료 · 나레이션 허락 대기('나레이션 ㄱ')",
+   "upload": {
+    "ai_label": true,
+    "note": "실사처럼 보이는 AI 영상 → AI 표기 반드시 켜기"
+   }
   }
  ]
 }
