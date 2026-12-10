@@ -14,12 +14,12 @@
         {
           "name": "인스타 first.meet.kr",
           "status": "대기",
-          "note": "12-12(토) 21:00 릴스 · AI 표기 켜기 · 커버 지정 · 고정 댓글"
+          "note": "12-12(토) 21:00 릴스 · AI 표기 켜기 · 커버 지정 · 고정 댓글 · 뮤즈 인수인계 완료"
         },
         {
           "name": "유튜브 쇼츠",
           "status": "대기",
-          "note": "12-12(토) 21:00 · 공개 · 변경되거나 합성된 콘텐츠: 예"
+          "note": "12-12(토) 21:00 · 공개 · 변경되거나 합성된 콘텐츠: 예 · 뮤즈 인수인계 완료"
         }
       ],
       "note": "romance-top5 v2 · 힉스필드 귀여운 그림체 9장+켄번스 · 애니 1.2배 · 23.0초 · -14.1 LUFS",
@@ -32,81 +32,12 @@
         "thumbnail": "/tmp/claude-0/s/628460031059/scratchpad/romance_20261211/top5_sogaeting/thumbnail_cover_v2_1080x1920.jpg",
         "file": "/tmp/claude-0/s/628460031059/scratchpad/romance_20261211/top5_sogaeting/top5_sogaeting_업로드용_v2.mp4",
         "caption": "/tmp/claude-0/s/628460031059/scratchpad/romance_20261211/top5_sogaeting/captions_insta_youtube_v2.txt",
-        "note": "v2만 사용 · AI 표기 켜기"
-      }
-    },
-    {
-      "id": "fm-greenlight-21-drunk",
-      "kind": "영상",
-      "account": "첫 만남 리허설 (인스타 @first.meet.kr)",
-      "title": "새벽 1:40 \"보고 싶다\", 12시간 뒤 \"취해서 미안\"… 그린? 레드? (주제 21 · RED)",
-      "status": "완성",
-      "made": "2026-12-11 05:05",
-      "requested": "",
-      "scheduled": "2026-12-12 23:00",
-      "uploaded": "",
-      "open": "",
-      "open_label": "영상 보기",
-      "platforms": [
-        {
-          "name": "인스타",
-          "status": "대기",
-          "note": ""
-        },
-        {
-          "name": "유튜브",
-          "status": "대기",
-          "note": ""
-        }
-      ],
-      "credits": {
-        "힉스필드": 0,
-        "ElevenLabs": 130
+        "note": "v2만 사용 · AI 표기 켜기",
+        "drive_file": "https://drive.google.com/file/d/13mlT8B1ycMc9oB3K-FYp52h2AodrPd2g/view",
+        "drive_thumbnail": "https://drive.google.com/file/d/1L0whhdmpxkUcO4_H1fj7ChZu95wIn_8L/view",
+        "drive_caption": "https://drive.google.com/file/d/12QD_vdReJrIoqCsSPdz9HLKSl9yWqx_W/view"
       },
-      "upload": {
-        "ai_label": "켜기 (AI 그림 나은 + TTS)",
-        "thumbnail": "/tmp/claude-0/s/628460031059/scratchpad/romance_20261211/gl21/thumbnail_cover_1080x1920.jpg",
-        "caption": "/tmp/claude-0/s/628460031059/scratchpad/romance_20261211/gl21/captions_insta_youtube.txt",
-        "file": "/tmp/claude-0/s/628460031059/scratchpad/romance_20261211/gl21/greenlight21_drunk_업로드용.mp4",
-        "note": "27.5초 · -14.0 LUFS · 가상 상황 · 알고리즘형(0초 훅·투표·공유 카드·루프) · 인스타 음악 추가 금지"
-      }
-    },
-    {
-      "id": "fm-greenlight-16-photo",
-      "kind": "영상",
-      "account": "첫 만남 리허설 (인스타 @first.meet.kr)",
-      "title": "사진 2장에 반응 0개, 자기 얘기만 3번… 그린라이트? (주제 16 · RED · 답장 예시 카드)",
-      "status": "완성",
-      "made": "2026-12-11 04:20",
-      "requested": "",
-      "scheduled": "2026-12-11 22:30",
-      "uploaded": "",
-      "open": "",
-      "open_label": "영상 보기",
-      "platforms": [
-        {
-          "name": "인스타",
-          "status": "대기",
-          "note": ""
-        },
-        {
-          "name": "유튜브",
-          "status": "대기",
-          "note": ""
-        }
-      ],
-      "upload": {
-        "ai_label": "켜기 (AI 그림 나은 + TTS)",
-        "thumbnail": "/tmp/claude-0/s/628460031059/scratchpad/romance_20261211/gl16/thumbnail_cover_1080x1920.jpg",
-        "caption": "/tmp/claude-0/s/628460031059/scratchpad/romance_20261211/gl16/captions_insta_youtube.txt",
-        "file": "/tmp/claude-0/s/628460031059/scratchpad/romance_20261211/gl16/greenlight16_photo_업로드용.mp4",
-        "note": "28.2초 · -14.0 LUFS · 가상 상황 · BGM 포함(인스타 음악 추가 금지) · 사진 Unsplash(Nam Quach, Fernando Lavin) · 잠수23 편을 대신함(구버전 제거 규칙) · 드라이브 미업로드"
-      },
-      "credits": {
-        "ElevenLabs": 97,
-        "힉스필드": 0
-      },
-      "credits_note": "이전판 잠수23 편(제거됨)에 힉스필드 3·ElevenLabs 106 별도 사용"
+      "open": "https://drive.google.com/file/d/13mlT8B1ycMc9oB3K-FYp52h2AodrPd2g/view"
     },
     {
       "id": "saju-cat-christmas-card",
