@@ -3,6 +3,8 @@ from PIL import Image,ImageDraw,ImageFont,ImageFilter
 import os, sys
 S = os.environ.get('POSTER_WORKDIR') or (sys.argv[1] if len(sys.argv) > 1 else '.')  # 작업 폴더(사진·결과 위치)
 FD=S+'/fonts2/package/dist/public/static/'
+GF=os.path.join(os.path.dirname(os.path.abspath(__file__)),'..','guide','fonts')
+def fx(name,s): return ImageFont.truetype(os.path.join(GF,{'BH':'BlackHanSans.ttf','JU':'Jua.ttf'}[name]),s)  # 블랙한산스·주아
 def f(w,s): return ImageFont.truetype(FD+f'Pretendard-{w}.otf',s)
 OUT=S+'/posters_v2/'
 W=1080
