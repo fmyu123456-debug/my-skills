@@ -105,6 +105,12 @@
    "source": "./plugins/yewon-fashion-daily",
    "description": "예원 패션 영상",
    "version": "1.0.0"
+  },
+  {
+   "name": "naver-blog-rich-post",
+   "source": "./plugins/naver-blog-rich-post",
+   "description": "네이버 블로그 사진·스티커·포스터 + 서식째 복붙 페이지",
+   "version": "1.0.0"
   }
  ]
 }
