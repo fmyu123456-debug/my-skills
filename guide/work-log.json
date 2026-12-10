@@ -281,7 +281,7 @@
    "status": "업로드대기",
    "made": "2026-12-11 02:16",
    "requested": "2026-12-11 02:19",
-   "scheduled": "2026-12-11 16:00",
+   "scheduled": "2026-12-11 18:00",
    "uploaded": "",
    "open": "https://drive.google.com/file/d/1U7gzaxPs3ceV-frIcjQxf074li755ZKd/view",
    "open_label": "영상 보기",
@@ -301,9 +301,10 @@
    "upload": {
     "ai_label": false,
     "thumbnail": "https://drive.google.com/file/d/1hkVDfIn9FtHQdPjvp6idmCN1YWkjP19E/view",
-    "file_note": "원본 개팔자_시츄특_릴스_v4d_업로드용.mp4 (27MB, 1080×1920 9Mbps) — 드라이브 커넥터 한도로 못 올림, 채팅으로 받은 파일 사용",
-    "note": "실제 사진(Unsplash)+합성 소리, AI 생성물 없음 → AI 표기 끄기",
-    "caption": "https://drive.google.com/file/d/1WQ1TsJmR6aXY4KmFCCeFb9O1N1HCA98v/view"
+    "file_note": "드라이브용(화질 유지 압축 7.0MB, SSIM 0.978): https://drive.google.com/file/d/12D9_J01dRv3Q5-dZoL4fVRGO0Rl4x0IU/view",
+    "note": "실제 사진(Unsplash)+합성 소리, AI 생성물 없음 → AI 표기 끄기 · 12-11 재인수인계: 18:00(저녁 반려견 릴스 시청 집중, 크레 20:30과 2시간 30분 간격) · 구버전 미리보기·캡션 휴지통",
+    "caption": "https://drive.google.com/file/d/1FMkxAmwP1YRJa2QxKhQTZlQAh5kstiX3/view",
+    "file": "/tmp/claude-0/s/628460031059/scratchpad/tests/gaepalja_reel_v4/개팔자_시츄특_릴스_v4d_업로드용.mp4"
    }
   },
   {
