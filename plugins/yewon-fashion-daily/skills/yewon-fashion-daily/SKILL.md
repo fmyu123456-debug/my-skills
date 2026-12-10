@@ -18,7 +18,7 @@ description: 예원 패션 영상 — 오늘 착장 예원 사진 + 겐주츠 �
 - **업로드 단계**: 대표가 새로 짜는 중이다. 업로드·인수인계 절은 대표가 따로 말할 때만 따른다.
 - **AI 표시 필수**: 예원은 실사처럼 보이는 AI 인물이라 AI 표시를 반드시 켠다.
 - **원본 영상**: 우리가 찍었거나 쓸 수 있는 것(겐주츠 프리셋·무료 라이선스)만 쓰고 출처를 적는다. 남의 영상을 받아 쓰지 않는다.
-- **작업 현황판 (2026-12-10 대표)**: 완성·업로드 신청·예약·업로드(또는 실패) 때마다 my-skills 저장소의 `guide/work-log.json`에 한 줄을 더하거나 고친다(시간은 한국 시간, status: 제작중·완성·업로드신청·예약·업로드됨·확인필요·폐기, open = 영상 드라이브 링크나 복붙 페이지 주소, 플랫폼별 결과는 platforms). 그다음 `python3 scripts/build_dashboard.py`로 다시 만들고 대시보드 artifact(guide/dashboard-artifact.txt의 slug)를 다시 발행한다. 영상은 완성 때 드라이브에 올려 링크를 open에 넣는다.
+- **작업 현황판 (2026-12-10 대표)**: 완성·업로드 신청·예약·업로드(또는 실패) 때마다 my-skills 저장소의 `guide/work-log.json`에 한 줄을 더하거나 고친다(시간은 한국 시간, status: 제작중·완성·업로드신청·예약·업로드됨·포스팅됨·확인필요·폐기 — 대표가 블로그·카페에 올렸다고 하면 포스팅됨 + uploaded 시간을 적는다. 업로드됨·포스팅됨 1일 뒤 대시보드의 ✅완료됨으로 자동 이동, open = 영상 드라이브 링크나 복붙 페이지 주소, 플랫폼별 결과는 platforms). 그다음 `python3 scripts/build_dashboard.py`로 다시 만들고 대시보드 artifact(guide/dashboard-artifact.txt의 slug)를 다시 발행한다. 영상은 완성 때 드라이브에 올려 링크를 open에 넣는다.
 
 Skill 도구로 `fashion-video` 스킬을 먼저 불러와 그 절차대로 한다. 스킬 내용이 아래와 다르면 아래를 따른다. 시작 전에 메모리 /areas/fashion-video.md 와 /areas/ai-influencer-yewon.md 를 읽는다.
 
