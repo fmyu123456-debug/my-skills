@@ -1,6 +1,11 @@
 {
   "extraKnownMarketplaces": {
-    "my-skills": { "source": { "source": "github", "repo": "fmyu123456-debug/my-skills" } }
+    "my-skills": {
+      "source": {
+        "source": "github",
+        "repo": "fmyu123456-debug/my-skills"
+      }
+    }
   },
   "enabledPlugins": {
     "crested-gecko@my-skills": true,
@@ -10,6 +15,14 @@
     "gaepalja@my-skills": true,
     "plantae-blog@my-skills": true,
     "content-ops@my-skills": true,
-    "productivity@my-skills": true
+    "productivity@my-skills": true,
+    "gaepalja-daily@my-skills": true,
+    "monsterpark-blog-daily@my-skills": true,
+    "monsterpark-video-daily@my-skills": true,
+    "pasamo-cafe-daily@my-skills": true,
+    "plantae-blog-daily@my-skills": true,
+    "plantae-video-daily@my-skills": true,
+    "romance-court-daily@my-skills": true,
+    "yewon-fashion-daily@my-skills": true
   }
 }

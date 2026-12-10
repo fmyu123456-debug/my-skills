@@ -13,6 +13,14 @@ claude.ai에 고정해 둔 개인 플러그인 스킬 14개를 분야별 플러�
 | plantae-blog | plantaegallery-blog-post |
 | content-ops | reels-content-pipeline, ffmpeg-video-editor |
 | productivity | grill-me, find-skills |
+| gaepalja-daily | gaepalja-daily (claude.ai 예약 작업 이관, 원본 `original/routines/gaepalja-daily.md`) |
+| monsterpark-blog-daily | monsterpark-blog-daily (claude.ai 예약 작업 이관, 원본 `original/routines/monsterpark-blog-daily.md`) |
+| monsterpark-video-daily | monsterpark-video-daily (claude.ai 예약 작업 이관, 원본 `original/routines/monsterpark-video-daily.md`) |
+| pasamo-cafe-daily | pasamo-cafe-daily (claude.ai 예약 작업 이관, 원본 `original/routines/pasamo-cafe-daily.md`) |
+| plantae-blog-daily | plantae-blog-daily (claude.ai 예약 작업 이관, 원본 `original/routines/plantae-blog-daily.md`) |
+| plantae-video-daily | plantae-video-daily (claude.ai 예약 작업 이관, 원본 `original/routines/plantae-video-daily.md`) |
+| romance-court-daily | romance-court-daily (claude.ai 예약 작업 이관, 원본 `original/routines/romance-court-daily.md`) |
+| yewon-fashion-daily | yewon-fashion-daily (claude.ai 예약 작업 이관, 원본 `original/routines/yewon-fashion-daily.md`) |
 
 ## Claude Code에 설치
 
@@ -28,6 +36,14 @@ claude.ai에 고정해 둔 개인 플러그인 스킬 14개를 분야별 플러�
    /plugin install plantae-blog@my-skills
    /plugin install content-ops@my-skills
    /plugin install productivity@my-skills
+   /plugin install gaepalja-daily@my-skills
+   /plugin install monsterpark-blog-daily@my-skills
+   /plugin install monsterpark-video-daily@my-skills
+   /plugin install pasamo-cafe-daily@my-skills
+   /plugin install plantae-blog-daily@my-skills
+   /plugin install plantae-video-daily@my-skills
+   /plugin install romance-court-daily@my-skills
+   /plugin install yewon-fashion-daily@my-skills
    ```
    또는 `/plugin` 메뉴에서 골라 설치.
 
