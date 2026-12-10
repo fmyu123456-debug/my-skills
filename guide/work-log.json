@@ -2,6 +2,33 @@
  "_설명": "작업 현황판 데이터. 영상·글을 완성하거나 업로드 신청·예약·업로드할 때마다 Claude가 한 줄을 고치거나 더하고 build_dashboard.py로 대시보드를 다시 만든다. 시간은 한국 시간(KST). status: 제작중 | 완성 | 업로드대기 | 업로드신청 | 예약 | 업로드됨 | 확인필요 | 폐기 · 영상은 upload 칸(ai_label 켜기/끄기, thumbnail 링크, caption=인스타·유튜브 캡션 txt 링크, file=고화질 원본 링크, note)을 채운다 — 기준은 guide/upload-settings.md. open 링크(드라이브 미리보기)는 압축본이라 업로드에 쓰지 않는다. · 대표가 \"인수인계해\"라고 하면 guide/upload-settings.md 0절(뮤즈 인수인계)대로 썸네일·캡션·업로드 세팅을 준비하고 status를 업로드대기로.",
  "items": [
   {
+   "id": "saju-cat-christmas-card",
+   "kind": "영상",
+   "account": "사주냥이 (인스타 @160plus.saju)",
+   "title": "크리스마스에 산타 기다렸는데 카드값 왔다 🎄💳 INFP × ISTJ (사주냥이 애니 19편)",
+   "status": "완성",
+   "made": "2026-12-11 04:05",
+   "requested": "",
+   "scheduled": "",
+   "uploaded": "",
+   "open": "",
+   "open_label": "영상 보기",
+   "platforms": [
+    {
+     "name": "인스타",
+     "status": "대기",
+     "note": "업로드 시간 미정 — 인수인계 때 결정"
+    }
+   ],
+   "note": "saju-cat-anime 19편. 29.5초 1080x1920, -14.2 LUFS, Seedance 2.5 480p 9초×3클립(캐시백 81) + 징글벨 오르골 BGM. 캡션 scratchpad/sajucat_20261211/사주냥이19_크리스마스카드값_캡션.txt",
+   "upload": {
+    "ai_label": true,
+    "thumbnail": "scratchpad/sajucat_20261211/사주냥이19_썸네일.jpg (드라이브 미업로드)",
+    "file": "scratchpad/sajucat_20261211/사주냥이19_크리스마스카드값_업로드용원본.mp4 (드라이브 미업로드)",
+    "note": "AI 애니 → AI 표기 켜기"
+   }
+  },
+  {
    "id": "fm-greenlight-jamsu23",
    "kind": "영상",
    "account": "첫 만남 리허설 (인스타 @first.meet.kr)",
