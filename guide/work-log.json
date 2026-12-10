@@ -2,6 +2,38 @@
  "_설명": "작업 현황판 데이터. 영상·글을 완성하거나 업로드 신청·예약·업로드할 때마다 Claude가 한 줄을 고치거나 더하고 build_dashboard.py로 대시보드를 다시 만든다. 시간은 한국 시간(KST). status: 제작중 | 완성 | 업로드대기 | 업로드신청 | 예약 | 업로드됨 | 확인필요 | 폐기 · 영상은 upload 칸(ai_label 켜기/끄기, thumbnail 링크, caption=인스타·유튜브 캡션 txt 링크, file=고화질 원본 링크, note)을 채운다 — 기준은 guide/upload-settings.md. open 링크(드라이브 미리보기)는 압축본이라 업로드에 쓰지 않는다. · 대표가 \"인수인계해\"라고 하면 guide/upload-settings.md 0절(뮤즈 인수인계)대로 썸네일·캡션·업로드 세팅을 준비하고 status를 업로드대기로.",
  "items": [
   {
+   "id": "fm-greenlight-16-photo",
+   "kind": "영상",
+   "account": "첫 만남 리허설 (인스타 @first.meet.kr)",
+   "title": "사진 2장에 반응 0개, 자기 얘기만 3번… 그린라이트? (주제 16 · RED · 답장 예시 카드)",
+   "status": "완성",
+   "made": "2026-12-11 04:20",
+   "requested": "",
+   "scheduled": "",
+   "uploaded": "",
+   "open": "",
+   "open_label": "영상 보기",
+   "platforms": [
+    {
+     "name": "인스타",
+     "status": "대기",
+     "note": ""
+    },
+    {
+     "name": "유튜브",
+     "status": "대기",
+     "note": ""
+    }
+   ],
+   "upload": {
+    "ai_label": "켜기 (AI 그림 나은 + TTS)",
+    "thumbnail": "/tmp/claude-0/s/628460031059/scratchpad/romance_20261211/gl16/thumbnail_cover_1080x1920.jpg",
+    "caption": "/tmp/claude-0/s/628460031059/scratchpad/romance_20261211/gl16/captions_insta_youtube.txt",
+    "file": "/tmp/claude-0/s/628460031059/scratchpad/romance_20261211/gl16/greenlight16_photo_업로드용.mp4",
+    "note": "28.2초 · -14.0 LUFS · 가상 상황 · BGM 포함(인스타 음악 추가 금지) · 사진 Unsplash(Nam Quach, Fernando Lavin) · 잠수23 편을 대신함(구버전 제거 규칙) · 드라이브 미업로드"
+   }
+  },
+  {
    "id": "saju-cat-christmas-card",
    "kind": "영상",
    "account": "사주냥이 (인스타 @160plus.saju)",
@@ -26,38 +58,6 @@
     "thumbnail": "scratchpad/sajucat_20261211/사주냥이19_썸네일.jpg (드라이브 미업로드)",
     "file": "scratchpad/sajucat_20261211/사주냥이19_크리스마스카드값_업로드용원본.mp4 (드라이브 미업로드)",
     "note": "AI 애니 → AI 표기 켜기"
-   }
-  },
-  {
-   "id": "fm-greenlight-jamsu23",
-   "kind": "영상",
-   "account": "첫 만남 리허설 (인스타 @first.meet.kr)",
-   "title": "잠수 23일 만에 온 '잘 지냈어요?' 그린라이트? (그린라이트 판정 · RED · 숫자 훅)",
-   "status": "완성",
-   "made": "2026-12-11 04:00",
-   "requested": "",
-   "scheduled": "",
-   "uploaded": "",
-   "open": "",
-   "open_label": "영상 보기",
-   "platforms": [
-    {
-     "name": "인스타",
-     "status": "대기",
-     "note": ""
-    },
-    {
-     "name": "유튜브",
-     "status": "대기",
-     "note": ""
-    }
-   ],
-   "upload": {
-    "ai_label": "켜기 (AI 그림 나은 + TTS)",
-    "thumbnail": "scratchpad/romance_20261211/thumbnail_cover_1080x1920.jpg",
-    "caption": "scratchpad/romance_20261211/captions_insta_youtube.txt",
-    "file": "scratchpad/romance_20261211/greenlight_jamsu23_업로드용.mp4",
-    "note": "29.9초 · -14.1 LUFS · 가상 상황 · BGM 포함(인스타 음악 추가 금지) · 드라이브 미업로드(인수인계 때)"
    }
   },
   {
@@ -133,7 +133,10 @@
    "open": "https://claude.ai/artifact/V6hBedcekkUgYe8sz47swB",
    "open_label": "복붙 페이지",
    "platforms": [],
-   "note": "비교표형·454560 풀세트·사진 11장, 드라이브 https://drive.google.com/drive/folders/16RyQ9mYMp19Ps4QvJBx6QFdch20Otdzb, 가격은 스마트스토어 확인 후 '할 일' 칸대로 넣기"
+   "note": "비교표형·454560 풀세트·사진 11장, 드라이브 https://drive.google.com/drive/folders/16RyQ9mYMp19Ps4QvJBx6QFdch20Otdzb, 가격은 스마트스토어 확인 후 '할 일' 칸대로 넣기",
+   "upload": {
+    "note": "가격 430,000원(대표 확인 2026-12-11) 반영, 드라이브 본문_v2.txt"
+   }
   },
   {
    "id": "saju-cat-sogaeting",
@@ -333,7 +336,8 @@
     "thumbnail": "https://drive.google.com/file/d/1375XOfrdRdl29y8y2H1psfw0L8IXXgjw/view",
     "caption": "https://drive.google.com/file/d/1yky58n5f6fA7IWpS1m_1CFyOs74ckrWx/view",
     "file_note": "원본 피카츄_현실에있다면_5가지_업로드용.mp4 (35MB, 1080×1920 9.9Mbps) — 드라이브 커넥터 한도로 못 올림, 채팅으로 받은 파일 사용",
-    "note": "대표 \"금요일 오후 7시 인수인계\" · 실사 같은 AI 영상(Kling) → AI 표기 반드시 켜기 · 포켓몬 영상은 광고 금지"
+    "note": "대표 \"금요일 오후 7시 인수인계\" · 실사 같은 AI 영상(Kling) → AI 표기 반드시 켜기 · 포켓몬 영상은 광고 금지 · 2026-12-11 마지막 2초(27.1~29.1s) \"부산 양정 몬스터파크 · 예약은 프로필 링크\" 자막 추가, 대표가 직접 옮김",
+    "file": "/home/user/pikachu/edit/피카츄_현실에있다면_5가지_업로드용_v2_예약자막.mp4"
    }
   }
  ]
