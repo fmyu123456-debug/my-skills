@@ -36,6 +36,8 @@ input[type=search]{flex:1;min-width:200px;padding:10px 12px;border-radius:10px;b
 .wi h3{margin:2px 0 0;font-size:16.5px;line-height:1.45;font-weight:700}.wi .meta{color:var(--muted);font-size:13px}.wi .tl{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13px;grid-column:1/-1;color:var(--muted)}
 .wi .tl span{padding:0}.wi .tl span.on{color:var(--ink);font-weight:600}.wi .tl span.on::before{content:'✓ ';color:var(--ok)}
 .chip{font-size:12px;font-weight:600;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:999px;padding:2px 9px;white-space:nowrap}.chip i{display:inline-block;width:7px;height:7px;border-radius:50%;margin-right:5px;vertical-align:1px}
+.kb{display:inline-block;font-size:12px;font-weight:700;color:var(--k);border:1px solid var(--k);border-radius:6px;padding:1px 7px;background:color-mix(in srgb,var(--k) 8%,transparent)}
+.sub{margin:6px 0 0 4px;font-size:13px;font-weight:700;color:var(--k);padding-left:8px;border-left:3px solid var(--k)}
 .grp{margin:14px 0 2px;font-size:15px;font-weight:700;display:flex;align-items:center;gap:8px}.grp i{width:10px;height:10px;border-radius:50%}.grp .meta{font-weight:400}
 .wi a.open{grid-row:1/3;grid-column:2;text-decoration:none}
 .pf{grid-column:1/-1;font-size:13px;color:var(--muted);line-height:1.5}.pf b{color:var(--ink)}
@@ -87,8 +89,12 @@ const brandOf=w=>{const a=(w.brand||'')+' '+(w.account||'')+' '+(w.title||'');
  if(/플랜테|plantae|크레|fmyu23/i.test(a))return '플랜테갤러리';if(/사주|160/.test(a))return '사주 160+';
  if(/개팔자|강아지/.test(a))return '개팔자';if(/연애|로맨스|그린라이트|썰/.test(a))return '연애';if(/패션|예원/.test(a))return '패션';return '기타'};
 const KO=['영상','블로그','카페','포스터'];
+// 하위 카테고리(종류)별 색 — 배지와 소제목에만 쓴다
+const KC={'영상':['#5b5bd6','인스타·유튜브 영상'],'블로그':['#03a94e','네이버 블로그'],'카페':['#d98a1c','네이버 카페'],'포스터':['#8a6bb8','포스터']};
+const kc=k=>KC[k]||['#7d8790',k];
+const kb=k=>`<span class="kb" style="--k:${kc(k)[0]}">${k==='영상'?'▶ ':k==='블로그'?'B ':k==='카페'?'☕ ':''}${esc(k)}</span>`;
 const card=w=>{const b=BR.find(x=>x[0]===brandOf(w));const step=(lab,v,on)=>`<span class="${on?'on':''}">${lab} ${v?esc(v):'—'}</span>`;
- return `<div class="wi" style="--s:${b[1]}"><div><span class="chip"><i style="background:${SC[w.status]||'#888'}"></i>${esc(w.status)}</span> <span class="meta">${esc(w.kind)} · ${esc(w.account)}</span><h3>${esc(w.title)}</h3></div>
+ return `<div class="wi" style="--s:${b[1]}"><div><span class="chip"><i style="background:${SC[w.status]||'#888'}"></i>${esc(w.status)}</span> ${kb(w.kind)} <span class="meta">${esc(w.account)}</span><h3>${esc(w.title)}</h3></div>
  ${w.open?`<a class="open btn" href="${esc(w.open)}" target="_blank" rel="noopener">${esc(w.open_label||'열기')}</a>`:'<span class="meta">파일 준비 중</span>'}
  <div class="tl">${step('완성',w.made,!!w.made)}${step('업로드 신청',w.requested,!!w.requested)}${step('예약',w.scheduled,!!w.scheduled)}${step('업로드',w.uploaded,!!w.uploaded)}</div>
  ${(w.platforms||[]).map(p=>`<div class="pf"><b>${esc(p.name)}</b> ${esc(p.status)}${p.url?` · <a href="${esc(p.url)}" target="_blank" rel="noopener">보기</a>`:''}${p.note?' — '+esc(p.note):''}</div>`).join('')}
@@ -97,7 +103,7 @@ function wdraw(){const st=['전체',...Object.keys(SC).filter(k=>W.some(w=>w.sta
  $('#wtabs').innerHTML=st.map(t=>`<button class="tab" aria-pressed="${t===wcur}" data-w="${esc(t)}">${esc(t)}${t==='전체'?'':' '+W.filter(w=>w.status===t).length}</button>`).join('');
  const L=W.filter(w=>wcur==='전체'||w.status===wcur);
  $('#wlist').innerHTML=BR.map(([n,c])=>{const g=L.filter(w=>brandOf(w)===n).sort((a,b)=>(KO.indexOf(a.kind)+9)%9-(KO.indexOf(b.kind)+9)%9);
-  return g.length?`<div class="grp"><i style="background:${c}"></i>${n} <span class="meta">${g.length}</span></div>`+g.map(card).join(''):''}).join('')||'<p class="meta">기록된 작업이 없어요.</p>'}
+  return g.length?`<div class="grp"><i style="background:${c}"></i>${n} <span class="meta">${g.length}</span></div>`+[...new Set(g.map(w=>w.kind))].map(k=>`<div class="sub" style="--k:${kc(k)[0]}">${esc(kc(k)[1])} <span class="meta">${g.filter(w=>w.kind===k).length}</span></div>`+g.filter(w=>w.kind===k).map(card).join('')).join(''):''}).join('')||'<p class="meta">기록된 작업이 없어요.</p>'}
 $('#wtabs').onclick=e=>{const b=e.target.closest('[data-w]');if(!b)return;wcur=b.dataset.w;wdraw()};
 wdraw();ddraw();
 </script>
