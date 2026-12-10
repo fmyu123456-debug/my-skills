@@ -213,14 +213,14 @@ def build_audio(path):
     def put(x,at,vol):
         a=int(max(0,at)*A.SR); m=min(len(x),n-a)
         if m>0: mix[a:a+m]+=x[:m]*vol
-    sfx={'pop':A.pop(),'whoosh':A.whoosh(),'ding':A.ding(),'boing':A.boing(),'tick':A.tick(),'bark':A.boing(0.28)}
+    sfx={'pop':A.pop(),'whoosh':A.whoosh(),'ding':A.ding(),'boing':A.boing(),'tick':A.tick(),'bark':A.boing(0.28),'soft':A.soft()}
     for e in timeline:
         sc=SCENES[e['scene']]
         # 장면 넘어갈 때마다 휙 소리는 기본으로 끔(2026-12-10 대표: "넘어갈 때마다 나오는 효과음 별로"). 꼭 필요하면 cut_whoosh=True
         if S.get('cut_whoosh') and e['t0']>0 and e['t0']==sc['_t0']: put(sfx['whoosh'],e['t0']-0.12,S.get('sfx_cut_vol',0.35))
         if S.get('cut_whoosh') and e['shot'].get('whip'): put(sfx['whoosh'],e['t0']-0.06,0.3)
         if e['new_text'] and not (sc.get('no_pop') and e['t0']==0):
-            put(sfx[e['shot'].get('sfx','pop')],e['pop_start'],S.get('sfx_text_vol',0.5))
+            put(sfx[e['shot'].get('sfx','soft')],e['pop_start'],S.get('sfx_text_vol',0.5))
     for ct in CHECK_T: put(sfx['tick'],ct,S.get('tick_vol',0.55))
     for at,name,vol in getattr(C,'EXTRA_SFX',[]): put(sfx[name],at,vol)
     peak=np.max(np.abs(mix))+1e-9; mix=mix/peak*0.8

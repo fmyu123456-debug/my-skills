@@ -32,6 +32,10 @@ def tick(dur=0.22):
     a=np.sin(2*np.pi*1568*t)*env(n,0.001,0.035)
     b=np.zeros(n); k=int(0.06*SR); b[k:]=np.sin(2*np.pi*2349*t[:n-k])*env(n-k,0.001,0.06)
     return 0.7*a+0.8*b
+def soft(dur=0.28):
+    # 부드러운 '통' — 낮은 마림바 톤, 펀치 전환용(boing은 너무 커서 대표가 별로라 함, 2026-12-10)
+    n=int(dur*SR); t=np.arange(n)/SR
+    return (np.sin(2*np.pi*523.25*t)+0.25*np.sin(2*np.pi*1046.5*t)*np.exp(-t*40))*env(n,0.004,0.07)*0.8
 def kick(dur=0.18):
     n=int(dur*SR); t=np.arange(n)/SR; f=140*np.exp(-t*30)+48
     return np.sin(2*np.pi*np.cumsum(f)/SR)*env(n,0.001,0.09)
