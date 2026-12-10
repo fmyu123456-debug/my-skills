@@ -63,7 +63,9 @@ def main():
     cl = os.path.join(ROOT, 'guide', 'CHANGELOG.md')
     if os.path.exists(cl): log = open(cl, encoding='utf-8').read()
     now = datetime.datetime.now().strftime('%Y-%m-%d %H:%M')
-    data = json.dumps({'cards': cards, 'cats': [[c[0], c[1]] for c in CATS], 'log': log, 'built': now}, ensure_ascii=False)
+    wl = os.path.join(ROOT, 'guide', 'work-log.json')
+    work = json.load(open(wl, encoding='utf-8')).get('items', []) if os.path.exists(wl) else []
+    data = json.dumps({'work': work, 'cards': cards, 'cats': [[c[0], c[1]] for c in CATS], 'log': log, 'built': now}, ensure_ascii=False)
     tpl = open(os.path.join(ROOT, 'scripts', 'dashboard_template.html'), encoding='utf-8').read()
     out = tpl.replace('/*__DATA__*/null', data.replace('</', '<\\/'))
     open(os.path.join(ROOT, 'guide', 'skill-dashboard.html'), 'w', encoding='utf-8').write(out)

@@ -1,0 +1,104 @@
+{
+ "_설명": "작업 현황판 데이터. 영상·글을 완성하거나 업로드 신청·예약·업로드할 때마다 Claude가 한 줄을 고치거나 더하고 build_dashboard.py로 대시보드를 다시 만든다. 시간은 한국 시간(KST). status: 제작중 | 완성 | 업로드신청 | 예약 | 업로드됨 | 확인필요 | 폐기",
+ "items": [
+  {
+   "id": "mp-eevee-tmi",
+   "kind": "영상",
+   "account": "몬스터파크 (인스타 monster.park_ · 유튜브 Detective Mal.P)",
+   "title": "이브이 유전자 고장? 사는 곳 따라 몸이 바뀌는 이유 | TMI 도감",
+   "status": "확인필요",
+   "made": "2026-12-11 00:08",
+   "requested": "2026-12-11 00:50",
+   "scheduled": "",
+   "uploaded": "",
+   "open": "https://drive.google.com/file/d/1lY8qzB7VDCiBql5IoW4cM7w8Wllwx6ce/view",
+   "open_label": "영상 보기",
+   "platforms": [
+    {
+     "name": "인스타",
+     "status": "확인필요",
+     "note": "업로드 요청이 시간 초과로 끝나 올라갔는지 모름 — 앱에서 확인"
+    },
+    {
+     "name": "유튜브",
+     "status": "대기",
+     "note": "Windsor 무료 플랜 하루 1회 한도 소진 — 직접 올리거나 내일 다시"
+    }
+   ]
+  },
+  {
+   "id": "mp-bulba-blog",
+   "kind": "블로그",
+   "account": "몬스터파크 블로그 (dolmoa_)",
+   "title": "부산 원데이클래스 | 이상해씨 화분 어떻게 만들까? 과정 사진·가격·주차",
+   "status": "완성",
+   "made": "2026-12-11 00:52",
+   "requested": "",
+   "scheduled": "",
+   "uploaded": "",
+   "open": "https://claude.ai/artifact/TDYcc7X2nHnS1Tw9TKxKNK",
+   "open_label": "복붙 페이지",
+   "platforms": [],
+   "note": "새 대표 포스터(정사각·굵은 제목) 적용, 서식 복사, 사실 고침"
+  },
+  {
+   "id": "pl-decor-blog",
+   "kind": "블로그",
+   "account": "플랜테갤러리 블로그 (fmyu23)",
+   "title": "크레스티드게코 사육장 꾸미는 법 | 백스크린 세팅 4가지 비교",
+   "status": "완성",
+   "made": "2026-12-11 00:52",
+   "requested": "",
+   "scheduled": "",
+   "uploaded": "",
+   "open": "https://claude.ai/artifact/XTNyHUuh3CXSP9BUcRN4vR",
+   "open_label": "복붙 페이지",
+   "platforms": [],
+   "note": "새 대표 포스터(정사각·굵은 제목) 적용, 서식 복사, 사실 고침"
+  },
+  {
+   "id": "pa-forest-cafe",
+   "kind": "카페",
+   "account": "파사모 카페",
+   "title": "비바리움 꾸미기 막막할 때 나오는 질문 5개, 렙타일 포레스트로 답해 봤어요 (79,000원~)",
+   "status": "완성",
+   "made": "2026-12-11 00:52",
+   "requested": "",
+   "scheduled": "",
+   "uploaded": "",
+   "open": "https://claude.ai/artifact/5hSZkbPxMD2Nds1YLRyf66",
+   "open_label": "복붙 페이지",
+   "platforms": [],
+   "note": "새 대표 포스터(정사각·굵은 제목) 적용, 서식 복사, 사실 고침"
+  },
+  {
+   "id": "pl-gecko-shed-v2",
+   "kind": "영상",
+   "account": "플랜테갤러리 (인스타 plantae.gallery · 유튜브)",
+   "title": "크레 탈피 허물 실종 사건 (예전 낙서체로 다시)",
+   "status": "완성",
+   "made": "2026-12-11 00:51",
+   "requested": "",
+   "scheduled": "",
+   "uploaded": "",
+   "open": "https://drive.google.com/file/d/1wdoNaPRkaTYM2-mnE2i4VLQyT5l3_fDg/view",
+   "open_label": "영상 보기",
+   "platforms": [],
+   "note": "반실사 1차본은 폐기 · 캡션은 작업 폴더 v2 캡션 txt"
+  },
+  {
+   "id": "mp-live-action",
+   "kind": "영상",
+   "account": "몬스터파크 (인스타 monster.park_ · 유튜브 Detective Mal.P)",
+   "title": "포켓몬 실사화 (인기 10마리 중 안 올린 1마리)",
+   "status": "제작중",
+   "made": "",
+   "requested": "",
+   "scheduled": "",
+   "uploaded": "",
+   "open": "",
+   "open_label": "",
+   "platforms": []
+  }
+ ]
+}

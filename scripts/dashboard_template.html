@@ -29,9 +29,19 @@ input[type=search]{flex:1;min-width:200px;padding:10px 12px;border-radius:10px;b
 .log{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px 18px}.log h2{margin:0 0 6px;font-size:20px}.log h3{margin:14px 0 4px;font-size:16px}.log ul{margin:0;padding-left:20px}
 .toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--key);color:var(--keyink);padding:10px 16px;border-radius:10px;opacity:0;transition:.2s;pointer-events:none}
 .toast.on{opacity:1}
+.work{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px 16px;display:flex;flex-direction:column;gap:10px}
+.work h2{margin:0;font-size:20px}.wtabs{display:flex;flex-wrap:wrap;gap:6px}
+.wlist{display:flex;flex-direction:column;gap:8px}
+.wi{border:1px solid var(--line);border-left:5px solid var(--s);border-radius:10px;padding:10px 12px;display:grid;grid-template-columns:1fr auto;gap:4px 12px;align-items:center}
+.wi h3{margin:0;font-size:15.5px}.wi .meta{color:var(--muted);font-size:12.5px}.wi .tl{display:flex;flex-wrap:wrap;gap:6px;font-size:12.5px;grid-column:1/-1}
+.wi .tl span{border:1px solid var(--line);border-radius:6px;padding:1px 7px}.wi .tl span.on{border-color:var(--s);color:var(--s);font-weight:700}
+.chip{font-size:12px;font-weight:700;color:#fff;background:var(--s);border-radius:999px;padding:2px 9px;white-space:nowrap}
+.wi a.open{grid-row:1/3;grid-column:2;text-decoration:none}
+.pf{grid-column:1/-1;font-size:12.5px;color:var(--muted)}.pf b{color:var(--ink)}
 </style></head><body><div class="wrap">
 <header><h1>스킬 대시보드</h1><p class="sub" id="built"></p></header>
 <div class="stats" id="stats"></div>
+<section class="work" id="work"><h2>작업 현황</h2><nav class="wtabs" id="wtabs"></nav><div class="wlist" id="wlist"></div></section>
 <div class="bar"><input type="search" id="q" placeholder="스킬 이름·부르는 말 검색"><button class="btn" id="upbtn">"업그레이드해" 복사</button><button class="btn ghost" id="logbtn">업그레이드 기록 보기</button><button class="btn" id="appbtn" hidden></button></div>
 <nav class="tabs" id="tabs"></nav>
 <section class="cards" id="cards"></section>
@@ -60,6 +70,19 @@ $('#q').oninput=draw;$('#upbtn').onclick=()=>copy('업그레이드해');
 $('#logbtn').onclick=()=>{const l=$('#log');l.hidden=!l.hidden;$('#logbtn').textContent=l.hidden?'업그레이드 기록 보기':'기록 닫기';if(!l.hidden)l.scrollIntoView({behavior:'smooth'})};
 (function(){let h='<h2>업그레이드 기록</h2>',inUl=false;for(const line of (D.log||'기록 없음').split('\n')){if(/^##\s/.test(line)){if(inUl){h+='</ul>';inUl=false}h+='<h3>'+esc(line.replace(/^#+\s*/,''))+'</h3>'}else if(/^\s*-\s/.test(line)){if(!inUl){h+='<ul>';inUl=true}h+='<li>'+esc(line.replace(/^\s*-\s*/,''))+'</li>'}}if(inUl)h+='</ul>';$('#log').innerHTML=h})();
 draw();
+const SC={'제작중':'#8a8478','완성':'#2f7d8c','업로드신청':'#d4a017','예약':'#7a4fb0','업로드됨':'#2f7a4f','확인필요':'#d0563a','대기':'#b07a2a','폐기':'#9a8f80'};
+let wcur='전체';const W=D.work||[];
+function wdraw(){const st=['전체',...Object.keys(SC).filter(k=>W.some(w=>w.status===k))];
+ $('#wtabs').innerHTML=st.map(t=>`<button class="tab" aria-pressed="${t===wcur}" data-w="${esc(t)}">${esc(t)}${t==='전체'?'':' '+W.filter(w=>w.status===t).length}</button>`).join('');
+ const L=W.filter(w=>wcur==='전체'||w.status===wcur);
+ const step=(lab,v,on)=>`<span class="${on?'on':''}">${lab} ${v?esc(v):'—'}</span>`;
+ $('#wlist').innerHTML=L.map(w=>`<div class="wi" style="--s:${SC[w.status]||'#888'}"><div><span class="chip">${esc(w.status)}</span> <span class="meta">${esc(w.kind)} · ${esc(w.account)}</span><h3>${esc(w.title)}</h3></div>
+ ${w.open?`<a class="open btn" href="${esc(w.open)}" target="_blank" rel="noopener">${esc(w.open_label||'열기')}</a>`:'<span class="meta">파일 준비 중</span>'}
+ <div class="tl">${step('완성',w.made,!!w.made)}${step('업로드 신청',w.requested,!!w.requested)}${step('예약',w.scheduled,!!w.scheduled)}${step('업로드',w.uploaded,!!w.uploaded)}</div>
+ ${(w.platforms||[]).map(p=>`<div class="pf"><b>${esc(p.name)}</b> ${esc(p.status)}${p.url?` · <a href="${esc(p.url)}" target="_blank" rel="noopener">보기</a>`:''}${p.note?' — '+esc(p.note):''}</div>`).join('')}
+ ${w.note?`<div class="pf">${esc(w.note)}</div>`:''}</div>`).join('')||'<p class="meta">기록된 작업이 없어요.</p>'}
+$('#wtabs').onclick=e=>{const b=e.target.closest('[data-w]');if(!b)return;wcur=b.dataset.w;wdraw()};
+wdraw();
 </script>
 <script type="module">
 // 컴퓨터 앱으로 설치(작업 표시줄·Dock 고정용). Claude 데스크톱 앱에서만 버튼이 보인다.
