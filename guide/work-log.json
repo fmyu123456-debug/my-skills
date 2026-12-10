@@ -1,184 +1,184 @@
 {
- "_설명": "작업 현황판 데이터. 영상·글을 완성하거나 업로드 신청·예약·업로드할 때마다 Claude가 한 줄을 고치거나 더하고 build_dashboard.py로 대시보드를 다시 만든다. 시간은 한국 시간(KST). status: 제작중 | 완성 | 업로드신청 | 예약 | 업로드됨 | 확인필요 | 폐기 · 영상은 upload 칸(ai_label 켜기/끄기, thumbnail 링크, file=고화질 원본 링크, note)을 채운다 — 기준은 guide/upload-settings.md. open 링크(드라이브 미리보기)는 압축본이라 업로드에 쓰지 않는다.",
- "items": [
-  {
-   "id": "mp-eevee-tmi",
-   "kind": "영상",
-   "account": "몬스터파크 (인스타 monster.park_ · 유튜브 Detective Mal.P)",
-   "title": "이브이 유전자 고장? 사는 곳 따라 몸이 바뀌는 이유 | TMI 도감",
-   "status": "확인필요",
-   "made": "2026-12-11 00:08",
-   "requested": "2026-12-11 00:50",
-   "scheduled": "",
-   "uploaded": "",
-   "open": "https://drive.google.com/file/d/1lY8qzB7VDCiBql5IoW4cM7w8Wllwx6ce/view",
-   "open_label": "영상 보기",
-   "platforms": [
+  "_설명": "작업 현황판 데이터. 영상·글을 완성하거나 업로드 신청·예약·업로드할 때마다 Claude가 한 줄을 고치거나 더하고 build_dashboard.py로 대시보드를 다시 만든다. 시간은 한국 시간(KST). status: 제작중 | 완성 | 업로드신청 | 예약 | 업로드됨 | 확인필요 | 폐기 · 영상은 upload 칸(ai_label 켜기/끄기, thumbnail 링크, file=고화질 원본 링크, note)을 채운다 — 기준은 guide/upload-settings.md. open 링크(드라이브 미리보기)는 압축본이라 업로드에 쓰지 않는다.",
+  "items": [
     {
-     "name": "인스타",
-     "status": "확인필요",
-     "note": "업로드 요청이 시간 초과로 끝나 올라갔는지 모름 — 앱에서 확인"
+      "id": "mp-eevee-tmi",
+      "kind": "영상",
+      "account": "몬스터파크 (인스타 monster.park_ · 유튜브 Detective Mal.P)",
+      "title": "이브이 유전자 고장? 사는 곳 따라 몸이 바뀌는 이유 | TMI 도감",
+      "status": "확인필요",
+      "made": "2026-12-11 00:08",
+      "requested": "2026-12-11 00:50",
+      "scheduled": "",
+      "uploaded": "",
+      "open": "https://drive.google.com/file/d/1lY8qzB7VDCiBql5IoW4cM7w8Wllwx6ce/view",
+      "open_label": "영상 보기",
+      "platforms": [
+        {
+          "name": "인스타",
+          "status": "확인필요",
+          "note": "업로드 요청이 시간 초과로 끝나 올라갔는지 모름 — 앱에서 확인"
+        },
+        {
+          "name": "유튜브",
+          "status": "대기",
+          "note": "Windsor 무료 플랜 하루 1회 한도 소진 — 직접 올리거나 내일 다시"
+        }
+      ],
+      "upload": {
+        "ai_label": false,
+        "thumbnail": "https://drive.google.com/file/d/1JP-EfnjGAcCDSqxK2ebn_3OAcIrNNoes/view",
+        "file_note": "원본 9.9MB · 드라이브 커넥터 한도(7.5MB) 초과로 대기",
+        "note": "공식 아트워크 + 실제 테라리움 사진 + TTS → AI 표기 끄기(필수 아님)"
+      }
     },
     {
-     "name": "유튜브",
-     "status": "대기",
-     "note": "Windsor 무료 플랜 하루 1회 한도 소진 — 직접 올리거나 내일 다시"
+      "id": "mp-bulba-blog",
+      "kind": "블로그",
+      "account": "몬스터파크 블로그 (dolmoa_)",
+      "title": "부산 원데이클래스 | 이상해씨 화분 어떻게 만들까? 과정 사진·가격·주차",
+      "status": "완성",
+      "made": "2026-12-11 00:52",
+      "requested": "",
+      "scheduled": "",
+      "uploaded": "",
+      "open": "https://claude.ai/artifact/TDYcc7X2nHnS1Tw9TKxKNK",
+      "open_label": "복붙 페이지",
+      "platforms": [],
+      "note": "대표 포스터 스티커 도감 B(원티드산스)로 교체, 서식 복사, 사실 고침"
+    },
+    {
+      "id": "pl-decor-blog",
+      "kind": "블로그",
+      "account": "플랜테갤러리 블로그 (fmyu23)",
+      "title": "크레스티드게코 사육장 꾸미는 법 | 백스크린 세팅 4가지 비교",
+      "status": "완성",
+      "made": "2026-12-11 00:52",
+      "requested": "",
+      "scheduled": "",
+      "uploaded": "",
+      "open": "https://claude.ai/artifact/XTNyHUuh3CXSP9BUcRN4vR",
+      "open_label": "복붙 페이지",
+      "platforms": [],
+      "note": "대표 포스터 스티커 도감 B(원티드산스)로 교체, 서식 복사, 사실 고침"
+    },
+    {
+      "id": "pa-forest-cafe",
+      "kind": "카페",
+      "account": "파사모 카페",
+      "title": "비바리움 꾸미기 막막할 때 나오는 질문 5개, 렙타일 포레스트로 답해 봤어요 (79,000원~)",
+      "status": "완성",
+      "made": "2026-12-11 00:52",
+      "requested": "",
+      "scheduled": "",
+      "uploaded": "",
+      "open": "https://claude.ai/artifact/5hSZkbPxMD2Nds1YLRyf66",
+      "open_label": "복붙 페이지",
+      "platforms": [],
+      "note": "대표 포스터 스티커 도감 B(원티드산스)로 교체, 서식 복사, 사실 고침"
+    },
+    {
+      "id": "pl-gecko-shed-v2",
+      "kind": "영상",
+      "account": "플랜테갤러리 (인스타 plantae.gallery · 유튜브)",
+      "title": "크레 탈피 허물 실종 사건 v3 (주아 폰트 + BGM·효과음)",
+      "status": "완성",
+      "made": "2026-12-11 01:47",
+      "requested": "",
+      "scheduled": "",
+      "uploaded": "",
+      "open": "https://drive.google.com/file/d/1r9O1XOg6vAFRTOcN-ggwRj1LVuh3OolC/view",
+      "open_label": "영상 보기",
+      "platforms": [],
+      "note": "v3: 글씨 주아(Jua)로 교체 + 뮤직박스 BGM·효과음(뽁·띠용·휙·틱·반짝) 추가, -14 LUFS · v2(일반 폰트, 무음 BGM)는 교체됨 · 캡션은 v2 캡션 txt 그대로",
+      "upload": {
+        "ai_label": true,
+        "thumbnail": "https://drive.google.com/file/d/152ssm1YPiITfc-5ilyIYZXs_eaO5k0Mt/view",
+        "file_note": "원본 26MB(1080×1920, 6.9Mbps) · 드라이브 커넥터 한도 초과로 대기 — 드라이브 링크는 720p 미리보기",
+        "note": "AI로 그린 낙서체 일러스트 → AI 표기 켜기(우리 규칙: AI 그림 들어가면 켠다)"
+      }
+    },
+    {
+      "id": "mp-live-action",
+      "kind": "영상",
+      "account": "몬스터파크 (인스타 monster.park_ · 유튜브 Detective Mal.P)",
+      "title": "포켓몬 실사화 · 현실판 피카츄 야생 다큐",
+      "status": "완성",
+      "made": "2026-12-11 01:05",
+      "requested": "",
+      "scheduled": "",
+      "uploaded": "",
+      "open": "https://drive.google.com/file/d/1HxeLU3AeOyhyk0wfhU6Bw3ZPnsq2IaQW/view",
+      "open_label": "영상 보기",
+      "platforms": [],
+      "note": "33.6초 · 끝 흰 배경 이상해씨 화분 수업 컷 2.9초 · 썸네일 준비됨 · 업로드 전 (공식 IP라 업로드 판단 필요) · 고정댓글 도감 출처 울트라썬→썬으로 고침",
+      "upload": {
+        "ai_label": true,
+        "thumbnail": "https://drive.google.com/file/d/1rR89UyF52iYGD7inUBOuc85Lv0Fh92Hg/view",
+        "file_note": "원본 21MB · 드라이브 커넥터 한도 초과로 대기",
+        "note": "실사처럼 보이는 AI 영상 → AI 표기 반드시 켜기(인스타·유튜브·틱톡 전부)"
+      }
+    },
+    {
+      "id": "mp-live-pikachu-benefits",
+      "kind": "영상",
+      "account": "몬스터파크 (인스타 monster.park_ · 유튜브 Detective Mal.P)",
+      "title": "포켓몬 실사화 2편 · 피카츄가 현실에 있다면 좋은 점 5가지",
+      "status": "완성",
+      "made": "2026-12-11 01:20",
+      "requested": "",
+      "scheduled": "",
+      "uploaded": "",
+      "open": "https://drive.google.com/file/d/1aq9kABjN2XdX9bomp76KFdBM8O8_OKcd/view",
+      "open_label": "영상 보기",
+      "platforms": [],
+      "note": "32.2초 · 대표가 고른 순서 1→31→6→3→9 · 끝 흰 배경 피카츄 무드등 수업 컷 3초 · 썸네일 준비됨",
+      "upload": {
+        "ai_label": true,
+        "thumbnail": "https://drive.google.com/file/d/19jimN4Q5i-Y1Eyrc6O_b_ZM-k-paRjCs/view",
+        "file_note": "원본 19MB · 드라이브 커넥터 한도 초과로 대기",
+        "note": "실사처럼 보이는 AI 영상 → AI 표기 반드시 켜기"
+      }
+    },
+    {
+      "id": "gp-shihtzu-reel",
+      "kind": "영상",
+      "account": "개팔자 연구소 (인스타 gaepalja.lab)",
+      "title": "시츄는 멍청한 게 아님 → 귀찮을 뿐임 | 시츄 특 릴스",
+      "status": "완성",
+      "made": "2026-12-11 01:34",
+      "requested": "",
+      "scheduled": "",
+      "uploaded": "",
+      "open": "",
+      "open_label": "영상 보기",
+      "platforms": [],
+      "note": "23.2초 · 상위 20개 분석 → v1·v2·v3 고쳐 만든 v3 · 캡션·첫 댓글은 작업 폴더 캡션.txt · 실제 사진(Unsplash)만",
+      "upload": {
+        "ai_label": false,
+        "thumbnail": "https://drive.google.com/file/d/1JMm5_9QFzcCu5HAMvPssx7Uhke2ybWgc/view",
+        "file_note": "원본 8.3MB · 드라이브 커넥터 한도(7.5MB) 초과로 대기",
+        "note": "실제 사진 + 합성 효과음 → AI 표기 끄기"
+      }
+    },
+    {
+      "id": "mp-live-pikachu-v2",
+      "kind": "영상",
+      "account": "몬스터파크 (인스타 monster.park_ · 유튜브 Detective Mal.P)",
+      "title": "피카츄가 현실에 있다면 생기는 일 5가지 (실사화 스킬 방식 다시)",
+      "status": "제작중",
+      "made": "",
+      "requested": "",
+      "scheduled": "",
+      "uploaded": "",
+      "open": "",
+      "open_label": "영상 보기",
+      "platforms": [],
+      "note": "pokemon-live-action 스킬 방식 · 12컷 이미지·Kling 클립 완료 · 나레이션 허락 대기('나레이션 ㄱ')",
+      "upload": {
+        "ai_label": true,
+        "note": "실사처럼 보이는 AI 영상 → AI 표기 반드시 켜기"
+      }
     }
-   ],
-   "upload": {
-    "ai_label": false,
-    "thumbnail": "https://drive.google.com/file/d/1JP-EfnjGAcCDSqxK2ebn_3OAcIrNNoes/view",
-    "file_note": "원본 9.9MB · 드라이브 커넥터 한도(7.5MB) 초과로 대기",
-    "note": "공식 아트워크 + 실제 테라리움 사진 + TTS → AI 표기 끄기(필수 아님)"
-   }
-  },
-  {
-   "id": "mp-bulba-blog",
-   "kind": "블로그",
-   "account": "몬스터파크 블로그 (dolmoa_)",
-   "title": "부산 원데이클래스 | 이상해씨 화분 어떻게 만들까? 과정 사진·가격·주차",
-   "status": "완성",
-   "made": "2026-12-11 00:52",
-   "requested": "",
-   "scheduled": "",
-   "uploaded": "",
-   "open": "https://claude.ai/artifact/TDYcc7X2nHnS1Tw9TKxKNK",
-   "open_label": "복붙 페이지",
-   "platforms": [],
-   "note": "대표 포스터 스티커 도감 B(원티드산스)로 교체, 서식 복사, 사실 고침"
-  },
-  {
-   "id": "pl-decor-blog",
-   "kind": "블로그",
-   "account": "플랜테갤러리 블로그 (fmyu23)",
-   "title": "크레스티드게코 사육장 꾸미는 법 | 백스크린 세팅 4가지 비교",
-   "status": "완성",
-   "made": "2026-12-11 00:52",
-   "requested": "",
-   "scheduled": "",
-   "uploaded": "",
-   "open": "https://claude.ai/artifact/XTNyHUuh3CXSP9BUcRN4vR",
-   "open_label": "복붙 페이지",
-   "platforms": [],
-   "note": "대표 포스터 스티커 도감 B(원티드산스)로 교체, 서식 복사, 사실 고침"
-  },
-  {
-   "id": "pa-forest-cafe",
-   "kind": "카페",
-   "account": "파사모 카페",
-   "title": "비바리움 꾸미기 막막할 때 나오는 질문 5개, 렙타일 포레스트로 답해 봤어요 (79,000원~)",
-   "status": "완성",
-   "made": "2026-12-11 00:52",
-   "requested": "",
-   "scheduled": "",
-   "uploaded": "",
-   "open": "https://claude.ai/artifact/5hSZkbPxMD2Nds1YLRyf66",
-   "open_label": "복붙 페이지",
-   "platforms": [],
-   "note": "대표 포스터 스티커 도감 B(원티드산스)로 교체, 서식 복사, 사실 고침"
-  },
-  {
-   "id": "pl-gecko-shed-v2",
-   "kind": "영상",
-   "account": "플랜테갤러리 (인스타 plantae.gallery · 유튜브)",
-   "title": "크레 탈피 허물 실종 사건 (예전 낙서체로 다시)",
-   "status": "완성",
-   "made": "2026-12-11 00:51",
-   "requested": "",
-   "scheduled": "",
-   "uploaded": "",
-   "open": "https://drive.google.com/file/d/1wdoNaPRkaTYM2-mnE2i4VLQyT5l3_fDg/view",
-   "open_label": "영상 보기",
-   "platforms": [],
-   "note": "반실사 1차본은 폐기 · 캡션은 작업 폴더 v2 캡션 txt",
-   "upload": {
-    "ai_label": true,
-    "thumbnail": "https://drive.google.com/file/d/152ssm1YPiITfc-5ilyIYZXs_eaO5k0Mt/view",
-    "file_note": "원본 20MB · 드라이브 커넥터 한도 초과로 대기",
-    "note": "AI로 그린 낙서체 일러스트 → AI 표기 켜기(우리 규칙: AI 그림 들어가면 켠다)"
-   }
-  },
-  {
-   "id": "mp-live-action",
-   "kind": "영상",
-   "account": "몬스터파크 (인스타 monster.park_ · 유튜브 Detective Mal.P)",
-   "title": "포켓몬 실사화 · 현실판 피카츄 야생 다큐",
-   "status": "완성",
-   "made": "2026-12-11 01:05",
-   "requested": "",
-   "scheduled": "",
-   "uploaded": "",
-   "open": "https://drive.google.com/file/d/1HxeLU3AeOyhyk0wfhU6Bw3ZPnsq2IaQW/view",
-   "open_label": "영상 보기",
-   "platforms": [],
-   "note": "33.6초 · 끝 흰 배경 이상해씨 화분 수업 컷 2.9초 · 썸네일 준비됨 · 업로드 전 (공식 IP라 업로드 판단 필요) · 고정댓글 도감 출처 울트라썬→썬으로 고침",
-   "upload": {
-    "ai_label": true,
-    "thumbnail": "https://drive.google.com/file/d/1rR89UyF52iYGD7inUBOuc85Lv0Fh92Hg/view",
-    "file_note": "원본 21MB · 드라이브 커넥터 한도 초과로 대기",
-    "note": "실사처럼 보이는 AI 영상 → AI 표기 반드시 켜기(인스타·유튜브·틱톡 전부)"
-   }
-  },
-  {
-   "id": "mp-live-pikachu-benefits",
-   "kind": "영상",
-   "account": "몬스터파크 (인스타 monster.park_ · 유튜브 Detective Mal.P)",
-   "title": "포켓몬 실사화 2편 · 피카츄가 현실에 있다면 좋은 점 5가지",
-   "status": "완성",
-   "made": "2026-12-11 01:20",
-   "requested": "",
-   "scheduled": "",
-   "uploaded": "",
-   "open": "https://drive.google.com/file/d/1aq9kABjN2XdX9bomp76KFdBM8O8_OKcd/view",
-   "open_label": "영상 보기",
-   "platforms": [],
-   "note": "32.2초 · 대표가 고른 순서 1→31→6→3→9 · 끝 흰 배경 피카츄 무드등 수업 컷 3초 · 썸네일 준비됨",
-   "upload": {
-    "ai_label": true,
-    "thumbnail": "https://drive.google.com/file/d/19jimN4Q5i-Y1Eyrc6O_b_ZM-k-paRjCs/view",
-    "file_note": "원본 19MB · 드라이브 커넥터 한도 초과로 대기",
-    "note": "실사처럼 보이는 AI 영상 → AI 표기 반드시 켜기"
-   }
-  },
-  {
-   "id": "gp-shihtzu-reel",
-   "kind": "영상",
-   "account": "개팔자 연구소 (인스타 gaepalja.lab)",
-   "title": "시츄는 멍청한 게 아님 → 귀찮을 뿐임 | 시츄 특 릴스",
-   "status": "완성",
-   "made": "2026-12-11 01:34",
-   "requested": "",
-   "scheduled": "",
-   "uploaded": "",
-   "open": "",
-   "open_label": "영상 보기",
-   "platforms": [],
-   "note": "23.2초 · 상위 20개 분석 → v1·v2·v3 고쳐 만든 v3 · 캡션·첫 댓글은 작업 폴더 캡션.txt · 실제 사진(Unsplash)만",
-   "upload": {
-    "ai_label": false,
-    "thumbnail": "https://drive.google.com/file/d/1JMm5_9QFzcCu5HAMvPssx7Uhke2ybWgc/view",
-    "file_note": "원본 8.3MB · 드라이브 커넥터 한도(7.5MB) 초과로 대기",
-    "note": "실제 사진 + 합성 효과음 → AI 표기 끄기"
-   }
-  },
-  {
-   "id": "mp-live-pikachu-v2",
-   "kind": "영상",
-   "account": "몬스터파크 (인스타 monster.park_ · 유튜브 Detective Mal.P)",
-   "title": "피카츄가 현실에 있다면 생기는 일 5가지 (실사화 스킬 방식 다시)",
-   "status": "제작중",
-   "made": "",
-   "requested": "",
-   "scheduled": "",
-   "uploaded": "",
-   "open": "",
-   "open_label": "영상 보기",
-   "platforms": [],
-   "note": "pokemon-live-action 스킬 방식 · 12컷 이미지·Kling 클립 완료 · 나레이션 허락 대기('나레이션 ㄱ')",
-   "upload": {
-    "ai_label": true,
-    "note": "실사처럼 보이는 AI 영상 → AI 표기 반드시 켜기"
-   }
-  }
- ]
+  ]
 }
