@@ -12,7 +12,7 @@ CATS = [  # (이름, 색, 플러그인들)
     ('연애 (첫 만남 리허설)', '#d0567a', ['romance', 'romance-court-daily']),
     ('패션 (예원)', '#7a5fb0', ['fashion', 'yewon-fashion-daily']),
     ('개팔자 연구소', '#c7743a', ['gaepalja', 'gaepalja-daily']),
-    ('사주냥이', '#b4441f', ['saju160-blog']),
+    ('사주냥이', '#b4441f', ['saju160-blog', 'saju-cat-anime']),
     ('도구', '#4b5563', ['content-ops', 'productivity']),
 ]
 
@@ -65,7 +65,9 @@ def main():
     now = datetime.datetime.now().strftime('%Y-%m-%d %H:%M')
     wl = os.path.join(ROOT, 'guide', 'work-log.json')
     work = json.load(open(wl, encoding='utf-8')).get('items', []) if os.path.exists(wl) else []
-    data = json.dumps({'work': work, 'cards': cards, 'cats': [[c[0], c[1]] for c in CATS], 'log': log, 'built': now}, ensure_ascii=False)
+    tp = os.path.join(ROOT, 'guide', 'token-usage.json')
+    tok = {k: v for k, v in json.load(open(tp, encoding='utf-8')).get('cats', {}).items()} if os.path.exists(tp) else {}
+    data = json.dumps({'tok': tok, 'work': work, 'cards': cards, 'cats': [[c[0], c[1]] for c in CATS], 'log': log, 'built': now}, ensure_ascii=False)
     tpl = open(os.path.join(ROOT, 'scripts', 'dashboard_template.html'), encoding='utf-8').read()
     out = tpl.replace('/*__DATA__*/null', data.replace('</', '<\\/'))
     open(os.path.join(ROOT, 'guide', 'skill-dashboard.html'), 'w', encoding='utf-8').write(out)

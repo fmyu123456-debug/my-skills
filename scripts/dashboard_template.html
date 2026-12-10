@@ -41,6 +41,7 @@ input[type=search]{flex:1;min-width:200px;padding:10px 12px;border-radius:10px;b
 .grp{margin:14px 0 2px;font-size:15px;font-weight:700;display:flex;align-items:center;gap:8px}.grp i{width:10px;height:10px;border-radius:50%}.grp .meta{font-weight:400}
 .wi a.open{grid-row:1/3;grid-column:2;text-decoration:none}
 .pf{grid-column:1/-1;font-size:13px;color:var(--muted);line-height:1.5}.pf b{color:var(--ink)}
+.tab .tk{font-size:11px;opacity:.75;font-weight:600;margin-left:2px}
 </style></head><body><div class="wrap">
 <header><h1>스킬 대시보드</h1><p class="sub" id="built"></p></header>
 <div class="stats" id="stats"></div>
@@ -58,9 +59,10 @@ function toast(t){const e=$('#toast');e.textContent=t;e.classList.add('on');setT
 async function copy(t){try{await navigator.clipboard.writeText(t);toast('복사했어요: '+t)}catch(e){const a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();try{document.execCommand('copy');toast('복사했어요: '+t)}catch(_){toast('복사가 막혔어요. 직접 입력해 주세요')}a.remove()}}
 $('#built').textContent='마지막 갱신 '+D.built+' · "업그레이드해"라고 말하면 Claude가 스킬을 고친 뒤 이 페이지를 다시 만들어요';
 const n=D.cards.length,up=D.cards.filter(c=>c.up).length,old=D.cards.filter(c=>c.old).length;
-$('#stats').innerHTML=`<div class="stat"><b>${n}</b>전체 스킬</div><div class="stat"><b>${up}</b>12-10 업그레이드</div><div class="stat"><b>${old}</b>예전 방식(쉬는 중)</div><div class="stat"><b>${D.cats.length}</b>분야</div>`;
+$('#stats').innerHTML=`<div class="stat"><b>${n}</b>전체 스킬</div><div class="stat"><b>${up}</b>12-10 업그레이드</div><div class="stat"><b>${old}</b>예전 방식(쉬는 중)</div><div class="stat"><b>${D.cats.length}</b>분야</div><div class="stat"><b>${(Object.values(D.tok||{}).reduce((a,b)=>a+b.total,0)/1e6).toFixed(0)}M</b>토큰 사용(추정)</div>`;
 const tabs=['전체',...D.cats.map(c=>c[0])];
-$('#tabs').innerHTML=tabs.map(t=>`<button class="tab" aria-pressed="${t===cur}" data-t="${esc(t)}">${esc(t)}</button>`).join('');
+const TK=D.tok||{},fmt=v=>v>=1e6?(v/1e6).toFixed(1)+'M':v>=1e3?Math.round(v/1e3)+'K':String(v||0),tkAll=Object.values(TK).reduce((a,b)=>a+b.total,0);
+$('#tabs').innerHTML=tabs.map(t=>{const k=t==='전체'?tkAll:(TK[t]||{}).total;return `<button class="tab" aria-pressed="${t===cur}" data-t="${esc(t)}" title="${t==='전체'?'전체':esc(t)} 토큰 사용량(추정, 입력·캐시 포함)${TK[t]?' · 출력 '+fmt(TK[t].output)+' · '+TK[t].turns+'회':''}">${esc(t)}${k?` <small class="tk">🪙 ${fmt(k)}</small>`:''}</button>`}).join('');
 $('#tabs').onclick=e=>{const b=e.target.closest('.tab');if(!b)return;cur=b.dataset.t;document.querySelectorAll('.tab').forEach(x=>x.setAttribute('aria-pressed',x===b));draw()};
 function draw(){const q=$('#q').value.trim().toLowerCase();
  const list=D.cards.filter(c=>(cur==='전체'||c.cat===cur)&&(!q||(c.name+c.sum+c.trig.join(' ')+c.cat).toLowerCase().includes(q)));
@@ -73,7 +75,7 @@ $('#q').oninput=draw;$('#upbtn').onclick=()=>copy('업그레이드해');
 $('#logbtn').onclick=()=>{const l=$('#log');l.hidden=!l.hidden;$('#logbtn').textContent=l.hidden?'업그레이드 기록 보기':'기록 닫기';if(!l.hidden)l.scrollIntoView({behavior:'smooth'})};
 (function(){let h='<h2>업그레이드 기록</h2>',inUl=false;for(const line of (D.log||'기록 없음').split('\n')){if(/^##\s/.test(line)){if(inUl){h+='</ul>';inUl=false}h+='<h3>'+esc(line.replace(/^#+\s*/,''))+'</h3>'}else if(/^\s*-\s/.test(line)){if(!inUl){h+='<ul>';inUl=true}h+='<li>'+esc(line.replace(/^\s*-\s*/,''))+'</li>'}}if(inUl)h+='</ul>';$('#log').innerHTML=h})();
 draw();
-const SC={'제작중':'#8a8478','완성':'#2f7d8c','업로드신청':'#d4a017','예약':'#7a4fb0','업로드됨':'#2f7a4f','포스팅됨':'#2f7a4f','확인필요':'#d0563a','대기':'#b07a2a','폐기':'#9a8f80'};
+const SC={'제작중':'#8a8478','완성':'#2f7d8c','업로드신청':'#d4a017','예약':'#7a4fb0','업로드됨':'#2f7a4f','포스팅됨':'#2f7a4f','확인필요':'#d0563a','업로드대기':'#c98a1a','대기':'#b07a2a','폐기':'#9a8f80'};
 let wcur='전체';
 // 업로드됨·포스팅됨이 되고 1일(24시간)이 지나면 '완료됨'으로 옮긴다 (시간은 KST 'YYYY-MM-DD HH:MM')
 const kst=t=>t?new Date(t.replace(' ','T')+':00+09:00'):null;

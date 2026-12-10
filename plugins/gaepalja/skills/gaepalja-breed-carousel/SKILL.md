@@ -195,5 +195,5 @@ def make(photo,out,lines,sub,tags=None,focus=(.5,.3)):
 - **소리**: 직접 합성한 배경음 + 휙·톡·띠용 효과음(저작권 없음). TTS는 쓰지 않는다. 업로드 때 인스타 인기 음원을 얹으면 원본 소리를 20~30%로 낮춘다.
 - **커버**: 1080×1920으로 만들고 제목은 가운데 1080×1440 안에 둔다.
 - **공감 소재는 지어내지 않는다**: 커뮤니티 글·기사에서 실제로 나온 순간만 쓰고 출처를 `사진출처.txt`·캡션 메모에 남긴다. 견종이 불확실한 사진은 뺀다.
-- **렌더 틀**: `scripts/reels/render.py <config.py> <out.mp4>` (예시 `config_example_shihtzu.py`, 소리 `audio.py`, 시트 `sheet.py`, 커버 `thumb.py`). 작업 폴더에 `img/`(사진)와 `font/Pretendard-*.otf`를 둔다. 렌더 뒤 0.5초 시트로 첫 프레임 훅·글씨 잘림을 직접 확인한다.
+- **렌더 틀**: `scripts/reels/render.py <config.py> <out.mp4>` (예시 `config_example_shihtzu_v4.py` — 체크리스트·펀치 사진 분리·갈수록 세지는 순서, 소리 `audio.py`, 시트 `sheet.py`, 커버 `thumb.py`). 작업 폴더에 `img/`(사진)와 `font/Pretendard-*.otf`를 둔다. 렌더 뒤 0.5초 시트로 첫 프레임 훅·글씨 잘림을 직접 확인한다.
 - **업로드 설정**: `guide/upload-settings.md`를 따른다. 실제 사진만 쓰므로 AI 표기는 끈다. 고화질 원본으로 올리고 커버를 지정한다. work-log에 `upload` 칸을 채운다.
