@@ -209,7 +209,7 @@
    "status": "확인필요",
    "made": "2026-12-11 00:08",
    "requested": "2026-12-11 00:50",
-   "scheduled": "",
+   "scheduled": "2026-12-12 10:30",
    "uploaded": "",
    "open": "https://drive.google.com/file/d/1lY8qzB7VDCiBql5IoW4cM7w8Wllwx6ce/view",
    "open_label": "영상 보기",
@@ -235,7 +235,8 @@
     "ElevenLabs": 367,
     "힉스필드": 0
    },
-   "credits_note": ""
+   "credits_note": "",
+   "note": " · 인스타 업로드 여부 확인 필요, 유튜브 미업로드분 12/12(토) 10:30"
   },
   {
    "id": "mp-bulba-blog",
@@ -245,7 +246,7 @@
    "status": "완성",
    "made": "2026-12-11 00:52",
    "requested": "",
-   "scheduled": "",
+   "scheduled": "추천 2026-12-14 12:00",
    "uploaded": "",
    "open": "https://claude.ai/artifact/TDYcc7X2nHnS1Tw9TKxKNK",
    "open_label": "복붙 페이지",
@@ -265,7 +266,7 @@
    "status": "완성",
    "made": "2026-12-11 00:52",
    "requested": "",
-   "scheduled": "",
+   "scheduled": "추천 2026-12-13 20:00",
    "uploaded": "",
    "open": "https://claude.ai/artifact/XTNyHUuh3CXSP9BUcRN4vR",
    "open_label": "복붙 페이지",
@@ -285,7 +286,7 @@
    "status": "완성",
    "made": "2026-12-11 00:52",
    "requested": "",
-   "scheduled": "",
+   "scheduled": "추천 2026-12-12 21:00",
    "uploaded": "",
    "open": "https://claude.ai/artifact/5hSZkbPxMD2Nds1YLRyf66",
    "open_label": "복붙 페이지",
