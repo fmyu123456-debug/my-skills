@@ -121,26 +121,6 @@
    "credits_note": "Firecrawl은 1번 글에 합산"
   },
   {
-   "id": "pl-fts-blog",
-   "kind": "블로그",
-   "account": "플랜테갤러리 블로그 (fmyu23)",
-   "title": "크레스티드게코 꼬리 꺾이는 이유 | 플로피 테일 원인 3가지와 예방법",
-   "status": "포스팅됨",
-   "made": "2026-12-11 04:00",
-   "requested": "",
-   "scheduled": "추천 2026-12-11 15:00",
-   "uploaded": "2026-12-11 15:00",
-   "open": "https://blog.naver.com/fmyu23/224511936172",
-   "open_label": "블로그 글",
-   "platforms": [],
-   "note": "사진 15장·할 일 1칸(관련 글). 드라이브 https://drive.google.com/drive/folders/1ueFzfysDPGuguEVQJNMeKuG_aBkcdgly",
-   "credits": {
-    "Firecrawl": 5,
-    "힉스필드": 0
-   },
-   "credits_note": "Firecrawl 5는 탈출 글과 합산"
-  },
-  {
    "id": "pl-escape-blog",
    "kind": "블로그",
    "account": "플랜테갤러리 블로그 (fmyu23)",
