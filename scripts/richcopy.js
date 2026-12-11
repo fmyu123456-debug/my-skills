@@ -72,3 +72,7 @@
     return origWrite(items);
   };
 })();
+// 2026-12-12 대표 신고 '제목 복사 안 됨': 한 줄(제목·태그)은 execCommand로 먼저 복사하고, 안 되면 clipboard API로
+(function(){if(!navigator.clipboard)return;var ow=navigator.clipboard.writeText&&navigator.clipboard.writeText.bind(navigator.clipboard);
+function legacy(s){var a=document.createElement('textarea');a.value=s;a.setAttribute('readonly','');a.style.cssText='position:fixed;top:0;left:0;opacity:0';document.body.appendChild(a);a.focus();a.select();var ok=false;try{ok=document.execCommand('copy')}catch(e){}a.remove();return ok}
+navigator.clipboard.writeText=function(s){s=String(s);if(!/\n/.test(s)&&legacy(s))return Promise.resolve();return ow?ow(s):Promise.reject(new Error('copy failed'))};})();
