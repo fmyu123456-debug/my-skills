@@ -8,9 +8,9 @@
 | 고정2 | saju-web-v0/인스타_고정3장/고정2.jpg | 나는 160가지 중 몇 번일까? (도감) | p001 |
 | 고정3 | saju-web-v0/인스타_고정3장/고정3.jpg | 생일+MBTI 넣으면 끝 (무료/4,900원) | p001 |
 | 배경화면5장 | 스크래치 dq5/5_배경화면5장_글없음.jpg | 크리스마스 배경화면 부채꼴 (12월에만) | p001 |
-| kit p1~p4 | saju-web-v0/deploy/kit/p1~p4.jpg | 체험단 키트 | |
-| ig p1~p8 | saju-web-v0/deploy/ig/ | 인스타 카드 (p9은 옛 주소 160plus.vercel.app 이라 금지) | |
-| og / og2 | saju-web-v0/deploy/og.png, og2.png | 사이트 공유 이미지 | |
+| kit p1~p4 | saju-web-v0/deploy/kit/p1~p4.jpg | 체험단 키트 (사이트 160plus.kr/kit/p1~p4.jpg 로도 받을 수 있음) | p002(p4) |
+| ig p1~p8 | saju-web-v0/deploy/ig/ (사이트 160plus.kr/ig/p1~p8.jpg) | 인스타 카드 (p9은 옛 주소 160plus.vercel.app 이라 금지, p6·p8 아래 '프로필 링크' 문구 주의) | p002(p2) |
+| og / og2 | saju-web-v0/deploy/og.png, og2.png (사이트 160plus.kr/og.png) | 사이트 공유 이미지 | p002(og) |
 | 사주별 냥이 10마리 | 스크래치 dq5/2_사주별_냥이10마리.jpg | 10일간 캐릭터 | |
 | 같은 ENFP 사주 10가지 | 스크래치 dq5/3_같은ENFP_사주10가지.jpg | MBTI 같은데 사주 다름 | |
 | 결과 예시 갑목 ENFP | 스크래치 dq5/4_결과예시_갑목ENFP.jpg | 결과 화면 예시 | |
