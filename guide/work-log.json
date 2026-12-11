@@ -45,13 +45,13 @@
       "kind": "영상",
       "account": "사주냥이 (인스타 @160plus.saju)",
       "title": "크리스마스에 산타 기다렸는데 카드값 왔다 🎄💳 INFP × ISTJ (사주냥이 19편 v2 — 띵동·고지서·서로 뻑큐·궁합 0%)",
-      "status": "업로드대기",
+      "status": "업로드됨",
       "made": "2026-12-11 04:05",
       "requested": "",
       "scheduled": "2026-12-11 19:00",
-      "uploaded": "",
-      "open": "https://drive.google.com/file/d/1uVcvnJgsJ8KD5oMQdS3x1H6pdbov3JXG/view",
-      "open_label": "영상 보기",
+      "uploaded": "2026-12-11 19:00",
+      "open": "https://www.instagram.com/reel/Dg0HQPLyA-s/",
+      "open_label": "릴스 보기",
       "platforms": [
         {
           "name": "인스타",
@@ -75,7 +75,9 @@
         "ElevenLabs": 0
       },
       "credits_note": "힉스필드 81은 캐시백 크레딧(Seedance 2.5 9초×3클립). ElevenLabs 사용 기록 없음",
-      "views_forecast": "약 110"
+      "views_forecast": "약 60",
+      "views": 37,
+      "views_at": "12/12 03:20"
     },
     {
       "id": "mp-class-compare-blog",
@@ -210,9 +212,9 @@
       },
       "credits": {},
       "credits_note": "다른 세션에서 제작 — 사용량 기록 없음",
-      "views_forecast": "약 110",
+      "views_forecast": "약 60",
       "views": 113,
-      "views_at": "12/12 00:10"
+      "views_at": "12/12 03:20"
     },
     {
       "id": "mp-eevee-tmi",
@@ -395,8 +397,8 @@
       },
       "credits_note": "Unsplash 사진 + 직접 합성 소리",
       "views_forecast": "자료 없음(첫 릴스)",
-      "views": 127,
-      "views_at": "12/12 00:10"
+      "views": 129,
+      "views_at": "12/12 03:20"
     },
     {
       "id": "mp-live-pikachu-v2",
