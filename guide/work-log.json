@@ -2,6 +2,27 @@
  "_설명": "작업 현황판 데이터. 영상·글을 완성하거나 업로드 신청·예약·업로드할 때마다 Claude가 한 줄을 고치거나 더하고 build_dashboard.py로 대시보드를 다시 만든다. 시간은 한국 시간(KST). status: 제작중 | 완성 | 업로드대기 | 업로드신청 | 예약 | 업로드됨 | 확인필요 | 폐기 · 영상은 upload 칸(ai_label 켜기/끄기, thumbnail 링크, caption=인스타·유튜브 캡션 txt 링크, file=고화질 원본 링크, note)을 채운다 — 기준은 guide/upload-settings.md. open 링크(드라이브 미리보기)는 압축본이라 업로드에 쓰지 않는다. · 대표가 \"인수인계해\"라고 하면 guide/upload-settings.md 0절(뮤즈 인수인계)대로 썸네일·캡션·업로드 세팅을 준비하고 status를 업로드대기로.",
  "items": [
   {
+   "id": "saju-blog-p003",
+   "kind": "블로그",
+   "account": "160+ 사주냥이 블로그 (blog.naver.com/160malp)",
+   "title": "내 일간 찾는 법, 생년월일만으로 사주 속 '진짜 나' 1분 만에 찾기",
+   "status": "업로드대기",
+   "made": "2026-12-12 06:20",
+   "requested": "",
+   "scheduled": "2026-12-12 12:00",
+   "uploaded": "",
+   "open": "https://claude.ai/artifact/WiLiP1hcPQhCr5gSkACqN3",
+   "open_label": "복붙 페이지",
+   "platforms": [
+    {
+     "name": "네이버 블로그",
+     "status": "대기",
+     "note": "추천 12/12(토) 12:00 · 슬롯 B 정보 허브 · p003"
+    }
+   ],
+   "note": "그림 32장 · 예시 계산은 만세력으로 실제 계산. 일간 페이지 링크 10개라 외부 링크가 많음(붙일 때 줄여도 됨). 관련 글 두 번째 칸 비어 있음."
+  },
+  {
    "id": "saju-blog-p004",
    "kind": "블로그",
    "account": "160+ 사주냥이 블로그 (blog.naver.com/160malp)",
