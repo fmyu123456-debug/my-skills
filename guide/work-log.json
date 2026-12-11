@@ -211,8 +211,8 @@
       "credits": {},
       "credits_note": "다른 세션에서 제작 — 사용량 기록 없음",
       "views_forecast": "약 110",
-      "views": 0,
-      "views_at": "12/11 21:10"
+      "views": 113,
+      "views_at": "12/12 00:10"
     },
     {
       "id": "mp-eevee-tmi",
@@ -251,8 +251,8 @@
       "credits_note": "",
       "note": " · 대표 확인: 업로드됨(2026-12-11)",
       "views_forecast": "약 3.6K",
-      "views": 4900,
-      "views_at": "12/11 21:10"
+      "views": 5500,
+      "views_at": "12/12 00:10"
     },
     {
       "id": "mp-bulba-blog",
@@ -324,7 +324,7 @@
       "requested": "2026-12-11 02:18",
       "scheduled": "2026-12-11 20:30",
       "uploaded": "2026-12-11 20:30",
-      "open": "https://www.instagram.com/reel/DgzscHVO5BD/",
+      "open": "https://www.instagram.com/reel/DgzsjY-uRvU/",
       "open_label": "릴스 보기",
       "platforms": [
         {
@@ -353,8 +353,8 @@
       },
       "credits_note": "v1 힉스필드 42·ElevenLabs 367 + v2 힉스필드 43.5 + v3e 마무리 나레이션 ElevenLabs 23",
       "views_forecast": "약 5.2K",
-      "views": 0,
-      "views_at": "12/11 21:10"
+      "views": 449,
+      "views_at": "12/12 00:10"
     },
     {
       "id": "gp-shihtzu-reel",
@@ -395,8 +395,8 @@
       },
       "credits_note": "Unsplash 사진 + 직접 합성 소리",
       "views_forecast": "자료 없음(첫 릴스)",
-      "views": 0,
-      "views_at": "12/11 21:10"
+      "views": 127,
+      "views_at": "12/12 00:10"
     },
     {
       "id": "mp-live-pikachu-v2",
@@ -437,8 +437,8 @@
       },
       "credits_note": "Nano Banana Pro 12컷 24 + Kling 클립 67.5(막힌 3개 환불 뒤)",
       "views_forecast": "약 3.6K",
-      "views": 3600,
-      "views_at": "12/11 21:10"
+      "views": 4300,
+      "views_at": "12/12 00:10"
     }
   ]
 }
