@@ -37,7 +37,8 @@
         "drive_thumbnail": "https://drive.google.com/file/d/1L0whhdmpxkUcO4_H1fj7ChZu95wIn_8L/view",
         "drive_caption": "https://drive.google.com/file/d/12QD_vdReJrIoqCsSPdz9HLKSl9yWqx_W/view"
       },
-      "open": "https://drive.google.com/file/d/13mlT8B1ycMc9oB3K-FYp52h2AodrPd2g/view"
+      "open": "https://drive.google.com/file/d/13mlT8B1ycMc9oB3K-FYp52h2AodrPd2g/view",
+      "views_forecast": "약 120"
     },
     {
       "id": "saju-cat-christmas-card",
@@ -73,7 +74,8 @@
         "힉스필드": 81,
         "ElevenLabs": 0
       },
-      "credits_note": "힉스필드 81은 캐시백 크레딧(Seedance 2.5 9초×3클립). ElevenLabs 사용 기록 없음"
+      "credits_note": "힉스필드 81은 캐시백 크레딧(Seedance 2.5 9초×3클립). ElevenLabs 사용 기록 없음",
+      "views_forecast": "약 110"
     },
     {
       "id": "mp-class-compare-blog",
@@ -207,7 +209,8 @@
         "caption": "https://drive.google.com/file/d/1T-imhe6T_7VHE5WDlG9SPm_NZmBFKSA8/view"
       },
       "credits": {},
-      "credits_note": "다른 세션에서 제작 — 사용량 기록 없음"
+      "credits_note": "다른 세션에서 제작 — 사용량 기록 없음",
+      "views_forecast": "약 110"
     },
     {
       "id": "mp-eevee-tmi",
@@ -244,7 +247,10 @@
         "힉스필드": 0
       },
       "credits_note": "",
-      "note": " · 대표 확인: 업로드됨(2026-12-11)"
+      "note": " · 대표 확인: 업로드됨(2026-12-11)",
+      "views_forecast": "약 3.6K",
+      "views": 2900,
+      "views_at": "12/11 13:04"
     },
     {
       "id": "mp-bulba-blog",
@@ -343,7 +349,8 @@
         "힉스필드": 85.5,
         "ElevenLabs": 390
       },
-      "credits_note": "v1 힉스필드 42·ElevenLabs 367 + v2 힉스필드 43.5 + v3e 마무리 나레이션 ElevenLabs 23"
+      "credits_note": "v1 힉스필드 42·ElevenLabs 367 + v2 힉스필드 43.5 + v3e 마무리 나레이션 ElevenLabs 23",
+      "views_forecast": "약 5.2K"
     },
     {
       "id": "gp-shihtzu-reel",
@@ -382,7 +389,8 @@
         "힉스필드": 0,
         "ElevenLabs": 0
       },
-      "credits_note": "Unsplash 사진 + 직접 합성 소리"
+      "credits_note": "Unsplash 사진 + 직접 합성 소리",
+      "views_forecast": "자료 없음(첫 릴스)"
     },
     {
       "id": "mp-live-pikachu-v2",
@@ -421,7 +429,10 @@
         "힉스필드": 91.5,
         "ElevenLabs": 171
       },
-      "credits_note": "Nano Banana Pro 12컷 24 + Kling 클립 67.5(막힌 3개 환불 뒤)"
+      "credits_note": "Nano Banana Pro 12컷 24 + Kling 클립 67.5(막힌 3개 환불 뒤)",
+      "views_forecast": "약 3.6K",
+      "views": 185,
+      "views_at": "12/11 13:04"
     }
   ]
 }
