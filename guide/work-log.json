@@ -450,22 +450,21 @@
    "status": "업로드대기",
    "made": "2026-12-12 04:40",
    "requested": "2026-12-12 05:05",
-   "scheduled": "2026-12-12 10:30",
    "open": "https://drive.google.com/file/d/1lJt344tr0I9ZDqsjKk8Jgm6BIiNM9RD-/view",
    "open_label": "영상 보기",
    "platforms": [
     {
      "name": "인스타 monster.park_",
      "status": "대기",
-     "note": "12-12(토) 10:30 릴스 · AI 정보 켜기 · 광고 금지 · 고정 댓글"
+     "note": "대표 직접 업로드 · 예약 걸지 않음 · AI 정보 켜기 · 광고 금지 · 고정 댓글"
     },
     {
      "name": "유튜브 Detective Mal.P",
      "status": "대기",
-     "note": "12-12(토) 10:30 쇼츠 · 공개 · 스튜디오 '변경되거나 합성된 콘텐츠: 예'"
+     "note": "대표 직접 업로드 · 예약 걸지 않음 · 공개 · 스튜디오 '변경되거나 합성된 콘텐츠: 예'"
     }
    ],
-   "note": "실사화 스킬 · 도현 나레이션(다큐체, 1.2배) · 30.0초 · Kling 12컷 · 끝 2초 몬스터파크 예약 자막",
+   "note": "대표가 직접 올림 — 드라이브에 올려 두기만, 예약·업로드 하지 않음 · 실사화 스킬 · 도현 나레이션(다큐체, 1.2배) · 30.0초 · Kling 12컷 · 끝 2초 몬스터파크 예약 자막",
    "upload": {
     "ai_label": true,
     "thumbnail": "https://drive.google.com/file/d/10G_l3r0S0LUqFX-Pgoxm2Cz4d_0T-bhQ/view",
