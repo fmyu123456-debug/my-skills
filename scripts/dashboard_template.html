@@ -28,6 +28,7 @@ input[type=search]{flex:1;min-width:200px;padding:10px 12px;border-radius:10px;b
 .keys{display:flex;flex-wrap:wrap;gap:6px}.k{background:var(--key);color:var(--keyink);border:0;border-radius:8px;padding:6px 10px;font:inherit;font-size:13.5px;font-weight:700;cursor:pointer}
 .k.wh{background:#fff;color:#1d1b18;border:1px solid var(--line)}
 .k.fav,.btn.fav{background:#FFD43B;color:#1d1b18;box-shadow:0 2px 0 #c9a200}
+.fv{display:inline-flex;align-items:center;gap:3px}.smp{display:inline-flex;align-items:center;justify-content:center;width:24px;height:24px;border-radius:6px;border:1px solid var(--line);background:var(--panel);font-size:12px;text-decoration:none;line-height:1}.smp:hover{border-color:#c9a200}
 .mainrow{background:var(--panel);border:2px solid #FFD43B;border-radius:12px;padding:12px 14px;display:flex;flex-direction:column;gap:8px}.mainrow h2{margin:0;font-size:18px}.mainrow .keys .k{font-size:16px;padding:11px 16px}.mainrow .meta{color:var(--muted);font-size:12.5px}
 .k small{font-weight:400;opacity:.7;margin-left:4px}
 .log{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px 18px}.log h2{margin:0 0 6px;font-size:20px}.log h3{margin:14px 0 4px;font-size:16px}.log ul{margin:0;padding-left:20px}
@@ -83,8 +84,8 @@ function draw(){const q=$('#q').value.trim().toLowerCase();
  <p>${esc(c.sum)}</p><div class="keys">${(c.trig.length?c.trig:[c.name]).map(t=>`<button class="k${FAV.has(t)?' fav':(D.whites||[]).includes(t)?' wh':''}" data-r="${esc(t)}">▶ ${esc(t)}</button>`).join('')}
  <button class="k" style="background:transparent;color:var(--muted);border:1px solid var(--line)" data-c="${esc(c.path)}">파일 경로<small>복사</small></button></div></article>`).join('')||'<p>찾는 스킬이 없어요.</p>'}
 $('#cards').onclick=e=>{const r=e.target.closest('[data-r]');if(r)return run(r.dataset.r,r);const b=e.target.closest('[data-c]');if(b)copy(b.dataset.c)};
-$('#favs').innerHTML=(D.favs||[]).map(f=>`<button class="k fav" data-r="${esc(f[0])}" title="${esc(f[1])}">▶ ${esc(f[0])}</button>`).join('');
-$('#favs').onclick=e=>{const r=e.target.closest('[data-r]');if(r)run(r.dataset.r,r)};
+$('#favs').innerHTML=(D.favs||[]).map(f=>`<div class="fv"><button class="k fav" data-r="${esc(f[0])}" title="${esc(f[1])}">▶ ${esc(f[0])}</button>${f[3]?`<a class="smp" href="${esc(f[3])}" ${f[3][0]==='#'?'data-log="1"':'target="_blank" rel="noopener"'} title="샘플 보기: ${esc(f[4]||'')}" aria-label="샘플 보기: ${esc(f[4]||'')}">📄</a>`:''}</div>`).join('');
+$('#favs').onclick=e=>{const lg=e.target.closest('[data-log]');if(lg){e.preventDefault();$('#logbtn').click();return}const r=e.target.closest('[data-r]');if(r)run(r.dataset.r,r)};
 $('#q').oninput=draw;$('#upbtn').onclick=e=>run('업그레이드해',e.currentTarget);
 $('#logbtn').onclick=()=>{const l=$('#log');l.hidden=!l.hidden;$('#logbtn').textContent=l.hidden?'업그레이드 기록 보기':'기록 닫기';if(!l.hidden)l.scrollIntoView({behavior:'smooth'})};
 (function(){let h='<h2>업그레이드 기록</h2>',inUl=false;for(const line of (D.log||'기록 없음').split('\n')){if(/^##\s/.test(line)){if(inUl){h+='</ul>';inUl=false}h+='<h3>'+esc(line.replace(/^#+\s*/,''))+'</h3>'}else if(/^\s*-\s/.test(line)){if(!inUl){h+='<ul>';inUl=true}h+='<li>'+esc(line.replace(/^\s*-\s*/,''))+'</li>'}}if(inUl)h+='</ul>';$('#log').innerHTML=h})();
