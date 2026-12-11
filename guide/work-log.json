@@ -518,37 +518,156 @@
    }
   },
   {
-   "id": "mp-blog-1212",
+   "id": "mp-blog-1212-a",
    "kind": "블로그",
    "account": "몬스터파크 블로그 (dolmoa_)",
-   "title": "몬스터파크 블로그 3편 (12/12) — 테라리움 클래스 · 레트라 도감 TMI · 데스마스 괴담",
+   "title": "[부산 원데이클래스] 부산 실내데이트 | 포켓몬 테라리움 몇 시간? Q&A 8가지·가격·주차",
    "status": "업로드대기",
-   "made": "2026-12-12 05:03",
+   "made": "2026-12-12 05:05",
+   "scheduled": "2026-12-12 10:00",
    "open": "https://claude.ai/artifact/HS7K4zKjZBr2rz9HYnanfu",
-   "open_label": "복붙 페이지",
-   "note": "대표 지적 반영: 드라이브 머리말 배너 넣음, 중복 사진 22장 교체 · 확인 필요: 1편 '팽도리 스노우돔 약 1시간·40,000원·중학생 이상' 문구"
+   "open_label": "복붙 페이지 (1번 탭)",
+   "platforms": [
+    {
+     "name": "몬스터파크 블로그 (dolmoa_)",
+     "status": "대기",
+     "note": "2026-12-12 10:00 포스팅"
+    }
+   ],
+   "note": "토요일 오전 데이트 계획 시간 · 확인 필요: 팽도리 스노우돔 약 1시간·40,000원·중학생 이상 문구"
   },
   {
-   "id": "pl-blog-1212",
+   "id": "mp-blog-1212-b",
+   "kind": "블로그",
+   "account": "몬스터파크 블로그 (dolmoa_)",
+   "title": "[포켓몬 도감 TMI] 레트라 빌딩도 갉아 무너뜨린다? No.0020 TMI 7가지",
+   "status": "업로드대기",
+   "made": "2026-12-12 05:05",
+   "scheduled": "2026-12-12 13:00",
+   "open": "https://claude.ai/artifact/HS7K4zKjZBr2rz9HYnanfu",
+   "open_label": "복붙 페이지 (2번 탭)",
+   "platforms": [
+    {
+     "name": "몬스터파크 블로그 (dolmoa_)",
+     "status": "대기",
+     "note": "2026-12-12 13:00 포스팅"
+    }
+   ],
+   "note": "점심 뒤 가볍게 읽는 시간"
+  },
+  {
+   "id": "mp-blog-1212-c",
+   "kind": "블로그",
+   "account": "몬스터파크 블로그 (dolmoa_)",
+   "title": "[포켓몬 괴담] 데스마스 정체, 마스크는 사람이었을 때 얼굴? 도감 반전 7가지",
+   "status": "업로드대기",
+   "made": "2026-12-12 05:05",
+   "scheduled": "2026-12-12 21:30",
+   "open": "https://claude.ai/artifact/HS7K4zKjZBr2rz9HYnanfu",
+   "open_label": "복붙 페이지 (3번 탭)",
+   "platforms": [
+    {
+     "name": "몬스터파크 블로그 (dolmoa_)",
+     "status": "대기",
+     "note": "2026-12-12 21:30 포스팅"
+    }
+   ],
+   "note": "괴담은 밤 시간"
+  },
+  {
+   "id": "pl-blog-1212-1",
    "kind": "블로그",
    "account": "플랜테 블로그 (fmyu23)",
-   "title": "플랜테 블로그 3편 (12/12) — 밥 주는 주기 · 분무 겨울 습도 · 사육장 청소 주기",
+   "title": "크레스티드게코 밥 주는 주기는? 나이별 횟수와 곤충 급여 정리",
    "status": "업로드대기",
-   "made": "2026-12-12 04:58",
+   "made": "2026-12-12 05:05",
+   "scheduled": "2026-12-12 12:00",
    "open": "https://claude.ai/artifact/Y4VaSoqT3UCH6up9be7DiW",
-   "open_label": "복붙 페이지",
-   "note": "아크릴 단품 글 빼고 청소 글로 교체 · 백스크린 44,900원~(202020) · 사진 중복 0 · 3편 관련 글 링크 2칸 확인 필요"
+   "open_label": "복붙 페이지 (1번 탭)",
+   "platforms": [
+    {
+     "name": "플랜테 블로그 (fmyu23)",
+     "status": "대기",
+     "note": "2026-12-12 12:00 포스팅"
+    }
+   ],
+   "note": ""
   },
   {
-   "id": "pa-cafe-1212",
+   "id": "pl-blog-1212-2",
+   "kind": "블로그",
+   "account": "플랜테 블로그 (fmyu23)",
+   "title": "크레스티드게코 분무 하루 몇 번? 겨울 습도 맞추는 법과 실수 4가지",
+   "status": "업로드대기",
+   "made": "2026-12-12 05:05",
+   "scheduled": "2026-12-12 18:00",
+   "open": "https://claude.ai/artifact/Y4VaSoqT3UCH6up9be7DiW",
+   "open_label": "복붙 페이지 (2번 탭)",
+   "platforms": [
+    {
+     "name": "플랜테 블로그 (fmyu23)",
+     "status": "대기",
+     "note": "2026-12-12 18:00 포스팅"
+    }
+   ],
+   "note": ""
+  },
+  {
+   "id": "pl-blog-1212-3",
+   "kind": "블로그",
+   "account": "플랜테 블로그 (fmyu23)",
+   "title": "크레스티드게코 사육장 청소 주기는? 매일·매달 할 일과 실수 4가지",
+   "status": "업로드대기",
+   "made": "2026-12-12 05:05",
+   "scheduled": "2026-12-12 21:00",
+   "open": "https://claude.ai/artifact/Y4VaSoqT3UCH6up9be7DiW",
+   "open_label": "복붙 페이지 (3번 탭)",
+   "platforms": [
+    {
+     "name": "플랜테 블로그 (fmyu23)",
+     "status": "대기",
+     "note": "2026-12-12 21:00 포스팅"
+    }
+   ],
+   "note": "관련 글 링크 2칸 확인 필요"
+  },
+  {
+   "id": "pa-cafe-1212-a",
    "kind": "카페",
    "account": "파사모 카페",
-   "title": "파사모 홍보글 2편 (12/12)",
+   "title": "크리스마스에 크레 새 집 선물한다면? 올인원이 맞는 집사 체크리스트 5가지 (94,000원~)",
    "status": "업로드대기",
-   "made": "2026-12-12 03:00",
+   "made": "2026-12-12 05:05",
+   "scheduled": "2026-12-12 21:00",
    "open": "https://claude.ai/artifact/96KRu5Q9zkFvJEAbRiik3N",
-   "open_label": "복붙 페이지",
-   "note": "백스크린 44,900원 기준"
+   "open_label": "복붙 페이지 (A 탭)",
+   "platforms": [
+    {
+     "name": "파사모 카페",
+     "status": "대기",
+     "note": "2026-12-12 21:00 포스팅"
+    }
+   ],
+   "note": "올인원 가격·배송비 스토어 확인 필요"
+  },
+  {
+   "id": "pa-cafe-1212-b",
+   "kind": "카페",
+   "account": "파사모 카페",
+   "title": "쓰던 빈 사육장 그대로 두고, 백스크린 한 장만 붙이면 이렇게 달라져요 (202020 44,900원~)",
+   "status": "업로드대기",
+   "made": "2026-12-12 05:05",
+   "scheduled": "2026-12-13 21:00",
+   "open": "https://claude.ai/artifact/96KRu5Q9zkFvJEAbRiik3N",
+   "open_label": "복붙 페이지 (B 탭)",
+   "platforms": [
+    {
+     "name": "파사모 카페",
+     "status": "대기",
+     "note": "2026-12-13 21:00 포스팅"
+    }
+   ],
+   "note": "같은 카페 하루 1편"
   }
  ]
 }
