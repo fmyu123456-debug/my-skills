@@ -119,7 +119,7 @@ const card=w=>{const b=BR.find(x=>x[0]===brandOf(w));const step=(lab,v,on)=>`<sp
  ${(w.views!=null||w.views_forecast)?`<div class="pf">조회 ${w.views!=null?(w.views>=1000?(w.views/1000).toFixed(1)+'K':w.views):'-'} · 예상 ${w.views_forecast||'-'}${w.views_at?' ('+w.views_at+')':''}</div>`:''}${w.credits?`<div class="pf">힉스필드 ${w.credits['힉스필드']||0} · 일레븐 ${w.credits['ElevenLabs']||0}</div>`:''}
  ${w.note?`<div class="pf">${esc(w.note)}</div>`:''}</div>`};
 const crSum=L=>{let h=0,e=0;L.forEach(w=>{h+=(w.credits||{})['힉스필드']||0;e+=(w.credits||{})['ElevenLabs']||0});return '힉스필드 '+Math.round(h*10)/10+' · 일레븐 '+e};
-function wdraw(){$('#crtot').innerHTML='합계: '+crSum(ALL);const st=['전체',...Object.keys(SC).filter(k=>W.some(w=>w.status===k))];
+function wdraw(){$('#crtot').innerHTML='합계: '+crSum(ALL)+(D.bal&&D.bal.higgsfield?` &nbsp;·&nbsp; <b>남은 크레딧</b> 힉스필드 ${Number(D.bal.higgsfield.left).toLocaleString()} · 일레븐 ${Number(D.bal.elevenlabs.left).toLocaleString()} <small>(${esc(D.bal.elevenlabs.reset)} 초기화 · ${esc(D.bal.checked)} 확인)</small>`:'');const st=['전체',...Object.keys(SC).filter(k=>W.some(w=>w.status===k))];
  $('#wtabs').innerHTML=st.map(t=>`<button class="tab" aria-pressed="${t===wcur}" data-w="${esc(t)}">${esc(t)}${t==='전체'?'':' '+W.filter(w=>w.status===t).length}</button>`).join('');
  const L=W.filter(w=>wcur==='전체'||w.status===wcur);
  $('#wlist').innerHTML=BR.map(([n,c])=>{const g=L.filter(w=>brandOf(w)===n).sort((a,b)=>(KO.indexOf(a.kind)+9)%9-(KO.indexOf(b.kind)+9)%9);

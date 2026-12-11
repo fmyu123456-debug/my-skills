@@ -25,3 +25,6 @@ description: "대표가 '업그레이드해', '스킬 업그레이드해', '대�
 
 ## 작업 현황판 (2026-12-10)
 대시보드 맨 위 '작업 현황'은 `guide/work-log.json`에서 온다. 업그레이드 때도 이 파일이 바뀌었으면 같이 다시 만든다. 대표가 "현황 갱신"이라고 하면 work-log만 고치고 대시보드를 다시 발행한다.
+
+## 남은 크레딧 표시 (2026-12-11 대표 지시)
+- 대시보드를 다시 만들 때마다 `mcp__higgsfield__balance`(credits)와 `mcp__ElevenLabs__account_get_usage`(character_limit − character_count, 초기화 날짜)를 불러 `guide/balances.json`을 고친 뒤 build_dashboard.py를 돌린다. 작업 현황 '합계' 줄 옆에 '남은 크레딧'으로 나온다.

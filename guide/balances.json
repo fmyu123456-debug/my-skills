@@ -1,0 +1,14 @@
+{
+ "checked": "2026-12-12 06:03",
+ "higgsfield": {
+  "left": 2631.13,
+  "plan": "ultra"
+ },
+ "elevenlabs": {
+  "left": 93674,
+  "used": 28242,
+  "limit": 121916,
+  "reset": "2026-12-30",
+  "plan": "creator"
+ }
+}

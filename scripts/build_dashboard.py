@@ -82,7 +82,9 @@ def main():
     work = json.load(open(wl, encoding='utf-8')).get('items', []) if os.path.exists(wl) else []
     tp = os.path.join(ROOT, 'guide', 'token-usage.json')
     tok = {k: v for k, v in json.load(open(tp, encoding='utf-8')).get('cats', {}).items()} if os.path.exists(tp) else {}
-    data = json.dumps({'whites': WHITES, 'favs': FAVS, 'tok': tok, 'work': work, 'cards': cards, 'cats': [[c[0], c[1]] for c in CATS], 'log': log, 'built': now}, ensure_ascii=False)
+    bp = os.path.join(ROOT, 'guide', 'balances.json')
+    bal = json.load(open(bp, encoding='utf-8')) if os.path.exists(bp) else {}
+    data = json.dumps({'bal': bal, 'whites': WHITES, 'favs': FAVS, 'tok': tok, 'work': work, 'cards': cards, 'cats': [[c[0], c[1]] for c in CATS], 'log': log, 'built': now}, ensure_ascii=False)
     tpl = open(os.path.join(ROOT, 'scripts', 'dashboard_template.html'), encoding='utf-8').read()
     out = tpl.replace('/*__DATA__*/null', data.replace('</', '<\\/'))
     open(os.path.join(ROOT, 'guide', 'skill-dashboard.html'), 'w', encoding='utf-8').write(out)

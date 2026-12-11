@@ -2,6 +2,34 @@
  "_설명": "작업 현황판 데이터. 영상·글을 완성하거나 업로드 신청·예약·업로드할 때마다 Claude가 한 줄을 고치거나 더하고 build_dashboard.py로 대시보드를 다시 만든다. 시간은 한국 시간(KST). status: 제작중 | 완성 | 업로드대기 | 업로드신청 | 예약 | 업로드됨 | 확인필요 | 폐기 · 영상은 upload 칸(ai_label 켜기/끄기, thumbnail 링크, caption=인스타·유튜브 캡션 txt 링크, file=고화질 원본 링크, note)을 채운다 — 기준은 guide/upload-settings.md. open 링크(드라이브 미리보기)는 압축본이라 업로드에 쓰지 않는다. · 대표가 \"인수인계해\"라고 하면 guide/upload-settings.md 0절(뮤즈 인수인계)대로 썸네일·캡션·업로드 세팅을 준비하고 status를 업로드대기로.",
  "items": [
   {
+   "id": "saju-cat-ep20-jjapinix",
+   "kind": "영상",
+   "account": "사주냥이 (인스타 @160plus.saju)",
+   "title": "주식 물타기 장인 등장 📉 무냥이(무토×INTJ) vs 갑냥이(갑목×ENFP) — 짭이닉스 (사주냥이 20편)",
+   "status": "업로드대기",
+   "made": "2026-12-11 17:47",
+   "requested": "",
+   "scheduled": "",
+   "uploaded": "",
+   "open": "https://drive.google.com/file/d/1oH-9lKArnDUPUjFSPYjHdY-BvK9oD467/view",
+   "open_label": "영상 보기",
+   "platforms": [
+    {
+     "name": "인스타",
+     "status": "대기",
+     "note": "대표가 직접 올림 — 예약 안 걸음 · AI 표기 켜기"
+    }
+   ],
+   "note": "대표가 직접 올림 — 드라이브에 올려 두기만. 30.2초 1080x1920(원본 ep20_1080.mp4 9.6MB → 드라이브용 6.5MB). 크레딧은 이 기록에 없음(다른 세션 제작).",
+   "upload": {
+    "ai_label": true,
+    "file": "https://drive.google.com/file/d/1oH-9lKArnDUPUjFSPYjHdY-BvK9oD467/view",
+    "thumbnail": "https://drive.google.com/file/d/1a5zmlPD64z2MRj06X-pAjPkieK3f742w/view",
+    "caption": "https://drive.google.com/file/d/1rEiPSFSYSNA0ytoYrOGvC8xrXSl6d8LG/view",
+    "note": "드라이브 '업로드용원본_2026-12-12' 폴더 · 캡션에 '※ 투자 권유 아님, 재미로 보는 상황극' 포함"
+   }
+  },
+  {
    "id": "fm-top5-sogaeting-01",
    "kind": "영상",
    "account": "연애 (인스타 first.meet.kr · 유튜브 쇼츠)",
