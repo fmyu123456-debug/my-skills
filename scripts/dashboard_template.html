@@ -22,6 +22,7 @@ input[type=search]{flex:1;min-width:200px;padding:10px 12px;border-radius:10px;b
 .card.old{opacity:.62}
 .cat{font-size:12px;font-weight:700;color:var(--c)}.card h3{margin:0;font-size:17px;word-break:break-all}
 .card p{margin:0;color:var(--muted);font-size:13.5px}
+.donebig{display:block;font-size:26px;font-weight:900;color:var(--ok);letter-spacing:2px;margin:2px 0 4px}
 .badges{display:flex;flex-wrap:wrap;gap:5px;font-size:12px}.badges span{border:1px solid var(--line);border-radius:6px;padding:1px 7px;color:var(--muted)}
 .badges .up{border-color:var(--ok);color:var(--ok);font-weight:700}.badges .o{border-color:var(--old);color:var(--old)}
 .keys{display:flex;flex-wrap:wrap;gap:6px}.k{background:var(--key);color:var(--keyink);border:0;border-radius:8px;padding:6px 10px;font:inherit;font-size:13.5px;font-weight:700;cursor:pointer}
@@ -81,7 +82,7 @@ let wcur='전체';
 const kst=t=>t?new Date(t.replace(' ','T')+':00+09:00'):null;
 const isDone=w=>['업로드됨','포스팅됨'].includes(w.status)&&w.uploaded&&(Date.now()-kst(w.uploaded))>864e5;
 const ALL=D.work||[];const DONE=ALL.filter(isDone);const W=ALL.filter(w=>!isDone(w));
-function ddraw(){$('#donebox').innerHTML=DONE.length?DONE.map(w=>`<div class="wi" style="--s:var(--ok)"><div><span class="chip"><i style="background:var(--ok)"></i>완료됨</span> <span class="meta">${esc(w.kind)} · ${esc(w.account)} · ${esc(w.uploaded)} ${esc(w.status)}</span><h3>${esc(w.title)}</h3></div>${w.open?`<a class="open btn" href="${esc(w.open)}" target="_blank" rel="noopener">${esc(w.open_label||'열기')}</a>`:''}${(w.platforms||[]).map(p=>`<div class="pf"><b>${esc(p.name)}</b> ${esc(p.status)}${p.url?` · <a href="${esc(p.url)}" target="_blank" rel="noopener">보기</a>`:''}</div>`).join('')}</div>`).join(''):'<p class="meta">아직 완료된 작업이 없어요. 업로드·포스팅 1일 뒤 여기로 옮겨져요.</p>'}
+function ddraw(){$('#donebox').innerHTML=DONE.length?DONE.map(w=>`<div class="wi" style="--s:var(--ok)"><div><b class="donebig">✅ 완료</b><span class="chip"><i style="background:var(--ok)"></i>완료됨</span> <span class="meta">${esc(w.kind)} · ${esc(w.account)} · ${esc(w.uploaded)} ${esc(w.status)}</span><h3>${esc(w.title)}</h3></div>${w.open?`<a class="open btn" href="${esc(w.open)}" target="_blank" rel="noopener">${esc(w.open_label||'열기')}</a>`:''}${(w.platforms||[]).map(p=>`<div class="pf"><b>${esc(p.name)}</b> ${esc(p.status)}${p.url?` · <a href="${esc(p.url)}" target="_blank" rel="noopener">보기</a>`:''}</div>`).join('')}</div>`).join(''):'<p class="meta">아직 완료된 작업이 없어요. 업로드·포스팅 1일 뒤 여기로 옮겨져요.</p>'}
 $('#donebtn').textContent='✅ 완료됨 '+DONE.length;
 $('#donebtn').onclick=()=>{const b=$('#done');b.hidden=!b.hidden;if(!b.hidden){ddraw();b.scrollIntoView({behavior:'smooth'})}};
 // 브랜드(카테고리)별 색과 순서 — 같은 브랜드끼리 묶어서 보여 준다
@@ -96,7 +97,7 @@ const KC={'영상':['#5b5bd6','인스타·유튜브 영상'],'블로그':['#03a9
 const kc=k=>KC[k]||['#7d8790',k];
 const kb=k=>`<span class="kb" style="--k:${kc(k)[0]}">${k==='영상'?'▶ ':k==='블로그'?'B ':k==='카페'?'☕ ':''}${esc(k)}</span>`;
 const card=w=>{const b=BR.find(x=>x[0]===brandOf(w));const step=(lab,v,on)=>`<span class="${on?'on':''}">${lab} ${v?esc(v):'—'}</span>`;
- return `<div class="wi" style="--s:${b[1]}"><div><span class="chip"><i style="background:${SC[w.status]||'#888'}"></i>${esc(w.status)}</span> ${kb(w.kind)} <span class="meta">${esc(w.account)}</span><h3>${esc(w.title)}</h3></div>
+ return `<div class="wi" style="--s:${b[1]}"><div>${['업로드됨','포스팅됨'].includes(w.status)?'<b class="donebig">✅ 완료</b>':''}<span class="chip"><i style="background:${SC[w.status]||'#888'}"></i>${esc(w.status)}</span> ${kb(w.kind)} <span class="meta">${esc(w.account)}</span><h3>${esc(w.title)}</h3></div>
  ${w.open?`<a class="open btn" href="${esc(w.open)}" target="_blank" rel="noopener">${esc(w.open_label||'열기')}</a>`:'<span class="meta">파일 준비 중</span>'}
  <div class="tl">${step('완성',w.made,!!w.made)}${step('업로드 신청',w.requested,!!w.requested)}${step('예약',w.scheduled,!!w.scheduled)}${step('업로드',w.uploaded,!!w.uploaded)}</div>
  ${(w.platforms||[]).map(p=>`<div class="pf"><b>${esc(p.name)}</b> ${esc(p.status)}${p.url?` · <a href="${esc(p.url)}" target="_blank" rel="noopener">보기</a>`:''}${p.note?' — '+esc(p.note):''}</div>`).join('')}
