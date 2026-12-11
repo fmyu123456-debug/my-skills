@@ -76,7 +76,7 @@ $('#q').oninput=draw;$('#upbtn').onclick=()=>copy('업그레이드해');
 $('#logbtn').onclick=()=>{const l=$('#log');l.hidden=!l.hidden;$('#logbtn').textContent=l.hidden?'업그레이드 기록 보기':'기록 닫기';if(!l.hidden)l.scrollIntoView({behavior:'smooth'})};
 (function(){let h='<h2>업그레이드 기록</h2>',inUl=false;for(const line of (D.log||'기록 없음').split('\n')){if(/^##\s/.test(line)){if(inUl){h+='</ul>';inUl=false}h+='<h3>'+esc(line.replace(/^#+\s*/,''))+'</h3>'}else if(/^\s*-\s/.test(line)){if(!inUl){h+='<ul>';inUl=true}h+='<li>'+esc(line.replace(/^\s*-\s*/,''))+'</li>'}}if(inUl)h+='</ul>';$('#log').innerHTML=h})();
 draw();
-const SC={'제작중':'#8a8478','완성':'#2f7d8c','업로드신청':'#d4a017','예약':'#7a4fb0','업로드됨':'#2f7a4f','포스팅됨':'#2f7a4f','확인필요':'#d0563a','업로드대기':'#c98a1a','대기':'#b07a2a','폐기':'#9a8f80'};
+const SC={'제작중':'#8a8478','완성':'#2f7d8c','업로드신청':'#d4a017','예약':'#7a4fb0','예약완료':'#7a4fb0','업로드됨':'#2f7a4f','포스팅됨':'#2f7a4f','확인필요':'#d0563a','업로드대기':'#c98a1a','대기':'#b07a2a','폐기':'#9a8f80'};
 let wcur='전체';
 // 업로드됨·포스팅됨이 되면 바로 '완료됨'으로 옮긴다 (2026-12-12 대표 지시) (시간은 KST 'YYYY-MM-DD HH:MM')
 const kst=t=>t?new Date(t.replace(' ','T')+':00+09:00'):null;

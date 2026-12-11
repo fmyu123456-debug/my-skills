@@ -145,10 +145,10 @@
    "kind": "블로그",
    "account": "플랜테갤러리 블로그 (fmyu23)",
    "title": "크레스티드게코 탈출했을 때 찾는 법 | 밤에 찾는 이유와 숨는 곳 6군데",
-   "status": "업로드대기",
+   "status": "예약완료",
    "made": "2026-12-11 04:00",
    "requested": "",
-   "scheduled": "추천 2026-12-11 18:00",
+   "scheduled": "2026-12-11 18:00",
    "uploaded": "",
    "open": "https://claude.ai/artifact/MN8Mne6WPPFnaSDZh5aSGC",
    "open_label": "복붙 페이지",
@@ -164,10 +164,10 @@
    "kind": "카페",
    "account": "파사모 카페",
    "title": "45×45×60 큰 사육장, 레이아웃 3종을 나란히 놓고 비교해 봤어요 (맹그로브·대왕그루터기·맹암맹)",
-   "status": "업로드대기",
+   "status": "예약완료",
    "made": "2026-12-11 03:57",
    "requested": "",
-   "scheduled": "추천 2026-12-11 18:30",
+   "scheduled": "2026-12-11 18:30",
    "uploaded": "",
    "open": "https://claude.ai/artifact/V6hBedcekkUgYe8sz47swB",
    "open_label": "복붙 페이지",
@@ -521,7 +521,7 @@
    "kind": "블로그",
    "account": "몬스터파크 블로그 (dolmoa_)",
    "title": "[부산 원데이클래스] 부산 실내데이트 | 포켓몬 테라리움 몇 시간? Q&A 8가지·가격·주차",
-   "status": "업로드대기",
+   "status": "예약완료",
    "made": "2026-12-12 05:05",
    "scheduled": "2026-12-12 10:00",
    "open": "https://claude.ai/artifact/HS7K4zKjZBr2rz9HYnanfu",
@@ -529,7 +529,7 @@
    "platforms": [
     {
      "name": "몬스터파크 블로그 (dolmoa_)",
-     "status": "대기",
+     "status": "예약완료",
      "note": "2026-12-12 10:00 포스팅"
     }
    ],
@@ -540,7 +540,7 @@
    "kind": "블로그",
    "account": "몬스터파크 블로그 (dolmoa_)",
    "title": "[포켓몬 도감 TMI] 레트라 빌딩도 갉아 무너뜨린다? No.0020 TMI 7가지",
-   "status": "업로드대기",
+   "status": "예약완료",
    "made": "2026-12-12 05:05",
    "scheduled": "2026-12-12 13:00",
    "open": "https://claude.ai/artifact/HS7K4zKjZBr2rz9HYnanfu",
@@ -548,7 +548,7 @@
    "platforms": [
     {
      "name": "몬스터파크 블로그 (dolmoa_)",
-     "status": "대기",
+     "status": "예약완료",
      "note": "2026-12-12 13:00 포스팅"
     }
    ],
@@ -559,7 +559,7 @@
    "kind": "블로그",
    "account": "몬스터파크 블로그 (dolmoa_)",
    "title": "[포켓몬 괴담] 데스마스 정체, 마스크는 사람이었을 때 얼굴? 도감 반전 7가지",
-   "status": "업로드대기",
+   "status": "예약완료",
    "made": "2026-12-12 05:05",
    "scheduled": "2026-12-12 21:30",
    "open": "https://claude.ai/artifact/HS7K4zKjZBr2rz9HYnanfu",
@@ -567,7 +567,7 @@
    "platforms": [
     {
      "name": "몬스터파크 블로그 (dolmoa_)",
-     "status": "대기",
+     "status": "예약완료",
      "note": "2026-12-12 21:30 포스팅"
     }
    ],
@@ -578,7 +578,7 @@
    "kind": "블로그",
    "account": "플랜테 블로그 (fmyu23)",
    "title": "크레스티드게코 밥 주는 주기는? 나이별 횟수와 곤충 급여 정리",
-   "status": "업로드대기",
+   "status": "예약완료",
    "made": "2026-12-12 05:05",
    "scheduled": "2026-12-12 12:00",
    "open": "https://claude.ai/artifact/Y4VaSoqT3UCH6up9be7DiW",
@@ -586,7 +586,7 @@
    "platforms": [
     {
      "name": "플랜테 블로그 (fmyu23)",
-     "status": "대기",
+     "status": "예약완료",
      "note": "2026-12-12 12:00 포스팅"
     }
    ],
@@ -597,7 +597,7 @@
    "kind": "블로그",
    "account": "플랜테 블로그 (fmyu23)",
    "title": "크레스티드게코 분무 하루 몇 번? 겨울 습도 맞추는 법과 실수 4가지",
-   "status": "업로드대기",
+   "status": "예약완료",
    "made": "2026-12-12 05:05",
    "scheduled": "2026-12-12 18:00",
    "open": "https://claude.ai/artifact/Y4VaSoqT3UCH6up9be7DiW",
@@ -605,7 +605,7 @@
    "platforms": [
     {
      "name": "플랜테 블로그 (fmyu23)",
-     "status": "대기",
+     "status": "예약완료",
      "note": "2026-12-12 18:00 포스팅"
     }
    ],
@@ -616,7 +616,7 @@
    "kind": "블로그",
    "account": "플랜테 블로그 (fmyu23)",
    "title": "크레스티드게코 사육장 청소 주기는? 매일·매달 할 일과 실수 4가지",
-   "status": "업로드대기",
+   "status": "예약완료",
    "made": "2026-12-12 05:05",
    "scheduled": "2026-12-12 21:00",
    "open": "https://claude.ai/artifact/Y4VaSoqT3UCH6up9be7DiW",
@@ -624,7 +624,7 @@
    "platforms": [
     {
      "name": "플랜테 블로그 (fmyu23)",
-     "status": "대기",
+     "status": "예약완료",
      "note": "2026-12-12 21:00 포스팅"
     }
    ],
@@ -635,7 +635,7 @@
    "kind": "카페",
    "account": "파사모 카페",
    "title": "크리스마스에 크레 새 집 선물한다면? 올인원이 맞는 집사 체크리스트 5가지 (94,000원~)",
-   "status": "업로드대기",
+   "status": "예약완료",
    "made": "2026-12-12 05:05",
    "scheduled": "2026-12-12 21:00",
    "open": "https://claude.ai/artifact/96KRu5Q9zkFvJEAbRiik3N",
@@ -643,7 +643,7 @@
    "platforms": [
     {
      "name": "파사모 카페",
-     "status": "대기",
+     "status": "예약완료",
      "note": "2026-12-12 21:00 포스팅"
     }
    ],
@@ -654,7 +654,7 @@
    "kind": "카페",
    "account": "파사모 카페",
    "title": "쓰던 빈 사육장 그대로 두고, 백스크린 한 장만 붙이면 이렇게 달라져요 (202020 44,900원~)",
-   "status": "업로드대기",
+   "status": "예약완료",
    "made": "2026-12-12 05:05",
    "scheduled": "2026-12-13 21:00",
    "open": "https://claude.ai/artifact/96KRu5Q9zkFvJEAbRiik3N",
@@ -662,7 +662,7 @@
    "platforms": [
     {
      "name": "파사모 카페",
-     "status": "대기",
+     "status": "예약완료",
      "note": "2026-12-13 21:00 포스팅"
     }
    ],
