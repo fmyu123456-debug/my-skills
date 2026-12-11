@@ -105,3 +105,7 @@ description: 160+ 사주냥이 캐릭터로 치이카와식 짧은 애니 릴스
   - "내 사주냥이 무료로 확인 👉 프로필 링크 (160plus.kr)"를 넣는다.
   - 해시태그는 3~5개만 쓴다.
 - 뻐큐 같은 손동작은 만화 발이라 그대로 둔다. 노출이 떨어지면 그 1초만 모자이크한다.
+
+## 작업 현황판 등록 (2026-12-11 대표 지시: "사주영상도 스킬대시보드 현황판에 넣어줘")
+- 영상이 완성되면 바로 `guide/work-log.json`에 한 줄(kind 영상, account 사주냥이, status 업로드대기, open = 드라이브 영상 링크, credits)을 넣고 `python3 scripts/build_dashboard.py` → 대시보드 Artifact(guide/dashboard-artifact.txt의 slug) 다시 발행 → 커밋·푸시.
+- 사주 영상은 대표가 직접 올리므로 예약 시간(scheduled)은 비워 두고 note에 "대표가 직접 올림 — 드라이브에 올려 두기만"(upload-settings.md §13).
