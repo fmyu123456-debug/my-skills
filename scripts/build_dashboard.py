@@ -21,11 +21,14 @@ FAVS = [
     ('인수인계해', '뮤즈 인수인계(드라이브·작업현황판)', ['인수인계']),
     ('크레 새 방식', '크레 낙서체 새 방식 영상', ['크레 새 방식 ㄱ', '크레 새방식']),
     ('포켓몬 새 방식', '포켓몬 새 방식 숏폼', ['포켓몬 새방식']),
-    ('○○가 현실에 있다면 생기는 일 5가지', '포켓몬 실사화 영상(도현 목소리·파이리 스타일)', ['포켓몬 실사화']),
+    ('○○가 현실에 있다면 생기는 일 5가지', '포켓몬 실사화 영상(도현 목소리·파이리 스타일)', []),
     ('블로그포스팅 1 2 3', '플랜테·몬스터파크·파사모 포스팅', ['1 2 3', '블로그포스팅']),
     ('160 블로그 4개', '사주냥이 네이버 블로그', ['160 블로그', '블로그 4개']),
     ('업그레이드해', '스킬 고치고 대시보드 갱신', []),
 ]
+
+# 카드 안에서 흰 버튼으로 둘 말 (2026-12-11 대표 지시)
+WHITES = ['포켓몬 실사화']
 
 def front(path):
     s = open(path, encoding='utf-8').read()
@@ -78,7 +81,7 @@ def main():
     work = json.load(open(wl, encoding='utf-8')).get('items', []) if os.path.exists(wl) else []
     tp = os.path.join(ROOT, 'guide', 'token-usage.json')
     tok = {k: v for k, v in json.load(open(tp, encoding='utf-8')).get('cats', {}).items()} if os.path.exists(tp) else {}
-    data = json.dumps({'favs': FAVS, 'tok': tok, 'work': work, 'cards': cards, 'cats': [[c[0], c[1]] for c in CATS], 'log': log, 'built': now}, ensure_ascii=False)
+    data = json.dumps({'whites': WHITES, 'favs': FAVS, 'tok': tok, 'work': work, 'cards': cards, 'cats': [[c[0], c[1]] for c in CATS], 'log': log, 'built': now}, ensure_ascii=False)
     tpl = open(os.path.join(ROOT, 'scripts', 'dashboard_template.html'), encoding='utf-8').read()
     out = tpl.replace('/*__DATA__*/null', data.replace('</', '<\\/'))
     open(os.path.join(ROOT, 'guide', 'skill-dashboard.html'), 'w', encoding='utf-8').write(out)

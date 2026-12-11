@@ -26,6 +26,7 @@ input[type=search]{flex:1;min-width:200px;padding:10px 12px;border-radius:10px;b
 .badges{display:flex;flex-wrap:wrap;gap:5px;font-size:12px}.badges span{border:1px solid var(--line);border-radius:6px;padding:1px 7px;color:var(--muted)}
 .badges .up{border-color:var(--ok);color:var(--ok);font-weight:700}.badges .o{border-color:var(--old);color:var(--old)}
 .keys{display:flex;flex-wrap:wrap;gap:6px}.k{background:var(--key);color:var(--keyink);border:0;border-radius:8px;padding:6px 10px;font:inherit;font-size:13.5px;font-weight:700;cursor:pointer}
+.k.wh{background:#fff;color:#1d1b18;border:1px solid var(--line)}
 .k.fav,.btn.fav{background:#FFD43B;color:#1d1b18;box-shadow:0 2px 0 #c9a200}
 .mainrow{background:var(--panel);border:2px solid #FFD43B;border-radius:12px;padding:12px 14px;display:flex;flex-direction:column;gap:8px}.mainrow h2{margin:0;font-size:18px}.mainrow .keys .k{font-size:16px;padding:11px 16px}.mainrow .meta{color:var(--muted);font-size:12.5px}
 .k small{font-weight:400;opacity:.7;margin-left:4px}
@@ -79,7 +80,7 @@ function draw(){const q=$('#q').value.trim().toLowerCase();
  const list=D.cards.filter(c=>(cur==='전체'||c.cat===cur)&&(!q||(c.name+c.sum+c.trig.join(' ')+c.cat).toLowerCase().includes(q)));
  $('#cards').innerHTML=list.map(c=>`<article class="card${c.old?' old':''}" style="--c:${c.color}"><div class="cat">${esc(c.cat)}</div><h3>${esc(c.name)}</h3>
  <div class="badges">${c.up?'<span class="up">12-10 업그레이드</span>':''}${c.old?'<span class="o">예전 방식</span>':''}<span>${esc(c.plugin)} v${esc(c.ver)}</span>${c.last?`<span>최근 결정 ${esc(c.last)}</span>`:''}</div>
- <p>${esc(c.sum)}</p><div class="keys">${(c.trig.length?c.trig:[c.name]).map(t=>`<button class="k${FAV.has(t)?' fav':''}" data-r="${esc(t)}">▶ ${esc(t)}</button>`).join('')}
+ <p>${esc(c.sum)}</p><div class="keys">${(c.trig.length?c.trig:[c.name]).map(t=>`<button class="k${FAV.has(t)?' fav':(D.whites||[]).includes(t)?' wh':''}" data-r="${esc(t)}">▶ ${esc(t)}</button>`).join('')}
  <button class="k" style="background:transparent;color:var(--muted);border:1px solid var(--line)" data-c="${esc(c.path)}">파일 경로<small>복사</small></button></div></article>`).join('')||'<p>찾는 스킬이 없어요.</p>'}
 $('#cards').onclick=e=>{const r=e.target.closest('[data-r]');if(r)return run(r.dataset.r,r);const b=e.target.closest('[data-c]');if(b)copy(b.dataset.c)};
 $('#favs').innerHTML=(D.favs||[]).map(f=>`<button class="k fav" data-r="${esc(f[0])}" title="${esc(f[1])}">▶ ${esc(f[0])}</button>`).join('');
