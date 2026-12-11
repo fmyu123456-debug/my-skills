@@ -186,13 +186,13 @@
       "kind": "영상",
       "account": "사주냥이 (인스타 @160plus.saju)",
       "title": "소개팅에서 MBTI 까면 생기는 일 💥 ENFP × ISTP (사주냥이 애니 18편)",
-      "status": "업로드대기",
+      "status": "업로드됨",
       "made": "2026-12-11 01:30",
       "requested": "",
       "scheduled": "2026-12-11 21:00",
-      "uploaded": "",
-      "open": "https://drive.google.com/file/d/1FEGsT4Y5Rfqt5eSE4v80XxlI2086QMiB/view",
-      "open_label": "영상 보기",
+      "uploaded": "2026-12-11 21:00",
+      "open": "https://www.instagram.com/reel/DgzrvbzSFd4/",
+      "open_label": "릴스 보기",
       "platforms": [
         {
           "name": "인스타",
@@ -210,7 +210,9 @@
       },
       "credits": {},
       "credits_note": "다른 세션에서 제작 — 사용량 기록 없음",
-      "views_forecast": "약 110"
+      "views_forecast": "약 110",
+      "views": 0,
+      "views_at": "12/11 21:10"
     },
     {
       "id": "mp-eevee-tmi",
@@ -249,8 +251,8 @@
       "credits_note": "",
       "note": " · 대표 확인: 업로드됨(2026-12-11)",
       "views_forecast": "약 3.6K",
-      "views": 4200,
-      "views_at": "12/11 18:10"
+      "views": 4900,
+      "views_at": "12/11 21:10"
     },
     {
       "id": "mp-bulba-blog",
@@ -317,13 +319,13 @@
       "kind": "영상",
       "account": "플랜테갤러리 (인스타 plantae.gallery · 유튜브)",
       "title": "크레 탈피 허물 실종 사건 v3d (주아 폰트 + 신나는 BGM + 네이버 검색창 엔딩)",
-      "status": "업로드대기",
+      "status": "업로드됨",
       "made": "2026-12-11 02:09",
       "requested": "2026-12-11 02:18",
       "scheduled": "2026-12-11 20:30",
-      "uploaded": "",
-      "open": "https://drive.google.com/file/d/1FZ1Rrwb5-CXCAZzz10Bp689z8v6TwO-2/view",
-      "open_label": "영상 보기",
+      "uploaded": "2026-12-11 20:30",
+      "open": "https://www.instagram.com/reel/DgzscHVO5BD/",
+      "open_label": "릴스 보기",
       "platforms": [
         {
           "name": "인스타 plantae.gallery",
@@ -350,20 +352,22 @@
         "ElevenLabs": 390
       },
       "credits_note": "v1 힉스필드 42·ElevenLabs 367 + v2 힉스필드 43.5 + v3e 마무리 나레이션 ElevenLabs 23",
-      "views_forecast": "약 5.2K"
+      "views_forecast": "약 5.2K",
+      "views": 0,
+      "views_at": "12/11 21:10"
     },
     {
       "id": "gp-shihtzu-reel",
       "kind": "영상",
       "account": "개팔자 연구소 (인스타 gaepalja.lab)",
       "title": "시츄특 릴스 v4d — 시츄는 멍청한 게 아님, 귀찮을 뿐임 (체크리스트 06)",
-      "status": "업로드대기",
+      "status": "업로드됨",
       "made": "2026-12-11 02:16",
       "requested": "2026-12-11 02:19",
       "scheduled": "2026-12-11 18:00",
-      "uploaded": "",
-      "open": "https://drive.google.com/file/d/1U7gzaxPs3ceV-frIcjQxf074li755ZKd/view",
-      "open_label": "영상 보기",
+      "uploaded": "2026-12-11 18:00",
+      "open": "https://www.instagram.com/reel/DgzscVkOu4u/",
+      "open_label": "릴스 보기",
       "platforms": [
         {
           "name": "인스타 @gaepalja.lab",
@@ -390,7 +394,9 @@
         "ElevenLabs": 0
       },
       "credits_note": "Unsplash 사진 + 직접 합성 소리",
-      "views_forecast": "자료 없음(첫 릴스)"
+      "views_forecast": "자료 없음(첫 릴스)",
+      "views": 0,
+      "views_at": "12/11 21:10"
     },
     {
       "id": "mp-live-pikachu-v2",
@@ -431,8 +437,8 @@
       },
       "credits_note": "Nano Banana Pro 12컷 24 + Kling 클립 67.5(막힌 3개 환불 뒤)",
       "views_forecast": "약 3.6K",
-      "views": 2900,
-      "views_at": "12/11 18:10"
+      "views": 3600,
+      "views_at": "12/11 21:10"
     }
   ]
 }
