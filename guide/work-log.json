@@ -2,6 +2,27 @@
  "_설명": "작업 현황판 데이터. 영상·글을 완성하거나 업로드 신청·예약·업로드할 때마다 Claude가 한 줄을 고치거나 더하고 build_dashboard.py로 대시보드를 다시 만든다. 시간은 한국 시간(KST). status: 제작중 | 완성 | 업로드대기 | 업로드신청 | 예약 | 업로드됨 | 확인필요 | 폐기 · 영상은 upload 칸(ai_label 켜기/끄기, thumbnail 링크, caption=인스타·유튜브 캡션 txt 링크, file=고화질 원본 링크, note)을 채운다 — 기준은 guide/upload-settings.md. open 링크(드라이브 미리보기)는 압축본이라 업로드에 쓰지 않는다. · 대표가 \"인수인계해\"라고 하면 guide/upload-settings.md 0절(뮤즈 인수인계)대로 썸네일·캡션·업로드 세팅을 준비하고 status를 업로드대기로.",
  "items": [
   {
+   "id": "saju-blog-p005",
+   "kind": "블로그",
+   "account": "160+ 사주냥이 블로그 (blog.naver.com/160malp)",
+   "title": "지예은 바타 결혼, 사주냥이가 본 오늘의 웨딩 커플 궁합",
+   "status": "업로드대기",
+   "made": "2026-12-12 06:15",
+   "requested": "",
+   "scheduled": "2026-12-12 21:00",
+   "uploaded": "",
+   "open": "https://claude.ai/artifact/Q8iu2CSYjzR6QmmfGRMt2B",
+   "open_label": "복붙 페이지",
+   "platforms": [
+    {
+     "name": "네이버 블로그",
+     "status": "대기",
+     "note": "추천 12/12(토) 21:00 · 슬롯 D 오늘 이슈 · p005 · 결혼 당일에 올려야 함"
+    }
+   ],
+   "note": "공백 제외 2,425자 · 그림 25장. 생일 2곳 이상 확인(지예은 1994-07-26 계수 / 바타 1994-12-12 임수), MBTI는 미확인이라 안 씀. 관련 글 칸 비어 있음."
+  },
+  {
    "id": "saju-blog-p002",
    "kind": "블로그",
    "account": "160+ 사주냥이 블로그 (blog.naver.com/160malp)",
