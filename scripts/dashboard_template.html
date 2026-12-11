@@ -26,6 +26,8 @@ input[type=search]{flex:1;min-width:200px;padding:10px 12px;border-radius:10px;b
 .badges{display:flex;flex-wrap:wrap;gap:5px;font-size:12px}.badges span{border:1px solid var(--line);border-radius:6px;padding:1px 7px;color:var(--muted)}
 .badges .up{border-color:var(--ok);color:var(--ok);font-weight:700}.badges .o{border-color:var(--old);color:var(--old)}
 .keys{display:flex;flex-wrap:wrap;gap:6px}.k{background:var(--key);color:var(--keyink);border:0;border-radius:8px;padding:6px 10px;font:inherit;font-size:13.5px;font-weight:700;cursor:pointer}
+.k.fav,.btn.fav{background:#FFD43B;color:#1d1b18;box-shadow:0 2px 0 #c9a200}
+.mainrow{background:var(--panel);border:2px solid #FFD43B;border-radius:12px;padding:12px 14px;display:flex;flex-direction:column;gap:8px}.mainrow h2{margin:0;font-size:18px}.mainrow .keys .k{font-size:16px;padding:11px 16px}.mainrow .meta{color:var(--muted);font-size:12.5px}
 .k small{font-weight:400;opacity:.7;margin-left:4px}
 .log{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px 18px}.log h2{margin:0 0 6px;font-size:20px}.log h3{margin:14px 0 4px;font-size:16px}.log ul{margin:0;padding-left:20px}
 .toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--key);color:var(--keyink);padding:10px 16px;border-radius:10px;opacity:0;transition:.2s;pointer-events:none}
@@ -46,15 +48,23 @@ input[type=search]{flex:1;min-width:200px;padding:10px 12px;border-radius:10px;b
 </style></head><body><div class="wrap">
 <header><h1>스킬 대시보드</h1><p class="sub" id="built"></p></header>
 <div class="stats" id="stats"></div>
+<section class="mainrow"><h2>⭐ 메인 버튼</h2><div class="keys" id="favs"></div><div class="meta" id="runmode">누르면 Claude가 바로 시작해요</div></section>
 <section class="work" id="work"><div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap"><h2>작업 현황</h2><button class="tab" id="donebtn">✅ 완료됨</button></div><div class="meta" id="crtot" style="margin:4px 0 8px"></div><nav class="wtabs" id="wtabs"></nav><div class="wlist" id="wlist"></div><div id="done" hidden><h2 style="margin-top:14px">완료됨 <span class="meta">(업로드·포스팅 끝난 것)</span></h2><div class="wlist" id="donebox"></div></div></section>
-<div class="bar"><input type="search" id="q" placeholder="스킬 이름·부르는 말 검색"><button class="btn" id="upbtn">"업그레이드해" 복사</button><button class="btn ghost" id="logbtn">업그레이드 기록 보기</button><button class="btn" id="appbtn" hidden></button></div>
+<div class="bar"><input type="search" id="q" placeholder="스킬 이름·부르는 말 검색"><button class="btn fav" id="upbtn">▶ 업그레이드해</button><button class="btn ghost" id="logbtn">업그레이드 기록 보기</button><button class="btn" id="appbtn" hidden></button></div>
 <nav class="tabs" id="tabs"></nav>
 <section class="cards" id="cards"></section>
 <section class="log" id="log" hidden></section>
 </div><div class="toast" id="toast" role="status"></div>
 <script>
 const D=/*__DATA__*/null;
-const $=s=>document.querySelector(s);let cur='전체';
+const $=s=>document.querySelector(s);
+const FAV=new Set((D.favs||[]).flatMap(f=>[f[0],...(f[2]||[])]));
+// 버튼 = 바로 실행 (2026-12-11 대표 지시): 누르면 이 문장을 Claude에게 보내 작업을 시작. 안 되는 화면이면 복사로 대신.
+let CM=null,CMS='off';
+async function cmCheck(){try{CMS=CM?await CM.canSendToClaude():'off'}catch(_){CMS='off'}
+ const m=$('#runmode');if(m)m.textContent=CMS==='available'?'누르면 Claude가 바로 시작해요 (대화창 답장은 이 페이지 댓글에 달려요)':CMS==='no_session'?'지금 받을 Claude 세션이 없어요 — 누르면 문장이 복사돼요. 채팅창에 붙여 넣어 주세요':'이 화면에선 바로 실행이 안 돼요 — 누르면 문장이 복사돼요'}
+(async()=>{CM=await (window.claude?.use?.('comments')??null);await cmCheck();addEventListener('focus',cmCheck)})();
+async function run(t,el){if(CM&&CMS==='available'){try{const a=await CM.anchorFor(el);await CM.sendToClaude({anchor:a,text:t});toast('▶ Claude에게 보냈어요: '+t);return}catch(e){if(e&&e.code==='consent_required'){toast('처음 한 번 \'허용\'을 눌러 주세요');return}if(e&&e.code==='rate_limited'){toast('잠깐 뒤에 다시 눌러 주세요');return}}}copy(t)}let cur='전체';
 function esc(t){return String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
 function toast(t){const e=$('#toast');e.textContent=t;e.classList.add('on');setTimeout(()=>e.classList.remove('on'),1400)}
 async function copy(t){try{await navigator.clipboard.writeText(t);toast('복사했어요: '+t)}catch(e){const a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();try{document.execCommand('copy');toast('복사했어요: '+t)}catch(_){toast('복사가 막혔어요. 직접 입력해 주세요')}a.remove()}}
@@ -69,10 +79,12 @@ function draw(){const q=$('#q').value.trim().toLowerCase();
  const list=D.cards.filter(c=>(cur==='전체'||c.cat===cur)&&(!q||(c.name+c.sum+c.trig.join(' ')+c.cat).toLowerCase().includes(q)));
  $('#cards').innerHTML=list.map(c=>`<article class="card${c.old?' old':''}" style="--c:${c.color}"><div class="cat">${esc(c.cat)}</div><h3>${esc(c.name)}</h3>
  <div class="badges">${c.up?'<span class="up">12-10 업그레이드</span>':''}${c.old?'<span class="o">예전 방식</span>':''}<span>${esc(c.plugin)} v${esc(c.ver)}</span>${c.last?`<span>최근 결정 ${esc(c.last)}</span>`:''}</div>
- <p>${esc(c.sum)}</p><div class="keys">${(c.trig.length?c.trig:[c.name]).map(t=>`<button class="k" data-c="${esc(t)}">${esc(t)}<small>복사</small></button>`).join('')}
+ <p>${esc(c.sum)}</p><div class="keys">${(c.trig.length?c.trig:[c.name]).map(t=>`<button class="k${FAV.has(t)?' fav':''}" data-r="${esc(t)}">▶ ${esc(t)}</button>`).join('')}
  <button class="k" style="background:transparent;color:var(--muted);border:1px solid var(--line)" data-c="${esc(c.path)}">파일 경로<small>복사</small></button></div></article>`).join('')||'<p>찾는 스킬이 없어요.</p>'}
-$('#cards').onclick=e=>{const b=e.target.closest('[data-c]');if(b)copy(b.dataset.c)};
-$('#q').oninput=draw;$('#upbtn').onclick=()=>copy('업그레이드해');
+$('#cards').onclick=e=>{const r=e.target.closest('[data-r]');if(r)return run(r.dataset.r,r);const b=e.target.closest('[data-c]');if(b)copy(b.dataset.c)};
+$('#favs').innerHTML=(D.favs||[]).map(f=>`<button class="k fav" data-r="${esc(f[0])}" title="${esc(f[1])}">▶ ${esc(f[0])}</button>`).join('');
+$('#favs').onclick=e=>{const r=e.target.closest('[data-r]');if(r)run(r.dataset.r,r)};
+$('#q').oninput=draw;$('#upbtn').onclick=e=>run('업그레이드해',e.currentTarget);
 $('#logbtn').onclick=()=>{const l=$('#log');l.hidden=!l.hidden;$('#logbtn').textContent=l.hidden?'업그레이드 기록 보기':'기록 닫기';if(!l.hidden)l.scrollIntoView({behavior:'smooth'})};
 (function(){let h='<h2>업그레이드 기록</h2>',inUl=false;for(const line of (D.log||'기록 없음').split('\n')){if(/^##\s/.test(line)){if(inUl){h+='</ul>';inUl=false}h+='<h3>'+esc(line.replace(/^#+\s*/,''))+'</h3>'}else if(/^\s*-\s/.test(line)){if(!inUl){h+='<ul>';inUl=true}h+='<li>'+esc(line.replace(/^\s*-\s*/,''))+'</li>'}}if(inUl)h+='</ul>';$('#log').innerHTML=h})();
 draw();

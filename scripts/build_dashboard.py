@@ -16,6 +16,16 @@ CATS = [  # (이름, 색, 플러그인들)
     ('도구', '#4b5563', ['content-ops', 'productivity']),
 ]
 
+# 메인 버튼(노란색, 2026-12-11 대표 지시: 자주 쓰는 것) — (누르면 보낼 말, 설명, 카드에서 같이 노랗게 할 말)
+FAVS = [
+    ('인수인계해', '뮤즈 인수인계(드라이브·작업현황판)', ['인수인계']),
+    ('크레 새 방식', '크레 낙서체 새 방식 영상', ['크레 새 방식 ㄱ', '크레 새방식']),
+    ('포켓몬 새 방식', '포켓몬 새 방식 숏폼', ['포켓몬 새방식']),
+    ('블로그포스팅 1 2 3', '플랜테·몬스터파크·파사모 포스팅', ['1 2 3', '블로그포스팅']),
+    ('160 블로그 4개', '사주냥이 네이버 블로그', ['160 블로그', '블로그 4개']),
+    ('업그레이드해', '스킬 고치고 대시보드 갱신', []),
+]
+
 def front(path):
     s = open(path, encoding='utf-8').read()
     m = re.match(r'---\n(.*?)\n---\n', s, re.S)
@@ -67,7 +77,7 @@ def main():
     work = json.load(open(wl, encoding='utf-8')).get('items', []) if os.path.exists(wl) else []
     tp = os.path.join(ROOT, 'guide', 'token-usage.json')
     tok = {k: v for k, v in json.load(open(tp, encoding='utf-8')).get('cats', {}).items()} if os.path.exists(tp) else {}
-    data = json.dumps({'tok': tok, 'work': work, 'cards': cards, 'cats': [[c[0], c[1]] for c in CATS], 'log': log, 'built': now}, ensure_ascii=False)
+    data = json.dumps({'favs': FAVS, 'tok': tok, 'work': work, 'cards': cards, 'cats': [[c[0], c[1]] for c in CATS], 'log': log, 'built': now}, ensure_ascii=False)
     tpl = open(os.path.join(ROOT, 'scripts', 'dashboard_template.html'), encoding='utf-8').read()
     out = tpl.replace('/*__DATA__*/null', data.replace('</', '<\\/'))
     open(os.path.join(ROOT, 'guide', 'skill-dashboard.html'), 'w', encoding='utf-8').write(out)
