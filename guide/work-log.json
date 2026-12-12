@@ -1031,7 +1031,7 @@
    "status": "업로드대기",
    "made": "2026-12-12 22:10",
    "scheduled": "",
-   "open": "https://drive.google.com/file/d/125PC-nxzACIaEVDoelIRLf1zzTzxvobz/view",
+   "open": "https://drive.google.com/file/d/1y4-Q5gerG-iX4SNWBDu7yexuwRVbnEI6/view",
    "open_label": "Drive 영상",
    "upload": {
     "ai_label": "켜기",
@@ -1044,7 +1044,7 @@
      "note": "대표 직접 업로드"
     }
    ],
-   "note": "60.8초(노란 엔딩 3초 포함) 740x720, -14.4 LUFS. v4: 입싱크·표정·팔·말풍선·자막 위치 수정. 힉스필드 약 202"
+   "note": "60.8초(노란 엔딩 3초 포함) 740x720, -14.4 LUFS. v5: 입싱크·표정·팔·말풍선·자막 위치 수정, 19편 노란 엔딩(원본 캐릭터·각자 스타일). 힉스필드 약 202"
   },
   {
    "id": "saju-blog-p010",
