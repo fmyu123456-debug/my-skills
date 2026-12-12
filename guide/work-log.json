@@ -997,6 +997,31 @@
     }
    ],
    "note": "사진 10장. 가격(189,900원~)·자석판 세팅 단계 대표 확인, 관련 글 링크 2칸. 캔바 1개"
+  },
+  {
+   "id": "mp-live-psyduck",
+   "kind": "영상",
+   "account": "몬스터파크 (인스타·유튜브)",
+   "title": "고라파덕이 현실에 있다면 생기는 일 5가지 (포켓몬 실사화)",
+   "status": "업로드대기",
+   "made": "2026-12-12 21:48",
+   "scheduled": "",
+   "open": "https://drive.google.com/file/d/1DH4gddLeRKN2VKjt6Zbc_6HQ5adA0ZRg/view",
+   "open_label": "Drive 영상",
+   "upload": {
+    "ai_label": "켜기",
+    "thumbnail": "https://drive.google.com/file/d/1L77J14pY_Dqw-nMNL3-NeRrzql9efY2s/view",
+    "caption": "https://drive.google.com/file/d/1O6FxzO4I_XnMqcFqrhy94wZ3U9nsMpk4/view",
+    "note": "실사화는 예약 안 함 — 대표 직접 업로드. 추천 12/13(일) 11:30. 광고 금지"
+   },
+   "platforms": [
+    {
+     "name": "몬스터파크",
+     "status": "업로드대기",
+     "note": "대표 직접 업로드"
+    }
+   ],
+   "note": "32.3초(엔딩 포스터 포함), -14.1 LUFS. 힉스필드 131 · 일레븐 178"
   }
  ]
 }
