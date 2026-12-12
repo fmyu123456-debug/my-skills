@@ -562,7 +562,7 @@
    "status": "업로드대기",
    "made": "2026-12-12 04:40",
    "requested": "2026-12-12 05:05",
-   "open": "https://drive.google.com/file/d/1edoxcCJC1nxQTIdDnWpn9yaTkF8tv5Mq/view",
+   "open": "https://drive.google.com/file/d/1ospdZVpjolU6r_GTqzbWErsumztzvqb8/view",
    "open_label": "영상 보기",
    "platforms": [
     {
@@ -576,12 +576,12 @@
      "note": "대표 직접 업로드 · 예약 걸지 않음 · 공개 · 스튜디오 '변경되거나 합성된 콘텐츠: 예'"
     }
    ],
-   "note": "v3(12/12): 01 출근길 컷을 역재생으로 교체, 끝 자막 대신 몬스터파크 수업 11종 포스터 2.5초. 32.6초 -14.3 LUFS. 대표가 직접 올림 — 드라이브에 올려 두기만, 예약·업로드 하지 않음 · 실사화 스킬 · 도현 나레이션(다큐체, 1.2배) · 30.0초 · Kling 12컷 · 끝 2초 몬스터파크 예약 자막",
+   "note": "엔딩: 효과음(밝은 화음+방울)만, 본편 BGM 안 섞임 · v3(12/12): 01 출근길 컷을 역재생으로 교체, 끝 자막 대신 몬스터파크 수업 11종 포스터 2.5초. 32.6초 -14.3 LUFS. 대표가 직접 올림 — 드라이브에 올려 두기만, 예약·업로드 하지 않음 · 실사화 스킬 · 도현 나레이션(다큐체, 1.2배) · 30.0초 · Kling 12컷 · 끝 2초 몬스터파크 예약 자막",
    "upload": {
     "ai_label": true,
     "thumbnail": "https://drive.google.com/file/d/10G_l3r0S0LUqFX-Pgoxm2Cz4d_0T-bhQ/view",
     "caption": "https://drive.google.com/file/d/10TsBgQek_i_aYcUhJ9KtvtVb1dei0tMn/view",
-    "file": "https://drive.google.com/file/d/1edoxcCJC1nxQTIdDnWpn9yaTkF8tv5Mq/view",
+    "file": "https://drive.google.com/file/d/1ospdZVpjolU6r_GTqzbWErsumztzvqb8/view",
     "file_note": "드라이브본은 6.5MB 압축본, 원본 1080p는 채팅으로 받은 파일",
     "note": "포켓몬 영상은 광고 금지"
    },
