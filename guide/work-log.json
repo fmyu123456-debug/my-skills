@@ -1022,6 +1022,29 @@
     }
    ],
    "note": "32.3초(엔딩 포스터 포함), -14.1 LUFS. 힉스필드 141 · 일레븐 178 (첫 장면 교체 포함)"
+  },
+  {
+   "id": "saju-kakao-cast",
+   "kind": "영상",
+   "account": "160+ 사주냥이",
+   "title": "카카오 영상 사주냥이 캐릭터 버전 (신·계·갑·경·무냥이)",
+   "status": "업로드대기",
+   "made": "2026-12-12 22:10",
+   "scheduled": "",
+   "open": "https://drive.google.com/file/d/1CdEmEBhoIMYvpjVhrjoQIURLX8sb8M6e/view",
+   "open_label": "Drive 영상",
+   "upload": {
+    "ai_label": "켜기",
+    "note": "사주 영상은 예약 안 함 — 대표 직접 업로드. 원본 음성·자막 사용(타 채널 @hi_tachy 소스 — 저작권 확인)"
+   },
+   "platforms": [
+    {
+     "name": "160+ 사주냥이",
+     "status": "업로드대기",
+     "note": "대표 직접 업로드"
+    }
+   ],
+   "note": "57.7초 740x720, -14.4 LUFS. 힉스필드 약 119"
   }
  ]
 }
