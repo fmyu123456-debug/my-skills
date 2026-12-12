@@ -6,17 +6,17 @@
    "kind": "블로그",
    "account": "160+ 사주냥이 블로그 (blog.naver.com/160malp)",
    "title": "내 일간 찾는 법, 생년월일만으로 사주 속 '진짜 나' 1분 만에 찾기",
-   "status": "업로드대기",
+   "status": "포스팅됨",
    "made": "2026-12-12 06:20",
    "requested": "",
    "scheduled": "2026-12-12 12:00",
-   "uploaded": "",
-   "open": "https://claude.ai/artifact/WiLiP1hcPQhCr5gSkACqN3",
-   "open_label": "복붙 페이지",
+   "uploaded": "2026-12-12 08:20",
+   "open": "https://blog.naver.com/160malp/224513161050",
+   "open_label": "블로그 글",
    "platforms": [
     {
      "name": "네이버 블로그",
-     "status": "대기",
+     "status": "포스팅됨",
      "note": "추천 12/12(토) 12:00 · 슬롯 B 정보 허브 · p003"
     }
    ],
@@ -188,8 +188,8 @@
    },
    "credits_note": "힉스필드 81은 캐시백 크레딧(Seedance 2.5 9초×3클립). ElevenLabs 사용 기록 없음",
    "views_forecast": "약 0.1K",
-   "views": 44,
-   "views_at": "12/12 06:10"
+   "views": 47,
+   "views_at": "12/12 09:10"
   },
   {
    "id": "mp-class-compare-blog",
@@ -326,7 +326,7 @@
    "credits_note": "다른 세션에서 제작 — 사용량 기록 없음",
    "views_forecast": "약 0.1K",
    "views": 113,
-   "views_at": "12/12 06:10"
+   "views_at": "12/12 09:10"
   },
   {
    "id": "mp-eevee-tmi",
@@ -365,8 +365,8 @@
    "credits_note": "",
    "note": " · 대표 확인: 업로드됨(2026-12-11)",
    "views_forecast": "약 3.8K",
-   "views": 5700,
-   "views_at": "12/12 06:10"
+   "views": 5900,
+   "views_at": "12/12 09:10"
   },
   {
    "id": "mp-bulba-blog",
@@ -551,8 +551,8 @@
    },
    "credits_note": "Nano Banana Pro 12컷 24 + Kling 클립 67.5(막힌 3개 환불 뒤)",
    "views_forecast": "약 3.8K",
-   "views": 4900,
-   "views_at": "12/12 06:10"
+   "views": 5200,
+   "views_at": "12/12 09:10"
   },
   {
    "id": "mp-live-charizard",
