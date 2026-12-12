@@ -866,6 +866,82 @@
     }
    ],
    "note": "같은 카페 하루 1편"
+  },
+  {
+   "id": "mp-blog-1213-a",
+   "kind": "블로그",
+   "account": "몬스터파크 블로그 (dolmoa_)",
+   "title": "[부산 원데이클래스] 기념일 선물 만들기 | 포켓몬카드 압화 액자 몇 시간? 가격·과정·주차",
+   "status": "업로드대기",
+   "made": "2026-12-12 10:50",
+   "scheduled": "2026-12-13 10:00",
+   "open": "https://claude.ai/artifact/V5e17Y3zGw6dZuZcgNfSvn",
+   "open_label": "복붙 페이지 (1번 탭)",
+   "platforms": [
+    {
+     "name": "몬스터파크 블로그 (dolmoa_)",
+     "status": "업로드대기",
+     "note": "추천 2026-12-13 10:00 예약"
+    }
+   ],
+   "note": "사진 14장. 포켓몬 카드 준비 방식(공방 준비/지참) 대표 확인 후 한 줄 추가, 관련 글 링크 2칸, 지도 첨부. 캔바 1개"
+  },
+  {
+   "id": "mp-blog-1213-b",
+   "kind": "블로그",
+   "account": "몬스터파크 블로그 (dolmoa_)",
+   "title": "[포켓몬 도감 TMI] 깨비참 울음소리가 1km까지 들린다? No.0021 TMI 7가지",
+   "status": "업로드대기",
+   "made": "2026-12-12 10:50",
+   "scheduled": "2026-12-13 13:00",
+   "open": "https://claude.ai/artifact/V5e17Y3zGw6dZuZcgNfSvn",
+   "open_label": "복붙 페이지 (2번 탭)",
+   "platforms": [
+    {
+     "name": "몬스터파크 블로그 (dolmoa_)",
+     "status": "업로드대기",
+     "note": "추천 2026-12-13 13:00 예약"
+    }
+   ],
+   "note": "사진 14장. 캔바 비교표 머리글 깨짐(로컬로 고쳐 넣음, 캔바 원본은 편집 필요), 관련 글 링크 2칸. 캔바 1개"
+  },
+  {
+   "id": "pl-blog-1213-1",
+   "kind": "블로그",
+   "account": "플랜테 블로그 (fmyu23)",
+   "title": "크레스티드게코 사육장에 넣어도 되는 식물은? 생화 6가지·고르는 법",
+   "status": "업로드대기",
+   "made": "2026-12-12 10:50",
+   "scheduled": "2026-12-13 12:00",
+   "open": "https://claude.ai/artifact/V5e17Y3zGw6dZuZcgNfSvn",
+   "open_label": "복붙 페이지 (3번 탭)",
+   "platforms": [
+    {
+     "name": "플랜테 블로그 (fmyu23)",
+     "status": "업로드대기",
+     "note": "추천 2026-12-13 12:00 예약"
+    }
+   ],
+   "note": "사진 11장. 백스크린 44,900원(202020) 기준, 관련 글 링크 2칸. 캔바 1개"
+  },
+  {
+   "id": "pl-blog-1213-2",
+   "kind": "블로그",
+   "account": "플랜테 블로그 (fmyu23)",
+   "title": "크레스티드게코가 벽에 거꾸로 붙어 자는 이유는? 발바닥 털·잠자는 자리 3가지",
+   "status": "업로드대기",
+   "made": "2026-12-12 10:50",
+   "scheduled": "2026-12-13 18:00",
+   "open": "https://claude.ai/artifact/V5e17Y3zGw6dZuZcgNfSvn",
+   "open_label": "복붙 페이지 (4번 탭)",
+   "platforms": [
+    {
+     "name": "플랜테 블로그 (fmyu23)",
+     "status": "업로드대기",
+     "note": "추천 2026-12-13 18:00 예약"
+    }
+   ],
+   "note": "사진 12장. 백스크린 44,900원(202020) 기준, 관련 글 링크 2칸. 캔바 1개"
   }
  ]
 }
