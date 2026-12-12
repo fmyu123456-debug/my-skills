@@ -942,6 +942,42 @@
     }
    ],
    "note": "사진 12장. 백스크린 44,900원(202020) 기준, 관련 글 링크 2칸. 캔바 1개"
+  },
+  {
+   "id": "pl-gecko-c070",
+   "kind": "영상",
+   "account": "플랜테 (인스타 plantae.gallery · 유튜브 플랜테 갤러리)",
+   "title": "추울까 봐 보온등 켰는데… 크레 괜찮을까? (새 방식 C070 공유형 · 겨울 과열)",
+   "status": "업로드대기",
+   "made": "2026-12-12 21:27",
+   "requested": "2026-12-12 19:27",
+   "scheduled": "2026-12-13 21:00",
+   "open": "https://drive.google.com/file/d/16BvmSUTk6l1ntjsyjECrl9YYGcbFdol3/view",
+   "open_label": "영상 보기",
+   "platforms": [
+    {
+     "name": "인스타 plantae.gallery",
+     "status": "대기",
+     "note": "12-13(일) 21:00 릴스 · AI 정보 켜기 · 고정 댓글"
+    },
+    {
+     "name": "유튜브 플랜테 갤러리",
+     "status": "대기",
+     "note": "12-13(일) 21:00 쇼츠 · '변경되거나 합성된 콘텐츠: 예'"
+    }
+   ],
+   "note": "새 방식 C070 공유형 · 낙서체 5컷 + 실사 사육장 1컷 + 흰 배경 홍보 컷 · Pretendard Black·보내기 띠·빨간 와이프·초록 체크·1/2 버튼 · 애니 나레이션 5.81음절/초 · 26.9초 · -14.4 LUFS · 근거 PetMD(2025)·RSPCA",
+   "upload": {
+    "ai_label": true,
+    "thumbnail": "https://drive.google.com/file/d/1K3y6BTShhY_2agELqnDZL_JUPVY0AORp/view",
+    "caption": "https://drive.google.com/file/d/1YC8uoA7X4dgKmShbBsV5Z-DFl48vZqzu/view",
+    "file": "/home/user/gecko_c070/plantae_크레과열_C070_20261212.mp4",
+    "file_note": "드라이브본은 5.4MB 압축본"
+   },
+   "credits": {
+    "힉스필드": 42,
+    "ElevenLabs": 153
+   }
   }
  ]
 }
