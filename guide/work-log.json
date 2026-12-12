@@ -1031,7 +1031,7 @@
    "status": "업로드대기",
    "made": "2026-12-12 22:10",
    "scheduled": "",
-   "open": "https://drive.google.com/file/d/1CdEmEBhoIMYvpjVhrjoQIURLX8sb8M6e/view",
+   "open": "https://drive.google.com/file/d/1rkIyr49RifKJrr7xQFGSbGa_mwQZA3VO/view",
    "open_label": "Drive 영상",
    "upload": {
     "ai_label": "켜기",
@@ -1044,7 +1044,7 @@
      "note": "대표 직접 업로드"
     }
    ],
-   "note": "57.7초 740x720, -14.4 LUFS. 힉스필드 약 119"
+   "note": "57.7초 740x720, -14.4 LUFS. 입싱크 v2(9컷 Wan 2.7). 힉스필드 약 173"
   },
   {
    "id": "saju-blog-p010",
