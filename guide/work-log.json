@@ -630,11 +630,11 @@
    "kind": "블로그",
    "account": "몬스터파크 블로그 (dolmoa_)",
    "title": "[부산 원데이클래스] 부산 실내데이트 | 포켓몬 테라리움 몇 시간? Q&A 8가지·가격·주차",
-   "status": "예약완료",
+   "status": "포스팅됨",
    "made": "2026-12-12 05:05",
    "scheduled": "2026-12-12 10:00",
-   "open": "https://claude.ai/artifact/HS7K4zKjZBr2rz9HYnanfu",
-   "open_label": "복붙 페이지 (1번 탭)",
+   "open": "https://blog.naver.com/dolmoa_/224513153022",
+   "open_label": "블로그 글",
    "platforms": [
     {
      "name": "몬스터파크 블로그 (dolmoa_)",
@@ -642,18 +642,19 @@
      "note": "2026-12-12 10:00 포스팅"
     }
    ],
-   "note": "토요일 오전 데이트 계획 시간 · 확인 필요: 팽도리 스노우돔 약 1시간·40,000원·중학생 이상 문구"
+   "note": "토요일 오전 데이트 계획 시간 · 확인 필요: 팽도리 스노우돔 약 1시간·40,000원·중학생 이상 문구",
+   "uploaded": "2026-12-12 09:50"
   },
   {
    "id": "mp-blog-1212-b",
    "kind": "블로그",
    "account": "몬스터파크 블로그 (dolmoa_)",
    "title": "[포켓몬 도감 TMI] 레트라 빌딩도 갉아 무너뜨린다? No.0020 TMI 7가지",
-   "status": "예약완료",
+   "status": "포스팅됨",
    "made": "2026-12-12 05:05",
    "scheduled": "2026-12-12 13:00",
-   "open": "https://claude.ai/artifact/HS7K4zKjZBr2rz9HYnanfu",
-   "open_label": "복붙 페이지 (2번 탭)",
+   "open": "https://blog.naver.com/dolmoa_/224513153367",
+   "open_label": "블로그 글",
    "platforms": [
     {
      "name": "몬스터파크 블로그 (dolmoa_)",
@@ -661,7 +662,8 @@
      "note": "2026-12-12 13:00 포스팅"
     }
    ],
-   "note": "점심 뒤 가볍게 읽는 시간"
+   "note": "점심 뒤 가볍게 읽는 시간",
+   "uploaded": "2026-12-12 11:50"
   },
   {
    "id": "mp-blog-1212-c",
@@ -687,11 +689,11 @@
    "kind": "블로그",
    "account": "플랜테 블로그 (fmyu23)",
    "title": "크레스티드게코 밥 주는 주기는? 나이별 횟수와 곤충 급여 정리",
-   "status": "예약완료",
+   "status": "포스팅됨",
    "made": "2026-12-12 05:05",
    "scheduled": "2026-12-12 12:00",
-   "open": "https://claude.ai/artifact/Y4VaSoqT3UCH6up9be7DiW",
-   "open_label": "복붙 페이지 (1번 탭)",
+   "open": "https://blog.naver.com/fmyu23/224513150658",
+   "open_label": "블로그 글",
    "platforms": [
     {
      "name": "플랜테 블로그 (fmyu23)",
@@ -699,18 +701,19 @@
      "note": "2026-12-12 12:00 포스팅"
     }
    ],
-   "note": ""
+   "note": "",
+   "uploaded": "2026-12-12 09:40"
   },
   {
    "id": "pl-blog-1212-2",
    "kind": "블로그",
    "account": "플랜테 블로그 (fmyu23)",
    "title": "크레스티드게코 분무 하루 몇 번? 겨울 습도 맞추는 법과 실수 4가지",
-   "status": "예약완료",
+   "status": "포스팅됨",
    "made": "2026-12-12 05:05",
    "scheduled": "2026-12-12 18:00",
-   "open": "https://claude.ai/artifact/Y4VaSoqT3UCH6up9be7DiW",
-   "open_label": "복붙 페이지 (2번 탭)",
+   "open": "https://blog.naver.com/fmyu23/224513150856",
+   "open_label": "블로그 글",
    "platforms": [
     {
      "name": "플랜테 블로그 (fmyu23)",
@@ -718,7 +721,8 @@
      "note": "2026-12-12 18:00 포스팅"
     }
    ],
-   "note": ""
+   "note": "",
+   "uploaded": "2026-12-12 11:40"
   },
   {
    "id": "pl-blog-1212-3",
