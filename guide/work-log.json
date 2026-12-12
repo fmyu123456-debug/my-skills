@@ -2,6 +2,90 @@
  "_설명": "작업 현황판 데이터. 영상·글을 완성하거나 업로드 신청·예약·업로드할 때마다 Claude가 한 줄을 고치거나 더하고 build_dashboard.py로 대시보드를 다시 만든다. 시간은 한국 시간(KST). status: 제작중 | 완성 | 업로드대기 | 업로드신청 | 예약 | 업로드됨 | 확인필요 | 폐기 · 영상은 upload 칸(ai_label 켜기/끄기, thumbnail 링크, caption=인스타·유튜브 캡션 txt 링크, file=고화질 원본 링크, note)을 채운다 — 기준은 guide/upload-settings.md. open 링크(드라이브 미리보기)는 압축본이라 업로드에 쓰지 않는다. · 대표가 \"인수인계해\"라고 하면 guide/upload-settings.md 0절(뮤즈 인수인계)대로 썸네일·캡션·업로드 세팅을 준비하고 status를 업로드대기로.",
  "items": [
   {
+   "id": "saju-blog-p006",
+   "kind": "블로그",
+   "account": "160+ 사주냥이 블로그 (blog.naver.com/160malp)",
+   "title": "을목 INFP 특징, 덩굴처럼 휘어도 꺾이지 않는 INFP의 연애와 인간관계",
+   "status": "업로드대기",
+   "made": "2026-12-12 19:45",
+   "requested": "",
+   "scheduled": "2026-12-13 08:00",
+   "uploaded": "",
+   "open": "https://claude.ai/artifact/7eKayMidpz7wR5v6y1uYJs",
+   "open_label": "복붙 페이지",
+   "platforms": [
+    {
+     "name": "네이버 블로그",
+     "status": "대기",
+     "note": "추천 12/13(일) 08:00 · 슬롯 A 조합 도감 · p006"
+    }
+   ],
+   "note": "공백 제외 약 2,580자 · 그림 27장(카드 20+스티커 5+끝 구역 2: 사이트 을목 INFP 화면·ig p5, 끝 구역에 새로 만든 냥이 10마리 1장 포함) · 태그 10개. 유형 번호 No.025·이름 '유연한 몽상가'는 160plus.kr/t/eul-infp.html에서 확인. 관련 글 링크 칸 비어 있음."
+  },
+  {
+   "id": "saju-blog-p007",
+   "kind": "블로그",
+   "account": "160+ 사주냥이 블로그 (blog.naver.com/160malp)",
+   "title": "ENFP 사주, 같은 ENFP도 태어난 날 따라 10가지로 갈리는 이유",
+   "status": "업로드대기",
+   "made": "2026-12-12 19:45",
+   "requested": "",
+   "scheduled": "2026-12-13 12:00",
+   "uploaded": "",
+   "open": "https://claude.ai/artifact/5Tz4LNM5ZJEs3jzdLPBHAi",
+   "open_label": "복붙 페이지",
+   "platforms": [
+    {
+     "name": "네이버 블로그",
+     "status": "대기",
+     "note": "추천 12/13(일) 12:00 · 슬롯 B 정보 허브 · p007"
+    }
+   ],
+   "note": "공백 제외 약 2,330자 · 그림 23장(카드 15+스티커 5+끝 구역 3: 사이트 ENFP 화면·ig p8·사이트 유형 전체 화면). 번호 10개(No.001~145)·이름은 160plus.kr/mbti/enfp.html 확인. ig p8 '프로필 링크' 문구 아래 주소 한 줄 넣음. 관련 글 링크 칸 비어 있음."
+  },
+  {
+   "id": "saju-blog-p008",
+   "kind": "블로그",
+   "account": "160+ 사주냥이 블로그 (blog.naver.com/160malp)",
+   "title": "1월 운세 일간별, 소한부터 시작되는 2027년 신축월 10가지 흐름",
+   "status": "업로드대기",
+   "made": "2026-12-12 19:45",
+   "requested": "",
+   "scheduled": "2026-12-13 18:00",
+   "uploaded": "",
+   "open": "https://claude.ai/artifact/5WDDnvCzUtDhDhq8fJ6Qhk",
+   "open_label": "복붙 페이지",
+   "platforms": [
+    {
+     "name": "네이버 블로그",
+     "status": "대기",
+     "note": "추천 12/13(일) 18:00 · 슬롯 C 시즌·운세(월운) · p008"
+    }
+   ],
+   "note": "공백 제외 약 2,140자 · 그림 22장(카드 15+스티커 5+끝 구역 2: 사이트 첫 화면·ig p7). 절기 시각·월주·십성은 manseryeok 계산(소한 1/5 23:10, 대한 1/20 16:30, 입춘 2/4 10:46 KST). 관련 글 링크 칸 비어 있음."
+  },
+  {
+   "id": "saju-blog-p009",
+   "kind": "블로그",
+   "account": "160+ 사주냥이 블로그 (blog.naver.com/160malp)",
+   "title": "십성 뜻, 비견부터 정인까지 사주 속 10가지 관계 쉽게 정리",
+   "status": "업로드대기",
+   "made": "2026-12-12 19:45",
+   "requested": "",
+   "scheduled": "2026-12-13 21:00",
+   "uploaded": "",
+   "open": "https://claude.ai/artifact/MPARarfJkuRVKViYFvVeBi",
+   "open_label": "복붙 페이지",
+   "platforms": [
+    {
+     "name": "네이버 블로그",
+     "status": "대기",
+     "note": "추천 12/13(일) 21:00 · 슬롯 B 정보 허브(사주 기초) — 12/13 이슈 글감 없음(today_issues.js ⭐ 넥슨뿐)이라 D 대신 · p009"
+    }
+   ],
+   "note": "공백 제외 약 2,110자 · 그림 24장(카드 17+스티커 5+끝 구역 2: ig p6·사이트 을목 일간 화면). 갑목 기준 십성표는 manseryeok getTenGod 값. 관련 글 링크 칸 비어 있음."
+  },
+  {
    "id": "saju-blog-p003",
    "kind": "블로그",
    "account": "160+ 사주냥이 블로그 (blog.naver.com/160malp)",
