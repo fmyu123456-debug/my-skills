@@ -1029,9 +1029,9 @@
    "account": "160+ 사주냥이",
    "title": "카카오 영상 사주냥이 캐릭터 버전 (신·계·갑·경·무냥이)",
    "status": "업로드대기",
-   "made": "2026-12-12 22:10",
+   "made": "2026-12-15 21:11",
    "scheduled": "",
-   "open": "https://drive.google.com/file/d/1y4-Q5gerG-iX4SNWBDu7yexuwRVbnEI6/view",
+   "open": "https://drive.google.com/file/d/1_hp33iOJgS0OOE_3QHKQkJ7n3m7-M1Nh/view",
    "open_label": "Drive 영상",
    "upload": {
     "ai_label": "켜기",
@@ -1044,7 +1044,7 @@
      "note": "대표 직접 업로드"
     }
    ],
-   "note": "60.8초(노란 엔딩 3초 포함) 740x720, -14.4 LUFS. v5: 입싱크·표정·팔·말풍선·자막 위치 수정, 19편 노란 엔딩(원본 캐릭터·각자 스타일). 힉스필드 약 202"
+   "note": "60.9초(노란 엔딩 3.1초 포함) 740x720, -14 LUFS. v6: 2번 컷 넓은 샷 재생성(계냥이 안경 없음·경냥이 깃털 온전·두 냥이 머리~상반신), 이름표 같은 모양·크기·높이로 머리 위, 엔딩 19편식 하드컷+오르골 4음·썰매방울 6번(대사·BGM 없음). 힉스필드 약 210(v6 +8)"
   },
   {
    "id": "saju-blog-p010",

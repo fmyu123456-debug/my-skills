@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>스킬 대시보드</title>
+<meta name="claude:search" content="콘텐츠 제작 스킬을 버튼으로 실행하는 대시보드. 위에 노란 메인 버튼, 그 외 버튼 안에 분야별 작은 버튼이 있고, 아래 작업 현황판은 한 줄씩 보이며 자세히를 누르면 일정과 업로드 정보가 펼쳐진다.">
 <script type="application/json" id="claude-artifacts-manifest">{"permissions": []}</script>
 <style>
 :root{--bg:#f4f2ee;--panel:#fff;--ink:#1d1b18;--muted:#6b665d;--line:#ddd7cc;--key:#26231f;--keyink:#fbf8f2;--ok:#2f7a4f;--old:#9a8f80}
@@ -46,15 +47,21 @@ input[type=search]{flex:1;min-width:200px;padding:10px 12px;border-radius:10px;b
 .grp{margin:14px 0 2px;font-size:15px;font-weight:700;display:flex;align-items:center;gap:8px}.grp i{width:10px;height:10px;border-radius:50%}.grp .meta{font-weight:400}
 .wi a.open{grid-row:1/3;grid-column:2;text-decoration:none}
 .pf{grid-column:1/-1;font-size:13px;color:var(--muted);line-height:1.5}.pf b{color:var(--ink)}
+.more[hidden]{display:none}.more{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px 14px;display:flex;flex-direction:column;gap:10px}
+.mg{display:flex;flex-wrap:wrap;gap:5px;align-items:center}.mg b{font-size:12.5px;color:var(--muted);margin-right:4px;min-width:96px}
+.sk{border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:7px;padding:4px 9px;font:inherit;font-size:12.5px;cursor:pointer}.sk:hover{border-color:var(--ink)}.sk.o{opacity:.55}
+.wr{display:flex;align-items:center;gap:8px;padding:9px 12px;border:1px solid var(--line);border-left:4px solid var(--s);border-radius:9px;background:var(--panel)}
+.wr .t{flex:1;min-width:0;font-weight:600;font-size:14.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.wr a.btn{padding:5px 10px;font-size:13px;text-decoration:none;white-space:nowrap}
+.wd>summary{list-style:none;cursor:pointer;font-size:12.5px;color:var(--muted);white-space:nowrap}.wd>summary::-webkit-details-marker{display:none}
+.wbox{display:flex;flex-direction:column;gap:6px}.wdet{border:1px dashed var(--line);border-radius:9px;padding:8px 12px;margin:-2px 0 4px}
 .tab .tk{font-size:11px;opacity:.75;font-weight:600;margin-left:2px}
 </style></head><body><div class="wrap">
 <header><h1>스킬 대시보드</h1><p class="sub" id="built"></p></header>
-<div class="stats" id="stats"></div>
-<section class="mainrow"><h2>⭐ 메인 버튼</h2><div class="keys" id="favs"></div><div class="meta" id="runmode">누르면 Claude가 바로 시작해요</div></section>
-<section class="work" id="work"><div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap"><h2>작업 현황</h2><button class="tab" id="donebtn">✅ 완료됨</button></div><div class="meta" id="crtot" style="margin:4px 0 8px"></div><nav class="wtabs" id="wtabs"></nav><div class="wlist" id="wlist"></div><div id="done" hidden><h2 style="margin-top:14px">완료됨 <span class="meta">(업로드·포스팅 끝난 것)</span></h2><div class="wlist" id="donebox"></div></div></section>
-<div class="bar"><input type="search" id="q" placeholder="스킬 이름·부르는 말 검색"><button class="btn fav" id="upbtn">▶ 업그레이드해</button><button class="btn ghost" id="logbtn">업그레이드 기록 보기</button><button class="btn" id="appbtn" hidden></button></div>
-<nav class="tabs" id="tabs"></nav>
-<section class="cards" id="cards"></section>
+<section class="mainrow"><div class="keys" id="favs"></div><div class="meta" id="runmode">누르면 Claude가 바로 시작해요</div></section>
+<div class="bar"><button class="btn ghost" id="morebtn">그 외 ▾</button><button class="btn ghost" id="logbtn">업그레이드 기록 보기</button><button class="btn" id="appbtn" hidden></button></div>
+<section class="more" id="more" hidden><input type="search" id="q" placeholder="스킬 이름·부르는 말 검색"><div id="cards"></div></section>
+<section class="work" id="work"><div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap"><h2>작업 현황</h2><button class="tab" id="donebtn">✅ 완료됨</button></div><nav class="wtabs" id="wtabs"></nav><div class="wlist" id="wlist"></div><div id="done" hidden><h2 style="margin-top:14px">완료됨</h2><div class="wbox" id="donebox"></div><div class="meta" id="crtot" style="margin-top:10px"></div></div></section>
 <section class="log" id="log" hidden></section>
 </div><div class="toast" id="toast" role="status"></div>
 <script>
@@ -70,23 +77,16 @@ async function run(t,el){if(CM&&CMS==='available'){try{const a=await CM.anchorFo
 function esc(t){return String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
 function toast(t){const e=$('#toast');e.textContent=t;e.classList.add('on');setTimeout(()=>e.classList.remove('on'),1400)}
 async function copy(t){try{await navigator.clipboard.writeText(t);toast('복사했어요: '+t)}catch(e){const a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();try{document.execCommand('copy');toast('복사했어요: '+t)}catch(_){toast('복사가 막혔어요. 직접 입력해 주세요')}a.remove()}}
-$('#built').textContent='마지막 갱신 '+D.built+' · "업그레이드해"라고 말하면 Claude가 스킬을 고친 뒤 이 페이지를 다시 만들어요';
-const n=D.cards.length,up=D.cards.filter(c=>c.up).length,old=D.cards.filter(c=>c.old).length;
-$('#stats').innerHTML=`<div class="stat"><b>${n}</b>전체 스킬</div><div class="stat"><b>${up}</b>12-10 업그레이드</div><div class="stat"><b>${old}</b>예전 방식(쉬는 중)</div><div class="stat"><b>${D.cats.length}</b>분야</div><div class="stat"><b>${(Object.values(D.tok||{}).reduce((a,b)=>a+b.total,0)/1e6).toFixed(0)}M</b>토큰 사용(추정)</div>`;
-const tabs=['전체',...D.cats.map(c=>c[0])];
-const TK=D.tok||{},fmt=v=>v>=1e6?(v/1e6).toFixed(1)+'M':v>=1e3?Math.round(v/1e3)+'K':String(v||0),tkAll=Object.values(TK).reduce((a,b)=>a+b.total,0);
-$('#tabs').innerHTML=tabs.map(t=>{const k=t==='전체'?tkAll:(TK[t]||{}).total;return `<button class="tab" aria-pressed="${t===cur}" data-t="${esc(t)}" title="${t==='전체'?'전체':esc(t)} 토큰 사용량(추정, 입력·캐시 포함)${TK[t]?' · 출력 '+fmt(TK[t].output)+' · '+TK[t].turns+'회':''}">${esc(t)}${k?` <small class="tk">🪙 ${fmt(k)}</small>`:''}</button>`}).join('');
-$('#tabs').onclick=e=>{const b=e.target.closest('.tab');if(!b)return;cur=b.dataset.t;document.querySelectorAll('.tab').forEach(x=>x.setAttribute('aria-pressed',x===b));draw()};
+$('#built').textContent='마지막 갱신 '+D.built;
+// '그 외' = 메인 버튼 말고 나머지 전부, 분야별 작은 버튼 (2026-12-15 대표 지시)
 function draw(){const q=$('#q').value.trim().toLowerCase();
- const list=D.cards.filter(c=>(cur==='전체'||c.cat===cur)&&(!q||(c.name+c.sum+c.trig.join(' ')+c.cat).toLowerCase().includes(q)));
- $('#cards').innerHTML=list.map(c=>`<article class="card${c.old?' old':''}" style="--c:${c.color}"><div class="cat">${esc(c.cat)}</div><h3>${esc(c.name)}</h3>
- <div class="badges">${c.up?'<span class="up">12-10 업그레이드</span>':''}${c.old?'<span class="o">예전 방식</span>':''}<span>${esc(c.plugin)} v${esc(c.ver)}</span>${c.last?`<span>최근 결정 ${esc(c.last)}</span>`:''}</div>
- <p>${esc(c.sum)}</p><div class="keys">${(c.trig.length?c.trig:[c.name]).map(t=>`<button class="k${FAV.has(t)?' fav':(D.whites||[]).includes(t)?' wh':''}" data-r="${esc(t)}">▶ ${esc(t)}</button>`).join('')}
- <button class="k" style="background:transparent;color:var(--muted);border:1px solid var(--line)" data-c="${esc(c.path)}">파일 경로<small>복사</small></button></div></article>`).join('')||'<p>찾는 스킬이 없어요.</p>'}
-$('#cards').onclick=e=>{const r=e.target.closest('[data-r]');if(r)return run(r.dataset.r,r);const b=e.target.closest('[data-c]');if(b)copy(b.dataset.c)};
-$('#favs').innerHTML=(D.favs||[]).map(f=>`<div class="fv"><button class="k fav" data-r="${esc(f[0])}" title="${esc(f[1])}">▶ ${esc(f[0])}</button>${f[3]?`<a class="smp" href="${esc(f[3])}" ${f[3][0]==='#'?'data-log="1"':'target="_blank" rel="noopener"'} title="샘플 보기: ${esc(f[4]||'')}" aria-label="샘플 보기: ${esc(f[4]||'')}">📄</a>`:''}</div>`).join('');
+ $('#cards').innerHTML=D.cats.map(([cat])=>{const L=D.cards.filter(c=>c.cat===cat&&!c.main&&(!q||(c.name+c.sum+c.trig.join(' ')+c.cat).toLowerCase().includes(q)));
+  return L.length?`<div class="mg"><b>${esc(cat)}</b>${L.map(c=>`<button class="sk${c.old?' o':''}" data-r="${esc(c.send||c.trig[0]||c.name)}" title="${esc(c.sum)}">${esc(c.label||c.name)}${c.old?' (예전)':''}</button>`).join('')}</div>`:''}).join('')||'<p class="meta">찾는 스킬이 없어요.</p>'}
+$('#cards').onclick=e=>{const r=e.target.closest('[data-r]');if(r)run(r.dataset.r,r)};
+$('#morebtn').onclick=()=>{const m=$('#more');m.hidden=!m.hidden;$('#morebtn').textContent=m.hidden?'그 외 ▾':'그 외 ▴'};
+$('#favs').innerHTML=(D.favs||[]).map(f=>`<div class="fv"><button class="k fav" data-r="${esc(f[0])}" title="${esc(f[1])} — '${esc(f[0])}'">▶ ${esc(f[5]||f[0])}</button>${f[3]?`<a class="smp" href="${esc(f[3])}" ${f[3][0]==='#'?'data-log="1"':'target="_blank" rel="noopener"'} title="샘플 보기: ${esc(f[4]||'')}" aria-label="샘플 보기: ${esc(f[4]||'')}">📄</a>`:''}</div>`).join('');
 $('#favs').onclick=e=>{const lg=e.target.closest('[data-log]');if(lg){e.preventDefault();$('#logbtn').click();return}const r=e.target.closest('[data-r]');if(r)run(r.dataset.r,r)};
-$('#q').oninput=draw;$('#upbtn').onclick=e=>run('업그레이드해',e.currentTarget);
+$('#q').oninput=draw;
 $('#logbtn').onclick=()=>{const l=$('#log');l.hidden=!l.hidden;$('#logbtn').textContent=l.hidden?'업그레이드 기록 보기':'기록 닫기';if(!l.hidden)l.scrollIntoView({behavior:'smooth'})};
 (function(){let h='<h2>업그레이드 기록</h2>',inUl=false;for(const line of (D.log||'기록 없음').split('\n')){if(/^##\s/.test(line)){if(inUl){h+='</ul>';inUl=false}h+='<h3>'+esc(line.replace(/^#+\s*/,''))+'</h3>'}else if(/^\s*-\s/.test(line)){if(!inUl){h+='<ul>';inUl=true}h+='<li>'+esc(line.replace(/^\s*-\s*/,''))+'</li>'}}if(inUl)h+='</ul>';$('#log').innerHTML=h})();
 draw();
@@ -96,7 +96,7 @@ let wcur='전체';
 const kst=t=>t?new Date(t.replace(' ','T')+':00+09:00'):null;
 const isDone=w=>['업로드됨','포스팅됨'].includes(w.status);
 const ALL=D.work||[];const DONE=ALL.filter(isDone);const W=ALL.filter(w=>!isDone(w));
-function ddraw(){$('#donebox').innerHTML=DONE.length?DONE.map(w=>`<div class="wi" style="--s:var(--ok)"><div><b class="donebig">✅ 완료</b><span class="chip"><i style="background:var(--ok)"></i>완료됨</span> <span class="meta">${esc(w.kind)} · ${esc(w.account)} · ${esc(w.uploaded)} ${esc(w.status)}</span><h3>${esc(w.title)}</h3></div>${w.open?`<a class="open btn" href="${esc(w.open)}" target="_blank" rel="noopener">${esc(w.open_label||'열기')}</a>`:''}${(w.platforms||[]).map(p=>`<div class="pf"><b>${esc(p.name)}</b> ${esc(p.status)}${p.url?` · <a href="${esc(p.url)}" target="_blank" rel="noopener">보기</a>`:''}</div>`).join('')}</div>`).join(''):'<p class="meta">아직 완료된 작업이 없어요. 업로드·포스팅되면 바로 여기로 옮겨져요.</p>'}
+function ddraw(){$('#donebox').innerHTML=DONE.length?DONE.map(w=>row(w,'var(--ok)')).join(''):'<p class="meta">아직 완료된 작업이 없어요.</p>'}
 $('#donebtn').textContent='✅ 완료됨 '+DONE.length;
 $('#donebtn').onclick=()=>{const b=$('#done');b.hidden=!b.hidden;if(!b.hidden){ddraw();b.scrollIntoView({behavior:'smooth'})}};
 // 브랜드(카테고리)별 색과 순서 — 같은 브랜드끼리 묶어서 보여 준다
@@ -110,20 +110,21 @@ const KO=['영상','블로그','카페','포스터'];
 const KC={'영상':['#5b5bd6','인스타·유튜브 영상'],'블로그':['#03a94e','네이버 블로그'],'카페':['#d98a1c','파사모 카페'],'포스터':['#8a6bb8','포스터']};
 const kc=k=>KC[k]||['#7d8790',k];
 const kb=k=>`<span class="kb" style="--k:${kc(k)[0]}">${k==='영상'?'▶ ':k==='블로그'?'B ':k==='카페'?'☕ ':''}${esc(k)}</span>`;
-const card=w=>{const b=BR.find(x=>x[0]===brandOf(w));const step=(lab,v,on)=>`<span class="${on?'on':''}">${lab} ${v?esc(v):'—'}</span>`;
- return `<div class="wi" style="--s:${b[1]}"><div>${['업로드됨','포스팅됨'].includes(w.status)?'<b class="donebig">✅ 완료</b>':''}<span class="chip"><i style="background:${SC[w.status]||'#888'}"></i>${esc(w.status)}</span> ${kb(w.kind)} <span class="meta">${esc(w.account)}</span><h3>${esc(w.title)}</h3></div>
- ${w.open?`<a class="open btn" href="${esc(w.open)}" target="_blank" rel="noopener">${esc(w.open_label||'열기')}</a>`:'<span class="meta">파일 준비 중</span>'}
- <div class="tl">${step('완성',w.made,!!w.made)}${step('업로드 신청',w.requested,!!w.requested)}${step('예약',w.scheduled,!!w.scheduled)}${step('업로드',w.uploaded,!!w.uploaded)}</div>
+const detail=w=>{const step=(lab,v)=>v?`<span>${lab} ${esc(v)}</span>`:'';
+ return `<div class="tl" style="display:flex;flex-wrap:wrap;gap:4px 14px;font-size:13px;color:var(--muted)">${step('완성',w.made)}${step('업로드 신청',w.requested)}${step('예약',w.scheduled)}${step('업로드',w.uploaded)}</div>
  ${(w.platforms||[]).map(p=>`<div class="pf"><b>${esc(p.name)}</b> ${esc(p.status)}${p.url?` · <a href="${esc(p.url)}" target="_blank" rel="noopener">보기</a>`:''}${p.note?' — '+esc(p.note):''}</div>`).join('')}
- ${w.upload?`<div class="pf"><b>업로드 설정</b> AI 표기 ${w.upload.ai_label?'<b style="color:#c8452d">켜기</b>':'끄기'}${w.upload.thumbnail?` · <a href="${esc(w.upload.thumbnail)}" target="_blank" rel="noopener">썸네일</a>`:''}${w.upload.caption?` · <a href="${esc(w.upload.caption)}" target="_blank" rel="noopener">캡션(인스타·유튜브)</a>`:''}${w.upload.file?` · <a href="${esc(w.upload.file)}" target="_blank" rel="noopener">고화질 원본</a>`:' · 고화질 원본 '+esc(w.upload.file_note||'준비 필요')}${w.upload.note?' — '+esc(w.upload.note):''}</div>`:''}
- ${(w.views!=null||w.views_forecast)?`<div class="pf">조회 ${w.views!=null?(w.views>=1000?(w.views/1000).toFixed(1)+'K':w.views):'-'} · 예상 ${w.views_forecast||'-'}${w.views_at?' ('+w.views_at+')':''}</div>`:''}${w.credits?`<div class="pf">힉스필드 ${w.credits['힉스필드']||0} · 일레븐 ${w.credits['ElevenLabs']||0}</div>`:''}
- ${w.note?`<div class="pf">${esc(w.note)}</div>`:''}</div>`};
+ ${w.upload?`<div class="pf"><b>업로드 설정</b> AI 표기 ${w.upload.ai_label?'<b style="color:#c8452d">켜기</b>':'끄기'}${w.upload.thumbnail?` · <a href="${esc(w.upload.thumbnail)}" target="_blank" rel="noopener">썸네일</a>`:''}${w.upload.caption?` · <a href="${esc(w.upload.caption)}" target="_blank" rel="noopener">캡션</a>`:''}${w.upload.file?` · <a href="${esc(w.upload.file)}" target="_blank" rel="noopener">고화질 원본</a>`:''}${w.upload.note?' — '+esc(w.upload.note):''}</div>`:''}
+ ${(w.views!=null||w.views_forecast)?`<div class="pf">조회 ${w.views!=null?w.views:'-'} · 예상 ${w.views_forecast||'-'}</div>`:''}${w.credits?`<div class="pf">힉스필드 ${w.credits['힉스필드']||0} · 일레븐 ${w.credits['ElevenLabs']||0}</div>`:''}
+ ${w.note?`<div class="pf">${esc(w.note)}</div>`:''}`};
+const when=w=>w.uploaded||w.scheduled||w.made||'';
+const row=(w,c)=>`<details class="wd"><summary><div class="wr" style="--s:${c}"><span class="chip"><i style="background:${SC[w.status]||'#888'}"></i>${esc(w.status)}</span>${kb(w.kind)}<span class="t" title="${esc(w.title)}">${esc(w.title)}</span><span class="meta">${esc((when(w)).slice(5,10))}</span>${w.open?`<a class="btn" href="${esc(w.open)}" target="_blank" rel="noopener" onclick="event.stopPropagation()">${esc(w.open_label||'열기')}</a>`:''}<span class="meta">자세히 ▾</span></div></summary><div class="wdet">${detail(w)}</div></details>`;
+const card=w=>row(w,BR.find(x=>x[0]===brandOf(w))[1]);
 const crSum=L=>{let h=0,e=0;L.forEach(w=>{h+=(w.credits||{})['힉스필드']||0;e+=(w.credits||{})['ElevenLabs']||0});return '힉스필드 '+Math.round(h*10)/10+' · 일레븐 '+e};
 function wdraw(){$('#crtot').innerHTML='합계: '+crSum(ALL)+(D.bal&&D.bal.higgsfield?` &nbsp;·&nbsp; <b>남은 크레딧</b> 힉스필드 ${Number(D.bal.higgsfield.left).toLocaleString()} · 일레븐 ${Number(D.bal.elevenlabs.left).toLocaleString()} <small>(${esc(D.bal.elevenlabs.reset)} 초기화 · ${esc(D.bal.checked)} 확인)</small>`:'');const st=['전체',...Object.keys(SC).filter(k=>W.some(w=>w.status===k))];
  $('#wtabs').innerHTML=st.map(t=>`<button class="tab" aria-pressed="${t===wcur}" data-w="${esc(t)}">${esc(t)}${t==='전체'?'':' '+W.filter(w=>w.status===t).length}</button>`).join('');
  const L=W.filter(w=>wcur==='전체'||w.status===wcur);
  $('#wlist').innerHTML=BR.map(([n,c])=>{const g=L.filter(w=>brandOf(w)===n).sort((a,b)=>(KO.indexOf(a.kind)+9)%9-(KO.indexOf(b.kind)+9)%9);
-  return g.length?`<div class="grp"><i style="background:${c}"></i>${n} <span class="meta">${g.length}</span></div>`+[...new Set(g.map(w=>w.kind))].map(k=>`<div class="sub" style="--k:${kc(k)[0]}">${esc(kc(k)[1])} <span class="meta">${g.filter(w=>w.kind===k).length}</span></div>`+g.filter(w=>w.kind===k).map(card).join('')).join(''):''}).join('')||'<p class="meta">기록된 작업이 없어요.</p>'}
+  return g.length?`<div class="grp"><i style="background:${c}"></i>${n} <span class="meta">${g.length}</span></div>`+'<div class="wbox">'+g.map(card).join('')+'</div>':''}).join('')||'<p class="meta">기록된 작업이 없어요.</p>'}
 $('#wtabs').onclick=e=>{const b=e.target.closest('[data-w]');if(!b)return;wcur=b.dataset.w;wdraw()};
 wdraw();ddraw();
 </script>
