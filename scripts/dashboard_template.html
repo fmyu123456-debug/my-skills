@@ -30,7 +30,7 @@ input[type=search]{flex:1;min-width:200px;padding:10px 12px;border-radius:10px;b
 .k.wh{background:#fff;color:#1d1b18;border:1px solid var(--line)}
 .k.fav,.btn.fav{background:#FFD43B;color:#1d1b18;box-shadow:0 2px 0 #c9a200}
 .fv{display:inline-flex;align-items:center;gap:3px}.smp{display:inline-flex;align-items:center;justify-content:center;width:24px;height:24px;border-radius:6px;border:1px solid var(--line);background:var(--panel);font-size:12px;text-decoration:none;line-height:1}.smp:hover{border-color:#c9a200}
-.mainrow{background:var(--panel);border:2px solid #FFD43B;border-radius:12px;padding:12px 14px;display:flex;flex-direction:column;gap:8px}.mainrow h2{margin:0;font-size:18px}.mainrow .keys .k{font-size:16px;padding:11px 16px}.mainrow .meta{color:var(--muted);font-size:12.5px}
+.mainrow{background:var(--panel);border:2px solid #FFD43B;border-radius:12px;padding:12px 14px;display:flex;flex-direction:column;gap:8px}.mainrow h2{margin:0;font-size:18px}.mainrow #vids .k{font-size:15px;padding:9px 14px;background:#fff3bf}.mainrow .keys .k{font-size:16px;padding:11px 16px}.mainrow .meta{color:var(--muted);font-size:12.5px}
 .k small{font-weight:400;opacity:.7;margin-left:4px}
 .log{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px 18px}.log h2{margin:0 0 6px;font-size:20px}.log h3{margin:14px 0 4px;font-size:16px}.log ul{margin:0;padding-left:20px}
 .toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--key);color:var(--keyink);padding:10px 16px;border-radius:10px;opacity:0;transition:.2s;pointer-events:none}
@@ -84,7 +84,10 @@ function draw(){const q=$('#q').value.trim().toLowerCase();
   return L.length?`<div class="mg"><b>${esc(cat)}</b>${L.map(c=>`<button class="sk${c.old?' o':''}" data-r="${esc(c.send||c.trig[0]||c.name)}" title="${esc(c.sum)}">${esc(c.label||c.name)}${c.old?' (예전)':''}</button>`).join('')}</div>`:''}).join('')||'<p class="meta">찾는 스킬이 없어요.</p>'}
 $('#cards').onclick=e=>{const r=e.target.closest('[data-r]');if(r)run(r.dataset.r,r)};
 $('#morebtn').onclick=()=>{const m=$('#more');m.hidden=!m.hidden;$('#morebtn').textContent=m.hidden?'그 외 ▾':'그 외 ▴'};
-$('#favs').innerHTML=(D.favs||[]).map(f=>`<div class="fv"><button class="k fav" data-r="${esc(f[0])}" title="${esc(f[1])} — '${esc(f[0])}'">▶ ${esc(f[5]||f[0])}</button>${f[3]?`<a class="smp" href="${esc(f[3])}" ${f[3][0]==='#'?'data-log="1"':'target="_blank" rel="noopener"'} title="샘플 보기: ${esc(f[4]||'')}" aria-label="샘플 보기: ${esc(f[4]||'')}">📄</a>`:''}</div>`).join('');
+const favBtn=f=>`<div class="fv"><button class="k fav" data-r="${esc(f[0])}" title="${esc(f[1])} — '${esc(f[0])}'">▶ ${esc(f[5]||f[0])}</button>${f[3]?`<a class="smp" href="${esc(f[3])}" ${f[3][0]==='#'?'data-log="1"':'target="_blank" rel="noopener"'} title="샘플 보기: ${esc(f[4]||'')}" aria-label="샘플 보기: ${esc(f[4]||'')}">📄</a>`:''}</div>`;
+const VID=(D.favs||[]).filter(f=>f[6]==='영상'),REST=(D.favs||[]).filter(f=>f[6]!=='영상');
+$('#favs').innerHTML=(VID.length?`<button class="k fav" id="vidbtn" aria-expanded="false">🎬 영상 만들기 ▾</button>`:'')+REST.map(favBtn).join('')+`<div class="keys" id="vids" hidden style="flex-basis:100%;padding:8px 0 0">${VID.map(favBtn).join('')}</div>`;
+$('#vidbtn')&&($('#vidbtn').onclick=e=>{e.stopPropagation();const v=$('#vids');v.hidden=!v.hidden;e.currentTarget.setAttribute('aria-expanded',!v.hidden);e.currentTarget.textContent=v.hidden?'🎬 영상 만들기 ▾':'🎬 영상 만들기 ▴'});
 $('#favs').onclick=e=>{const lg=e.target.closest('[data-log]');if(lg){e.preventDefault();$('#logbtn').click();return}const r=e.target.closest('[data-r]');if(r)run(r.dataset.r,r)};
 $('#q').oninput=draw;
 $('#logbtn').onclick=()=>{const l=$('#log');l.hidden=!l.hidden;$('#logbtn').textContent=l.hidden?'업그레이드 기록 보기':'기록 닫기';if(!l.hidden)l.scrollIntoView({behavior:'smooth'})};
