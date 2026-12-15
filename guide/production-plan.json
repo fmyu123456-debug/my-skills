@@ -268,6 +268,29 @@
     "크레 입문자가 궁금해하는 질문 TOP3",
     "크레 먹이 고를 때 볼 것 TOP3",
     "크레 사육장 청소 실수 TOP3"
+   ],
+   "previews": [
+    {
+     "topic": "크레가 싫어하는 것 TOP3",
+     "made": "2026-12-15 14:03",
+     "credits": "약 6크레딧(저화질 6장)",
+     "imgs": [
+      "preview/crested-1.jpg",
+      "preview/crested-2.jpg",
+      "preview/crested-3.jpg",
+      "preview/crested-4.jpg",
+      "preview/crested-5.jpg",
+      "preview/crested-6.jpg"
+     ],
+     "caps": [
+      "도입: 크레가 뾰로통",
+      "3위 눈부신 빛",
+      "2위 건조함(분무 안 함)",
+      "1위 더위(고온)",
+      "덤: 꼬리 잡기 금지",
+      "마무리: 행복한 크레"
+     ]
+    }
    ]
   },
   {
@@ -488,7 +511,28 @@
       "주인 닮아 가는 중"
      ]
     }
-   }
+   },
+   "previews": [
+    {
+     "topic": "메타몽을 키우면 생기는 일 (메타몽 섬 연결)",
+     "made": "2026-12-15 14:03",
+     "credits": "약 10크레딧(1k 5장)",
+     "imgs": [
+      "preview/live-1.jpg",
+      "preview/live-2.jpg",
+      "preview/live-3.jpg",
+      "preview/live-4.jpg",
+      "preview/live-5.jpg"
+     ],
+     "caps": [
+      "나 대신 출근할 수 있음",
+      "미용실 헤어 미리보기(예원)",
+      "대신 줄 서 줌",
+      "나 대신 회식 감",
+      "나 대신 중고거래 직거래"
+     ]
+    }
+   ]
   },
   {
    "id": "sajucat",
@@ -526,6 +570,28 @@
     "돈 잘 모으는 사주냥이 TOP5",
     "거짓말 못 하는 사주냥이 TOP5",
     "길치인 사주냥이 TOP5"
+   ],
+   "previews": [
+    {
+     "topic": "금사빠인 사주냥이 TOP5",
+     "made": "2026-12-15 14:03",
+     "credits": "약 5크레딧(저화질 5장)",
+     "imgs": [
+      "preview/sajucat-1.jpg",
+      "preview/sajucat-2.jpg",
+      "preview/sajucat-3.jpg",
+      "preview/sajucat-4.jpg",
+      "preview/sajucat-5.jpg"
+     ],
+     "caps": [
+      "5위 정냥이(정화 INFP) 도서관에서 몰래 반함",
+      "4위 을냥이(을목 ESFJ) 문 잡아주면 반함",
+      "3위 임냥이(임수 ENTP) 한 번에 셋 반함",
+      "2위 갑냥이(갑목 ENFP) 한 번 웃어주면 꽃다발",
+      "1위 병냥이(병화 ENFJ) 거울 속 나한테 반함"
+     ],
+     "note": "아래쪽 빈칸은 자막 자리"
+    }
    ]
   }
  ],
