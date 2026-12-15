@@ -133,8 +133,8 @@ const C=[
 const $=id=>document.getElementById(id);
 let cur=null,items=[],hook=0,busy=false,file=null;
 const W=720,H=1280,FPS=30;
-const hooksOf=c=>c.r?[`포켓몬으로 ${c.n} 만들기`,`부산 양정에서 만든 ${c.n}`,`${c.n}, 직접 만들어 봤어요`]
- :[`크리스마스에 만들기 좋은 ${c.n}`,`부산 양정에서 만든 ${c.n}`,`포켓몬으로 크리스마스 준비 끝`];
+const hooksOf=c=>c.r?['부산 크리스마스, 뭐 할지 고민이라면',`크리스마스 선물로 만든 ${c.n}`,`포켓몬으로 ${c.n} 만들기`]
+ :['부산 크리스마스, 뭐 할지 고민이라면',`크리스마스에 만들기 좋은 ${c.n}`,`포켓몬으로 크리스마스 준비 끝`];
 
 // ① 수업
 $('cls').innerHTML='<div class="lb">🎄 크리스마스 특집</div>'+C.filter(c=>!c.r).map(btn).join('')+'<div class="lb">🌿 정규 수업</div>'+C.filter(c=>c.r).map(btn).join('');
@@ -214,7 +214,7 @@ $('go').onclick=async()=>{if(busy||!cur||!items.length)return;
  $('fmt').textContent=ext==='mp4'?'':'이 브라우저에서는 WEBM 파일로 나와요. 아이폰 사파리나 최신 크롬에서 만들면 MP4로 나와요.';
  $('making').classList.remove('on');$('done').classList.add('on');busy=false;update()};
 
-function capText(){const tg=[...(cur.r?['#몬스터파크','#부산원데이클래스','#포켓몬원데이클래스']:['#몬스터파크','#크리스마스원데이클래스','#부산원데이클래스']),...cur.tg];
+function capText(){const tg=[...(cur.r?['#몬스터파크','#부산크리스마스가볼만한곳','#부산원데이클래스','#포켓몬원데이클래스']:['#몬스터파크','#부산크리스마스가볼만한곳','#크리스마스원데이클래스','#부산원데이클래스']),...cur.tg];
  return `${hooksOf(cur)[hook]}\n\n📍 몬스터파크 (부산 부산진구 양정, 양정역 9번 출구 도보 4분)\n${cur.r?'🌿':'🎄'} ${cur.n} ${cur.p} · ${cur.t}${cur.r?'':'\n🗓 크리스마스 특집 12.15 ~ 1.15'}\n🚗 하동주차장 (유료, 양정청소년수련관 건너편)\n📅 네이버 예약 naver.me/G4wvUDGW\n\n몬스터파크로부터 체험을 제공받아 작성했습니다.\n\n${tg.join(' ')}`}
 $('save').onclick=async()=>{if(!file)return;
  if(navigator.canShare&&navigator.canShare({files:[file]})){try{await navigator.share({files:[file]});return}catch(e){if(e.name==='AbortError')return}}

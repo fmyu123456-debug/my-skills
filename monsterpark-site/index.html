@@ -32,7 +32,13 @@ h2{font-size:clamp(26px,3.6vw,34px);line-height:1.15;margin-bottom:6px}
 .lead{color:var(--sub);margin:0 0 22px}
 .classes{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
 .pst{margin:0;max-width:540px}.pst img{width:100%;border-radius:14px;display:block}
-.pgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}.pgrid img{width:100%;border-radius:10px;display:block}
+.pgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}.pgrid img{width:100%;border-radius:10px;display:block}
+.pgrid figure{margin:0;display:flex;flex-direction:column;gap:6px}.pgrid figcaption{font-size:13px;color:var(--sub);line-height:1.3}
+.wgrid img{background:#fff;aspect-ratio:1;object-fit:contain;border:1px solid #e6dfcf}
+.dlb{display:flex;align-items:center;justify-content:center;gap:6px;min-height:44px;border:0;border-radius:10px;background:var(--g);color:#F7F1E3;font:inherit;font-weight:700;font-size:15px;cursor:pointer;text-decoration:none;width:100%}
+.dlb:active{transform:scale(.98)}.dlb.big{background:#C8102E;font-size:17px;min-height:54px;border-radius:14px;margin:4px 0 16px}
+.xm{background:#fff;border:2px solid var(--gold);border-radius:18px;padding:18px 18px 8px}
+.xm h3{margin:0 0 6px}.xm ul{margin:6px 0 10px;padding-left:20px}
 .vauto{display:block;text-align:center;background:var(--red);color:#fff;border-radius:18px;padding:16px;font-weight:900;font-size:18px;text-decoration:none;margin-bottom:16px}.vauto small{display:block;font-weight:400;font-size:13px;opacity:.9}
 .vpick{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px;margin-bottom:16px}
 .vpick label{display:flex;flex-direction:column;gap:6px;font-weight:700;font-size:14px}
@@ -132,11 +138,11 @@ a.cl .go{font-size:14px;font-weight:700;color:var(--g);margin-top:6px}
 <header class="band hero">
  <div class="wrap">
   <div>
-   <span class="tag">크리스마스 특집 4종 + 정규 수업 7종</span>
+   <span class="tag">🎄 부산 크리스마스 가볼만한곳 · 특집 4종 + 정규 7종</span>
    <h1>몬스터파크에 와 주셔서<br>감사해요</h1>
-   <p>글이나 영상 만드실 때 필요한 정보를 한곳에 모아 두었어요. 쓰고 싶은 것만 골라서 복사해 가시면 돼요. 형식은 정해진 게 없으니 편하신 대로 담아 주세요.</p>
+   <p>지금은 “부산 크리스마스에 뭐 하지?” 찾아보는 분들이 제일 많은 때예요. 그분들이 찾기 쉬운 말과 사진, 포스터를 한곳에 모아 두었어요. 쓰고 싶은 것만 골라서 복사해 가시면 돼요. 형식은 정해진 게 없으니 편하신 대로 담아 주세요.</p>
    <nav class="jump" aria-label="바로가기">
-    <a href="#arrive">오시는 길·주차</a><a href="#classes">수업별 사진·자료</a><a href="#posters">포스터</a><a href="video.html">🎬 영상 자동 만들기</a><a href="#copy">복사해서 쓰기</a><a href="#tags">해시태그</a>
+    <a href="#arrive">오시는 길·주차</a><a href="#classes">수업별 사진·자료</a><a href="#download">⬇️ 사진·포스터 받기</a><a href="video.html">🎬 영상 자동 만들기</a><a href="#copy">복사해서 쓰기</a><a href="#tags">해시태그</a>
    </nav>
   </div>
   <figure><img src="img/tree.jpg" alt="파란 이상해씨 화분 위에 불이 켜진 크리스마스 이끼 트리"></figure>
@@ -166,11 +172,19 @@ a.cl .go{font-size:14px;font-weight:700;color:var(--g);margin-top:6px}
  </div>
 </section>
 
-<section class="band" id="posters" style="padding-top:0">
+
+<section class="band" id="download" style="padding-top:0">
  <div class="wrap">
-  <h2>수업별 포스터 11장</h2>
-  <p class="lead">글 첫 사진으로 쓰기 좋게 만들었어요. 누르면 그 수업 화면으로 가요.</p>
-  <div class="pgrid" id="pgrid"></div>
+  <h2>⬇️ 사진·포스터 내려받기</h2>
+  <p class="lead">버튼을 누르면 바로 저장돼요. 휴대폰은 저장 창이 뜨면 ‘이미지 저장’을 눌러 주세요.</p>
+  <h3 style="font-size:22px;margin:8px 0 6px">흰 배경 제품 사진 9장</h3>
+  <p class="note" style="color:var(--sub);margin:0 0 10px">썸네일이나 대표 사진으로 쓰기 좋아요. 화분·무드등 수업은 흰 배경 사진이 아직 없어서 아래 포스터나 수업 사진을 써 주세요.</p>
+  <a class="dlb big" href="dl/white_photos_9.zip" download>📦 흰 배경 사진 9장 한 번에 받기</a>
+  <div class="pgrid wgrid" id="wgrid"></div>
+  <h3 style="font-size:22px;margin:28px 0 6px">수업별 포스터 11장</h3>
+  <p class="note" style="color:var(--sub);margin:0 0 10px">가격까지 들어간 정사각 포스터예요. 글 첫 사진으로 좋아요.</p>
+  <a class="dlb big" href="dl/posters_11.zip" download>📦 포스터 11장 한 번에 받기</a>
+  <div class="pgrid" id="pgrid2"></div>
  </div>
 </section>
 
@@ -207,6 +221,16 @@ a.cl .go{font-size:14px;font-weight:700;color:var(--g);margin-top:6px}
     <p class="txt" id="ad">몬스터파크로부터 체험을 제공받아 작성했습니다.</p>
    </div>
 
+   <div class="box xm">
+    <div class="hd"><h3>🎄 이번 겨울엔 이런 말로 많이 찾아요</h3></div>
+    <p class="note">요즘 검색이 몰리는 말이에요. 제목이나 첫 문장에 한두 개만 자연스럽게 넣어 주셔도 충분해요.</p>
+    <ul><li>부산 크리스마스 가볼만한곳</li><li>부산 크리스마스 데이트</li><li>부산 실내 데이트 · 부산 연말 데이트</li><li>부산 아이랑 가볼만한곳</li><li>서면 근처 놀거리</li></ul>
+    <div class="hd"><h3 style="font-size:17px">첫 문장 예시</h3><button class="cp" data-c="x1">복사</button></div>
+    <p class="txt" id="x1">부산에서 크리스마스에 뭐 할지 고민이라면, 양정역 근처 몬스터파크에서 포켓몬 크리스마스 소품을 직접 만들어 보는 건 어떨까요?</p>
+    <div class="hd"><h3 style="font-size:17px">다른 예시</h3><button class="cp" data-c="x2">복사</button></div>
+    <p class="txt" id="x2">추운 날 실내에서 할 만한 부산 크리스마스 데이트를 찾다가 몬스터파크에 다녀왔어요.</p>
+   </div>
+
    <div class="box">
     <div class="hd"><h3>예약 링크</h3><button class="cp" data-c="rv">복사</button></div>
     <p class="note">글 끝이나 클립·릴스 설명란에 넣어 주시면 보시는 분들이 찾기 쉬워요.</p>
@@ -215,7 +239,7 @@ a.cl .go{font-size:14px;font-weight:700;color:var(--g);margin-top:6px}
 
    <div class="box">
     <div class="hd"><h3>제목 아이디어</h3></div>
-    <p class="note">제목에 '크리스마스'와 '몬스터파크'가 들어가면 검색에 잘 걸려요. 그대로 쓰셔도, 참고만 하셔도 좋아요.</p>
+    <p class="note">제목에 ‘부산 크리스마스’와 ‘몬스터파크’가 같이 들어가면 검색에 잘 걸려요. 그대로 쓰셔도, 참고만 하셔도 좋아요.</p>
     <ul class="titles" id="titles"></ul>
    </div>
 
@@ -305,11 +329,12 @@ const C=[
  {r:1,k:'card',n:'나만의 포켓몬 카드',p:'30,000원',t:'30분',a:'보호자와 함께면 아이 OK',img:'img/card_dog.jpg',alt:'강아지가 들어간 포켓몬 카드 스타일 카드',d:'반려동물이나 내 사진으로 포켓몬 카드처럼 생긴 나만의 카드를 만드는 수업이에요.',f:'1QQ6bqLzFdCKqGws4lbHfROWPDYFSTjOv',ph:[['card_dog.jpg','강아지 카드'],['card_cat.jpg','고양이 카드']],tg:['#포켓몬카드만들기','#반려동물카드']},
  {r:1,k:'manbo',n:'이끼만보',p:'45,000원',t:'1시간',a:'성인·청소년 수업이에요',img:'img/moss_white.jpg',alt:'이끼만보 완성작 다섯 개',d:'이끼를 손으로 빚어 작은 이끼 작품을 만드는 수업이에요.',f:'1qAZHThUE1oJNtxHKxSAs2rwV52JH8IkV',ph:[['moss_white.jpg','완성작'],['moss_five.jpg','완성작 다섯 개'],['moss_setup.jpg','재료 세팅']],tg:['#이끼만보','#이끼공예']},
  {r:1,k:'lamp',n:'피카츄 무드등',p:'50,000원',t:'1시간~1시간 30분',a:'성인·청소년 수업이에요',img:'img/lamp_moss.jpg',alt:'이끼와 함께 불이 켜진 피카츄 무드등',d:'피카츄 무드등을 꾸며 불을 밝혀 가져가는 수업이에요.',f:'16BHWcWqP3cvFl772etcHwbgDZT8lU9xH',ph:[['lamp_moss.jpg','이끼와 함께'],['lamp_plain.jpg','불 켠 모습']],tg:['#피카츄무드등','#무드등만들기']}];
-const T=['부산 크리스마스 원데이클래스 몬스터파크 후기','서면 근처 크리스마스 데이트, 몬스터파크에서 트리 만들기','아이랑 크리스마스 체험 | 몬스터파크 이브이 스노우돔','몬스터파크 크리스마스 리스 만들기, 직접 만든 선물'];
+const T=['부산 크리스마스 가볼만한곳, 몬스터파크 원데이클래스 후기','부산 크리스마스 데이트 | 서면 근처 몬스터파크에서 트리 만들기','부산 실내 데이트 추천, 포켓몬 크리스마스 소품 만들기','부산 아이랑 가볼만한곳 | 몬스터파크 이브이 스노우돔','몬스터파크 크리스마스 리스 만들기, 직접 만든 크리스마스 선물'];
 const G=[
- {h:'기본',d:['#몬스터파크','#크리스마스원데이클래스','#부산원데이클래스','#포켓몬원데이클래스','#부산크리스마스']},
- {h:'지역·데이트',d:['#서면원데이클래스','#양정원데이클래스','#부산크리스마스데이트','#부산실내데이트','#서면데이트','#부산이색데이트','#부산연말데이트']},
- {h:'아이와 함께',d:['#부산아이와가볼만한곳','#아이와크리스마스체험','#부산아이랑실내']},
+ {h:'기본',d:['#몬스터파크','#부산크리스마스가볼만한곳','#크리스마스원데이클래스','#부산원데이클래스','#포켓몬원데이클래스']},
+ {h:'🎄 부산 크리스마스 나들이',d:['#부산크리스마스','#부산가볼만한곳','#부산크리스마스데이트','#부산연말데이트','#부산실내데이트','#부산실내놀거리','#부산겨울데이트','#크리스마스데이트']},
+ {h:'지역·데이트',d:['#서면원데이클래스','#양정원데이클래스','#서면데이트','#부산이색데이트']},
+ {h:'아이와 함께',d:['#부산아이랑가볼만한곳','#부산아이와가볼만한곳','#아이와크리스마스체험','#부산아이랑실내']},
  {h:'수업·포켓몬',d:['#크리스마스트리만들기','#스노우돔만들기','#크리스마스리스만들기','#크리스마스선물만들기','#포켓몬','#이상해씨','#이브이','#팽도리']},
  {h:'정규 수업',d:['#이상해씨화분','#메타몽','#테라리움만들기','#압화액자','#포켓몬카드만들기','#이끼만보','#피카츄무드등']}];
 const BASE=new Set(G[0].d);
@@ -319,7 +344,16 @@ const $=id=>document.getElementById(id);
 
 const card=c=>`<a class="cl" href="#c-${c.k}"><img src="${c.img}" alt="${c.alt}" loading="lazy"><div><h3>${c.n}</h3><p class="p">${c.p} · ${c.t}</p><p class="a">${c.a}</p><p class="go">사진·자료 보기 →</p></div></a>`;
 $('cls').innerHTML=C.filter(c=>!c.r).map(card).join('');$('cls2').innerHTML=C.filter(c=>c.r).map(card).join('');
-$('pgrid').innerHTML=C.map(c=>`<a href="#c-${c.k}"><img src="posters/poster_${c.k}.jpg" alt="${c.n} 포스터" loading="lazy"></a>`).join('');
+const WH={tree:1,eevee:1,piplup:1,wreath:1,ditto:1,terra:1,manbo:1,pressed:1,card:1};
+$('wgrid').innerHTML=C.filter(c=>WH[c.k]).map(c=>`<figure><img src="dl/white_${c.k}.jpg" alt="흰 배경 ${c.n} 완성작" loading="lazy"><figcaption>${c.n}</figcaption><button class="dlb" data-dl="dl/white_${c.k}.jpg" data-nm="monsterpark_white_${c.k}.jpg">⬇️ 다운로드</button></figure>`).join('');
+$('pgrid2').innerHTML=C.map(c=>`<figure><img src="posters/poster_${c.k}.jpg" alt="${c.n} 포스터" loading="lazy"><figcaption>${c.n}</figcaption><button class="dlb" data-dl="posters/poster_${c.k}.jpg" data-nm="monsterpark_poster_${c.k}.jpg">⬇️ 다운로드</button></figure>`).join('');
+async function saveFile(url,name,btn){const old=btn.textContent;btn.textContent='받는 중…';
+ try{const touch=matchMedia('(pointer:coarse)').matches;
+  if(touch&&navigator.canShare){const b=await (await fetch(url)).blob();const f=new File([b],name,{type:b.type||'image/jpeg'});
+   if(navigator.canShare({files:[f]})){try{await navigator.share({files:[f]})}catch(e){}btn.textContent=old;return}}
+  const a=document.createElement('a');a.href=url;a.download=name;document.body.appendChild(a);a.click();a.remove();btn.textContent='✓ 저장했어요';setTimeout(()=>btn.textContent=old,1800)
+ }catch(e){window.open(url,'_blank');btn.textContent=old}}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-dl]');if(!b)return;e.preventDefault();saveFile(b.dataset.dl,b.dataset.nm,b)});
 $('titles').innerHTML=T.map((t,i)=>`<li><span id="t${i}">${t}</span><button class="cp" data-c="t${i}">복사</button></li>`).join('');
 $('all').textContent='📍 몬스터파크 (부산 부산진구 양정, 양정역 9번 출구 도보 4분)\n🎄 크리스마스 특집 (12.15 ~ 1.15)\n'+C.filter(c=>!c.r).map(c=>`· ${c.n} ${c.p} (${c.t})`).join('\n')+'\n🌿 정규 수업\n'+C.filter(c=>c.r).map(c=>`· ${c.n} ${c.p} (${c.t})`).join('\n')+'\n⏰ 10:00 ~ 20:00 · 매주 화요일 휴무\n🚗 하동주차장 (유료, 양정청소년수련관 건너편)\n📅 네이버 예약 naver.me/G4wvUDGW';
 $('folders').innerHTML=C.map(c=>`<a href="${DRIVE(c.f)}">${c.n}<span>↗</span></a>`).join('')+`<a href="${DRIVE(COMMON)}">공통 안내 카드<span>↗</span></a><a href="${DRIVE(ALLF)}">전체 한 번에<span>↗</span></a>`;
@@ -328,8 +362,9 @@ function showDetail(c){
  $('dwrap').innerHTML=`<a class="back" href="#classes">← 수업 목록으로</a>
  <div class="dhead"><img src="${c.ph[0][0]?'img/'+c.ph[0][0]:c.img}" alt="${c.alt}"><div><span class="tag" style="display:inline-block;background:var(--gold);color:var(--g);border-radius:99px;padding:4px 14px;font-weight:700;font-size:14px;margin-bottom:10px">${c.r?'정규 수업':'크리스마스 특집'}</span><h2>${c.n}</h2><p class="p">${c.p} · ${c.t}</p><p>${c.d}</p><p class="note" style="color:var(--sub);margin:0">${c.a}</p>
  <div class="dl"><a href="${DRIVE(c.f)}">사진 원본 받기 (구글 드라이브)</a><a class="sub" href="${DRIVE(COMMON)}">공통 안내 카드</a></div></div></div>
- <h3 style="font-size:22px;margin-bottom:8px">포스터</h3><p class="note" style="color:var(--sub);margin:0 0 12px">글 첫 사진이나 썸네일로 쓰기 좋게 정사각형으로 만들었어요. 길게 눌러 저장하거나 위 드라이브 버튼으로 받아 주세요.</p>
+ <h3 style="font-size:22px;margin-bottom:8px">포스터</h3><p class="note" style="color:var(--sub);margin:0 0 12px">글 첫 사진이나 썸네일로 쓰기 좋게 정사각형으로 만들었어요. 아래 버튼을 누르면 바로 저장돼요.</p>
  <figure class="pst"><img src="posters/poster_${c.k}.jpg" alt="${c.n} 포스터" loading="lazy"></figure>
+ <div style="display:grid;gap:8px;max-width:520px;margin-top:10px"><button class="dlb big" style="margin:0" data-dl="posters/poster_${c.k}.jpg" data-nm="monsterpark_poster_${c.k}.jpg">⬇️ 이 포스터 다운로드</button>${WH[c.k]?`<button class="dlb" data-dl="dl/white_${c.k}.jpg" data-nm="monsterpark_white_${c.k}.jpg">⬇️ 흰 배경 제품 사진 다운로드</button>`:''}</div>
  <h3 style="font-size:22px;margin:26px 0 8px">사진 ${c.ph.length}장</h3><p class="note" style="color:var(--sub);margin:0 0 12px">휴대폰은 사진을 길게 누르면 바로 저장돼요. 원본은 위 버튼으로 받아 주세요.</p>
  <div class="grid">${c.ph.map(p=>`<figure><img src="img/${p[0]}" alt="${c.n} ${p[1]}" loading="lazy"><figcaption>${p[1]}</figcaption></figure>`).join('')}</div>
  <div class="boxes" style="margin-top:22px">
@@ -339,7 +374,7 @@ function showDetail(c){
  </div>
  <p style="margin-top:22px"><a class="back" href="#tags">해시태그 더 고르기 →</a></p>`;
  $('dinfo').textContent=info(c);
- $('dtag').textContent=[...(c.r?['#몬스터파크','#부산원데이클래스','#포켓몬원데이클래스','#서면원데이클래스']:BASE),...c.tg].join(' ');
+ $('dtag').textContent=[...(c.r?['#몬스터파크','#부산크리스마스가볼만한곳','#부산원데이클래스','#포켓몬원데이클래스','#서면원데이클래스']:BASE),...c.tg].join(' ');
 }
 function route(){
  const h=location.hash.slice(1);const c=C.find(x=>'c-'+x.k===h);
@@ -379,7 +414,7 @@ async function copy(text,btn){
 document.addEventListener('click',e=>{const b=e.target.closest('[data-c]');if(b)copy($(b.dataset.c).textContent,b)});
 // ---- 숏폼 영상 도우미 ----
 const PLAT={reels:{n:'인스타 릴스',len:'15~30초',tags:8,tip:['커버 사진은 위 포스터를 그대로 써도 좋아요.','릴스 인기 음원을 깔고 자막으로 정보를 보여 주면 끝까지 보는 사람이 많아져요.','위치 태그를 몬스터파크(부산 양정)로 달아 주세요.']},
- shorts:{n:'유튜브 쇼츠',len:'30~45초',tags:5,tip:['제목 앞쪽에 "부산 원데이클래스"처럼 찾는 말을 넣어 주세요.','설명란에 수업 정보와 예약 링크를 붙여 주세요.','해시태그는 3~5개만 넣는 게 깔끔해요.']},
+ shorts:{n:'유튜브 쇼츠',len:'30~45초',tags:5,tip:['제목 앞쪽에 "부산 크리스마스 가볼만한곳"처럼 찾는 말을 넣어 주세요.','설명란에 수업 정보와 예약 링크를 붙여 주세요.','해시태그는 3~5개만 넣는 게 깔끔해요.']},
  tiktok:{n:'틱톡',len:'15~30초',tags:5,tip:['첫 1초에 완성작이 보여야 넘기지 않아요.','캡션은 짧게, 해시태그는 3~5개만.','위치 태그를 몬스터파크(부산 양정)로 달아 주세요.']}};
 const MOOD={cute:'귀엽게',calm:'감성적으로',info:'정보 위주로',date:'데이트·커플',kids:'아이와 함께'};
 const LIT={tree:1,eevee:1,piplup:1,wreath:1,lamp:1};
@@ -389,14 +424,14 @@ function hooks(c,m){const h=[];
  else if(m==='kids'&&!/성인/.test(c.a))h.push(`아이랑 ${c.n} 만들고 왔어요`,`포켓몬 좋아하는 아이와 가기 좋은 곳`);
  else if(m==='calm')h.push(`손으로 하나씩 만든 ${c.n}`,`조용히 집중했던 ${c.t}`);
  else h.push(`포켓몬으로 ${c.n} 만들기`,`부산 양정에서 만든 ${c.n}`);
- h.push(c.r?`${c.n}, 직접 만들어 봤어요`:`크리스마스에 만들기 좋은 ${c.n}`);return h}
+ h.unshift('부산 크리스마스, 뭐 할지 고민이라면');h.push(c.r?`크리스마스 선물로 만든 ${c.n}`:`크리스마스에 만들기 좋은 ${c.n}`);return h}
 function cuts(c){const ph=c.ph.map(p=>p[0]);const pick=i=>ph[i%ph.length];
  return [['0~2초','완성작 클로즈업으로 시작해요',hooks(c,$('vmood').value)[0],pick(0)],
  ['2~5초','수업 자리와 재료를 보여 줘요','📍 부산 양정 몬스터파크',null],
  ['5~15초','만드는 손을 가까이서 찍어요',`${c.n} 만드는 중`,null],
  ['15~22초',LIT[c.k]?'불을 켜는 순간을 보여 줘요':'완성작을 천천히 한 바퀴 돌려 보여 줘요','완성!',null],
  ['마지막 3초','정보 자막으로 마무리해요',`${c.p} · ${c.t}\n양정역 9번 출구 도보 4분`,null]]}
-function vcap(c,pl,m){const tg=[...(c.r?['#몬스터파크','#부산원데이클래스','#포켓몬원데이클래스']:['#몬스터파크','#크리스마스원데이클래스','#부산원데이클래스']),...c.tg].slice(0,PLAT[pl].tags);
+function vcap(c,pl,m){const tg=[...(c.r?['#몬스터파크','#부산크리스마스가볼만한곳','#부산원데이클래스','#포켓몬원데이클래스']:['#몬스터파크','#부산크리스마스가볼만한곳','#크리스마스원데이클래스','#부산원데이클래스']),...c.tg].slice(0,PLAT[pl].tags);
  return `${hooks(c,m)[0]}\n\n📍 몬스터파크 (부산 부산진구 양정, 양정역 9번 출구 도보 4분)\n${c.r?'🌿':'🎄'} ${c.n} ${c.p} · ${c.t}${c.r?'':'\n🗓 크리스마스 특집 12.15 ~ 1.15'}\n🚗 하동주차장 (유료, 양정청소년수련관 건너편)\n📅 네이버 예약 naver.me/G4wvUDGW\n\n몬스터파크로부터 체험을 제공받아 작성했습니다.\n\n${tg.join(' ')}`}
 function esc(s){return String(s).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]))}
 function vrender(){const c=C.find(x=>x.k===$('vcls').value),pl=$('vplat').value,m=$('vmood').value,P=PLAT[pl];
