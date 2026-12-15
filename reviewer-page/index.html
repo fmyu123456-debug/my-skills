@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>몬스터파크 체험단 안내</title>
-<meta name="claude:search" content="부산 양정 몬스터파크 크리스마스 원데이클래스 체험단을 위한 안내 페이지입니다. 처음 오시는 분을 위한 오시는 길과 하동주차장 안내, 크리스마스 특집 4종과 정규 수업 7종, 전체 수업 11종을 눌러 들어가면 보이는 수업별 사진과 자료 내려받기, 가격과 시간, 예약 링크와 광고 표시 문구를 보고 버튼 하나로 복사할 수 있습니다. 해시태그를 골라 한 번에 복사하는 칩과 완성작 사진이 있는 짙은 초록과 크림색의 크리스마스 분위기 페이지입니다. 리뷰어 가이드, 체험단 가이드라고도 부릅니다.">
+<meta name="claude:search" content="부산 양정 몬스터파크 크리스마스 원데이클래스 체험단을 위한 안내 페이지입니다. 처음 오시는 분을 위한 오시는 길과 하동주차장 안내, 크리스마스 특집 4종과 정규 수업 7종, 전체 수업 11종을 눌러 들어가면 보이는 수업별 사진과 자료 내려받기, 가격과 시간, 예약 링크와 광고 표시 문구를 보고 버튼 하나로 복사할 수 있습니다. 수업별 정사각 포스터 11장, 해시태그를 골라 한 번에 복사하는 칩과 완성작 사진이 있는 짙은 초록과 크림색의 크리스마스 분위기 페이지입니다. 리뷰어 가이드, 체험단 가이드라고도 부릅니다.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Jua&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
@@ -31,6 +31,8 @@ h1,h2,h3{font-family:Jua,"Noto Sans KR",sans-serif;font-weight:400;margin:0}
 h2{font-size:clamp(26px,3.6vw,34px);line-height:1.15;margin-bottom:6px}
 .lead{color:var(--sub);margin:0 0 22px}
 .classes{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
+.pst{margin:0;max-width:540px}.pst img{width:100%;border-radius:14px;display:block}
+.pgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}.pgrid img{width:100%;border-radius:10px;display:block}
 .grp{font-size:22px;margin:28px 0 12px}.grp small{display:block;margin:4px 0 0 !important;font-family:"Noto Sans KR",sans-serif;font-size:14px;color:var(--sub);font-weight:400;margin-left:6px}
 .cl{background:var(--card);border-radius:18px;overflow:hidden;border:1px solid var(--line)}
 .cl img{aspect-ratio:1;object-fit:cover;width:100%}
@@ -124,7 +126,7 @@ a.cl .go{font-size:14px;font-weight:700;color:var(--g);margin-top:6px}
    <h1>몬스터파크에 와 주셔서<br>감사해요</h1>
    <p>글이나 영상 만드실 때 필요한 정보를 한곳에 모아 두었어요. 쓰고 싶은 것만 골라서 복사해 가시면 돼요. 형식은 정해진 게 없으니 편하신 대로 담아 주세요.</p>
    <nav class="jump" aria-label="바로가기">
-    <a href="#arrive">오시는 길·주차</a><a href="#classes">수업별 사진·자료</a><a href="#copy">복사해서 쓰기</a><a href="#tags">해시태그</a>
+    <a href="#arrive">오시는 길·주차</a><a href="#classes">수업별 사진·자료</a><a href="#posters">포스터</a><a href="#copy">복사해서 쓰기</a><a href="#tags">해시태그</a>
    </nav>
   </div>
   <figure><img src="img/tree.jpg" alt="파란 이상해씨 화분 위에 불이 켜진 크리스마스 이끼 트리"></figure>
@@ -151,6 +153,14 @@ a.cl .go{font-size:14px;font-weight:700;color:var(--g);margin-top:6px}
   <div class="classes" id="cls"></div>
   <h3 class="grp">🌿 정규 수업 7종 <small>언제나 만날 수 있어요</small></h3>
   <div class="classes" id="cls2"></div>
+ </div>
+</section>
+
+<section class="band" id="posters" style="padding-top:0">
+ <div class="wrap">
+  <h2>수업별 포스터 11장</h2>
+  <p class="lead">글 첫 사진으로 쓰기 좋게 만들었어요. 누르면 그 수업 화면으로 가요.</p>
+  <div class="pgrid" id="pgrid"></div>
  </div>
 </section>
 
@@ -278,6 +288,7 @@ const $=id=>document.getElementById(id);
 
 const card=c=>`<a class="cl" href="#c-${c.k}"><img src="${c.img}" alt="${c.alt}" loading="lazy"><div><h3>${c.n}</h3><p class="p">${c.p} · ${c.t}</p><p class="a">${c.a}</p><p class="go">사진·자료 보기 →</p></div></a>`;
 $('cls').innerHTML=C.filter(c=>!c.r).map(card).join('');$('cls2').innerHTML=C.filter(c=>c.r).map(card).join('');
+$('pgrid').innerHTML=C.map(c=>`<a href="#c-${c.k}"><img src="posters/poster_${c.k}.jpg" alt="${c.n} 포스터" loading="lazy"></a>`).join('');
 $('titles').innerHTML=T.map((t,i)=>`<li><span id="t${i}">${t}</span><button class="cp" data-c="t${i}">복사</button></li>`).join('');
 $('all').textContent='📍 몬스터파크 (부산 부산진구 양정, 양정역 9번 출구 도보 4분)\n🎄 크리스마스 특집 (12.15 ~ 1.15)\n'+C.filter(c=>!c.r).map(c=>`· ${c.n} ${c.p} (${c.t})`).join('\n')+'\n🌿 정규 수업\n'+C.filter(c=>c.r).map(c=>`· ${c.n} ${c.p} (${c.t})`).join('\n')+'\n⏰ 10:00 ~ 20:00 · 매주 화요일 휴무\n🚗 하동주차장 (유료, 양정청소년수련관 건너편)\n📅 네이버 예약 naver.me/G4wvUDGW';
 $('folders').innerHTML=C.map(c=>`<a href="${DRIVE(c.f)}">${c.n}<span>↗</span></a>`).join('')+`<a href="${DRIVE(COMMON)}">공통 안내 카드<span>↗</span></a><a href="${DRIVE(ALLF)}">전체 한 번에<span>↗</span></a>`;
@@ -286,7 +297,9 @@ function showDetail(c){
  $('dwrap').innerHTML=`<a class="back" href="#classes">← 수업 목록으로</a>
  <div class="dhead"><img src="${c.ph[0][0]?'img/'+c.ph[0][0]:c.img}" alt="${c.alt}"><div><span class="tag" style="display:inline-block;background:var(--gold);color:var(--g);border-radius:99px;padding:4px 14px;font-weight:700;font-size:14px;margin-bottom:10px">${c.r?'정규 수업':'크리스마스 특집'}</span><h2>${c.n}</h2><p class="p">${c.p} · ${c.t}</p><p>${c.d}</p><p class="note" style="color:var(--sub);margin:0">${c.a}</p>
  <div class="dl"><a href="${DRIVE(c.f)}">사진 원본 받기 (구글 드라이브)</a><a class="sub" href="${DRIVE(COMMON)}">공통 안내 카드</a></div></div></div>
- <h3 style="font-size:22px;margin-bottom:8px">사진 ${c.ph.length}장</h3><p class="note" style="color:var(--sub);margin:0 0 12px">휴대폰은 사진을 길게 누르면 바로 저장돼요. 원본은 위 버튼으로 받아 주세요.</p>
+ <h3 style="font-size:22px;margin-bottom:8px">포스터</h3><p class="note" style="color:var(--sub);margin:0 0 12px">글 첫 사진이나 썸네일로 쓰기 좋게 정사각형으로 만들었어요. 길게 눌러 저장하거나 위 드라이브 버튼으로 받아 주세요.</p>
+ <figure class="pst"><img src="posters/poster_${c.k}.jpg" alt="${c.n} 포스터" loading="lazy"></figure>
+ <h3 style="font-size:22px;margin:26px 0 8px">사진 ${c.ph.length}장</h3><p class="note" style="color:var(--sub);margin:0 0 12px">휴대폰은 사진을 길게 누르면 바로 저장돼요. 원본은 위 버튼으로 받아 주세요.</p>
  <div class="grid">${c.ph.map(p=>`<figure><img src="img/${p[0]}" alt="${c.n} ${p[1]}" loading="lazy"><figcaption>${p[1]}</figcaption></figure>`).join('')}</div>
  <div class="boxes" style="margin-top:22px">
   <div class="box"><div class="hd"><h3>이 수업 정보</h3><button class="cp" data-c="dinfo">복사</button></div><p class="txt" id="dinfo"></p></div>
