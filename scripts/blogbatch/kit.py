@@ -59,6 +59,8 @@ def banner(series, name):
 
 
 def art(i):
+    if isinstance(i, str) and '_' in i:  # 2026-12-15: 같은 포켓몬 카드가 반복될 때 그림체를 바꾼다 (home·도트 등)
+        return f'{S}/artv/{i}.png'
     return f'{S}/mp/art{i}.png' if os.path.exists(f'{S}/mp/art{i}.png') else f'{S}/mpk/art/art{i}.png'
 
 
@@ -73,7 +75,11 @@ def scene(name, pid, chip, text, series='괴담', art2=None):
             d.ellipse((540 - r, 420 - r, 540 + r, 420 + r), fill=c)
     ids = [pid] + ([art2] if art2 else [])
     for k, i in enumerate(ids):
-        a = Image.open(art(i)).convert('RGBA'); a.thumbnail((560, 560) if not art2 else (440, 440))
+        a = Image.open(art(i)).convert('RGBA'); a = a.crop(a.getchannel('A').getbbox() or (0, 0) + a.size)
+        lim = 560 if not art2 else 440
+        if max(a.size) < lim * 0.7:  # 작은 도트 그림은 계단 그대로 키운다
+            sc = lim * 0.9 / max(a.size); a = a.resize((round(a.width * sc), round(a.height * sc)), Image.NEAREST)
+        a.thumbnail((lim, lim))
         if series == '괴담':
             sh = Image.new('RGBA', a.size, (0, 0, 0, 0)); sh.putalpha(a.getchannel('A').filter(ImageFilter.GaussianBlur(18)).point(lambda v: v * 0.8))
             glow = Image.new('RGBA', a.size, (150, 120, 255, 0)); glow.putalpha(sh.getchannel('A'))

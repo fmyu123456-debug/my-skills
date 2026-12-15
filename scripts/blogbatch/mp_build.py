@@ -37,6 +37,33 @@ def parse(fn):
     return posts
 
 
+ARTUSED = {}  # 포켓몬 번호 → [(그림체, 해시)]
+STYLES = ['', 'home', 'bw', 'xy', 'pt', 'dp', 'hg', 'us', 'em', 'hs', 'os', 'bws']
+
+
+def _ah(p):
+    from PIL import Image
+    a = Image.open(p).convert('RGBA'); a = a.crop(a.getchannel('A').getbbox() or (0, 0) + a.size)
+    bg = Image.new('RGBA', a.size, (255, 255, 255, 255)); bg.alpha_composite(a)
+    px = list(bg.convert('L').resize((16, 16)).getdata()); m = sum(px) / 256
+    return sum(1 << i for i, v in enumerate(px) if v > m)
+
+
+def artpick(x):
+    """같은 포켓몬 그림이 글 20편 전체에서 두 번 나오지 않게, 쓸 때마다 다른 그림체로 넘긴다.
+    색만 바뀐 그림(이로치)처럼 모양이 거의 같은 그림체는 건너뛴다."""
+    i = int(x); used = ARTUSED.setdefault(i, [])
+    for st in STYLES:
+        if st in [u[0] for u in used]: continue
+        p = kit.art(i) if not st else f'{kit.S}/artv/{i}_{st}.png'
+        if not os.path.exists(p): continue
+        h = _ah(p)
+        if any(bin(h ^ u[1]).count('1') < 30 for u in used): continue
+        used.append((st, h))
+        return i if not st else f'{i}_{st}'
+    return None
+
+
 def kv(s):
     d = {}
     for part in s.split(';'):
@@ -69,8 +96,10 @@ def make(p):
             if cmd == 'img':
                 pcs.append({'img': P(a[0]), **({'cap': a[1]} if len(a) > 1 and a[1] else {})})
             elif cmd == 'scene':
-                pid = a[1].split('+')
-                pcs.append({'img': kit.scene(f'{sid}_{a[0]}', int(pid[0]), a[2], a[3], a[4] if len(a) > 4 else series, int(pid[1]) if len(pid) > 1 else None),
+                pid = [artpick(x) for x in a[1].split('+')]
+                if None in pid:  # 그림체가 다 떨어지면 카드 없이 글로만 둔다
+                    pcs.append(f'{a[2]}\n{a[3]}'); continue
+                pcs.append({'img': kit.scene(f'{sid}_{a[0]}', pid[0], a[2], a[3], a[4] if len(a) > 4 else series, pid[1] if len(pid) > 1 else None),
                             **({'cap': a[5]} if len(a) > 5 else {})})
             elif cmd == 'info':
                 rows = [tuple(x.split('=', 1)) for x in a[2].split(';') if '=' in x]
