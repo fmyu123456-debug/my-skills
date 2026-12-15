@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>몬스터파크 체험단 안내</title>
-<meta name="claude:search" content="부산 양정 몬스터파크 크리스마스 원데이클래스 체험단을 위한 안내 페이지입니다. 처음 오시는 분을 위한 오시는 길과 하동주차장 안내, 수업 4종을 눌러 들어가면 보이는 수업별 사진과 자료 내려받기, 가격과 시간, 예약 링크와 광고 표시 문구를 보고 버튼 하나로 복사할 수 있습니다. 해시태그를 골라 한 번에 복사하는 칩과 완성작 사진이 있는 짙은 초록과 크림색의 크리스마스 분위기 페이지입니다. 리뷰어 가이드, 체험단 가이드라고도 부릅니다.">
+<meta name="claude:search" content="부산 양정 몬스터파크 크리스마스 원데이클래스 체험단을 위한 안내 페이지입니다. 처음 오시는 분을 위한 오시는 길과 하동주차장 안내, 크리스마스 특집 4종과 정규 수업 7종, 전체 수업 11종을 눌러 들어가면 보이는 수업별 사진과 자료 내려받기, 가격과 시간, 예약 링크와 광고 표시 문구를 보고 버튼 하나로 복사할 수 있습니다. 해시태그를 골라 한 번에 복사하는 칩과 완성작 사진이 있는 짙은 초록과 크림색의 크리스마스 분위기 페이지입니다. 리뷰어 가이드, 체험단 가이드라고도 부릅니다.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Jua&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
@@ -31,6 +31,7 @@ h1,h2,h3{font-family:Jua,"Noto Sans KR",sans-serif;font-weight:400;margin:0}
 h2{font-size:clamp(26px,3.6vw,34px);line-height:1.15;margin-bottom:6px}
 .lead{color:var(--sub);margin:0 0 22px}
 .classes{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
+.grp{font-size:22px;margin:28px 0 12px}.grp small{display:block;margin:4px 0 0 !important;font-family:"Noto Sans KR",sans-serif;font-size:14px;color:var(--sub);font-weight:400;margin-left:6px}
 .cl{background:var(--card);border-radius:18px;overflow:hidden;border:1px solid var(--line)}
 .cl img{aspect-ratio:1;object-fit:cover;width:100%}
 .cl div{padding:14px 16px 18px}
@@ -119,7 +120,7 @@ a.cl .go{font-size:14px;font-weight:700;color:var(--g);margin-top:6px}
 <header class="band hero">
  <div class="wrap">
   <div>
-   <span class="tag">크리스마스 특집 12.15 ~ 1.15</span>
+   <span class="tag">크리스마스 특집 4종 + 정규 수업 7종</span>
    <h1>몬스터파크에 와 주셔서<br>감사해요</h1>
    <p>글이나 영상 만드실 때 필요한 정보를 한곳에 모아 두었어요. 쓰고 싶은 것만 골라서 복사해 가시면 돼요. 형식은 정해진 게 없으니 편하신 대로 담아 주세요.</p>
    <nav class="jump" aria-label="바로가기">
@@ -144,10 +145,12 @@ a.cl .go{font-size:14px;font-weight:700;color:var(--g);margin-top:6px}
 
 <section class="band" id="classes" style="padding-top:0">
  <div class="wrap">
-  <h2>이번 겨울 수업 4종</h2>
+  <h2>전체 수업 11종</h2>
   <p class="lead">들으신 수업을 눌러 주세요. 수업별 사진과 내려받을 자료가 있어요. 가격은 재료비 포함이에요.</p>
+  <h3 class="grp">🎄 크리스마스 특집 4종 <small>이번 겨울에만 · 12.15 ~ 1.15</small></h3>
   <div class="classes" id="cls"></div>
-  <div class="period">크리스마스 특집은 12월 15일부터 1월 15일까지만 열려요.</div>
+  <h3 class="grp">🌿 정규 수업 7종 <small>언제나 만날 수 있어요</small></h3>
+  <div class="classes" id="cls2"></div>
  </div>
 </section>
 
@@ -253,26 +256,35 @@ const C=[
  {k:'tree',n:'이상해씨 크리스마스 트리',p:'60,000원',t:'1시간',a:'보호자와 함께면 아이 OK',img:'img/tree_white.jpg',alt:'흰 배경의 이상해씨 크리스마스 트리 완성작',d:'이상해씨 화분 위에 이끼로 작은 크리스마스 트리를 세워 꾸미는 수업이에요.',f:'1dOas8o-QWhdAqR4VpJOMqQlt5Z2QWbWP',ph:[['tree.jpg','완성작'],['tree_finish.jpg','작업대 위 완성작'],['tree_make.jpg','다듬는 과정'],['tree_moss.jpg','흰 이끼 바닥'],['tree_hand.jpg','손에 들고'],['tree_white.jpg','흰 배경']],tg:['#크리스마스트리만들기','#이상해씨','#이끼트리']},
  {k:'eevee',n:'이브이 스노우돔',p:'30,000원',t:'40분',a:'아이 혼자도 OK',img:'img/eevee.jpg',alt:'눈사람과 잠든 이브이가 들어간 스노우돔',d:'나뭇가지와 이브이를 눈 위에 놓고 유리 돔을 씌우는 수업이에요. 아이 혼자서도 할 수 있어요.',f:'1LElDKrFIt8dos007wlinl2YZ7qSHs80b',ph:[['eevee_dome.jpg','불 켠 완성작'],['eevee_lit.jpg','어두운 데서'],['eevee_make.jpg','꾸미는 중'],['eevee.jpg','완성작']],tg:['#스노우돔만들기','#이브이']},
  {k:'piplup',n:'팽도리 스노우돔',p:'40,000원',t:'40분',a:'보호자와 함께면 아이 OK',img:'img/piplup_lit.jpg',alt:'나무와 팽도리가 들어간 유리 돔',d:'나무 숲 사이에 팽도리와 눈사람을 앉히고 전구를 둘러 꾸미는 수업이에요.',f:'1LIL5ABU6zqTxXrpzBtt7Py6YhL7x-t3u',ph:[['piplup_lit.jpg','전구 켠 모습'],['piplup_close.jpg','가까이서'],['piplup.jpg','완성작']],tg:['#스노우돔만들기','#팽도리']},
- {k:'wreath',n:'포켓몬 크리스마스 리스',p:'40,000원',t:'40분',a:'보호자와 함께면 아이 OK',img:'img/wreath_white.jpg',alt:'피카츄와 팬텀이 달린 크리스마스 리스',d:'솔잎 리스에 솔방울, 열매, 리본과 피카츄·팬텀을 달아 꾸미는 수업이에요.',f:'1hlgfuRIOOtk8PVnLVxUAxoK20nkkDJ54',ph:[['wreath_white.jpg','조명 켠 완성작'],['wreath.jpg','완성작'],['wreath_make.jpg','장식 붙이는 중']],tg:['#크리스마스리스만들기','#피카츄']}];
+ {k:'wreath',n:'포켓몬 크리스마스 리스',p:'40,000원',t:'40분',a:'보호자와 함께면 아이 OK',img:'img/wreath_white.jpg',alt:'피카츄와 팬텀이 달린 크리스마스 리스',d:'솔잎 리스에 솔방울, 열매, 리본과 피카츄·팬텀을 달아 꾸미는 수업이에요.',f:'1hlgfuRIOOtk8PVnLVxUAxoK20nkkDJ54',ph:[['wreath_white.jpg','조명 켠 완성작'],['wreath.jpg','완성작'],['wreath_make.jpg','장식 붙이는 중']],tg:['#크리스마스리스만들기','#피카츄']},
+ {r:1,k:'pot',n:'이상해씨 화분',p:'60,000원',t:'1시간',a:'보호자와 함께면 아이 OK',img:'img/pot_finish.jpg',alt:'식물이 심어진 이상해씨 화분 완성작',d:'3D 프린터로 만든 이상해씨 화분에 식물을 직접 심어 꾸미는 수업이에요.',f:'1s97ztQQPr3pL684XMUtKfG82dE1xYM2E',ph:[['pot_finish.jpg','완성작'],['pot_plant.jpg','속포트에 심는 중']],tg:['#이상해씨화분','#이상해씨','#반려식물']},
+ {r:1,k:'ditto',n:'메타몽 섬',p:'50,000원',t:'40분~1시간',a:'보호자와 함께면 아이 OK',img:'img/ditto_white.jpg',alt:'돌 위 이끼 섬에 앉은 메타몽',d:'돌 위에 이끼를 붙여 작은 섬을 만들고 메타몽을 올려 꾸미는 수업이에요.',f:'1kJRUeK3h9Ll_y9rwh_B6x6RUz0lZkgF6',ph:[['ditto_white.jpg','완성작'],['ditto_make.jpg','이끼 붙이는 중'],['ditto_setup.jpg','수업 준비']],tg:['#메타몽','#이끼분재']},
+ {r:1,k:'terra',n:'포켓몬 테라리움',p:'40,000원',t:'1시간 30분',a:'보호자와 함께면 아이 OK',img:'img/terra_white.jpg',alt:'유리 그릇 안 이끼 숲과 포켓몬',d:'유리 그릇 안에 이끼와 나무를 깔고 포켓몬을 넣어 작은 숲을 만드는 수업이에요.',f:'1SXq-Jc3zc0qQ1LPHu7OKmjvp7RXoxK7z',ph:[['terra_white.jpg','완성작'],['terra_arch.jpg','나무 아치와 피카츄'],['terra_class.jpg','수업 모습']],tg:['#테라리움만들기','#포켓몬테라리움']},
+ {r:1,k:'pressed',n:'포켓몬카드 압화',p:'70,000원',t:'1시간 30분',a:'보호자와 함께면 아이 OK',img:'img/pressed_white.jpg',alt:'말린 꽃과 포켓몬 카드가 담긴 액자',d:'말린 꽃과 포켓몬 카드를 액자에 담아 꾸미는 수업이에요.',f:'1QeLHBLWicM5VhMuoDrwfvq8kiL4iPRia',ph:[['pressed_white.jpg','완성작']],tg:['#압화액자','#포켓몬카드']},
+ {r:1,k:'card',n:'나만의 포켓몬 카드',p:'30,000원',t:'30분',a:'보호자와 함께면 아이 OK',img:'img/card_dog.jpg',alt:'강아지가 들어간 포켓몬 카드 스타일 카드',d:'반려동물이나 내 사진으로 포켓몬 카드처럼 생긴 나만의 카드를 만드는 수업이에요.',f:'1QQ6bqLzFdCKqGws4lbHfROWPDYFSTjOv',ph:[['card_dog.jpg','강아지 카드'],['card_cat.jpg','고양이 카드']],tg:['#포켓몬카드만들기','#반려동물카드']},
+ {r:1,k:'manbo',n:'이끼만보',p:'45,000원',t:'1시간',a:'성인·청소년 수업이에요',img:'img/moss_white.jpg',alt:'이끼만보 완성작 다섯 개',d:'이끼를 손으로 빚어 작은 이끼 작품을 만드는 수업이에요.',f:'1qAZHThUE1oJNtxHKxSAs2rwV52JH8IkV',ph:[['moss_white.jpg','완성작'],['moss_five.jpg','완성작 다섯 개'],['moss_setup.jpg','재료 세팅']],tg:['#이끼만보','#이끼공예']},
+ {r:1,k:'lamp',n:'피카츄 무드등',p:'50,000원',t:'1시간~1시간 30분',a:'성인·청소년 수업이에요',img:'img/lamp_moss.jpg',alt:'이끼와 함께 불이 켜진 피카츄 무드등',d:'피카츄 무드등을 꾸며 불을 밝혀 가져가는 수업이에요.',f:'16BHWcWqP3cvFl772etcHwbgDZT8lU9xH',ph:[['lamp_moss.jpg','이끼와 함께'],['lamp_plain.jpg','불 켠 모습']],tg:['#피카츄무드등','#무드등만들기']}];
 const T=['부산 크리스마스 원데이클래스 몬스터파크 후기','서면 근처 크리스마스 데이트, 몬스터파크에서 트리 만들기','아이랑 크리스마스 체험 | 몬스터파크 이브이 스노우돔','몬스터파크 크리스마스 리스 만들기, 직접 만든 선물'];
 const G=[
  {h:'기본',d:['#몬스터파크','#크리스마스원데이클래스','#부산원데이클래스','#포켓몬원데이클래스','#부산크리스마스']},
  {h:'지역·데이트',d:['#서면원데이클래스','#양정원데이클래스','#부산크리스마스데이트','#부산실내데이트','#서면데이트','#부산이색데이트','#부산연말데이트']},
  {h:'아이와 함께',d:['#부산아이와가볼만한곳','#아이와크리스마스체험','#부산아이랑실내']},
- {h:'수업·포켓몬',d:['#크리스마스트리만들기','#스노우돔만들기','#크리스마스리스만들기','#크리스마스선물만들기','#포켓몬','#이상해씨','#이브이','#팽도리']}];
+ {h:'수업·포켓몬',d:['#크리스마스트리만들기','#스노우돔만들기','#크리스마스리스만들기','#크리스마스선물만들기','#포켓몬','#이상해씨','#이브이','#팽도리']},
+ {h:'정규 수업',d:['#이상해씨화분','#메타몽','#테라리움만들기','#압화액자','#포켓몬카드만들기','#이끼만보','#피카츄무드등']}];
 const BASE=new Set(G[0].d);
 const DRIVE=id=>'https://drive.google.com/drive/folders/'+id;const COMMON='19KE2zB5BAGMCpJUSz7DNXY_cKVyHwAWD';const ALLF='1PdD_shLY0ysBHkDJ-I1U9gn10M9Huev1';
 const TIPS=[['tree_make.jpg','만드는 손','장식을 하나씩 붙이는 과정이 짧은 영상에 잘 어울려요.'],['eevee_lit.jpg','불 켜는 순간','조명을 켜는 장면은 릴스 첫 컷으로 좋아요.']];
 const $=id=>document.getElementById(id);
 
-$('cls').innerHTML=C.map(c=>`<a class="cl" href="#c-${c.k}"><img src="${c.img}" alt="${c.alt}" loading="lazy"><div><h3>${c.n}</h3><p class="p">${c.p} · ${c.t}</p><p class="a">${c.a}</p><p class="go">사진·자료 보기 →</p></div></a>`).join('');
+const card=c=>`<a class="cl" href="#c-${c.k}"><img src="${c.img}" alt="${c.alt}" loading="lazy"><div><h3>${c.n}</h3><p class="p">${c.p} · ${c.t}</p><p class="a">${c.a}</p><p class="go">사진·자료 보기 →</p></div></a>`;
+$('cls').innerHTML=C.filter(c=>!c.r).map(card).join('');$('cls2').innerHTML=C.filter(c=>c.r).map(card).join('');
 $('titles').innerHTML=T.map((t,i)=>`<li><span id="t${i}">${t}</span><button class="cp" data-c="t${i}">복사</button></li>`).join('');
-$('all').textContent='📍 몬스터파크 (부산 부산진구 양정, 양정역 9번 출구 도보 4분)\n🎄 크리스마스 특집 12.15 ~ 1.15\n'+C.map(c=>`· ${c.n} ${c.p} (${c.t})`).join('\n')+'\n⏰ 10:00 ~ 20:00 · 매주 화요일 휴무\n🚗 하동주차장 (유료, 양정청소년수련관 건너편)\n📅 네이버 예약 naver.me/G4wvUDGW';
+$('all').textContent='📍 몬스터파크 (부산 부산진구 양정, 양정역 9번 출구 도보 4분)\n🎄 크리스마스 특집 (12.15 ~ 1.15)\n'+C.filter(c=>!c.r).map(c=>`· ${c.n} ${c.p} (${c.t})`).join('\n')+'\n🌿 정규 수업\n'+C.filter(c=>c.r).map(c=>`· ${c.n} ${c.p} (${c.t})`).join('\n')+'\n⏰ 10:00 ~ 20:00 · 매주 화요일 휴무\n🚗 하동주차장 (유료, 양정청소년수련관 건너편)\n📅 네이버 예약 naver.me/G4wvUDGW';
 $('folders').innerHTML=C.map(c=>`<a href="${DRIVE(c.f)}">${c.n}<span>↗</span></a>`).join('')+`<a href="${DRIVE(COMMON)}">공통 안내 카드<span>↗</span></a><a href="${DRIVE(ALLF)}">전체 한 번에<span>↗</span></a>`;
-function info(c){return `📍 몬스터파크 (부산 부산진구 양정, 양정역 9번 출구 도보 4분)\n🎄 ${c.n} ${c.p} · ${c.t}\n🗓 크리스마스 특집 12.15 ~ 1.15\n⏰ 10:00 ~ 20:00 · 매주 화요일 휴무\n🚗 하동주차장 (유료, 양정청소년수련관 건너편)\n📅 네이버 예약 naver.me/G4wvUDGW`}
+function info(c){return `📍 몬스터파크 (부산 부산진구 양정, 양정역 9번 출구 도보 4분)\n${c.r?'🌿':'🎄'} ${c.n} ${c.p} · ${c.t}\n${c.r?'🗓 정규 수업 · 언제나 열려요':'🗓 크리스마스 특집 12.15 ~ 1.15'}\n⏰ 10:00 ~ 20:00 · 매주 화요일 휴무\n🚗 하동주차장 (유료, 양정청소년수련관 건너편)\n📅 네이버 예약 naver.me/G4wvUDGW`}
 function showDetail(c){
  $('dwrap').innerHTML=`<a class="back" href="#classes">← 수업 목록으로</a>
- <div class="dhead"><img src="${c.ph[0][0]?'img/'+c.ph[0][0]:c.img}" alt="${c.alt}"><div><span class="tag" style="display:inline-block;background:var(--gold);color:var(--g);border-radius:99px;padding:4px 14px;font-weight:700;font-size:14px;margin-bottom:10px">크리스마스 특집</span><h2>${c.n}</h2><p class="p">${c.p} · ${c.t}</p><p>${c.d}</p><p class="note" style="color:var(--sub);margin:0">${c.a}</p>
+ <div class="dhead"><img src="${c.ph[0][0]?'img/'+c.ph[0][0]:c.img}" alt="${c.alt}"><div><span class="tag" style="display:inline-block;background:var(--gold);color:var(--g);border-radius:99px;padding:4px 14px;font-weight:700;font-size:14px;margin-bottom:10px">${c.r?'정규 수업':'크리스마스 특집'}</span><h2>${c.n}</h2><p class="p">${c.p} · ${c.t}</p><p>${c.d}</p><p class="note" style="color:var(--sub);margin:0">${c.a}</p>
  <div class="dl"><a href="${DRIVE(c.f)}">사진 원본 받기 (구글 드라이브)</a><a class="sub" href="${DRIVE(COMMON)}">공통 안내 카드</a></div></div></div>
  <h3 style="font-size:22px;margin-bottom:8px">사진 ${c.ph.length}장</h3><p class="note" style="color:var(--sub);margin:0 0 12px">휴대폰은 사진을 길게 누르면 바로 저장돼요. 원본은 위 버튼으로 받아 주세요.</p>
  <div class="grid">${c.ph.map(p=>`<figure><img src="img/${p[0]}" alt="${c.n} ${p[1]}" loading="lazy"><figcaption>${p[1]}</figcaption></figure>`).join('')}</div>
@@ -283,7 +295,7 @@ function showDetail(c){
  </div>
  <p style="margin-top:22px"><a class="back" href="#tags">해시태그 더 고르기 →</a></p>`;
  $('dinfo').textContent=info(c);
- $('dtag').textContent=[...BASE,...c.tg].join(' ');
+ $('dtag').textContent=[...(c.r?['#몬스터파크','#부산원데이클래스','#포켓몬원데이클래스','#서면원데이클래스']:BASE),...c.tg].join(' ');
 }
 function route(){
  const h=location.hash.slice(1);const c=C.find(x=>'c-'+x.k===h);
