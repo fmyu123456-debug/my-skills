@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>몬스터파크 체험단 안내</title>
+<meta name="claude:search" content="부산 양정 몬스터파크 크리스마스 원데이클래스 체험단을 위한 안내 페이지입니다. 수업 4종의 가격과 시간, 오시는 길, 예약 링크와 광고 표시 문구를 보고 버튼 하나로 복사할 수 있습니다. 해시태그를 골라 한 번에 복사하는 칩과 완성작 사진이 있는 짙은 초록과 크림색의 크리스마스 분위기 페이지입니다. 리뷰어 가이드, 체험단 가이드라고도 부릅니다.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Jua&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--g:#1E2F27;--cr:#F7F1E3;--gold:#D9B15A;--red:#B5322B;
+--bg:light-dark(#F7F1E3,#15201b);--card:light-dark(#fffdf8,#1f2c26);--ink:light-dark(#1E2F27,#F2EBDC);--sub:light-dark(#5a6560,#b8b2a4);--line:light-dark(#e6dcc6,#33453c)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 "Noto Sans KR",system-ui,sans-serif;overflow-x:clip}
+img{max-width:100%;display:block}
+h1,h2,h3{font-family:Jua,"Noto Sans KR",sans-serif;font-weight:400;margin:0}
+.band{padding-block:clamp(28px,4vw,56px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1040px;margin:0 auto}
+.hero{background:var(--g);color:#F7F1E3;background-image:radial-gradient(rgba(247,241,227,.16) 1.2px,transparent 1.4px);background-size:26px 26px}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(20px,4vw,48px);align-items:center}
+.hero h1{font-size:clamp(32px,5.4vw,50px);line-height:1.1}
+.hero p{color:#e4dccb;max-width:30em}
+.hero .tag{display:inline-block;background:var(--gold);color:var(--g);border-radius:99px;padding:4px 14px;font-weight:700;font-size:14px;margin-bottom:14px}
+.hero figure{margin:0;border-radius:22px;overflow:hidden;box-shadow:0 18px 40px rgba(0,0,0,.35)}
+.hero figure img{aspect-ratio:1;object-fit:cover;width:100%}
+.jump{display:flex;gap:8px;flex-wrap:wrap;margin-top:22px}
+.jump a{color:#F7F1E3;border:1px solid rgba(247,241,227,.4);border-radius:99px;padding:8px 14px;text-decoration:none;font-size:14px}
+.jump a:hover{background:rgba(247,241,227,.12)}
+h2{font-size:clamp(26px,3.6vw,34px);line-height:1.15;margin-bottom:6px}
+.lead{color:var(--sub);margin:0 0 22px}
+.classes{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
+.cl{background:var(--card);border-radius:18px;overflow:hidden;border:1px solid var(--line)}
+.cl img{aspect-ratio:1;object-fit:cover;width:100%}
+.cl div{padding:14px 16px 18px}
+.cl h3{font-size:21px}
+.cl .p{font-weight:700;color:var(--red);margin:2px 0}
+:root[data-theme=dark] .cl .p{color:#e8786f}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .cl .p{color:#e8786f}}
+.cl .a{font-size:14px;color:var(--sub)}
+.period{margin-top:18px;background:var(--gold);color:var(--g);border-radius:14px;padding:12px 18px;font-weight:700}
+.boxes{display:grid;gap:14px}
+.box{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 18px}
+.box .hd{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:8px}
+.box h3{font-size:19px}
+.box .note{font-size:14px;color:var(--sub);margin:0 0 8px}
+.txt{white-space:pre-wrap;background:var(--bg);border-radius:10px;padding:12px 14px;margin:0;font:15px/1.6 "Noto Sans KR",sans-serif;overflow-wrap:anywhere}
+button{font:inherit;cursor:pointer}
+.cp{flex:none;min-height:44px;padding:0 16px;border-radius:99px;border:0;background:var(--g);color:#F7F1E3;font-weight:700;font-size:15px}
+:root[data-theme=dark] .cp{background:var(--gold);color:var(--g)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .cp{background:var(--gold);color:var(--g)}}
+.cp.ok{background:var(--red);color:#fff}
+button:focus-visible,a:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.titles{display:grid;gap:8px;margin:0;padding:0;list-style:none}
+.titles li{display:flex;gap:10px;align-items:center;justify-content:space-between;background:var(--bg);border-radius:10px;padding:6px 6px 6px 14px}
+.titles .cp{min-height:40px;font-size:14px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 14px}
+.chip{min-height:44px;padding:0 14px;border-radius:99px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);font-size:15px}
+.chip[aria-pressed=true]{background:var(--gold);border-color:var(--gold);color:var(--g);font-weight:700}
+.chips-bar{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.chips-bar small{color:var(--sub)}
+.ghost{min-height:44px;padding:0 14px;border-radius:99px;border:1.5px solid var(--line);background:transparent;color:var(--ink);font-size:14px}
+.info{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}
+dl{margin:0;display:grid;grid-template-columns:5.5em minmax(0,1fr);gap:10px 12px}
+dt{font-weight:700;color:var(--sub)}dd{margin:0}
+.tips{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px}
+.tip{background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.tip img{aspect-ratio:4/3;object-fit:cover;width:100%}
+.tip p{margin:0;padding:12px 14px 16px}
+.tip b{display:block;font-family:Jua,sans-serif;font-weight:400;font-size:18px}
+.photos{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:8px}
+.photos figure{flex:0 0 min(68%,260px);scroll-snap-align:start;margin:0}
+.photos img{border-radius:14px;aspect-ratio:1;object-fit:cover;width:100%;background:#fff}
+.photos figcaption{font-size:14px;color:var(--sub);margin-top:6px}
+a{color:inherit}
+.foot{background:var(--g);color:#e4dccb;text-align:center}
+.foot h2{color:#F7F1E3}
+.btnlink{display:inline-flex;align-items:center;min-height:48px;padding:0 22px;border-radius:99px;background:var(--gold);color:var(--g);font-weight:700;text-decoration:none;margin:14px 6px 0}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--g);color:#F7F1E3;padding:10px 18px;border-radius:99px;opacity:0;pointer-events:none;transition:opacity .2s}
+.toast.on{opacity:1}
+@media(prefers-reduced-motion:reduce){.toast{transition:none}}
+@media(max-width:720px){.hero .wrap,.info{grid-template-columns:minmax(0,1fr)}.hero figure{order:-1;max-width:420px}}
+</style>
+</head>
+<body>
+
+<header class="band hero">
+ <div class="wrap">
+  <div>
+   <span class="tag">크리스마스 특집 12.15 ~ 1.15</span>
+   <h1>몬스터파크에 와 주셔서<br>감사해요</h1>
+   <p>글이나 영상 만드실 때 필요한 정보를 한곳에 모아 두었어요. 쓰고 싶은 것만 골라서 복사해 가시면 돼요. 형식은 정해진 게 없으니 편하신 대로 담아 주세요.</p>
+   <nav class="jump" aria-label="바로가기">
+    <a href="#classes">수업 4종</a><a href="#copy">복사해서 쓰기</a><a href="#tags">해시태그</a><a href="#visit">오시는 길</a><a href="#photos">사진</a>
+   </nav>
+  </div>
+  <figure><img src="img/tree.jpg" alt="파란 이상해씨 화분 위에 불이 켜진 크리스마스 이끼 트리"></figure>
+ </div>
+</header>
+
+<section class="band" id="classes">
+ <div class="wrap">
+  <h2>이번 겨울 수업 4종</h2>
+  <p class="lead">가격은 재료비 포함이에요.</p>
+  <div class="classes" id="cls"></div>
+  <div class="period">크리스마스 특집은 12월 15일부터 1월 15일까지만 열려요.</div>
+ </div>
+</section>
+
+<section class="band" id="copy" style="padding-top:0">
+ <div class="wrap">
+  <h2>복사해서 쓰기</h2>
+  <p class="lead">버튼을 누르면 바로 복사돼요. 필요한 것만 가져가 주세요.</p>
+  <div class="boxes">
+
+   <div class="box">
+    <div class="hd"><h3>광고 표시 문구</h3><button class="cp" data-c="ad">복사</button></div>
+    <p class="note">체험을 제공받은 글이라 법적으로 표시가 필요해요. 이것만은 글 맨 위(영상은 설명란 첫 줄)에 꼭 부탁드려요.</p>
+    <p class="txt" id="ad">몬스터파크로부터 체험을 제공받아 작성했습니다.</p>
+   </div>
+
+   <div class="box">
+    <div class="hd"><h3>예약 링크</h3><button class="cp" data-c="rv">복사</button></div>
+    <p class="note">글 끝이나 클립·릴스 설명란에 넣어 주시면 보시는 분들이 찾기 쉬워요.</p>
+    <p class="txt" id="rv">네이버 예약 👉 naver.me/G4wvUDGW</p>
+   </div>
+
+   <div class="box">
+    <div class="hd"><h3>제목 아이디어</h3></div>
+    <p class="note">제목에 '크리스마스'와 '몬스터파크'가 들어가면 검색에 잘 걸려요. 그대로 쓰셔도, 참고만 하셔도 좋아요.</p>
+    <ul class="titles" id="titles"></ul>
+   </div>
+
+   <div class="box">
+    <div class="hd"><h3>수업 정보 한 번에</h3><button class="cp" data-c="all">복사</button></div>
+    <p class="note">본문 끝에 정보 칸으로 붙이기 좋게 정리했어요.</p>
+    <p class="txt" id="all"></p>
+   </div>
+
+  </div>
+ </div>
+</section>
+
+<section class="band" id="tags" style="padding-top:0">
+ <div class="wrap">
+  <div class="box">
+   <div class="hd"><h3 style="font-size:24px">해시태그 고르기</h3></div>
+   <p class="note">기본 5개는 미리 골라 두었어요. 눌러서 넣고 빼실 수 있어요. 블로그·인스타는 띄어쓰기로, 쇼츠 제목엔 2~3개만 넣는 걸 추천해요.</p>
+   <div id="chipgroups"></div>
+   <p class="txt" id="tagout" aria-live="polite"></p>
+   <div class="chips-bar" style="margin-top:12px">
+    <button class="cp" id="tagcp">고른 태그 복사</button>
+    <button class="ghost" id="tagall">전체 선택</button>
+    <button class="ghost" id="tagbase">기본 5개로</button>
+    <small id="tagn"></small>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="band" id="visit" style="padding-top:0">
+ <div class="wrap info">
+  <div class="box">
+   <h3 style="font-size:24px;margin-bottom:12px">오시는 길 · 이용 안내</h3>
+   <dl>
+    <dt>위치</dt><dd>부산 부산진구 양정<br>서면역에서 1호선 두 정거장, 양정역 9번 출구 도보 4분</dd>
+    <dt>주차</dt><dd>전용 주차장 없음<br>양정청소년수련관 맞은편 유료 주차장</dd>
+    <dt>시간</dt><dd>10:00 ~ 20:00 · 매주 화요일 휴무</dd>
+    <dt>나이</dt><dd>아이는 보호자와 함께 (이끼만보·무드등 제외)<br>이브이 스노우돔은 아이 혼자도 괜찮아요</dd>
+    <dt>지도</dt><dd><a href="https://naver.me/5Fm1f8d6">naver.me/5Fm1f8d6</a></dd>
+    <dt>인스타</dt><dd><a href="https://www.instagram.com/monster.park_/">@monster.park_</a></dd>
+   </dl>
+  </div>
+  <div class="box">
+   <h3 style="font-size:24px;margin-bottom:12px">이런 장면이 반응이 좋았어요</h3>
+   <p class="note" style="margin-bottom:12px">꼭 찍으실 필요는 없어요. 고민될 때 참고만 해 주세요.</p>
+   <div class="tips" id="tipbox"></div>
+  </div>
+ </div>
+</section>
+
+<section class="band" id="photos" style="padding-top:0">
+ <div class="wrap">
+  <h2>완성작 사진</h2>
+  <p class="lead">직접 찍으신 사진이 제일 좋지만, 모자랄 때 써 주셔도 괜찮아요. 휴대폰은 사진을 길게 누르면 저장돼요.</p>
+  <div class="photos" id="ph"></div>
+ </div>
+</section>
+
+<footer class="band foot">
+ <div class="wrap">
+  <h2>궁금한 게 있으면 편하게 물어봐 주세요</h2>
+  <p>올려 주신 글과 영상은 몬스터파크에서 하나하나 챙겨 볼게요. 즐거운 크리스마스 보내세요!</p>
+  <a class="btnlink" href="https://naver.me/G4wvUDGW">네이버 예약 열기</a><a class="btnlink" href="https://naver.me/5Fm1f8d6">지도 열기</a>
+ </div>
+</footer>
+
+<div class="toast" id="toast">복사됐어요</div>
+
+<script>
+{
+const C=[
+ {n:'이상해씨 크리스마스 트리',p:'60,000원',t:'1시간',a:'보호자와 함께면 아이 OK',img:'img/tree_white.jpg',alt:'흰 배경의 이상해씨 크리스마스 트리 완성작'},
+ {n:'이브이 스노우돔',p:'30,000원',t:'40분',a:'아이 혼자도 OK',img:'img/eevee.jpg',alt:'눈사람과 잠든 이브이가 들어간 스노우돔'},
+ {n:'팽도리 스노우돔',p:'40,000원',t:'40분',a:'보호자와 함께면 아이 OK',img:'img/piplup.jpg',alt:'나무와 팽도리가 들어간 유리 돔'},
+ {n:'포켓몬 크리스마스 리스',p:'40,000원',t:'40분',a:'보호자와 함께면 아이 OK',img:'img/wreath.jpg',alt:'피카츄와 팬텀이 달린 크리스마스 리스'}];
+const T=['부산 크리스마스 원데이클래스 몬스터파크 후기','서면 근처 크리스마스 데이트, 몬스터파크에서 트리 만들기','아이랑 크리스마스 체험 | 몬스터파크 이브이 스노우돔','몬스터파크 크리스마스 리스 만들기, 직접 만든 선물'];
+const G=[
+ {h:'기본',d:['#몬스터파크','#크리스마스원데이클래스','#부산원데이클래스','#포켓몬원데이클래스','#부산크리스마스']},
+ {h:'지역·데이트',d:['#서면원데이클래스','#양정원데이클래스','#부산크리스마스데이트','#부산실내데이트','#서면데이트','#부산이색데이트','#부산연말데이트']},
+ {h:'아이와 함께',d:['#부산아이와가볼만한곳','#아이와크리스마스체험','#부산아이랑실내']},
+ {h:'수업·포켓몬',d:['#크리스마스트리만들기','#스노우돔만들기','#크리스마스리스만들기','#크리스마스선물만들기','#포켓몬','#이상해씨','#이브이','#팽도리']}];
+const BASE=new Set(G[0].d);
+const P=[['tree.jpg','이상해씨 트리 완성'],['tree_make.jpg','트리 만드는 과정'],['eevee_lit.jpg','이브이 스노우돔 불 켠 모습'],['eevee.jpg','이브이 스노우돔'],['piplup.jpg','팽도리 스노우돔'],['wreath.jpg','포켓몬 리스']];
+const TIPS=[['tree_make.jpg','만드는 손','장식을 하나씩 붙이는 과정이 짧은 영상에 잘 어울려요.'],['eevee_lit.jpg','불 켜는 순간','조명을 켜는 장면은 릴스 첫 컷으로 좋아요.']];
+const $=id=>document.getElementById(id);
+
+$('cls').innerHTML=C.map(c=>`<article class="cl"><img src="${c.img}" alt="${c.alt}" loading="lazy"><div><h3>${c.n}</h3><p class="p">${c.p} · ${c.t}</p><p class="a">${c.a}</p></div></article>`).join('');
+$('titles').innerHTML=T.map((t,i)=>`<li><span id="t${i}">${t}</span><button class="cp" data-c="t${i}">복사</button></li>`).join('');
+$('all').textContent='📍 몬스터파크 (부산 부산진구 양정, 양정역 9번 출구 도보 4분)\n🎄 크리스마스 특집 12.15 ~ 1.15\n'+C.map(c=>`· ${c.n} ${c.p} (${c.t})`).join('\n')+'\n⏰ 10:00 ~ 20:00 · 매주 화요일 휴무\n🚗 전용 주차장 없음 · 양정청소년수련관 맞은편 유료 주차장\n📅 네이버 예약 naver.me/G4wvUDGW';
+$('ph').innerHTML=P.map(p=>`<figure><img src="img/${p[0]}" alt="${p[1]}" loading="lazy"><figcaption>${p[1]}</figcaption></figure>`).join('');
+$('tipbox').innerHTML=TIPS.map(t=>`<div class="tip"><img src="img/${t[0]}" alt="${t[1]}" loading="lazy"><p><b>${t[1]}</b>${t[2]}</p></div>`).join('');
+
+let sel=new Set(BASE);
+try{const s=JSON.parse(localStorage.getItem('mp_tags')||'null');if(Array.isArray(s))sel=new Set(s)}catch(e){}
+const all=G.flatMap(g=>g.d);
+function drawTags(){
+ $('chipgroups').innerHTML=G.map(g=>`<p class="note" style="margin:10px 0 0;font-weight:700">${g.h}</p><div class="chips">${g.d.map(t=>`<button class="chip" data-t="${t}" aria-pressed="${sel.has(t)}">${t}</button>`).join('')}</div>`).join('');
+ const list=all.filter(t=>sel.has(t));
+ $('tagout').textContent=list.length?list.join(' '):'태그를 하나 이상 골라 주세요';
+ $('tagn').textContent=list.length+'개 선택';
+ try{localStorage.setItem('mp_tags',JSON.stringify([...sel]))}catch(e){}
+}
+drawTags();
+$('chipgroups').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;const t=b.dataset.t;sel.has(t)?sel.delete(t):sel.add(t);drawTags()});
+$('tagall').onclick=()=>{sel=new Set(all);drawTags()};
+$('tagbase').onclick=()=>{sel=new Set(BASE);drawTags()};
+
+let tm;
+function toast(m){const el=$('toast');el.textContent=m;el.classList.add('on');clearTimeout(tm);tm=setTimeout(()=>el.classList.remove('on'),1400)}
+async function copy(text,btn){
+ try{await navigator.clipboard.writeText(text)}catch(e){
+  const ta=document.createElement('textarea');ta.value=text;document.body.appendChild(ta);ta.select();
+  let ok=false;try{ok=document.execCommand('copy')}catch(_){}ta.remove();
+  if(!ok){toast('길게 눌러 직접 복사해 주세요');return}
+ }
+ toast('복사됐어요');
+ if(btn){const o=btn.textContent;btn.textContent='완료';btn.classList.add('ok');setTimeout(()=>{btn.textContent=o;btn.classList.remove('ok')},1200)}
+}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-c]');if(b)copy($(b.dataset.c).textContent,b)});
+$('tagcp').onclick=e=>{const list=all.filter(t=>sel.has(t));if(list.length)copy(list.join(' '),e.currentTarget)};
+}
+</script>
+</body>
+</html>
