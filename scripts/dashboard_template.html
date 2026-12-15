@@ -41,7 +41,7 @@ input[type=search]{flex:1;min-width:200px;padding:10px 12px;border-radius:10px;b
 .tbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:4px 0 8px}.tbar button{font:inherit;font-size:13px;font-weight:600;padding:7px 12px;border-radius:8px;border:0;background:#3a3631;color:#fff;cursor:pointer}.tbar .tdel:not([disabled]){background:#c8452d}.tbar button[disabled]{background:#e4e0d8;color:#8f897f;cursor:default}
 .od{padding:2px 14px 10px 42px;font-size:13.5px}.od ol{margin:4px 0 6px;padding-left:18px}.od ul{margin:2px 0 6px;padding-left:18px;color:var(--muted)}.od .nd li{color:#c8452d}.od h4{margin:6px 0 0;font-size:12.5px}
 #favs .k{font-size:13px!important;padding:7px 11px!important;background:var(--panel)!important;color:var(--ink)!important;border:1px solid var(--line)!important;box-shadow:none!important}
-.xbox{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px 14px;display:flex;flex-direction:column;gap:8px}.xbox h2{margin:0;font-size:17px}.pk50{font:inherit;font-size:12.5px;font-weight:700;padding:5px 10px;border-radius:8px;border:0;background:#3a3631;color:#fff;cursor:pointer}.pk50.done{background:#FFD43B;color:#2a2622}.xhead .dt.done{background:#FFD43B;color:#2a2622}.xhead .dt{flex:none;font:inherit;font-size:13px;font-weight:600;padding:6px 12px;border-radius:8px;border:0;background:#3a3631;color:#fff;cursor:pointer}.xhead{display:flex;justify-content:space-between;align-items:center;gap:8px}.xbox h2 .meta{font-weight:400;margin-left:4px}.xbox .meta{color:var(--muted);font-size:12.5px}.xbox ul{margin:0;padding-left:20px;font-size:13.5px}
+.xbox{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px 14px;display:flex;flex-direction:column;gap:8px}.xbox h2{margin:0;font-size:17px}.od .tl .tcol{flex:1;display:flex;flex-direction:column;gap:5px;align-items:flex-start}.od .tl li.p50box{display:block;cursor:default;background:#faf7f0;border-radius:8px;padding:8px}.od .tl li.p50box .chips{margin-top:6px}.pk50.mk{background:#fff;color:#3a3631;border:1.5px solid #3a3631}.pk50{white-space:nowrap;font:inherit;font-size:12.5px;font-weight:700;padding:5px 10px;border-radius:8px;border:0;background:#3a3631;color:#fff;cursor:pointer}.pk50.done{background:#FFD43B;color:#2a2622}.xhead .dt.done{background:#FFD43B;color:#2a2622}.xhead .dt{flex:none;font:inherit;font-size:13px;font-weight:600;padding:6px 12px;border-radius:8px;border:0;background:#3a3631;color:#fff;cursor:pointer}.xhead{display:flex;justify-content:space-between;align-items:center;gap:8px}.xbox h2 .meta{font-weight:400;margin-left:4px}.xbox .meta{color:var(--muted);font-size:12.5px}.xbox ul{margin:0;padding-left:20px;font-size:13.5px}
 .chips{display:flex;flex-wrap:wrap;gap:6px}.chips button{font:inherit;font-size:13px;padding:6px 10px;border-radius:16px;border:1px solid #cfc8bb;background:#fff;color:#2a2622;cursor:pointer;display:flex;gap:5px;align-items:center}.chips button.on{background:#3a3631;color:#fff;border-color:#3a3631}.chips button b{background:#c8452d;color:#fff;border-radius:10px;min-width:20px;height:20px;font-size:12px;display:inline-flex;align-items:center;justify-content:center}
 .pickrow{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.pickrow button{font:inherit;font-size:13px;font-weight:600;padding:7px 12px;border-radius:8px;border:0;background:#3a3631;color:#fff;cursor:pointer}.pickrow button[disabled]{background:#e4e0d8;color:#8f897f}
 #xtext{font:inherit;font-size:14px;padding:8px 10px;border:1px solid #cfc8bb;border-radius:8px;resize:vertical}
@@ -75,7 +75,6 @@ input[type=search]{flex:1;min-width:200px;padding:10px 12px;border-radius:10px;b
 <header><h1>스킬 대시보드</h1><p class="sub" id="built"></p></header>
 <section class="mainrow"><h2>제작 주문판</h2><div class="meta" id="season"></div><div id="board"></div>
 <div class="keys" style="align-items:center"><button class="k fav" id="makebtn" style="font-size:17px;padding:12px 22px">▶ 제작하기</button><span class="meta" id="ordsum">만들 것을 체크하세요</span><span style="flex:1"></span><div class="keys" id="favs"></div></div><div class="meta" id="runmode">누르면 Claude가 바로 시작해요</div></section>
-<section class="xbox" id="pickbox"></section>
 <section class="xbox" id="xtra"><div class="xhead"><h2>추가사항 <span class="meta" id="xcnt"></span></h2><button class="dt" id="xopen">자세히 ▾</button></div><ul id="xfix" hidden></ul><textarea id="xtext" rows="2" placeholder="이번 제작에 덧붙일 말 (예: 크레 영상은 밤 장면 위주로)"></textarea><div class="pickrow"><button id="xapply">✚ 추가사항 적용하기</button><span class="meta">제작 중에도 누르면 지금 만드는 것에 바로 반영해요</span></div></section>
 <div class="bar"><button class="btn ghost" id="morebtn">그 외 ▾</button><button class="btn ghost" id="logbtn">업그레이드 기록 보기</button><button class="btn" id="appbtn" hidden></button></div>
 <section class="more" id="more" hidden><input type="search" id="q" placeholder="스킬 이름·부르는 말 검색"><div id="cards"></div></section>
@@ -119,26 +118,36 @@ const pool=x=>{const b=(x.topics||[]).concat(x.reserve||[]).filter(t=>!(DEL[x.id
 function moveTopic(id,from,to){const x=P.find(y=>y.id===id),a=shown(x);if(to<0||to>=a.length||from===to)return;const [v]=a.splice(from,1);a.splice(to,0,v);MOV[id]=a;saveMov()}
 const shown=x=>pool(x).slice(0,(x.topics||[]).length||20);
 const left=x=>Math.max(pool(x).length-shown(x).length,0);
+function p50btn(t){const n=pkName(t);if(!n)return'';if(!PL[n])return `<button class="pk50 mk" data-p50mk="${esc(n)}">✚ 주제 50가지 만들기</button>`;const c=pgot(n).length;return `<button class="pk50${c>=PMAX?' done':''}" data-p50="${esc(n)}">${c>=PMAX?'✓ 5개 선택 완료':'주제 50가지 선정하기'+(c?' ('+c+'/5)':'')} ${P50===n?'▴':'▾'}</button>`}
+function p50box(t){const n=pkName(t);if(!n||P50!==n||!PL[n])return'';const g=pgot(n);
+ return `<li class="p50box"><div class="meta">${esc(n)} — 5개를 골라요. 먼저 누른 것이 영상 맨 앞에 나와요. 다시 누르면 빠져요.</div><div class="chips">${g.concat(PL[n].filter(v=>!g.includes(v))).map(v=>{const k=g.indexOf(v);return `<button data-pc="${esc(v)}" data-pn="${esc(n)}" class="${k>=0?'on':''}">${k>=0?`<b>${k+1}</b>`:''}${esc(v)}</button>`}).join('')}</div></li>`}
 function topicBox(x){const sel=TSEL[x.id]||[],d=(DEL[x.id]||[]).length,l=left(x);
  const sh=shown(x),n=sh.length;
- return `<ol class="tl">${sh.map((t,i)=>`<li draggable="true" data-dg="${esc(x.id)}" data-di="${i}"><span class="ep">${i+1}편</span><label><input type="checkbox" data-tk="${esc(x.id)}" data-tv="${esc(t)}" ${sel.includes(t)?'checked':''}>${esc(t)}</label><span class="mv"><button data-mv="${esc(x.id)}" data-from="${i}" data-to="0" title="맨 위로" ${i?'':'disabled'}>⇈</button><button data-mv="${esc(x.id)}" data-from="${i}" data-to="${i-1}" title="위로" ${i?'':'disabled'}>▲</button><button data-mv="${esc(x.id)}" data-from="${i}" data-to="${i+1}" title="아래로" ${i<n-1?'':'disabled'}>▼</button></span></li>`).join('')}</ol>
+ return `<ol class="tl">${sh.map((t,i)=>`<li draggable="true" data-dg="${esc(x.id)}" data-di="${i}"><span class="ep">${i+1}편</span><div class="tcol"><label><input type="checkbox" data-tk="${esc(x.id)}" data-tv="${esc(t)}" ${sel.includes(t)?'checked':''}>${esc(t)}</label>${x.id==='live'?p50btn(t):''}</div><span class="mv"><button data-mv="${esc(x.id)}" data-from="${i}" data-to="0" title="맨 위로" ${i?'':'disabled'}>⇈</button><button data-mv="${esc(x.id)}" data-from="${i}" data-to="${i-1}" title="위로" ${i?'':'disabled'}>▲</button><button data-mv="${esc(x.id)}" data-from="${i}" data-to="${i+1}" title="아래로" ${i<n-1?'':'disabled'}>▼</button></span></li>${x.id==='live'?p50box(t):''}`).join('')}</ol>
  <div class="tbar"><button class="tdel" data-tdel="${esc(x.id)}" ${sel.length?'':'disabled'}>🗑 선택 삭제${sel.length?' ('+sel.length+')':''}</button>
  <span class="meta">예비 주제 ${l}개 남음${d?' · 삭제 '+d+'개':''}</span>${d?`<button class="tun" data-tun="${esc(x.id)}">삭제 되돌리기</button>`:''}${(MOV[x.id]||[]).length?`<button class="tro" data-tro="${esc(x.id)}">순서 원래대로</button>`:''}
  ${l<5?`<button class="tfill" data-tfill="${esc(x.id)}">예비 주제 채워줘</button>`:''}</div>`}
-const LV=P.find(y=>y.id==='live'),PK=(LV&&LV.pick50)||null;let PICK=[];try{PICK=JSON.parse(localStorage.getItem('livepicks')||'[]')}catch(_){}
-let POPEN=false;const PMAX=5;const savePick=()=>{try{localStorage.setItem('livepicks',JSON.stringify(PICK))}catch(_){}};
+const LV=P.find(y=>y.id==='live'),PL=(LV&&LV.pick50&&LV.pick50.lists)||{};let PICKS={};try{PICKS=JSON.parse(localStorage.getItem('livepicks2')||'{}')}catch(_){}
+try{const o=JSON.parse(localStorage.getItem('livepicks')||'[]');if(o.length&&!PICKS['팽도리'])PICKS['팽도리']=o}catch(_){}
+let P50=null;const PMAX=5;const savePick=()=>{try{localStorage.setItem('livepicks2',JSON.stringify(PICKS))}catch(_){}};
+const pkName=t=>(t.match(/^(.+?)[을를] 키우면/)||[])[1]||'';const pgot=n=>(PICKS[n]||[]).filter(t=>(PL[n]||[]).includes(t));
 function bdraw(){$('#board').innerHTML=['블로그','영상'].map(g=>`<div class="og">${g}</div>`+P.filter(x=>x.group===g).map(x=>{const o=ORD[x.id]||{on:false,n:1};
  return `<div class="orow${o.on?' on':''}"><div class="oh"><label><input type="checkbox" data-on="${esc(x.id)}" ${o.on?'checked':''}>${esc(x.label)}</label>
  <div class="cnt"><button data-m="${esc(x.id)}" aria-label="빼기">−</button><b>${o.n}편</b><button data-p="${esc(x.id)}" aria-label="더하기">+</button></div>
- <button class="dt" data-d="${esc(x.id)}">자세히 ${OPEN===x.id?'▴':'▾'}</button>${x.id==='live'&&PK?(()=>{const n=PICK.filter(t=>PK.items.includes(t)).length;return `<button class="pk50${n>=5?' done':''}" data-pk50="1">${n>=5?'✓ 5개 선택 완료':'주제 50가지 선정하기'}</button>`})():''}</div>
+ <button class="dt" data-d="${esc(x.id)}">자세히 ${OPEN===x.id?'▴':'▾'}</button></div>
  ${OPEN===x.id?`<div class="od"><h4>미리 정한 주제 (위에서부터 만듦)</h4>${topicBox(x)}${x.have&&x.have.length?`<h4>있는 자료</h4><ul>${x.have.map(t=>`<li>${esc(t)}</li>`).join('')}</ul>`:''}${x.need&&x.need.length?`<h4>필요·없는 자료</h4><ul class="nd">${x.need.map(t=>`<li>${esc(t)}</li>`).join('')}</ul>`:''}</div>`:''}</div>`}).join('')).join('');
  const sel=P.filter(x=>(ORD[x.id]||{}).on);$('#ordsum').textContent=sel.length?sel.map(x=>x.label+' '+(ORD[x.id].n)+'편').join(' · '):'만들 것을 체크하세요'}
-$('#board').onclick=e=>{const t=e.target;let id;
+$('#board').onclick=e=>{const c=e.target.closest('[data-pc],[data-p50],[data-p50mk]');
+ if(c){if(c.dataset.p50mk){run('실사화 주제 50가지 만들어줘: '+c.dataset.p50mk+' (키우면 생기는 일)',c);return}
+  if(c.dataset.p50){P50=P50===c.dataset.p50?null:c.dataset.p50;bdraw();return}
+  const n=c.dataset.pn,v=c.dataset.pc,a=PICKS[n]=pgot(n),k=a.indexOf(v);
+  if(k<0&&a.length>=PMAX){toast('5개까지 고를 수 있어요 — 하나를 빼고 다시 고르세요');return}
+  k>=0?a.splice(k,1):a.push(v);savePick();if(a.length>=PMAX&&k<0){P50=null;toast('✓ '+n+' 5개 선택 완료!')}bdraw();return}
+ const t=e.target;let id;
  if(id=t.dataset.on){ORD[id]={...(ORD[id]||{n:1}),on:t.checked}}
  else if(id=t.dataset.p){const x=P.find(y=>y.id===id),o=ORD[id]||{n:1};ORD[id]={on:true,n:Math.min((o.n||1)+1,x.max||9)}}
  else if(id=t.dataset.m){const o=ORD[id]||{n:1};ORD[id]={on:true,n:Math.max((o.n||1)-1,1)}}
  else if(id=t.dataset.d){OPEN=OPEN===id?null:id}
- else if(t.dataset.pk50){POPEN=true;pdraw();$('#pickbox').scrollIntoView({behavior:'smooth',block:'start'});return}
  else if(id=t.dataset.tk){const a=TSEL[id]=TSEL[id]||[],v=t.dataset.tv;t.checked?a.includes(v)||a.push(v):a.splice(a.indexOf(v),1)}
  else if(id=t.dataset.tdel){const a=TSEL[id]||[];if(!a.length)return;DEL[id]=(DEL[id]||[]).concat(a);TSEL[id]=[];saveDel();toast('🗑 '+a.length+'개 지우고 다음 주제로 채웠어요')}
  else if(id=t.dataset.tro){delete MOV[id];saveMov();toast('순서를 원래대로 돌렸어요')}
@@ -146,21 +155,6 @@ $('#board').onclick=e=>{const t=e.target;let id;
  else if(id=t.dataset.tun){DEL[id]=[];saveDel();toast('삭제한 주제를 되돌렸어요')}
  else if(id=t.dataset.tfill){const x=P.find(y=>y.id===id);run('주제 채워줘: '+x.label+' (삭제: '+(DEL[id]||[]).join(' / ')+')',t);return}
  else return;save();bdraw()};
-// 포켓몬 실사화 — 키우면 생기는 일 고르기 (먼저 누른 것이 앞으로)
-
-function pdraw(){const box=$('#pickbox');if(!PK){box.hidden=true;return}
- const got=PICK.filter(t=>PK.items.includes(t));
- box.innerHTML=`<div class="xhead"><h2>포켓몬 실사화 주제 고르기 <span class="meta">${esc(PK.pokemon)} · ${got.length}/${PMAX}개</span></h2><button class="dt${got.length>=PMAX?' done':''}" id="pkopen">${got.length>=PMAX?'✓ 5개 선택 완료':'주제 50가지 선정하기'} ${POPEN?'▴':'▾'}</button></div>
- ${got.length?`<div class="meta">영상 순서: ${got.map((t,i)=>(i+1)+') '+esc(t)).join(' · ')}</div>`:`<div class="meta">아직 안 골랐어요 — '주제 50가지 선정하기'를 눌러 5개 고르세요</div>`}
- ${POPEN?`<div class="meta">5개를 골라요. 먼저 누른 것이 영상 맨 앞에 나와요. 다시 누르면 빠져요.</div>
- <div class="chips">${got.concat(PK.items.filter(t=>!PICK.includes(t))).map(t=>{const k=got.indexOf(t);return `<button data-pk="${esc(t)}" class="${k>=0?'on':''}">${k>=0?`<b>${k+1}</b>`:''}${esc(t)}</button>`}).join('')}</div>
- <div class="pickrow"><button id="pkclr" ${got.length?'':'disabled'}>고른 것 비우기</button><button id="pkmore">다른 포켓몬 50가지 뽑아줘</button></div>`:''}`}
-$('#pickbox').onclick=e=>{const b=e.target.closest('button');if(!b)return;
- if(b.dataset.pk!==undefined){const v=b.dataset.pk,k=PICK.indexOf(v);if(k<0&&PICK.filter(t=>PK.items.includes(t)).length>=PMAX){toast('5개까지 고를 수 있어요 — 하나를 빼고 다시 고르세요');return}k>=0?PICK.splice(k,1):PICK.push(v);savePick();const n=PICK.filter(t=>PK.items.includes(t)).length;if(n>=PMAX&&k<0){POPEN=false;toast('✓ 5개 선택 완료! 제작하기를 누르면 이 순서로 만들어요')}pdraw();bdraw()}
- else if(b.id==='pkopen'){POPEN=!POPEN;pdraw()}
- else if(b.id==='pkclr'){PICK=[];savePick();pdraw();bdraw()}
- else if(b.id==='pkmore'){run('포켓몬 실사화 키우면 생기는 일 50가지 뽑아줘: '+(LV?shown(LV).slice(0,3).join(' / '):''),b)}};
-pdraw();
 let XT='';try{XT=localStorage.getItem('xtratext')||''}catch(_){}
 $('#xfix').innerHTML=((D.plan&&D.plan.extras)||[]).map(t=>`<li>${esc(t)}</li>`).join('');
 $('#xcnt').textContent='항상 적용 '+((D.plan&&D.plan.extras)||[]).length+'개';
@@ -176,7 +170,7 @@ bd.addEventListener('dragend',()=>{DRG=null;bd.querySelectorAll('.dragover').for
 $('#makebtn').onclick=e=>{const sel=P.filter(x=>(ORD[x.id]||{}).on);if(!sel.length){toast('만들 것을 먼저 체크해 주세요');return}
  const dl=sel.filter(x=>(DEL[x.id]||[]).length);
  run('제작하기(1편부터 순서대로): '+sel.map(x=>x.label+' '+ORD[x.id].n+'편 ['+shown(x).slice(0,ORD[x.id].n).map((t,i)=>(i+1)+'편 '+t).join(' / ')+']').join(' · ')+(dl.length?' | 삭제한 주제: '+dl.map(x=>x.label+': '+DEL[x.id].join(' / ')).join(' · '):'')
- +(sel.some(x=>x.id==='live')&&PK?(PICK.length?' | '+PK.pokemon+' 장면(고른 순서대로): '+PICK.map((t,i)=>(i+1)+') '+t).join(' / '):' | 실사화 장면 아직 안 고름 → 50가지 먼저 보여줘'):'')
+ +(sel.some(x=>x.id==='live')?' | 실사화 장면(고른 순서대로): '+shown(LV).slice(0,ORD['live'].n).map((t,i)=>{const n=pkName(t),g=pgot(n);return (i+1)+'편 '+n+(g.length?': '+g.map((v,j)=>(j+1)+') '+v).join(' / '):': 아직 안 고름 → 50가지 먼저 만들어 보여줘')}).join(' ∥ '):'')
  +(($('#xtext').value||'').trim()?' | 추가사항: '+$('#xtext').value.trim():''),e.currentTarget)};
 bdraw();
 $('#favs').onclick=e=>{const lg=e.target.closest('[data-log]');if(lg){e.preventDefault();$('#logbtn').click();return}const r=e.target.closest('[data-r]');if(r)run(r.dataset.r,r)};
