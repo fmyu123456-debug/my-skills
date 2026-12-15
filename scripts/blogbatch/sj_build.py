@@ -1,0 +1,90 @@
+#!/usr/bin/env python3
+"""160+ 사주냥이 블로그 posts*.txt (DSL) → spec.json → batch_page. 사용: python3 sj_build.py out posts1.txt ...
+mp_build DSL + @ph KEY_N | 설명 (위키미디어 공용 인물 사진, 출처·라이선스 자동) + @info 카드(보라) + @end 끝 링크.
+포스터(썸네일)는 인물 사진 1장(photo=H/KEY_N) — 0-00절: 인물 사진이 항상 맨 앞."""
+import json, os, subprocess, sys
+sys.path.insert(0, os.path.dirname(__file__))
+import kit
+from mp_build import parse, kv
+
+SJ = kit.S + '/sj/'
+AL = {'H/': SJ + 'ph/', 'G/': kit.OUT + '/'}
+kit.TH['사주'] = ((233, 221, 243), (106, 27, 154), kit.INK)
+CRED = {}
+for l in open(SJ + 'ph/credit.tsv', encoding='utf-8'):
+    if l.strip():
+        f, art, lic, _ = l.rstrip('\n').split('\t')
+        CRED[f.rsplit('.', 1)[0]] = (art, lic)
+AI = '이 글은 AI 도움을 받아 정리했습니다.'
+
+
+def P(x):
+    x = x.strip()
+    for k, v in AL.items():
+        if x.startswith(k): return v + x[len(k):] + ('' if x.endswith('.jpg') else '.jpg')
+    return x
+
+
+def credit(k):
+    art, lic = CRED[k]
+    return f'사진: {art} / 위키미디어 공용 / {lic}'
+
+
+def link(pid):
+    return f'https://160plus.kr/?utm_source=naverblog&utm_medium=post&utm_campaign={pid}'
+
+
+def make(p):
+    sid = p['id']
+    pcs = []
+    ps = kv(p['poster']); ps['title'] = ps['title'].replace('\\n', '\n')
+    ps.setdefault('theme', 'purple'); ps.setdefault('foot', '160+ 사주냥이 연구소')
+    if 'chips' in ps: ps['chips'] = [c.strip() for c in ps['chips'].split(',') if c.strip()]
+    pk = ps['photo'].strip().split('/', 1)[1]
+    ps['photo'] = P(ps['photo'])
+    pcs.append({'img': kit.poster(sid, **ps), 'cap': credit(pk)})
+    buf = []
+
+    def flush():
+        if buf:
+            t = '\n'.join(buf).strip('\n').replace('{LINK}', link(sid))
+            if t.strip(): pcs.append(t)
+            buf.clear()
+    for ln in p['body'].split('\n'):
+        if ln.startswith('@'):
+            flush()
+            cmd, _, rest = ln[1:].partition(' ')
+            a = [x.strip() for x in rest.split('|')]
+            if cmd == 'ph':
+                k = a[0].split('/', 1)[1]
+                pcs.append({'img': P(a[0]), 'cap': ((a[1] + '\n') if len(a) > 1 and a[1] else '') + credit(k)})
+            elif cmd == 'info':
+                rows = [tuple(x.split('=', 1)) for x in a[2].split(';') if '=' in x]
+                pcs.append({'img': kit.info(f'{sid}_{a[0]}', a[1], rows, '사주', a[3] if len(a) > 3 else '')})
+            elif cmd == 'todo':
+                pcs.append({'todo': rest.strip()})
+            elif cmd == 'end':
+                pcs.append(f'''🐾 내 일간·MBTI 조합도 궁금하다면
+생년월일만 넣으면 내 일간과 MBTI를 합친 160가지 조합 중 내 자리를 바로 볼 수 있어요.
+👉 {link(sid)}
+
+💬 {a[0]}
+
+※ 사주 풀이는 재미와 참고용이에요.''')
+                pcs.append(AI)
+        else:
+            buf.append(ln)
+    flush()
+    return {'id': sid, 'title': p['title'], 'when': p['when'], 'cat': p['cat'], 'tags': p['tags'], 'pieces': pcs}
+
+
+if __name__ == '__main__':
+    out = sys.argv[1]
+    posts = []
+    for fn in sys.argv[2:]:
+        for p in parse(fn):
+            print('…', p['id'], flush=True)
+            posts.append(make(p))
+    spec = {'brand': '160+ 사주냥이 블로그', 'theme': '#6a1b9a', 'posts': posts}
+    json.dump(spec, open(out + '.spec.json', 'w'), ensure_ascii=False, indent=0)
+    subprocess.run(['python3', kit.R + '/scripts/batch_page.py', out + '.spec.json', out], check=True)

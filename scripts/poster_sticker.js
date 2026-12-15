@@ -8,7 +8,7 @@ const {chromium}=require('playwright');const fs=require('fs');const path=require
 const spec=JSON.parse(fs.readFileSync(process.argv[2],'utf8'));
 const FD=spec.fontDir||path.resolve(__dirname,'..','guide','fonts');
 const ff=n=>{const p=path.isAbsolute(n)?n:path.join(FD,n);return `url(data:font/ttf;base64,${fs.readFileSync(p).toString('base64')})`};
-const T={yellow:{bg:'#F5C33B',acc:'#C8452D'},cream:{bg:'#F6F1E7',acc:'#C8452D'},green:{bg:'#CFE3B8',acc:'#2E7D32'},red:{bg:'#FFD7CF',acc:'#E53935'}}[spec.theme||'yellow'];
+const T={yellow:{bg:'#F5C33B',acc:'#C8452D'},cream:{bg:'#F6F1E7',acc:'#C8452D'},green:{bg:'#CFE3B8',acc:'#2E7D32'},red:{bg:'#FFD7CF',acc:'#E53935'},purple:{bg:'#E9DDF3',acc:'#6A1B9A'}}[spec.theme||'yellow'];
 const esc=s=>String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;');
 const grid=(spec.photos||[]).map(f=>'data:image/jpeg;base64,'+fs.readFileSync(f).toString('base64'));
 const img=spec.photo?'data:image/jpeg;base64,'+fs.readFileSync(spec.photo).toString('base64'):'';
