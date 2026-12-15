@@ -76,7 +76,7 @@ input[type=search]{flex:1;min-width:200px;padding:10px 12px;border-radius:10px;b
 <section class="mainrow"><h2>제작 주문판</h2><div class="meta" id="season"></div><div id="board"></div>
 <div class="keys" style="align-items:center"><button class="k fav" id="makebtn" style="font-size:17px;padding:12px 22px">▶ 제작하기</button><span class="meta" id="ordsum">만들 것을 체크하세요</span><span style="flex:1"></span><div class="keys" id="favs"></div></div><div class="meta" id="runmode">누르면 Claude가 바로 시작해요</div></section>
 <section class="xbox" id="pickbox"></section>
-<section class="xbox" id="xtra"><div class="xhead"><h2>추가사항 <span class="meta" id="xcnt"></span></h2><button class="dt" id="xopen">자세히 ▾</button></div><ul id="xfix" hidden></ul><textarea id="xtext" rows="2" placeholder="이번 제작에 덧붙일 말 (예: 크레 영상은 밤 장면 위주로)"></textarea></section>
+<section class="xbox" id="xtra"><div class="xhead"><h2>추가사항 <span class="meta" id="xcnt"></span></h2><button class="dt" id="xopen">자세히 ▾</button></div><ul id="xfix" hidden></ul><textarea id="xtext" rows="2" placeholder="이번 제작에 덧붙일 말 (예: 크레 영상은 밤 장면 위주로)"></textarea><div class="pickrow"><button id="xapply">✚ 추가사항 적용하기</button><span class="meta">제작 중에도 누르면 지금 만드는 것에 바로 반영해요</span></div></section>
 <div class="bar"><button class="btn ghost" id="morebtn">그 외 ▾</button><button class="btn ghost" id="logbtn">업그레이드 기록 보기</button><button class="btn" id="appbtn" hidden></button></div>
 <section class="more" id="more" hidden><input type="search" id="q" placeholder="스킬 이름·부르는 말 검색"><div id="cards"></div></section>
 <section class="work" id="work"><div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap"><h2>작업 현황</h2><button class="tab" id="donebtn">✅ 완료됨</button></div><nav class="wtabs" id="wtabs"></nav><div class="wlist" id="wlist"></div><div id="done" hidden><h2 style="margin-top:14px">완료됨</h2><div class="wbox" id="donebox"></div><div class="meta" id="crtot" style="margin-top:10px"></div></div></section>
@@ -164,7 +164,9 @@ let XT='';try{XT=localStorage.getItem('xtratext')||''}catch(_){}
 $('#xfix').innerHTML=((D.plan&&D.plan.extras)||[]).map(t=>`<li>${esc(t)}</li>`).join('');
 $('#xcnt').textContent='항상 적용 '+((D.plan&&D.plan.extras)||[]).length+'개';
 $('#xopen').onclick=e=>{const u=$('#xfix');u.hidden=!u.hidden;e.currentTarget.textContent='자세히 '+(u.hidden?'▾':'▴')};
-$('#xtext').value=XT;$('#xtext').oninput=e=>{try{localStorage.setItem('xtratext',e.target.value)}catch(_){}};
+$('#xtext').value=XT;const xsync=()=>{$('#xapply').disabled=!$('#xtext').value.trim()};xsync();
+$('#xtext').oninput=e=>{try{localStorage.setItem('xtratext',e.target.value)}catch(_){};xsync()};
+$('#xapply').onclick=e=>{const v=$('#xtext').value.trim();if(!v){toast('추가사항을 먼저 적어 주세요');return}run('추가사항 적용(제작 중 반영): '+v,e.currentTarget)};
 let DRG=null;const bd=$('#board');
 bd.addEventListener('dragstart',e=>{const li=e.target.closest&&e.target.closest('li[data-dg]');if(!li)return;DRG={id:li.dataset.dg,i:+li.dataset.di};e.dataTransfer.effectAllowed='move';try{e.dataTransfer.setData('text/plain','')}catch(_){}});
 bd.addEventListener('dragover',e=>{const li=e.target.closest&&e.target.closest('li[data-dg]');if(!DRG||!li||li.dataset.dg!==DRG.id)return;e.preventDefault();bd.querySelectorAll('.dragover').forEach(n=>n.classList.remove('dragover'));li.classList.add('dragover')});
