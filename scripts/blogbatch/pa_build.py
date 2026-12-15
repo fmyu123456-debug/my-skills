@@ -32,7 +32,7 @@ def ending(prod, ask, mode=''):
 
 💬 {ask}''']
     if mode != 'post':
-        out += [{'img': pb.classcard(), 'cap': '🎄 12월 한정 크리스마스 원데이클래스'},
+        out += [{'img': pb.classcard('21de996f'), 'cap': '🎄 12월 한정 크리스마스 원데이클래스'},
                 '🎄 12월 한정 크리스마스 원데이클래스도 열려요. 수강료·일정은 예약 페이지에서 확인해 주세요.\n📅 예약: https://naver.me/G4wvUDGW']
     return out + [pb.AI]
 

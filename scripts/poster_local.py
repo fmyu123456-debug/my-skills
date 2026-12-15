@@ -79,3 +79,38 @@ if __name__ == '__main__':
     for s in specs:
         make(s, os.path.join(sys.argv[2], s['id'] + '.jpg'))
         print('OK', s['id'])
+
+
+def make_band(spec, out, H=1350, band=420):
+    """사진 위 + 아래 어두운 띠에 글씨 (주인공이 사진 전체에 걸쳐 있어 글씨로 가리면 안 될 때)."""
+    im = Image.open(spec.get('input') or spec['photo']).convert('RGB')
+    ph_h = H - band
+    w, h = im.size
+    s = max(W / w, ph_h / h)
+    im = im.resize((round(w * s), round(h * s)), Image.LANCZOS)
+    y = int((im.height - ph_h) * spec.get('focus', 0.35)); x = (im.width - W) // 2
+    canvas = Image.new('RGB', (W, H), (18, 15, 13))
+    if spec.get('fit'):  # 사진 전체가 보이게: 흐린 같은 사진 배경 + 가운데 원본
+        bg = im.crop((x, y, x + W, y + ph_h)).filter(ImageFilter.GaussianBlur(28))
+        bg = Image.blend(bg, Image.new('RGB', bg.size, (18, 15, 13)), 0.35)
+        canvas.paste(bg, (0, 0))
+        src = Image.open(spec.get('input') or spec['photo']).convert('RGB')
+        k = ph_h / src.height; fg = src.resize((round(src.width * k), ph_h), Image.LANCZOS)
+        canvas.paste(fg, ((W - fg.width) // 2, 0))
+    else:
+        canvas.paste(im.crop((x, y, x + W, y + ph_h)), (0, 0))
+    g = Image.new('L', (1, 120))
+    for i in range(120): g.putpixel((0, i), int(255 * (i / 119) ** 1.2))
+    canvas.paste(Image.new('RGB', (W, 120), (18, 15, 13)), (0, ph_h - 120), g.resize((W, 120)))
+    d = ImageDraw.Draw(canvas)
+    lines = spec['head'].split('\n')
+    size = 92
+    while max(d.textlength(l, font=ImageFont.truetype(TITLE, size)) for l in lines) > W - 160 and size > 60: size -= 4
+    tf = ImageFont.truetype(TITLE, size); lh = int(size * 1.2)
+    y0 = ph_h + 20
+    spaced(d, (80, y0), spec['kicker'], ImageFont.truetype(BODY, 32), (240, 236, 228), 7)
+    for i, l in enumerate(lines): d.text((80, y0 + 56 + i * lh), l, font=tf, fill=(255, 255, 255))
+    yl = y0 + 56 + lh * len(lines) + 14
+    d.line((80, yl, 290, yl), fill=GOLD, width=3)
+    d.text((80, yl + 22), spec.get('sub', ''), font=ImageFont.truetype(BODY, 34), fill=(232, 228, 220))
+    canvas.save(out, quality=92)

@@ -33,8 +33,16 @@ def banner():
     im.save(p); return p
 
 
-def classcard():
-    return kit.photo_card('pt_class', kit.S + '/lib/크리스마스특집/포켓몬리스_완성_테이블2.jpg', '12월 한정 크리스마스 원데이클래스', '플랜테', '부산 양정 공방 / 수강료는 예약 페이지에서 확인')
+def classcard(var='7a59d489'):
+    """글 끝 크리스마스 원데이클래스 홍보: 이상해씨 트리 힉스필드 편집본 (2026-12-15 대표 지시)."""
+    sys.path.insert(0, os.path.join(os.path.dirname(__file__), '..'))
+    import poster_local
+    out = f'{kit.OUT}/class_tree_{var}.jpg'
+    if not os.path.exists(out):
+        poster_local.make_band({'input': os.path.join(os.path.dirname(__file__), '..', '..', 'guide', 'assets', 'hf-xmas-1209', f'이상해씨트리_{var}.jpg'),
+                           'focus': 0.3, 'fit': True, 'kicker': '부산 원데이클래스',
+                           'head': '12월 한정\n크리스마스 클래스', 'sub': '부산 양정 공방 · 수강료는 예약 페이지에서'}, out)
+    return out
 
 
 def ending(prod, nxt, mode=''):
