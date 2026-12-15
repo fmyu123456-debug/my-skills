@@ -50,15 +50,16 @@ def main(files):
         for u in set(im):
             allimg[u].append(f)
         m = re.search(r'<title>(.*?)</title>', s, flags=re.S) or re.search(r'^#\s+(.+)$', s, flags=re.M)
-        if m:
+        if f.endswith('.txt'):  # batch_page txt: 첫 줄이 제목
+            titles[s.split('\n', 1)[0].strip()].append(f)
+        elif m:
             titles[html.unescape(m.group(1)).strip()].append(f)
         if probs:
             bad += 1
             print(f'✗ {f}: ' + ' / '.join(probs))
     cross = {u: fs for u, fs in allimg.items() if len(fs) > 1}
-    if cross:
-        bad += 1
-        print(f'✗ 배치 전체: 여러 글에 같은 사진 {len(cross)}장 — ' + '; '.join(f'{os.path.basename(u)}({len(fs)}편)' for u, fs in list(cross.items())[:5]))
+    if cross:  # 경고만: 다른 글끼리는 같은 사진을 써도 된다(한 글 안 반복만 금지)
+        print(f'⚠ 배치 전체: 여러 글에 같은 사진 {len(cross)}장 — ' + '; '.join(f'{os.path.basename(u)}({len(fs)}편)' for u, fs in list(cross.items())[:5]))
     tdup = {k: v for k, v in titles.items() if len(v) > 1}
     if tdup:
         bad += 1
