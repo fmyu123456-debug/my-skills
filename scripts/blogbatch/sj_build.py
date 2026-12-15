@@ -30,6 +30,28 @@ def credit(k):
     return f'사진: {art} / 위키미디어 공용 / {lic}'
 
 
+GAN = {'갑': 0, '을': 1, '병': 2, '정': 3, '무': 4, '기': 5, '경': 6, '신': 7, '임': 8, '계': 9}
+
+
+def char_img(tag):
+    """'임수 ENTJ' → 160plus.kr/chars/8ENTJ.webp (사주냥이 원본 캐릭터)."""
+    g, m = tag.split()
+    fn = f'{GAN[g[0]]}{m.upper()}.webp'
+    d = SJ + 'chars/'; os.makedirs(d, exist_ok=True)
+    if not os.path.exists(d + fn):
+        subprocess.run(['curl', '-s', '-f', '-m', '30', '-o', d + fn, 'https://160plus.kr/chars/' + fn], check=True)
+    return d + fn
+
+
+def thumb(sid, ps):
+    sys.path.insert(0, os.path.join(os.path.dirname(__file__), '..'))
+    import saju_thumb
+    out = f'{kit.OUT}/sjthumb_{sid}.jpg'
+    saju_thumb.make({'photo': ps['photo'], 'char': char_img(ps['tag']), 'focus': float(ps.get('focus', 0.22)),
+                     'name': ps['name'], 'tag': ps['tag'], 'type': ps.get('type', ''), 'head': ps['title'] if 'head' not in ps else ps['head'].replace('\\n', '\n')}, out)
+    return out
+
+
 def link(pid):
     return f'https://160plus.kr/?utm_source=naverblog&utm_medium=post&utm_campaign={pid}'
 
@@ -37,12 +59,15 @@ def link(pid):
 def make(p):
     sid = p['id']
     pcs = []
-    ps = kv(p['poster']); ps['title'] = ps['title'].replace('\\n', '\n')
+    ps = kv(p['poster']); ps['title'] = ps.get('title', ps.get('head', '')).replace('\\n', '\n')
     ps.setdefault('theme', 'purple'); ps.setdefault('foot', '160+ 사주냥이 연구소')
     if 'chips' in ps: ps['chips'] = [c.strip() for c in ps['chips'].split(',') if c.strip()]
     pk = ps['photo'].strip().split('/', 1)[1]
     ps['photo'] = P(ps['photo'])
-    pcs.append({'img': kit.poster(sid, **ps), 'cap': credit(pk)})
+    if 'name' in ps:  # 2026-12-15 대표 지시: 연예인 사진 + 그 사람 사주냥이 원본 캐릭터 나란히
+        pcs.append({'img': thumb(sid, ps), 'cap': credit(pk)})
+    else:
+        pcs.append({'img': kit.poster(sid, **ps), 'cap': credit(pk)})
     buf = []
 
     def flush():
