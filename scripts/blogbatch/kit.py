@@ -43,6 +43,9 @@ def card_box(d, xy, fill, r=36, sh=10):
 
 
 def banner(series, name):
+    # 2026-12-15 대표 지시: 드라이브 원본 머리말 배너를 그대로 쓴다
+    _o = os.path.join(os.path.dirname(os.path.abspath(__file__)), '../../guide/assets/mp-originals', 'banner_%s.png' % ('클래스' if series in ('클래스', '겨울') else series))
+    if os.path.exists(_o): return os.path.abspath(_o)
     p = f'{OUT}/banner_{name}.png'
     if os.path.exists(p): return p
     bg, acc, fg = TH[series]
@@ -135,6 +138,9 @@ def photo_card(name, src, chip, series='클래스', label=''):
 
 
 def poster(name, **spec):
+    # 2026-12-15 대표 지시: 대표 썸네일은 캔바로 만든 것(사진 꽉 채움 + 아래 굵은 글씨)을 쓴다
+    _cv = f'{S}/cv/out/{name}.jpg'
+    if os.path.exists(_cv): return _cv
     p = f'{OUT}/poster_{name}.jpg'
     spec.setdefault('foot', 'MONSTER PARK / 부산 양정')
     if 'photo' in spec and spec['photo'].endswith('.png'):
@@ -176,6 +182,9 @@ def artjpg(i, dark=False, bg=None):
 
 
 def adcard():
+    # 2026-12-15 대표 지시: 마무리 카드는 대표 원본 11종 포스터(1215)
+    _o = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '../../guide/assets/mp-originals/poster_11종_1215.png'))
+    if os.path.exists(_o): return _o
     p = f'{OUT}/ad_11.jpg'
     im = Image.new('RGB', (1080, 1350), (255, 215, 207)); d = ImageDraw.Draw(im)
     card_box(d, (50, 50, 1020, 1290), (255, 253, 248))
