@@ -90,7 +90,7 @@ let CM=null,CMS='off';
 async function cmCheck(){try{CMS=CM?await CM.canSendToClaude():'off'}catch(_){CMS='off'}
  const m=$('#runmode');if(m)m.textContent=CMS==='available'?'누르면 Claude가 바로 시작해요 (대화창 답장은 이 페이지 댓글에 달려요)':CMS==='no_session'?'지금 받을 Claude 세션이 없어요 — 누르면 문장이 복사돼요. 채팅창에 붙여 넣어 주세요':'이 화면에선 바로 실행이 안 돼요 — 누르면 문장이 복사돼요'}
 (async()=>{CM=await (window.claude?.use?.('comments')??null);await cmCheck();addEventListener('focus',cmCheck)})();
-async function run(t,el){if(CM&&CMS==='available'){try{const a=await CM.anchorFor(el);await CM.sendToClaude({anchor:a,text:t});toast('▶ Claude에게 보냈어요: '+t);return}catch(e){if(e&&e.code==='consent_required'){toast('처음 한 번 \'허용\'을 눌러 주세요');return}if(e&&e.code==='rate_limited'){toast('잠깐 뒤에 다시 눌러 주세요');return}}}copy(t)}let cur='전체';
+async function run(t,el){if(CM&&CMS==='available'){try{const a=await CM.anchorFor(el);await CM.sendToClaude({anchor:a,text:t});toast('▶ Claude에게 보냈어요: '+t);return}catch(e){if(e&&e.code==='consent_required'){toast('처음 한 번 \'허용\'을 눌러 주세요');return}if(e&&e.code==='rate_limited'){toast('너무 자주 눌렀어요 — 1분쯤 뒤에 한 번만 다시 눌러 주세요');return}toast('보내기 실패('+((e&&(e.code||e.message))||'?')+') — 대신 복사했어요, 채팅에 붙여 주세요');try{await navigator.clipboard.writeText(t)}catch(_){}return}}copy(t)}let cur='전체';
 function esc(t){return String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
 function toast(t){const e=$('#toast');e.textContent=t;e.classList.add('on');setTimeout(()=>e.classList.remove('on'),t.length>40?3500:1400)}
 async function copy(t){try{await navigator.clipboard.writeText(t);toast('복사했어요: '+t)}catch(e){const a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();try{document.execCommand('copy');toast('복사했어요: '+t)}catch(_){toast('복사가 막혔어요. 직접 입력해 주세요')}a.remove()}}
@@ -197,9 +197,12 @@ $('#makebtn').onclick=e=>{const sel=P.filter(x=>(ORD[x.id]||{}).on);if(!sel.leng
  const lock=[];sel.filter(x=>VID.includes(x.id)).forEach(x=>shown(x).slice(0,ORD[x.id].n).forEach((t,i)=>{if(!pvPassed(x,t))lock.push(x.label+' '+(i+1)+'편')}));
  if(lock.length){toast('🔒 미리 이미지 통과 전이라 못 만들어요: '+lock.join(', ')+' — 자세히에서 통과를 눌러 주세요');return}
  const dl=sel.filter(x=>(DEL[x.id]||[]).length);
- run('제작하기(1편부터 순서대로'+(sel.some(x=>VID.includes(x.id))?', 영상은 미리 이미지 통과본 그대로':'')+'): '+sel.map(x=>x.label+' '+ORD[x.id].n+'편 ['+shown(x).slice(0,ORD[x.id].n).map((t,i)=>(i+1)+'편 '+t).join(' / ')+lack(x)+']').join(' · ')+(dl.length?' | 삭제한 주제: '+dl.map(x=>x.label+': '+DEL[x.id].join(' / ')).join(' · '):'')
+ const pno=x=>{const a=(x.topics||[]).concat(x.reserve||[]);return shown(x).slice(0,ORD[x.id].n).map(t=>a.indexOf(t)+1).join(',')};
+ let msg='제작하기(1편부터 순서대로'+(sel.some(x=>VID.includes(x.id))?', 영상은 미리 이미지 통과본 그대로':'')+'): '+sel.map(x=>x.label+' '+ORD[x.id].n+'편 ['+shown(x).slice(0,ORD[x.id].n).map((t,i)=>(i+1)+'편 '+t).join(' / ')+lack(x)+']').join(' · ')+(dl.length?' | 삭제한 주제: '+dl.map(x=>x.label+': '+DEL[x.id].join(' / ')).join(' · '):'')
  +(sel.some(x=>x.id==='live')?' | 실사화 장면(고른 순서대로): '+shown(LV).slice(0,ORD['live'].n).map((t,i)=>{const n=pkName(t),g=pgot(n);return (i+1)+'편 '+n+(g.length?': '+g.map((v,j)=>(j+1)+') '+v).join(' / '):': 아직 안 고름 → 50가지 먼저 만들어 보여줘')}).join(' ∥ '):'')
- +(($('#xtext').value||'').trim()?' | 추가사항: '+$('#xtext').value.trim():''),e.currentTarget)};
+ +(($('#xtext').value||'').trim()?' | 추가사항: '+$('#xtext').value.trim():'');
+ if(msg.length>3000)msg='제작하기(짧은 형식 — 주제 번호는 production-plan.json 그 줄 topics+reserve 순번, 1편부터 이 순서대로): '+sel.map(x=>x.label+' '+ORD[x.id].n+'편 [번호 '+pno(x)+lack(x)+']').join(' · ')+(sel.some(x=>x.id==='live')?' | 실사화 장면: '+shown(LV).slice(0,ORD['live'].n).map((t,i)=>(i+1)+'편 '+pkName(t)+': '+(pgot(pkName(t)).join('/')||'안 고름')).join(' ∥ '):'')+(($('#xtext').value||'').trim()?' | 추가사항: '+$('#xtext').value.trim():'');
+ run(msg,e.currentTarget)};
 bdraw();
 $('#favs').onclick=e=>{const lg=e.target.closest('[data-log]');if(lg){e.preventDefault();$('#logbtn').click();return}const r=e.target.closest('[data-r]');if(r)run(r.dataset.r,r)};
 $('#q').oninput=draw;
