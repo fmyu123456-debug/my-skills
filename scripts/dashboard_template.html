@@ -41,6 +41,10 @@ input[type=search]{flex:1;min-width:200px;padding:10px 12px;border-radius:10px;b
 .tbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:4px 0 8px}.tbar button{font:inherit;font-size:13px;font-weight:600;padding:7px 12px;border-radius:8px;border:0;background:#3a3631;color:#fff;cursor:pointer}.tbar .tdel:not([disabled]){background:#c8452d}.tbar button[disabled]{background:#e4e0d8;color:#8f897f;cursor:default}
 .od{padding:2px 14px 10px 42px;font-size:13.5px}.od ol{margin:4px 0 6px;padding-left:18px}.od ul{margin:2px 0 6px;padding-left:18px;color:var(--muted)}.od .nd li{color:#c8452d}.od h4{margin:6px 0 0;font-size:12.5px}
 #favs .k{font-size:13px!important;padding:7px 11px!important;background:var(--panel)!important;color:var(--ink)!important;border:1px solid var(--line)!important;box-shadow:none!important}
+.xbox{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px 14px;display:flex;flex-direction:column;gap:8px}.xbox h2{margin:0;font-size:17px}.xbox .meta{color:var(--muted);font-size:12.5px}.xbox ul{margin:0;padding-left:20px;font-size:13.5px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}.chips button{font:inherit;font-size:13px;padding:6px 10px;border-radius:16px;border:1px solid #cfc8bb;background:#fff;color:#2a2622;cursor:pointer;display:flex;gap:5px;align-items:center}.chips button.on{background:#3a3631;color:#fff;border-color:#3a3631}.chips button b{background:#c8452d;color:#fff;border-radius:10px;min-width:20px;height:20px;font-size:12px;display:inline-flex;align-items:center;justify-content:center}
+.pickrow{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.pickrow button{font:inherit;font-size:13px;font-weight:600;padding:7px 12px;border-radius:8px;border:0;background:#3a3631;color:#fff;cursor:pointer}.pickrow button[disabled]{background:#e4e0d8;color:#8f897f}
+#xtext{font:inherit;font-size:14px;padding:8px 10px;border:1px solid #cfc8bb;border-radius:8px;resize:vertical}
 .mainrow{background:var(--panel);border:2px solid #FFD43B;border-radius:12px;padding:12px 14px;display:flex;flex-direction:column;gap:8px}.mainrow h2{margin:0;font-size:18px}.mainrow #vids .k{font-size:15px;padding:9px 14px;background:#fff3bf}.mainrow .keys .k{font-size:16px;padding:11px 16px}.mainrow .meta{color:var(--muted);font-size:12.5px}
 .k small{font-weight:400;opacity:.7;margin-left:4px}
 .log{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px 18px}.log h2{margin:0 0 6px;font-size:20px}.log h3{margin:14px 0 4px;font-size:16px}.log ul{margin:0;padding-left:20px}
@@ -71,6 +75,8 @@ input[type=search]{flex:1;min-width:200px;padding:10px 12px;border-radius:10px;b
 <header><h1>스킬 대시보드</h1><p class="sub" id="built"></p></header>
 <section class="mainrow"><h2>제작 주문판</h2><div class="meta" id="season"></div><div id="board"></div>
 <div class="keys" style="align-items:center"><button class="k fav" id="makebtn" style="font-size:17px;padding:12px 22px">▶ 제작하기</button><span class="meta" id="ordsum">만들 것을 체크하세요</span><span style="flex:1"></span><div class="keys" id="favs"></div></div><div class="meta" id="runmode">누르면 Claude가 바로 시작해요</div></section>
+<section class="xbox" id="pickbox"></section>
+<section class="xbox" id="xtra"><h2>추가사항</h2><div class="meta">제작하기를 누를 때 같이 보내요</div><ul id="xfix"></ul><textarea id="xtext" rows="2" placeholder="이번 제작에 덧붙일 말 (예: 크레 영상은 밤 장면 위주로)"></textarea></section>
 <div class="bar"><button class="btn ghost" id="morebtn">그 외 ▾</button><button class="btn ghost" id="logbtn">업그레이드 기록 보기</button><button class="btn" id="appbtn" hidden></button></div>
 <section class="more" id="more" hidden><input type="search" id="q" placeholder="스킬 이름·부르는 말 검색"><div id="cards"></div></section>
 <section class="work" id="work"><div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap"><h2>작업 현황</h2><button class="tab" id="donebtn">✅ 완료됨</button></div><nav class="wtabs" id="wtabs"></nav><div class="wlist" id="wlist"></div><div id="done" hidden><h2 style="margin-top:14px">완료됨</h2><div class="wbox" id="donebox"></div><div class="meta" id="crtot" style="margin-top:10px"></div></div></section>
@@ -137,6 +143,21 @@ $('#board').onclick=e=>{const t=e.target;let id;
  else if(id=t.dataset.tun){DEL[id]=[];saveDel();toast('삭제한 주제를 되돌렸어요')}
  else if(id=t.dataset.tfill){const x=P.find(y=>y.id===id);run('주제 채워줘: '+x.label+' (삭제: '+(DEL[id]||[]).join(' / ')+')',t);return}
  else return;save();bdraw()};
+// 포켓몬 실사화 — 키우면 생기는 일 고르기 (먼저 누른 것이 앞으로)
+const LV=P.find(y=>y.id==='live'),PK=(LV&&LV.pick50)||null;let PICK=[];try{PICK=JSON.parse(localStorage.getItem('livepicks')||'[]')}catch(_){}
+const savePick=()=>{try{localStorage.setItem('livepicks',JSON.stringify(PICK))}catch(_){}};
+function pdraw(){const box=$('#pickbox');if(!PK){box.hidden=true;return}
+ box.innerHTML=`<h2>포켓몬 실사화 — ${esc(PK.pokemon)} 키우면 생기는 일 고르기</h2><div class="meta">먼저 누른 것이 영상 맨 앞에 나와요. 다시 누르면 빠져요. (${PK.items.length}가지 중 ${PICK.length}개 고름)</div>
+ <div class="chips">${PICK.filter(t=>PK.items.includes(t)).concat(PK.items.filter(t=>!PICK.includes(t))).map(t=>{const k=PICK.indexOf(t);return `<button data-pk="${esc(t)}" class="${k>=0?'on':''}">${k>=0?`<b>${k+1}</b>`:''}${esc(t)}</button>`}).join('')}</div>
+ <div class="pickrow"><button id="pkclr" ${PICK.length?'':'disabled'}>고른 것 비우기</button><button id="pkmore">다른 포켓몬 50가지 뽑아줘</button></div>`}
+$('#pickbox').onclick=e=>{const b=e.target.closest('button');if(!b)return;
+ if(b.dataset.pk!==undefined){const v=b.dataset.pk,k=PICK.indexOf(v);k>=0?PICK.splice(k,1):PICK.push(v);savePick();pdraw()}
+ else if(b.id==='pkclr'){PICK=[];savePick();pdraw()}
+ else if(b.id==='pkmore'){run('포켓몬 실사화 키우면 생기는 일 50가지 뽑아줘: '+(LV?shown(LV).slice(0,3).join(' / '):''),b)}};
+pdraw();
+let XT='';try{XT=localStorage.getItem('xtratext')||''}catch(_){}
+$('#xfix').innerHTML=((D.plan&&D.plan.extras)||[]).map(t=>`<li>${esc(t)}</li>`).join('');
+$('#xtext').value=XT;$('#xtext').oninput=e=>{try{localStorage.setItem('xtratext',e.target.value)}catch(_){}};
 let DRG=null;const bd=$('#board');
 bd.addEventListener('dragstart',e=>{const li=e.target.closest&&e.target.closest('li[data-dg]');if(!li)return;DRG={id:li.dataset.dg,i:+li.dataset.di};e.dataTransfer.effectAllowed='move';try{e.dataTransfer.setData('text/plain','')}catch(_){}});
 bd.addEventListener('dragover',e=>{const li=e.target.closest&&e.target.closest('li[data-dg]');if(!DRG||!li||li.dataset.dg!==DRG.id)return;e.preventDefault();bd.querySelectorAll('.dragover').forEach(n=>n.classList.remove('dragover'));li.classList.add('dragover')});
@@ -144,7 +165,9 @@ bd.addEventListener('drop',e=>{const li=e.target.closest&&e.target.closest('li[d
 bd.addEventListener('dragend',()=>{DRG=null;bd.querySelectorAll('.dragover').forEach(n=>n.classList.remove('dragover'))});
 $('#makebtn').onclick=e=>{const sel=P.filter(x=>(ORD[x.id]||{}).on);if(!sel.length){toast('만들 것을 먼저 체크해 주세요');return}
  const dl=sel.filter(x=>(DEL[x.id]||[]).length);
- run('제작하기(1편부터 순서대로): '+sel.map(x=>x.label+' '+ORD[x.id].n+'편 ['+shown(x).slice(0,ORD[x.id].n).map((t,i)=>(i+1)+'편 '+t).join(' / ')+']').join(' · ')+(dl.length?' | 삭제한 주제: '+dl.map(x=>x.label+': '+DEL[x.id].join(' / ')).join(' · '):''),e.currentTarget)};
+ run('제작하기(1편부터 순서대로): '+sel.map(x=>x.label+' '+ORD[x.id].n+'편 ['+shown(x).slice(0,ORD[x.id].n).map((t,i)=>(i+1)+'편 '+t).join(' / ')+']').join(' · ')+(dl.length?' | 삭제한 주제: '+dl.map(x=>x.label+': '+DEL[x.id].join(' / ')).join(' · '):'')
+ +(sel.some(x=>x.id==='live')&&PK?(PICK.length?' | '+PK.pokemon+' 장면(고른 순서대로): '+PICK.map((t,i)=>(i+1)+') '+t).join(' / '):' | 실사화 장면 아직 안 고름 → 50가지 먼저 보여줘'):'')
+ +(($('#xtext').value||'').trim()?' | 추가사항: '+$('#xtext').value.trim():''),e.currentTarget)};
 bdraw();
 $('#favs').onclick=e=>{const lg=e.target.closest('[data-log]');if(lg){e.preventDefault();$('#logbtn').click();return}const r=e.target.closest('[data-r]');if(r)run(r.dataset.r,r)};
 $('#q').oninput=draw;
