@@ -124,7 +124,9 @@ def main():
     tok = {k: v for k, v in json.load(open(tp, encoding='utf-8')).get('cats', {}).items()} if os.path.exists(tp) else {}
     bp = os.path.join(ROOT, 'guide', 'balances.json')
     bal = json.load(open(bp, encoding='utf-8')) if os.path.exists(bp) else {}
-    data = json.dumps({'bal': bal, 'whites': WHITES, 'favs': FAVS, 'tok': tok, 'work': work, 'cards': cards, 'cats': [[c[0], c[1]] for c in CATS], 'log': log, 'built': now}, ensure_ascii=False)
+    pp = os.path.join(ROOT, 'guide', 'production-plan.json')
+    plan = json.load(open(pp, encoding='utf-8')) if os.path.exists(pp) else {}
+    data = json.dumps({'plan': plan, 'bal': bal, 'whites': WHITES, 'favs': FAVS, 'tok': tok, 'work': work, 'cards': cards, 'cats': [[c[0], c[1]] for c in CATS], 'log': log, 'built': now}, ensure_ascii=False)
     tpl = open(os.path.join(ROOT, 'scripts', 'dashboard_template.html'), encoding='utf-8').read()
     out = tpl.replace('/*__DATA__*/null', data.replace('</', '<\\/'))
     open(os.path.join(ROOT, 'guide', 'skill-dashboard.html'), 'w', encoding='utf-8').write(out)
