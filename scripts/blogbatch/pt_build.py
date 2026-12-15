@@ -8,7 +8,7 @@ from PIL import Image, ImageDraw
 from mp_build import parse, kv
 
 PT = kit.S + '/pt/'
-AL = {'L/': kit.S + '/lib/', 'P/': PT + 'ph/', 'G/': kit.OUT + '/'}
+AL = {'L/': kit.S + '/lib/', 'P/': PT + 'ph/', 'K/': PT + 'gk/', 'G/': kit.OUT + '/'}
 kit.TH['플랜테'] = ((207, 227, 184), (46, 125, 50), kit.INK)
 FIX = '#크레스티드게코사육장 #도마뱀사육장 #플랜테사육장 #크레사육장 #게코사육장 #아크릴사육장 #플랜테갤러리 #크레스티드게코'
 CRED = {l.split('\t')[0]: l.split('\t')[2].strip() for l in open(PT + 'gk/credit.tsv', encoding='utf-8') if l.strip()}

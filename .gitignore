@@ -1,2 +1,3 @@
 node_modules/
 plugins/saju160-blog/skills/saju160-naver-blog/scripts/package*.json
+__pycache__/
