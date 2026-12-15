@@ -118,3 +118,5 @@ description: 160+ 사주냥이 캐릭터로 치이카와식 짧은 애니 릴스
 ## 작업 현황판 등록 (2026-12-11 대표 지시: "사주영상도 스킬대시보드 현황판에 넣어줘")
 - 영상이 완성되면 바로 `guide/work-log.json`에 한 줄(kind 영상, account 사주냥이, status 업로드대기, open = 드라이브 영상 링크, credits)을 넣고 `python3 scripts/build_dashboard.py` → 대시보드 Artifact(guide/dashboard-artifact.txt의 slug) 다시 발행 → 커밋·푸시.
 - 사주 영상은 대표가 직접 올리므로 예약 시간(scheduled)은 비워 두고 note에 "대표가 직접 올림 — 드라이브에 올려 두기만"(upload-settings.md §13).
+
+> **대표 지시 (2026-12-15) — TOP5 자막:** 각 순위 컷 아래 자막 칸에 ① "N위 ○냥이" ② "~한테도 반함"처럼 짧고 웃긴 한 줄(예: 1위 병냥이 "거울 속 나한테도 반함") ③ 그 냥이 간단 설명(일간 MBTI · 160plus.kr 유형 이름 + 한 줄 특징, 예: "을목 ESFJ · 유연한 호스트 / 모두를 챙기는 다정한 냥이")을 넣는다. 유형 이름은 160plus.kr/t/{일간}-{mbti}.html에서 확인, 지어내지 않는다.

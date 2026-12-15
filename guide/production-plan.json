@@ -515,22 +515,27 @@
    "previews": [
     {
      "topic": "메타몽을 키우면 생기는 일 (메타몽 섬 연결)",
-     "made": "2026-12-15 14:03",
-     "credits": "약 10크레딧(1k 5장)",
+     "made": "2026-12-15 14:16",
+     "credits": "약 14크레딧(1k 7장, 1차 10크레딧 별도)",
      "imgs": [
-      "preview/live-1.jpg",
-      "preview/live-2.jpg",
-      "preview/live-3.jpg",
-      "preview/live-4.jpg",
-      "preview/live-5.jpg"
+      "preview/live-1.jpg?v=2",
+      "preview/live-2.jpg?v=2",
+      "preview/live-3.jpg?v=2",
+      "preview/live-4.jpg?v=2",
+      "preview/live-5.jpg?v=2",
+      "preview/live-6.jpg?v=2",
+      "preview/live-7.jpg?v=2"
      ],
      "caps": [
+      "메타몽 실사 사진",
+      "사람으로 변신(이목구비 유지)",
       "나 대신 출근할 수 있음",
       "미용실 헤어 미리보기(예원)",
       "대신 줄 서 줌",
       "나 대신 회식 감",
       "나 대신 중고거래 직거래"
-     ]
+     ],
+     "note": "대표 의견 반영: 변신한 사람은 메타몽 얼굴 유지, 사람들은 미형"
     }
    ]
   },
@@ -574,23 +579,23 @@
    "previews": [
     {
      "topic": "금사빠인 사주냥이 TOP5",
-     "made": "2026-12-15 14:03",
-     "credits": "약 5크레딧(저화질 5장)",
+     "made": "2026-12-15 14:18",
+     "credits": "약 5크레딧(그림은 그대로, 자막만 새로 넣음)",
      "imgs": [
-      "preview/sajucat-1.jpg",
-      "preview/sajucat-2.jpg",
-      "preview/sajucat-3.jpg",
-      "preview/sajucat-4.jpg",
-      "preview/sajucat-5.jpg"
+      "preview/sajucat-1.jpg?v=2",
+      "preview/sajucat-2.jpg?v=2",
+      "preview/sajucat-3.jpg?v=2",
+      "preview/sajucat-4.jpg?v=2",
+      "preview/sajucat-5.jpg?v=2"
      ],
      "caps": [
-      "5위 정냥이(정화 INFP) 도서관에서 몰래 반함",
-      "4위 을냥이(을목 ESFJ) 문 잡아주면 반함",
-      "3위 임냥이(임수 ENTP) 한 번에 셋 반함",
-      "2위 갑냥이(갑목 ENFP) 한 번 웃어주면 꽃다발",
-      "1위 병냥이(병화 ENFJ) 거울 속 나한테 반함"
+      "5위 정냥이 — 책 속 주인공한테도 반함",
+      "4위 을냥이 — 문 잡아주면 바로 반함",
+      "3위 임냥이 — 한 번에 셋한테 반함",
+      "2위 갑냥이 — 웃어주기만 해도 반함",
+      "1위 병냥이 — 거울 속 나한테도 반함"
      ],
-     "note": "아래쪽 빈칸은 자막 자리"
+     "note": "자막 칸: 순위 + \"~한테도 반함\" 한 줄 + 일간·MBTI·유형 이름 간단 설명(160plus.kr 유형 이름)"
     }
    ]
   }
