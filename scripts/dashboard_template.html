@@ -120,7 +120,7 @@ const shown=x=>pool(x).slice(0,(x.topics||[]).length||20);
 const left=x=>Math.max(pool(x).length-shown(x).length,0);
 function p50btn(t){const n=pkName(t);if(!n)return'';if(!PL[n])return `<button class="pk50 mk" data-p50mk="${esc(n)}">✚ 주제 50가지 만들기</button>`;const c=pgot(n).length;return `<button class="pk50${c>=PMAX?' done':''}" data-p50="${esc(n)}">${c>=PMAX?'✓ 5개 선택 완료':'주제 50가지 선정하기'+(c?' ('+c+'/5)':'')} ${P50===n?'▴':'▾'}</button>`}
 function p50box(t){const n=pkName(t);if(!n||P50!==n||!PL[n])return'';const g=pgot(n);
- return `<li class="p50box"><div class="meta">${esc(n)} — 5개를 골라요. 먼저 누른 것이 영상 맨 앞에 나와요. 다시 누르면 빠져요.</div><div class="chips">${g.concat(PL[n].filter(v=>!g.includes(v))).map(v=>{const k=g.indexOf(v);return `<button data-pc="${esc(v)}" data-pn="${esc(n)}" class="${k>=0?'on':''}">${k>=0?`<b>${k+1}</b>`:''}${esc(v)}</button>`}).join('')}</div></li>`}
+ return `<li class="p50box"><div class="meta">${esc(n)} — 5개를 골라요. 먼저 누른 것이 영상 맨 앞에 나와요. 다시 누르면 빠져요.</div><div class="chips">${g.concat(PL[n].filter(v=>!g.includes(v))).map(v=>{const k=g.indexOf(v);return `<button data-pc="${esc(v)}" data-pn="${esc(n)}" class="${k>=0?'on':''}">${k>=0?`<b>${k+1}</b>`:''}${esc(v)}</button>`}).join('')}</div><div class="pickrow"><button data-p50more="${esc(n)}">✚ 20개 더 추가하기</button><span class="meta">마음에 드는 게 없으면 눌러요 · 지금 ${PL[n].length}개</span></div></li>`}
 function topicBox(x){const sel=TSEL[x.id]||[],d=(DEL[x.id]||[]).length,l=left(x);
  const sh=shown(x),n=sh.length;
  return `<ol class="tl">${sh.map((t,i)=>`<li draggable="true" data-dg="${esc(x.id)}" data-di="${i}"><span class="ep">${i+1}편</span><div class="tcol"><label><input type="checkbox" data-tk="${esc(x.id)}" data-tv="${esc(t)}" ${sel.includes(t)?'checked':''}>${esc(t)}</label>${x.id==='live'?p50btn(t):''}</div><span class="mv"><button data-mv="${esc(x.id)}" data-from="${i}" data-to="0" title="맨 위로" ${i?'':'disabled'}>⇈</button><button data-mv="${esc(x.id)}" data-from="${i}" data-to="${i-1}" title="위로" ${i?'':'disabled'}>▲</button><button data-mv="${esc(x.id)}" data-from="${i}" data-to="${i+1}" title="아래로" ${i<n-1?'':'disabled'}>▼</button></span></li>${x.id==='live'?p50box(t):''}`).join('')}</ol>
@@ -137,8 +137,9 @@ function bdraw(){$('#board').innerHTML=['블로그','영상'].map(g=>`<div class
  <button class="dt" data-d="${esc(x.id)}">자세히 ${OPEN===x.id?'▴':'▾'}</button></div>
  ${OPEN===x.id?`<div class="od"><h4>미리 정한 주제 (위에서부터 만듦)</h4>${topicBox(x)}${x.have&&x.have.length?`<h4>있는 자료</h4><ul>${x.have.map(t=>`<li>${esc(t)}</li>`).join('')}</ul>`:''}${x.need&&x.need.length?`<h4>필요·없는 자료</h4><ul class="nd">${x.need.map(t=>`<li>${esc(t)}</li>`).join('')}</ul>`:''}</div>`:''}</div>`}).join('')).join('');
  const sel=P.filter(x=>(ORD[x.id]||{}).on);$('#ordsum').textContent=sel.length?sel.map(x=>x.label+' '+(ORD[x.id].n)+'편').join(' · '):'만들 것을 체크하세요'}
-$('#board').onclick=e=>{const c=e.target.closest('[data-pc],[data-p50],[data-p50mk]');
- if(c){if(c.dataset.p50mk){run('실사화 주제 50가지 만들어줘: '+c.dataset.p50mk+' (키우면 생기는 일)',c);return}
+$('#board').onclick=e=>{const c=e.target.closest('[data-pc],[data-p50],[data-p50mk],[data-p50more]');
+ if(c){if(c.dataset.p50more){run('실사화 주제 20개 더 추가해줘: '+c.dataset.p50more+' (지금 '+(PL[c.dataset.p50more]||[]).length+'개와 겹치지 않게, 짧게 한 마디)',c);return}
+  if(c.dataset.p50mk){run('실사화 주제 50가지 만들어줘: '+c.dataset.p50mk+' (키우면 생기는 일)',c);return}
   if(c.dataset.p50){P50=P50===c.dataset.p50?null:c.dataset.p50;bdraw();return}
   const n=c.dataset.pn,v=c.dataset.pc,a=PICKS[n]=pgot(n),k=a.indexOf(v);
   if(k<0&&a.length>=PMAX){toast('5개까지 고를 수 있어요 — 하나를 빼고 다시 고르세요');return}
