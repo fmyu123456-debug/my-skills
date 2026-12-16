@@ -2350,7 +2350,7 @@
    "scheduled": "2026-12-18(금) 12:00",
    "uploaded": "",
    "open": "https://claude.ai/artifact/BH1QgZVgbphME2YD2aTyRx",
-   "open_label": "복붙 페이지 3번 탭",
+   "open_label": "복붙 페이지 5번 탭",
    "platforms": [
     {
      "name": "네이버 블로그 160+",
@@ -2371,7 +2371,7 @@
    "scheduled": "2026-12-18(금) 19:00",
    "uploaded": "",
    "open": "https://claude.ai/artifact/BH1QgZVgbphME2YD2aTyRx",
-   "open_label": "복붙 페이지 4번 탭",
+   "open_label": "복붙 페이지 6번 탭",
    "platforms": [
     {
      "name": "네이버 블로그 160+",
@@ -2392,7 +2392,7 @@
    "scheduled": "2026-12-19(토) 12:00",
    "uploaded": "",
    "open": "https://claude.ai/artifact/BH1QgZVgbphME2YD2aTyRx",
-   "open_label": "복붙 페이지 5번 탭",
+   "open_label": "복붙 페이지 7번 탭",
    "platforms": [
     {
      "name": "네이버 블로그 160+",
@@ -2413,7 +2413,7 @@
    "scheduled": "2026-12-20(일) 12:00",
    "uploaded": "",
    "open": "https://claude.ai/artifact/BH1QgZVgbphME2YD2aTyRx",
-   "open_label": "복붙 페이지 6번 탭",
+   "open_label": "복붙 페이지 8번 탭",
    "platforms": [
     {
      "name": "네이버 블로그 160+",
@@ -2434,7 +2434,7 @@
    "scheduled": "2026-12-21(월) 12:00",
    "uploaded": "",
    "open": "https://claude.ai/artifact/BH1QgZVgbphME2YD2aTyRx",
-   "open_label": "복붙 페이지 7번 탭",
+   "open_label": "복붙 페이지 9번 탭",
    "platforms": [
     {
      "name": "네이버 블로그 160+",
@@ -2455,7 +2455,7 @@
    "scheduled": "2026-12-21(월) 19:00",
    "uploaded": "",
    "open": "https://claude.ai/artifact/BH1QgZVgbphME2YD2aTyRx",
-   "open_label": "복붙 페이지 8번 탭",
+   "open_label": "복붙 페이지 10번 탭",
    "platforms": [
     {
      "name": "네이버 블로그 160+",
@@ -2476,7 +2476,7 @@
    "scheduled": "2026-12-23(수) 12:00",
    "uploaded": "",
    "open": "https://claude.ai/artifact/BH1QgZVgbphME2YD2aTyRx",
-   "open_label": "복붙 페이지 9번 탭",
+   "open_label": "복붙 페이지 12번 탭",
    "platforms": [
     {
      "name": "네이버 블로그 160+",
@@ -2497,7 +2497,7 @@
    "scheduled": "2026-12-24(목) 19:00",
    "uploaded": "",
    "open": "https://claude.ai/artifact/BH1QgZVgbphME2YD2aTyRx",
-   "open_label": "복붙 페이지 10번 탭",
+   "open_label": "복붙 페이지 14번 탭",
    "platforms": [
     {
      "name": "네이버 블로그 160+",
@@ -2551,6 +2551,90 @@
    "open_label": "",
    "platforms": "",
    "note": "29.5초 · Seedance 2.5 480p 초안 · 힉스필드 60 · 노란 엔딩"
+  },
+  {
+   "id": "saju-1216-sj-03",
+   "kind": "블로그",
+   "account": "160+ 사주냥이 네이버 블로그",
+   "title": "시상식 대신 팬을 고른 긴 편지, 뷔의 말에서 읽히는 진짜 속마음",
+   "status": "완성",
+   "made": "2026-12-16 15:40",
+   "requested": "",
+   "scheduled": "2026-12-17(목) 12:00",
+   "uploaded": "",
+   "open": "https://claude.ai/artifact/BH1QgZVgbphME2YD2aTyRx",
+   "open_label": "복붙 페이지 3번 탭",
+   "platforms": [
+    {
+     "name": "네이버 블로그 160+",
+     "status": "완성",
+     "note": "2026-12-17(목) 12:00"
+    }
+   ],
+   "note": "뮤즈 지시서② 추가 사진 포함, 서로 다른 장면 5장 이상(위키미디어 공용, 사진마다 출처). 썸네일=인물 사진+사주냥이."
+  },
+  {
+   "id": "saju-1216-sj-04",
+   "kind": "블로그",
+   "account": "160+ 사주냥이 네이버 블로그",
+   "title": "앞치마 두른 천재 셰프로 돌아온 안효섭, 차가워 보여도 속은 다른 남자",
+   "status": "완성",
+   "made": "2026-12-16 15:40",
+   "requested": "",
+   "scheduled": "2026-12-17(목) 19:00",
+   "uploaded": "",
+   "open": "https://claude.ai/artifact/BH1QgZVgbphME2YD2aTyRx",
+   "open_label": "복붙 페이지 4번 탭",
+   "platforms": [
+    {
+     "name": "네이버 블로그 160+",
+     "status": "완성",
+     "note": "2026-12-17(목) 19:00"
+    }
+   ],
+   "note": "뮤즈 지시서② 추가 사진 포함, 서로 다른 장면 5장 이상(위키미디어 공용, 사진마다 출처). 썸네일=인물 사진+사주냥이."
+  },
+  {
+   "id": "saju-1216-sj-13",
+   "kind": "블로그",
+   "account": "160+ 사주냥이 네이버 블로그",
+   "title": "밤잠까지 설친다는 공유의 속마음, '천천히 강렬하게' 동구로 돌아오다",
+   "status": "완성",
+   "made": "2026-12-16 15:40",
+   "requested": "",
+   "scheduled": "2026-12-22(화) 12:00",
+   "uploaded": "",
+   "open": "https://claude.ai/artifact/BH1QgZVgbphME2YD2aTyRx",
+   "open_label": "복붙 페이지 11번 탭",
+   "platforms": [
+    {
+     "name": "네이버 블로그 160+",
+     "status": "완성",
+     "note": "2026-12-22(화) 12:00"
+    }
+   ],
+   "note": "뮤즈 지시서② 추가 사진 포함, 서로 다른 장면 5장 이상(위키미디어 공용, 사진마다 출처). 썸네일=인물 사진+사주냥이."
+  },
+  {
+   "id": "saju-1216-sj-17",
+   "kind": "블로그",
+   "account": "160+ 사주냥이 네이버 블로그",
+   "title": "'블루 로드' 공개 뒤 더 궁금해진 손석구, 다음 만남은 박보영",
+   "status": "완성",
+   "made": "2026-12-16 15:40",
+   "requested": "",
+   "scheduled": "2026-12-24(목) 12:00",
+   "uploaded": "",
+   "open": "https://claude.ai/artifact/BH1QgZVgbphME2YD2aTyRx",
+   "open_label": "복붙 페이지 13번 탭",
+   "platforms": [
+    {
+     "name": "네이버 블로그 160+",
+     "status": "완성",
+     "note": "2026-12-24(목) 12:00"
+    }
+   ],
+   "note": "뮤즈 지시서② 추가 사진 포함, 서로 다른 장면 5장 이상(위키미디어 공용, 사진마다 출처). 썸네일=인물 사진+사주냥이."
   }
  ]
 }
