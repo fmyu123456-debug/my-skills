@@ -6,9 +6,13 @@ from PIL import Image
 from hwprec import read
 from cfbwrite import write_cfb
 src,sig,dst=sys.argv[1:4]; hmm=float(sys.argv[4]) if len(sys.argv)>4 else 14
-im=Image.open(sig).convert('RGBA'); pw,ph=im.size
-H=round(hmm/25.4*7200); W=round(H*pw/ph); dpi=pw/(W/7200)
-buf=io.BytesIO(); im.save(buf,'PNG',dpi=(dpi,dpi)); png=buf.getvalue()
+im=Image.open(sig).convert('RGBA'); pw0,ph0=im.size
+# 96dpi 기준 크기 = 표시 크기(1px=75 HWPUNIT)로 맞춤: 본보기 그림과 같은 방식, DPI 정보 없음, 흰 배경
+ph=round(hmm/25.4*96); pw=round(ph*pw0/ph0)
+bg=Image.new('RGB',(pw0,ph0),'white'); bg.paste(im,mask=im.split()[3])
+bg=bg.resize((pw,ph),Image.LANCZOS)
+W,H=pw*75,ph*75; dpi=96
+buf=io.BytesIO(); bg.save(buf,'PNG'); png=buf.getvalue()
 def recs_of(d):
     out=[];i=0
     while i<len(d):
