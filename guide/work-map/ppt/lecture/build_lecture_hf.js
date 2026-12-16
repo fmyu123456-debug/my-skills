@@ -274,6 +274,43 @@ const THEME = {
     T(s, c[1], { x, y: 4.35, w: 2.8, h: 0.4, fontSize: 16, align: "center", objectName: "소통 설명 " + (i + 1) });
   });
 
+  // 보너스: 명령어 50
+  pres.addSection({ title: "보너스 명령어 50" });
+  const CMDS = JSON.parse(fs.readFileSync(__dirname + "/cmds.json", "utf8"));
+  const CT = ["AI는 놓친 돈과 혜택도 찾아 줘요", "어려운 서류·계약·민원도 맡길 수 있어요", "사진 한 장으로 집안일과 건강을 챙겨요", "질문으로 나를 가르치고 알아가요", "말하기 어려운 순간도 AI와 연습해요", "배우고 일할 때 옆자리 선생님이 돼요", "클로드 코드로 나만의 앱을 만들어요"];
+  s = add("PAPER", "보너스 명령어 50", "생각도 못한 명령어 50개를 모았어요",
+    "이제 '이것도 할 수 있구나'를 직접 느껴 볼 차례예요. 실제로 써 보면 정말 유용한 명령어 50개를 일곱 갈래로 모았어요. 그대로 따라 말하고, 괄호 안만 내 상황으로 바꾸면 돼요.");
+  CMDS.forEach((c, i) => {
+    const col = i % 4, row = Math.floor(i / 4), x = 0.6 + col * 2.25 + (row === 1 ? 1.1 : 0), y = 1.45 + row * 1.75;
+    icon(s, "c" + i, x + 0.55, y, 0.85, c.name + " 그림");
+    T(s, c.name.replace("클로드 코드로 ", ""), { x, y: y + 0.95, w: 1.95, h: 0.6, fontSize: 15, bold: true, align: "center", objectName: "갈래 " + (i + 1) });
+  });
+  mark(s, 0.6, 4.95, "그대로 따라 말하고 [ ]만 내 상황으로 바꿔요", 16, C.accent4);
+  const runs = (str) => str.split(/(\[[^\]]+\])/).filter(Boolean).map(p => p.startsWith("[") ? { text: p, options: { bold: true, color: C.accent1 } } : { text: p });
+  CMDS.forEach((c, ci) => {
+    for (let k = 0; k < c.items.length; k += 4) {
+      const part = c.items.slice(k, k + 4), pg = k / 4 + 1, tot = Math.ceil(c.items.length / 4);
+      s = add("PAPER", "보너스 명령어 50", CT[ci],
+        c.name + " 명령어예요. " + part.map(it => it[0] + "번, “" + it[1] + "”.").join(" ") + " 이렇게 그대로 말하면 돼요.", 8.0);
+      T(s, (ci + 1) + ". " + c.name + "   " + pg + "/" + tot, { x: 0.6, y: 1.05, w: 6, h: 0.35, fontSize: 14, bold: true, color: C.accent2, objectName: "갈래 표시" });
+      icon(s, "c" + ci, 8.7, 0.35, 0.85, c.name + " 그림");
+      part.forEach((it, j) => {
+        const y = 1.55 + j * 0.92;
+        s.addShape(pres.shapes.OVAL, { x: 0.6, y: y + 0.02, w: 0.46, h: 0.46, fill: { color: C.accent4 }, line: { color: C.text1, width: 1.25 }, objectName: "번호 " + it[0] });
+        T(s, String(it[0]), { x: 0.6, y: y + 0.02, w: 0.46, h: 0.46, fontSize: 14, bold: true, align: "center", valign: "middle", objectName: "번호 글자 " + it[0] });
+        T(s, runs("“" + it[1] + "”"), { x: 1.25, y, w: 8.2, h: 0.85, fontSize: 17, objectName: "명령어 " + it[0] });
+      });
+    }
+  });
+  s = add("PAPER", "보너스 명령어 50", "쓸 때는 이 세 가지만 지켜요",
+    "명령어를 쓸 때 세 가지만 기억해 주세요. 주민번호나 계좌번호 같은 건 가리고 넣고, 지원금이나 계약, 건강처럼 중요한 건 공식 사이트나 전문가에게 한 번 더 확인하고, 답이 마음에 안 들면 계속 고쳐 달라고 하세요.");
+  [["개인정보는 가리고 넣기", "주민번호·계좌번호·상세 주소 대신 나이대·지역만"], ["중요한 건 한 번 더 확인", "지원금·세금·계약·건강은 공식 사이트나 전문가에게"], ["마음에 안 들면 계속 고치기", "“더 짧게”, “이건 빼 줘”처럼 다시 부탁해요"]].forEach((t, i) => {
+    const y = 1.45 + i * 1.15; num(s, i + 1, 0.6, y, i === 2);
+    T(s, t[0], { x: 1.2, y, w: 4.3, h: 0.5, fontSize: 21, bold: true, valign: "middle", objectName: "지킬 것 " + (i + 1) });
+    T(s, t[1], { x: 1.2, y: y + 0.5, w: 4.4, h: 0.4, fontSize: 15, color: C.text2, objectName: "지킬 것 설명 " + (i + 1) });
+  });
+  pic(s, "i5", 5.5, 1.3, 4.1, 3.9, "이야기하는 사람과 받아 적는 AI 친구");
+
   // 19 마무리
   pres.addSection({ title: "마무리" });
   s = add("PAPER", "마무리", "이제 “이것도 할 수 있구나!” 할 차례예요",
