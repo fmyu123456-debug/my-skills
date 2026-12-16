@@ -2497,7 +2497,7 @@
    "scheduled": "2026-12-24(목) 19:00",
    "uploaded": "",
    "open": "https://claude.ai/artifact/BH1QgZVgbphME2YD2aTyRx",
-   "open_label": "복붙 페이지 14번 탭",
+   "open_label": "복붙 페이지 15번 탭",
    "platforms": [
     {
      "name": "네이버 블로그 160+",
@@ -2626,7 +2626,7 @@
    "scheduled": "2026-12-24(목) 12:00",
    "uploaded": "",
    "open": "https://claude.ai/artifact/BH1QgZVgbphME2YD2aTyRx",
-   "open_label": "복붙 페이지 13번 탭",
+   "open_label": "복붙 페이지 14번 탭",
    "platforms": [
     {
      "name": "네이버 블로그 160+",
@@ -2635,6 +2635,48 @@
     }
    ],
    "note": "뮤즈 지시서② 추가 사진 포함, 서로 다른 장면 5장 이상(위키미디어 공용, 사진마다 출처). 썸네일=인물 사진+사주냥이."
+  },
+  {
+   "id": "saju-1216-sj-16",
+   "kind": "블로그",
+   "account": "160+ 사주냥이 네이버 블로그",
+   "title": "올해의 배우 트로피까지, 박지훈의 2026년이 유난히 반짝인 이유",
+   "status": "완성",
+   "made": "2026-12-16 15:50",
+   "requested": "",
+   "scheduled": "2026-12-23(수) 19:00",
+   "uploaded": "",
+   "open": "https://claude.ai/artifact/BH1QgZVgbphME2YD2aTyRx",
+   "open_label": "복붙 페이지 13번 탭",
+   "platforms": [
+    {
+     "name": "네이버 블로그 160+",
+     "status": "완성",
+     "note": "2026-12-23(수) 19:00"
+    }
+   ],
+   "note": "대표 지시로 사진 4장(서로 다른 장면)으로 발행. 썸네일=인물 사진+사주냥이."
+  },
+  {
+   "id": "saju-1216-sj-19",
+   "kind": "블로그",
+   "account": "160+ 사주냥이 네이버 블로그",
+   "title": "김윤석과 '폭설'로 돌아온 구교환, 볼수록 빠져드는 그만의 결",
+   "status": "완성",
+   "made": "2026-12-16 15:50",
+   "requested": "",
+   "scheduled": "2026-12-25(금) 12:00",
+   "uploaded": "",
+   "open": "https://claude.ai/artifact/BH1QgZVgbphME2YD2aTyRx",
+   "open_label": "복붙 페이지 16번 탭",
+   "platforms": [
+    {
+     "name": "네이버 블로그 160+",
+     "status": "완성",
+     "note": "2026-12-25(금) 12:00"
+    }
+   ],
+   "note": "대표 지시로 사진 4장(서로 다른 장면)으로 발행. 썸네일=인물 사진+사주냥이."
   }
  ]
 }
