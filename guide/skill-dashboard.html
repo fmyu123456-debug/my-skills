@@ -114,6 +114,8 @@ const saveDel=()=>{try{localStorage.setItem('deltopics',JSON.stringify(DEL))}cat
 // 순서 바꾸기 (▲▼·맨 위로·끌어서 놓기) — 이 브라우저에 저장
 const MOV={};try{Object.assign(MOV,JSON.parse(localStorage.getItem('topicorder')||'{}'))}catch(_){}
 const saveMov=()=>{try{localStorage.setItem('topicorder',JSON.stringify(MOV))}catch(_){}};
+// pin: 새로 맨 앞에 올린 주제는 예전에 저장한 순서가 있어도 한 번 맨 앞으로 (2026-12-16 꼬부기)
+((D.plan&&D.plan.items)||[]).forEach(x=>{if(!x.pin)return;const k='pin|'+x.id+'|'+x.pin;try{if(localStorage.getItem(k))return;const a=MOV[x.id];if(a)MOV[x.id]=[x.pin].concat(a.filter(t=>t!==x.pin));saveMov();localStorage.setItem(k,'1')}catch(_){}});
 const pool=x=>{const b=(x.topics||[]).concat(x.reserve||[]).filter(t=>!(DEL[x.id]||[]).includes(t)),m=(MOV[x.id]||[]).filter(t=>b.includes(t));return m.concat(b.filter(t=>!m.includes(t)))};
 function moveTopic(id,from,to){const x=P.find(y=>y.id===id),a=shown(x);if(to<0||to>=a.length||from===to)return;const [v]=a.splice(from,1);a.splice(to,0,v);MOV[id]=a;saveMov()}
 const shown=x=>pool(x).slice(0,Math.max((x.topics||[]).length||20,(ORD[x.id]||{}).n||0));
