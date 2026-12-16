@@ -5,7 +5,8 @@ from cfbwrite import write_cfb
 T={
 (1,0):'직업 설명회 + 이브이 스노우돔 만들기 (공방 창업가·체험 강사 직업 체험)',
 (4,1):'20명',
-(1,2):'      요일      :      ~      :      (2차시, 차시당 50분)',
+(4,0):'유상호',
+(1,2):'2027. 1. 16.(토), 2027. 1. 23.(토)     시간  　 :　　 ~ 　　:　　 (2차시, 차시당 50분)',
 (1,3):'1. 공방 창업가·체험 강사라는 직업이 하는 일과 필요한 능력을 알아본다.\n2. 좋아하는 것(캐릭터·식물·만들기)을 직업으로 연결하는 과정을 듣고 자신의 진로를 생각해 본다.\n3. 강사의 실제 수업(스노우돔 만들기)을 체험하며 직업 현장을 직접 경험한다.\n4. 직접 만든 완성품으로 성취감을 느끼고 자기 생각을 표현한다.',
 (1,4):'1차시: 사진·영상 자료를 활용한 강의식 설명 + 질의응답, 활동지 작성\n2차시: 강사 시범 → 단계별 따라 하기 실습 → 순회 개별 지도 → 완성품 소개',
 (1,5):'빔프로젝터·스크린(노트북 연결), 마이크(필요 시)\n모둠 책상(4~5인 모둠, 20명 기준 4~5모둠), 의자, 책상 보호용 비닐 또는 신문지, 물티슈, 쓰레기봉투',
@@ -36,6 +37,20 @@ while i<len(recs):
             done.add((col,row)); i=j; continue
     i+=1
 assert done==set(T), set(T)-done
+# 작성자 서명 칸
+for k in range(len(out)):
+    t,l,b=out[k]
+    if t==67 and '작성자' in b.decode('utf-16le','ignore'):
+        nm='작성자 : 유상호'; txt=nm+' '*18+'(서명 또는 인)\x0d'
+        out[k]=[67,l,txt.encode('utf-16le')]
+        ph=bytearray(out[k-1][2]); n=struct.unpack('<I',ph[:4])[0]
+        ph[:4]=struct.pack('<I',(n&0x80000000)|len(txt)); ph[12:14]=struct.pack('<H',2); ph[16:18]=struct.pack('<H',0)
+        out[k-1][2]=bytes(ph)
+        assert out[k+1][0]==68
+        out[k+1]=[68,out[k+1][1],struct.pack('<IIII',0,10,txt.index('('),11)]
+        if out[k+2][0]==69: del out[k+2]
+        break
+else: raise SystemExit('no 작성자')
 d=bytearray()
 for t,l,b in out:
     if len(b)>=0xfff: d+=struct.pack('<II',t|(l<<10)|(0xfff<<20),len(b))
