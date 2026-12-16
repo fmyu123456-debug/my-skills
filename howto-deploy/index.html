@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>몬스터파크 사이트 올리는 법</title>
+<meta name="claude:search" content="몬스터파크 체험단 안내 사이트의 새 버전을 Cloudflare Workers에 직접 올리는 순서를 단계별로 보여 주는 안내 페이지입니다. 이번에 바뀐 체험단 신청 칸 미리보기, 업로드 순서, 올린 뒤 확인할 목록이 있습니다. 배포 가이드, 업데이트 방법이라고도 부릅니다.">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@500;800&family=Noto+Sans+KR:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0e1116);--ink:light-dark(#111,#eef0f3);--sub:light-dark(#555,#a9b0ba);--line:light-dark(#e6e6e6,#2a2f37);--red:#e6261f;--blue:#0a5cff;--amber:#ffb400;--green:#00a05a}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Noto Sans KR",Figtree,system-ui,sans-serif;overflow-x:clip;word-break:keep-all}
+header{background:var(--blue);color:#fff;padding:28px max(5vw,16px)}
+h1{font:800 clamp(30px,6vw,46px)/1.1 Figtree,"Noto Sans KR",sans-serif;margin:0 0 8px}
+header p{margin:0;max-width:40em;opacity:.95}
+main{max-width:1040px;margin:0 auto;padding:24px max(4vw,16px) 48px;display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:32px}
+h2{font:800 24px/1.2 Figtree,"Noto Sans KR",sans-serif;margin:0 0 14px}
+ol{list-style:none;margin:0;padding:0;position:relative}
+ol::before{content:"";position:absolute;left:17px;top:8px;bottom:8px;width:8px;border-radius:4px;background:var(--red)}
+li{position:relative;padding:0 0 22px 56px}
+li::before{content:counter(s);counter-increment:s;position:absolute;left:4px;top:0;width:34px;height:34px;border-radius:50%;background:var(--bg);border:5px solid var(--red);display:grid;place-items:center;font:800 15px Figtree,sans-serif}
+ol{counter-reset:s}
+li b{display:block;font-size:18px;margin-bottom:2px}
+li span{color:var(--sub)}
+.btn{display:inline-flex;align-items:center;min-height:48px;padding:0 20px;border-radius:99px;background:var(--ink);color:var(--bg);font-weight:700;text-decoration:none;margin-top:8px}
+.warn{border-left:6px solid var(--amber);padding:10px 14px;background:light-dark(#fff8e6,#2a2412);border-radius:6px;margin:6px 0 0}
+figure{margin:0}figure img{width:100%;max-width:390px;display:block;border-radius:16px;border:1px solid var(--line)}
+figcaption{color:var(--sub);font-size:14px;margin-top:8px}
+.check{margin-top:28px}.check li{padding-left:44px}.check ol::before{background:var(--green);left:13px}.check li::before{content:"✓";width:28px;height:28px;border-color:var(--green);font-size:14px}
+code{background:light-dark(#f1f3f6,#1b2028);padding:1px 6px;border-radius:5px;overflow-wrap:anywhere}
+@media(max-width:760px){main{grid-template-columns:minmax(0,1fr)}figure{order:-1}}
+</style>
+</head>
+<body>
+<header>
+ <h1>몬스터파크 사이트 올리는 법</h1>
+ <p>채팅에서 받은 <b>monsterpark-site.zip</b> 하나만 Cloudflare에 올리면 체험단 신청 칸이 사이트에 반영돼요. 5분이면 끝나요.</p>
+</header>
+<main>
+ <section>
+  <h2>올리는 순서</h2>
+  <ol>
+   <li><b>zip 받아 두기</b><span>채팅에 온 <code>monsterpark-site.zip</code>을 컴퓨터에 저장해요. 가장 최근에 받은 것을 쓰세요.</span></li>
+   <li><b>Cloudflare 열고 로그인</b><span>처음 사이트 올릴 때 쓴 계정으로 들어가요.</span><br><a class="btn" href="https://dash.cloudflare.com/?to=/:account/workers-and-pages">Cloudflare 대시보드 열기</a></li>
+   <li><b>Workers 및 Pages → monsterpark 클릭</b><span>목록에서 <code>monsterpark</code>를 눌러 들어가요. 새로 만들지 말고 꼭 이 워커에 올려야 주소가 그대로예요.</span></li>
+   <li><b>새 버전 올리기</b><span>워커 화면에서 업로드(Upload / Deploy) 버튼을 눌러, 처음 올릴 때처럼 파일을 끌어다 놓아요.</span><p class="warn">zip이 안 받아지면 zip을 풀어서 나온 <b>폴더째</b> 끌어다 놓으세요. 폴더 안 맨 위에 <code>index.html</code>이 보여야 맞아요.</p></li>
+   <li><b>배포(Deploy) 누르기</b><span>업로드가 끝나면 배포를 눌러요. 1분 안에 반영돼요.</span></li>
+  </ol>
+  <div class="check">
+   <h2>올린 뒤 확인</h2>
+   <ol>
+    <li><b>사이트 열기</b><span>휴대폰에서 열면 맨 위 바로가기에 금색 "🎁 이번 주 체험단 신청" 버튼이 보여요. 안 보이면 새로고침해 주세요.</span><br><a class="btn" href="https://monsterpark.yoosangho-firstmeet.workers.dev/#apply">사이트 열기</a></li>
+    <li><b>신청하기 눌러 보기</b><span>칸이 열리고, 날짜는 12/22까지, 시간은 10:00~18:00 안에서만 골라져요.</span></li>
+    <li><b>화요일 문구 사라졌는지</b><span>"처음 오시는 분께"의 운영 시간에 <code>10:00 ~ 20:00</code>만 보이면 돼요.</span></li>
+   </ol>
+  </div>
+ </section>
+ <figure>
+  <img src="preview.png" alt="휴대폰 화면의 이번 주 체험단 모집 칸: 크리스마스 4종 카드, 12월 23일 전 홍보글 안내, 빨간 신청하기 버튼">
+  <figcaption>올리면 이렇게 보여요 (휴대폰 화면)</figcaption>
+ </figure>
+</main>
+</body>
+</html>
