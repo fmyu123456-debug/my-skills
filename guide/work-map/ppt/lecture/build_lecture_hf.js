@@ -6,7 +6,7 @@ const { applyTheme } = require("/root/.claude/skills/synced/d9ef7ebb-96ce-40b1-b
 
 const HF = "" + __dirname + "/img_hf/";
 const OUT = __dirname + "/AI_아는만큼_쓰는_강의_그림판.pptx";
-const FONT = "Malgun Gothic";
+const FONT = "NanumSquareRound";
 const THEME = {
   name: "그림책 강의", headFontFace: FONT, bodyFontFace: FONT,
   colors: { dk1: "3A2E28", lt1: "FFFFFF", dk2: "8A7B70", lt2: "FFFBF4", accent1: "E07B39", accent2: "6FB59B", accent3: "F6D7BD", accent4: "D5EDE3", accent5: "B9A99C", accent6: "EFE6DA", hlink: "E07B39", folHlink: "8A7B70" },
@@ -298,7 +298,7 @@ const THEME = {
         const y = 1.55 + j * 0.92;
         s.addShape(pres.shapes.OVAL, { x: 0.6, y: y + 0.02, w: 0.46, h: 0.46, fill: { color: C.accent4 }, line: { color: C.text1, width: 1.25 }, objectName: "번호 " + it[0] });
         T(s, String(it[0]), { x: 0.6, y: y + 0.02, w: 0.46, h: 0.46, fontSize: 14, bold: true, align: "center", valign: "middle", objectName: "번호 글자 " + it[0] });
-        T(s, runs("“" + it[1] + "”"), { x: 1.25, y, w: 8.2, h: 0.85, fontSize: 17, objectName: "명령어 " + it[0] });
+        T(s, runs("“" + it[1] + "”"), { x: 1.25, y, w: 7.9, h: 0.85, fontSize: 17, objectName: "명령어 " + it[0] });
       });
     }
   });
@@ -324,5 +324,17 @@ const THEME = {
 
   await pres.writeFile({ fileName: OUT });
   await applyTheme(OUT, THEME);
+  // 한글 글꼴 고정: ea 문자셋을 중국어(-122)→한국어(-127), 테마 ea/cs 채우기
+  const JSZip = require("jszip");
+  const zip = await JSZip.loadAsync(fs.readFileSync(OUT));
+  for (const name of Object.keys(zip.files)) {
+    if (!/^ppt\/(slides|slideLayouts|slideMasters|theme|notesSlides|notesMasters)\/[^/]+\.xml$/.test(name)) continue;
+    let x = await zip.file(name).async("string");
+    x = x.replace(/charset="-122"/g, 'charset="-127"').replace(/lang="en-US"/g, 'lang="ko-KR" altLang="en-US"')
+         .replace(/<a:ea typeface=""\/>/g, `<a:ea typeface="${FONT}"/>`)
+         .replace(/<a:cs typeface=""\/>/g, `<a:cs typeface="${FONT}"/>`);
+    zip.file(name, x);
+  }
+  fs.writeFileSync(OUT, await zip.generateAsync({ type: "nodebuffer", compression: "DEFLATE" }));
   console.log("written", titles.length);
 })();
