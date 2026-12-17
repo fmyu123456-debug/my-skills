@@ -7,7 +7,7 @@ const { applyTheme } = require("/root/.claude/skills/synced/d9ef7ebb-96ce-40b1-b
 const HF = "" + __dirname + "/img_hf/";
 const OUT = __dirname + "/AI_아는만큼_쓰는_강의_갑냥이.pptx";
 const CAT = "" + __dirname + "/img_cat/";
-const FONT = "Wanted Sans Medium", HEAD = "Wanted Sans ExtraBlack", LABEL = "Jua";
+const FONT = "Jua", HEAD = "Black Han Sans", LABEL = "Jua"; // 사주냥이 포스터와 같은 글꼴: 제목 블랙한산스, 본문 주아
 const THEME = {
   name: "갑냥이 스티커", headFontFace: HEAD, bodyFontFace: FONT,
   colors: { dk1: "211C17", lt1: "FFFFFF", dk2: "4A423A", lt2: "F6F1E7", accent1: "C8452D", accent2: "2E7D32", accent3: "F5C33B", accent4: "DCEBC8", accent5: "6D645A", accent6: "D9CFBF", hlink: "C8452D", folHlink: "4A423A" },
@@ -22,12 +22,12 @@ const THEME = {
 
   const band = [
     { rect: { x: 0, y: 5.3, w: 10, h: 0.325, fill: { color: C.text1 } } },
-    { text: { text: "아는 만큼 쓰는 AI · 갑냥이와 함께", options: { x: 0.6, y: 5.3, w: 6, h: 0.325, fontFace: LABEL, fontSize: 12, color: C.background2, valign: "middle", margin: 0 } } },
+    { text: { text: "아는 만큼 쓰는 AI · 갑냥이와 함께", options: { x: 0.6, y: 5.3, w: 6, h: 0.325, fontFace: HEAD, fontSize: 12, color: C.accent3, valign: "middle", margin: 0 } } },
   ];
   pres.defineSlideMaster({
     title: "PAPER", background: { color: C.background2 },
     objects: band.concat([{ placeholder: { options: { name: "title", type: "title", x: 0.6, y: 0.32, w: 8.8, h: 0.8, fontSize: 26, color: C.text1, valign: "middle", align: "left", margin: 0, fontFace: HEAD }, text: "" } }]),
-    slideNumber: { x: 8.9, y: 5.33, w: 0.7, h: 0.26, fontSize: 11, color: C.background2, align: "right", fontFace: LABEL },
+    slideNumber: { x: 8.9, y: 5.33, w: 0.7, h: 0.26, fontSize: 11, color: C.accent3, align: "right", fontFace: HEAD },
   });
   pres.defineSlideMaster({
     title: "COVER", background: { color: C.accent3 },
@@ -42,10 +42,13 @@ const THEME = {
     titles.push([title.replace(/\n/g, " "), notes]);
     return s;
   };
-  const T = (s, text, o) => s.addText(text, Object.assign({ isTextBox: true, margin: 0, fontSize: 20, color: C.text1, valign: "top", fontFace: FONT }, o));
+  // 굵게는 가짜 굵기 대신 블랙한산스로 (두 글꼴 모두 굵기가 하나뿐)
+  const unbold = (o) => (o && o.bold ? Object.assign({}, o, { bold: false, fontFace: HEAD }) : o);
+  const T = (s, text, o) => s.addText(Array.isArray(text) ? text.map(r => ({ text: r.text, options: unbold(r.options) })) : text,
+    unbold(Object.assign({ isTextBox: true, margin: 0, fontSize: 20, color: C.text1, valign: "top", fontFace: FONT }, o)));
   // 형광펜: 글자 뒤에 옅은 띠를 깔아 손으로 밑줄 친 느낌
   const { execFileSync } = require("child_process");
-  const tw = (str, pt) => parseFloat(execFileSync("python3", ["-c", "import sys;from PIL import ImageFont;f=ImageFont.truetype('/root/.fonts/WantedSans-Medium.ttf',1000);print(f.getlength(sys.argv[1])*1.06/1000)", str]).toString()) * pt / 72;
+  const tw = (str, pt) => parseFloat(execFileSync("python3", ["-c", "import sys;from PIL import ImageFont;f=ImageFont.truetype('" + __dirname + "/fonts/Jua.ttf',1000);print(f.getlength(sys.argv[1])*1.06/1000)", str]).toString()) * pt / 72;
   const mark = (s, x, y, str, pt, color, o = {}) => {
     const w = tw(str, pt) + 0.12;
     s.addShape(pres.shapes.RECTANGLE, { x: x - 0.06, y: y + pt / 72 * 0.62, w, h: pt / 72 * 0.55, fill: { color: color || C.accent3 }, line: { color: color || C.accent3, width: 0 }, objectName: "형광펜 " + str.slice(0, 8) });
@@ -321,7 +324,7 @@ const THEME = {
         s.addShape(pres.shapes.OVAL, { x: 0.6, y: y + 0.02, w: 0.46, h: 0.46, fill: { color: C.accent4 }, line: { color: C.text1, width: 1.25 }, objectName: "번호 " + it[0] });
         T(s, String(it[0]), { x: 0.6, y: y + 0.02, w: 0.46, h: 0.46, fontSize: 14, bold: true, align: "center", valign: "middle", objectName: "번호 글자 " + it[0] });
         const full = "“" + it[1] + "”", tot = tw(full, 17), nl = Math.ceil(tot / 7.6);
-        const bw = nl > 1 ? Math.min(7.9, tot / nl + 0.9) : 7.9; // 줄 길이를 고르게 해서 마지막 줄에 한 단어만 남지 않게
+        const bw = nl > 1 ? Math.min(7.9, tot / nl + 1.4) : 7.9; // 줄 길이를 고르게 해서 마지막 줄에 한 단어만 남지 않게
         T(s, runs(full), { x: 1.25, y, w: bw, h: 0.85, fontSize: 17, objectName: "명령어 " + it[0] });
       });
     }
