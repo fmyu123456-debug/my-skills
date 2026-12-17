@@ -27,3 +27,10 @@
 
 ## 기본 프롬프트 꼬리말 (영문)
 soft hand-drawn storybook illustration, delicate pencil linework with watercolor wash, visible paper grain, muted sepia and grey-blue palette with one warm shaft of window light, floating dust motes, small figures in a large quiet space, melancholic and tender mood, painterly anime game art, no text
+
+## 확정 사항 (2026-12-17 대표)
+- 그림체: DEEMO 흑백·장신 시안은 폐기. **세피아 수채화 동화풍**(층수 세기 시안, 힉스필드 job b2f58eb6-7bee-49d0-a172-e8ca68882ddf)을 스타일 기준으로 쓴다.
+- 인물: 엄마·아빠는 사진 특징 살림. 아들 = 대표 본인 셀카(media 2123b554-46e5-44f3-8b3a-56a0fc64d52e) — **과장 금지, 볼살 빼고 보통 체격**. 딸 = 단체사진(media 5aae5487-878f-4202-adac-9ab1d89b59f8)의 긴 생머리 날씬한 딸.
+- 사실: 아빠 어릴 때 할아버지가 가져온 수박, 회사에서 구박, 엄마는 그 회사 경리, 오수처리시설 일, 다 쓰러져 가는 봉고차 신혼여행, 첫 집 = 현대홈타운 층수 세기, 사춘기 때 방문 닫은 아들·딸.
+- 영상: Kling 4.5 Preview, 13컷. 480p 초안 완료 → 가사 자막(나눔명조) 입힘. 1080p는 승인 후.
+- 음원에서 "그 길에서 엄마를 만났죠" 줄은 받아쓰기에 안 잡혀 자막에서 뺌.
