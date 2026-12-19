@@ -35,3 +35,9 @@
 
 ## 다음 라운드
 - 국내 웨딩·돌 영상 업체 실매출(사업자 정보), 경쟁 AI 아이 영상 서비스 국내 사례
+
+## 8-4. 빅테크 무료 기능 위협 (18라운드)
+- 구글 포토 "사진 → 영상": 6초 클립, **모든 계정 하루 일정 횟수 무료**(유료 구독은 더 많이), 2026-01 프롬프트 입력 추가, SynthID 워터마크. 출처: https://blog.google/products/photos/photo-to-video-remix-create-tab/ , https://9to5google.com/2026/01/26/google-photos-to-video-update/
+- 메타 AI: 사진 애니메이트 기능, Muse Video 2는 사진 1장으로 소리 포함 최대 30초. 인스타 Restyle로 사진 → 짧은 스토리 영상. 출처: https://www.meta.com/help/artificial-intelligence/517678174532704/ , https://www.photoworkout.com/meta-muse-video-2-muse-image-2/
+- 의미: **"사진이 움직인다" 자체는 공짜가 됐다.** 부모가 돈 낼 이유는 ①이야기(콘티·연출), ②여러 장면 일관성(같은 아이가 장면마다 같은 얼굴), ③1080p 완성본·음악·자막, ④행사 맞춤(생일·환갑·입학)뿐.
+- 판단(01·03 결론 강화): 액토 메시지는 "사진을 움직여 드려요"가 아니라 **"감독이 짠 이야기 속 주인공"**. 샘플 영상은 반드시 여러 장면·한 이야기로 보여준다(6초 클립 하나만 보여주면 구글 포토와 구분 안 됨).
