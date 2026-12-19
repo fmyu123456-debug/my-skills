@@ -64,3 +64,5 @@ footer{padding:clamp(56px,7vw,100px) var(--pad) 36px;border-top:1px solid var(--
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 
 .note{padding:0 var(--pad) clamp(56px,7vw,110px);font-size:var(--s1);color:var(--dim);max-width:46em;word-break:keep-all}
+.apply.more{margin-left:24px;color:var(--dim);border-color:var(--dim)}
+[hidden]{display:none!important}

@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Acto Kids</title>
+<link rel="preload" href="fonts/PretendardVariable-ko.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="fonts/fonts.css">
+<link rel="stylesheet" href="css/home.css">
+<link rel="stylesheet" href="css/kids.css">
+</head>
+<body class="page-kids">
+<header class="bar">
+  <a class="mark" href="index.html" aria-label="Acto Studio">ACTO STUDIO</a>
+  <button class="menu-btn" id="menu-btn" aria-expanded="false" aria-controls="menu" data-i18n="nav.menu"></button>
+  <nav id="menu">
+    <a href="index.html#work" data-i18n="nav.work"></a>
+    <a href="kids.html" aria-current="page" data-i18n="nav.kids"></a>
+    <a href="index.html#studio" data-i18n="nav.studio"></a>
+    <a href="#contact" data-i18n="nav.contact"></a>
+    <button id="lang-toggle" type="button" data-i18n="nav.lang"></button>
+  </nav>
+</header>
+<main>
+  <section class="reel">
+    <img src="media/still-awe.jpg" alt="" style="object-position:58% 35%">
+    <h1 class="sr" data-i18n="kidsPage.h1"></h1>
+    <p class="credit"><b data-i18n="works.awe.title"></b><span class="js-starring" data-starring-key="works.awe.line"></span></p>
+  </section>
+
+  <section class="intro">
+    <h2 data-i18n="kids.label"></h2>
+    <div>
+      <p data-i18n="kidsPage.lead"></p>
+      <label class="name"><span data-i18n="kids.nameLabel"></span><input id="child-name" maxlength="20" autocomplete="off" data-i18n-attr="placeholder:kids.namePh"></label>
+    </div>
+  </section>
+
+  <section class="lines" aria-labelledby="scenes-h">
+    <h2 class="sr" id="scenes-h" data-i18n="kidsPage.scenes"></h2>
+    <div class="line">
+      <h3 data-i18n="kidsPage.hero"></h3>
+      <p class="sub" data-i18n="kidsPage.heroSub"></p>
+      <ul class="refs" data-line="hero"></ul>
+    </div>
+    <div class="line">
+      <h3 data-i18n="kidsPage.princess"></h3>
+      <p class="sub" data-i18n="kidsPage.princessSub"></p>
+      <ul class="refs" data-line="princess"></ul>
+    </div>
+  </section>
+
+  <section class="flow">
+    <h2 data-i18n="kidsPage.flowH"></h2>
+    <ol>
+      <li><b data-i18n="kidsPage.f1"></b><span data-i18n="kidsPage.f1d"></span></li>
+      <li><b data-i18n="kidsPage.f2"></b><span data-i18n="kidsPage.f2d"></span></li>
+      <li><b data-i18n="kidsPage.f3"></b><span data-i18n="kidsPage.f3d"></span></li>
+      <li><b data-i18n="kidsPage.f4"></b><span data-i18n="kidsPage.f4d"></span></li>
+    </ol>
+  </section>
+
+  <section class="price" id="price">
+    <h2 data-i18n="kidsPage.priceH"></h2>
+    <div>
+      <p class="sub" data-i18n="kidsPage.priceNote"></p>
+      <table>
+        <tbody>
+          <tr><th data-i18n="price.basic"></th><td data-i18n="price.basicD"></td><td class="won">39,000</td></tr>
+          <tr class="main"><th data-i18n="price.standard"></th><td data-i18n="price.standardD"></td><td class="won">59,000</td></tr>
+          <tr><th data-i18n="price.premium"></th><td data-i18n="price.premiumD"></td><td class="won">129,000</td></tr>
+          <tr><th data-i18n="price.sibling"></th><td data-i18n="price.siblingD"></td><td class="won">+20,000</td></tr>
+        </tbody>
+      </table>
+      <p class="open"><span data-i18n="price.open"></span> <b>29,000</b></p>
+    </div>
+  </section>
+
+  <section class="promise">
+    <h2 data-i18n="kidsPage.promiseH"></h2>
+    <ul>
+      <li data-i18n="kidsPage.p1"></li>
+      <li data-i18n="kidsPage.p2"></li>
+      <li data-i18n="kidsPage.p3"></li>
+      <li data-i18n="kidsPage.p4"></li>
+    </ul>
+  </section>
+
+  <section class="faq">
+    <h2 data-i18n="kidsPage.faqH"></h2>
+    <div>
+      <details><summary data-i18n="faq.q1"></summary><p data-i18n="faq.a1"></p></details>
+      <details><summary data-i18n="faq.q2"></summary><p data-i18n="faq.a2"></p></details>
+      <details><summary data-i18n="faq.q3"></summary><p data-i18n="faq.a3"></p></details>
+      <details><summary data-i18n="faq.q4"></summary><p data-i18n="faq.a4"></p></details>
+    </div>
+  </section>
+
+  <section class="cast">
+    <p id="cast-title"></p>
+    <a class="apply js-order-link" href="order.html" data-i18n="kidsPage.cta"></a>
+  </section>
+</main>
+<footer id="contact">
+  <p class="contact"><span data-i18n="contact.body"></span> <a href="https://www.instagram.com/" rel="noopener" data-i18n="contact.cta"></a></p>
+  <p class="legal"><span data-i18n="brand.name"></span><span>© 2026</span></p>
+</footer>
+<script type="module" src="js/kids.js"></script>
+</body>
+</html>

@@ -1,25 +1,75 @@
 <!doctype html>
 <html lang="ko">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Acto Studio</title>
-  <link rel="stylesheet" href="fonts/fonts.css">
-  <link rel="stylesheet" href="css/tokens.css">
-  <link rel="stylesheet" href="css/base.css">
-  <style>main{min-height:100svh;display:grid;place-content:center;gap:24px;text-align:center;padding:var(--gutter)}h1{font:500 clamp(28px,4.4vw,46px)/1.2 var(--serif);margin:0;word-break:keep-all}</style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Acto Studio</title>
+<meta name="robots" content="noindex">
+<link rel="preload" href="fonts/PretendardVariable-ko.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="fonts/fonts.css">
+<link rel="stylesheet" href="css/home.css">
+<link rel="stylesheet" href="css/order.css">
 </head>
-<body>
-  <main>
-    <h1 data-i18n="order.soon"></h1>
-    <p><a class="btn btn-ghost" href="index.html" data-i18n="order.back"></a></p>
-  </main>
-  <script type="module">
-    import { pickLang, applyI18n, loadDict, LANG_KEY } from './js/i18n.js';
-    let saved = null; try { saved = localStorage.getItem(LANG_KEY); } catch {}
-    const lang = pickLang(navigator.language, saved);
-    document.documentElement.lang = lang;
-    applyI18n(document, await loadDict(lang));
-  </script>
+<body class="page-order">
+<header class="bar solid">
+  <a class="mark" href="index.html" aria-label="Acto Studio">ACTO STUDIO</a>
+  <nav id="menu" class="always">
+    <a href="kids.html" data-i18n="nav.kids"></a>
+    <button id="lang-toggle" type="button" data-i18n="nav.lang"></button>
+  </nav>
+</header>
+<main class="order">
+  <h1 data-i18n="order.h1"></h1>
+  <p class="lead" data-i18n="order.lead"></p>
+
+  <form id="form" novalidate>
+    <fieldset>
+      <legend><span>1</span><b data-i18n="order.s1"></b></legend>
+      <div class="refgroup"><p class="sub" data-i18n="kidsPage.hero"></p><ul class="reflist" data-line="hero"></ul></div>
+      <div class="refgroup"><p class="sub" data-i18n="kidsPage.princess"></p><ul class="reflist" data-line="princess"></ul></div>
+    </fieldset>
+
+    <fieldset>
+      <legend><span>2</span><b data-i18n="order.s2"></b></legend>
+      <label class="field"><span data-i18n="order.childName"></span><input id="child-name" maxlength="20" autocomplete="off" required></label>
+      <div class="field">
+        <span data-i18n="order.photos"></span>
+        <p class="hint" data-i18n="order.photosHint"></p>
+        <label class="pick"><input id="photos" type="file" accept="image/*,.heic,.heif" multiple><span data-i18n="order.addPhotos"></span></label>
+        <p id="photo-msg" class="msg" role="status"></p>
+        <ul class="thumbs"></ul>
+      </div>
+    </fieldset>
+
+    <fieldset>
+      <legend><span>3</span><b data-i18n="order.s3"></b></legend>
+      <label class="field"><span data-i18n="order.story"></span>
+        <textarea id="story" rows="6" maxlength="1000" data-i18n-attr="placeholder:order.storyPh"></textarea></label>
+      <p class="count"><span id="story-count">0</span> / 1000</p>
+      <p id="ip-note" class="msg" hidden data-i18n="order.ipNote"></p>
+    </fieldset>
+
+    <fieldset>
+      <legend><span>4</span><b data-i18n="order.s4"></b></legend>
+      <label class="field"><span data-i18n="order.parentName"></span><input id="parent-name" autocomplete="name" maxlength="30"></label>
+      <label class="field"><span data-i18n="order.phone"></span><input id="phone" type="tel" inputmode="tel" autocomplete="tel" maxlength="20" placeholder="010-0000-0000"></label>
+      <label class="field"><span data-i18n="order.instagram"></span><input id="instagram" autocomplete="off" maxlength="40" placeholder="@"></label>
+      <label class="check"><input id="consent-required" type="checkbox"><span data-i18n="order.consentRequired"></span></label>
+      <label class="check"><input id="consent-promo" type="checkbox"><span data-i18n="order.consentPromo"></span></label>
+    </fieldset>
+
+    <ul id="errors" class="errors" role="alert"></ul>
+    <button id="submit" class="submit" type="submit" data-i18n="order.submit"></button>
+    <button id="retry" class="submit ghost" type="button" hidden data-i18n="order.retry"></button>
+  </form>
+
+  <section id="done" class="done" hidden>
+    <h2 data-i18n="order.doneH"></h2>
+    <p><span data-i18n="order.doneId"></span> <b id="done-id"></b></p>
+    <p data-i18n="order.doneNext"></p>
+    <a class="apply" href="index.html" data-i18n="order.back"></a>
+  </section>
+</main>
+<script type="module" src="js/order.js"></script>
 </body>
 </html>
