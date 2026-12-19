@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Acto Studio</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&display=swap">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/base.css">
+  <style>main{min-height:100svh;display:grid;place-content:center;gap:24px;text-align:center;padding:var(--gutter)}h1{font:400 clamp(30px,5vw,52px)/1.15 var(--display);margin:0;word-break:keep-all}</style>
+</head>
+<body>
+  <main>
+    <h1 data-i18n="order.soon"></h1>
+    <p><a class="btn btn-ghost" href="index.html" data-i18n="order.back"></a></p>
+  </main>
+  <script type="module">
+    import { pickLang, applyI18n, loadDict, LANG_KEY } from './js/i18n.js';
+    let saved = null; try { saved = localStorage.getItem(LANG_KEY); } catch {}
+    const lang = pickLang(navigator.language, saved);
+    document.documentElement.lang = lang;
+    applyI18n(document, await loadDict(lang));
+  </script>
+</body>
+</html>

@@ -1,0 +1,86 @@
+[
+  {
+    "id": "H01",
+    "line": "hero",
+    "titleKey": "refs.H01",
+    "video": "",
+    "poster": "media/H01.jpg",
+    "prompt": "",
+    "settings": {
+      "model": "kling_4_5_preview",
+      "aspect": "9:16",
+      "seconds": 30
+    },
+    "draft": true
+  },
+  {
+    "id": "H02",
+    "line": "hero",
+    "titleKey": "refs.H02",
+    "video": "",
+    "poster": "media/H02.jpg",
+    "prompt": "",
+    "settings": {
+      "model": "kling_4_5_preview",
+      "aspect": "9:16",
+      "seconds": 30
+    },
+    "draft": true
+  },
+  {
+    "id": "H03",
+    "line": "hero",
+    "titleKey": "refs.H03",
+    "video": "",
+    "poster": "media/H03.jpg",
+    "prompt": "",
+    "settings": {
+      "model": "kling_4_5_preview",
+      "aspect": "9:16",
+      "seconds": 30
+    },
+    "draft": true
+  },
+  {
+    "id": "P01",
+    "line": "princess",
+    "titleKey": "refs.P01",
+    "video": "",
+    "poster": "media/P01.jpg",
+    "prompt": "",
+    "settings": {
+      "model": "kling_4_5_preview",
+      "aspect": "9:16",
+      "seconds": 30
+    },
+    "draft": true
+  },
+  {
+    "id": "P02",
+    "line": "princess",
+    "titleKey": "refs.P02",
+    "video": "",
+    "poster": "media/P02.jpg",
+    "prompt": "",
+    "settings": {
+      "model": "kling_4_5_preview",
+      "aspect": "9:16",
+      "seconds": 30
+    },
+    "draft": true
+  },
+  {
+    "id": "P03",
+    "line": "princess",
+    "titleKey": "refs.P03",
+    "video": "",
+    "poster": "media/P03.jpg",
+    "prompt": "",
+    "settings": {
+      "model": "kling_4_5_preview",
+      "aspect": "9:16",
+      "seconds": 30
+    },
+    "draft": true
+  }
+]

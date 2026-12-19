@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Acto Studio</title>
+  <meta name="description" data-i18n-attr="content:meta.desc" content="">
+  <meta property="og:image" content="media/hero-wide.jpg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&display=swap">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/home.css">
+  <link rel="preload" as="image" href="media/hero-wide.jpg">
+</head>
+<body>
+  <header class="site-header">
+    <a class="wordmark" href="index.html">Acto Studio</a>
+    <div class="header-actions">
+      <button id="lang-toggle" class="btn btn-ghost" type="button" data-i18n="nav.lang"></button>
+      <a class="btn btn-gold js-order-link" href="order.html" data-i18n="nav.order"></a>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-media">
+        <video muted playsinline autoplay loop preload="none" poster="media/hero-wide.jpg" aria-hidden="true"></video>
+      </div>
+      <div class="wrap">
+        <div class="hero-copy">
+          <h1 id="hero-title"></h1>
+          <p class="hero-sub" data-i18n="hero.sub"></p>
+          <dl class="billing">
+            <dt><label for="child-name" data-i18n="hero.starring"></label></dt>
+            <dd><input id="child-name" type="text" maxlength="20" autocomplete="off" data-i18n-attr="placeholder:hero.namePlaceholder,aria-label:hero.nameLabel"></dd>
+            <dt data-i18n="hero.director"></dt>
+            <dd class="studio" data-i18n="brand.name"></dd>
+          </dl>
+          <div class="hero-actions">
+            <a class="btn btn-gold cta js-order-link" href="order.html" data-i18n="hero.cta"></a>
+            <p class="hero-note" data-i18n="hero.note"></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="gallery" id="gallery" aria-labelledby="gallery-title">
+      <div class="wrap">
+        <div class="gallery-head">
+          <div>
+            <h2 class="section-title" id="gallery-title" data-i18n="gallery.title"></h2>
+            <p class="section-lead" data-i18n="gallery.lead"></p>
+          </div>
+          <div class="tabs" role="tablist">
+            <button class="tab" role="tab" data-tab="hero" aria-selected="true" data-i18n="gallery.tabHero"></button>
+            <button class="tab" role="tab" data-tab="princess" aria-selected="false" data-i18n="gallery.tabPrincess"></button>
+          </div>
+        </div>
+        <ul class="cards" id="cards"></ul>
+      </div>
+    </section>
+
+    <section class="steps" aria-labelledby="steps-title">
+      <div class="wrap">
+        <h2 class="section-title" id="steps-title" data-i18n="steps.title"></h2>
+        <ol class="step-list">
+          <li><h3 data-i18n="steps.s1t"></h3><p data-i18n="steps.s1d"></p></li>
+          <li><h3 data-i18n="steps.s2t"></h3><p data-i18n="steps.s2d"></p></li>
+          <li><h3 data-i18n="steps.s3t"></h3><p data-i18n="steps.s3d"></p></li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="pricing" aria-labelledby="pricing-title">
+      <div class="wrap">
+        <h2 class="section-title" id="pricing-title" data-i18n="pricing.title"></h2>
+        <p class="free-banner" data-i18n="pricing.free"></p>
+        <ul class="tiers">
+          <li class="tier">
+            <h3 data-i18n="pricing.basicName"></h3>
+            <p class="price">39,000<small data-i18n="pricing.won"></small></p>
+            <p data-i18n="pricing.basicDesc"></p>
+          </li>
+          <li class="tier featured">
+            <span class="badge" data-i18n="pricing.stdBadge"></span>
+            <h3 data-i18n="pricing.stdName"></h3>
+            <p class="price">59,000<small data-i18n="pricing.won"></small></p>
+            <p data-i18n="pricing.stdDesc"></p>
+          </li>
+          <li class="tier">
+            <h3 data-i18n="pricing.premName"></h3>
+            <p class="price">129,000<small data-i18n="pricing.won"></small></p>
+            <p data-i18n="pricing.premDesc"></p>
+          </li>
+        </ul>
+        <p class="open-note" data-i18n="pricing.openNote"></p>
+      </div>
+    </section>
+
+    <section class="trust" aria-labelledby="trust-title">
+      <div class="wrap">
+        <h2 class="section-title" id="trust-title" data-i18n="trust.title"></h2>
+        <div class="trust-grid">
+          <div><h3 data-i18n="trust.photoT"></h3><p data-i18n="trust.photoD"></p></div>
+          <div><h3 data-i18n="trust.origT"></h3><p data-i18n="trust.origD"></p></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="final" aria-labelledby="final-title">
+      <div class="wrap">
+        <h2 id="final-title"></h2>
+        <a class="btn btn-gold js-order-link" href="order.html" data-i18n="final.cta"></a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <span data-i18n="footer.copy"></span>
+      <span data-i18n="footer.biz"></span>
+    </div>
+  </footer>
+
+  <script type="module" src="js/home.js"></script>
+</body>
+</html>

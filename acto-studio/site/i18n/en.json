@@ -1,0 +1,68 @@
+{
+  "brand": { "name": "Acto Studio" },
+  "meta": { "title": "Acto Studio | A movie starring your child", "desc": "A 30-second film made from your child's photos and story. A hero facing an original monster, or a princess transformed by magic." },
+  "nav": { "order": "Apply as a reviewer", "lang": "한국어" },
+  "hero": {
+    "titleDefault": "The moment your child becomes the star",
+    "titleNamed": "Starring {name}",
+    "sub": "A 30-second film made from your child's photos and story. A hero facing an original monster, or a princess transformed by magic.",
+    "namePlaceholder": "Type your child's name",
+    "nameLabel": "Child's name",
+    "starring": "Starring",
+    "starringDefault": "your child",
+    "director": "Made by",
+    "cta": "Apply as a reviewer",
+    "note": "We're looking for reviewer families now. Reviewer films are free."
+  },
+  "gallery": {
+    "title": "Pick the movie",
+    "lead": "We start from the scene you choose and make it new with your child's face and story.",
+    "tabHero": "Hero",
+    "tabPrincess": "Princess",
+    "pick": "Apply with this scene"
+  },
+  "steps": {
+    "title": "How it's made",
+    "s1t": "Send photos and a story",
+    "s1d": "Send 3 to 5 photos and tell us what your child loves and which superpower they'd want.",
+    "s2t": "Check the draft first",
+    "s2d": "We send a short draft first. Check the face and tell us what to change.",
+    "s3t": "Get the finished film",
+    "s3d": "Once you're happy, we send the full-quality film, ready for a birthday party."
+  },
+  "pricing": {
+    "title": "Prices at launch",
+    "free": "Free for reviewer families",
+    "won": " KRW",
+    "basicName": "Basic",
+    "basicDesc": "One 30-second vertical film, 1 revision",
+    "stdName": "Standard",
+    "stdDesc": "Name title opening, thumbnail, landscape version, 2 revisions",
+    "stdBadge": "Most popular",
+    "premName": "Premium",
+    "premDesc": "90-second landscape film for a first-birthday party, three scenes, celebration ending",
+    "openNote": "At launch, the first 30 families get Standard for 29,000 KRW. Each extra sibling is 20,000 KRW."
+  },
+  "trust": {
+    "title": "Made with parents in mind",
+    "photoT": "Photos are used only to make the film",
+    "photoD": "We use your photos only to make your film and delete them 30 days after delivery.",
+    "origT": "Every character is our own design",
+    "origD": "Our monsters and princess worlds were designed from scratch by Acto Studio. No characters from other companies."
+  },
+  "final": {
+    "titleDefault": "Your child is next",
+    "titleNamed": "{name} is next",
+    "cta": "Apply as a reviewer"
+  },
+  "footer": { "biz": "Business details coming soon", "copy": "© 2026 Acto Studio" },
+  "refs": {
+    "H01": "Duel with the storm-cloud wolf",
+    "H02": "Forest of the moss turtle giant",
+    "H03": "Rooftop of the lava golem",
+    "P01": "Ice palace transformation",
+    "P02": "Princess of the petal garden",
+    "P03": "Night at the starlight castle"
+  },
+  "order": { "soon": "The application page is on its way", "back": "Home" }
+}
