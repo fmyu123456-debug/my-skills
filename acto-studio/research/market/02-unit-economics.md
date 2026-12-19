@@ -50,3 +50,9 @@
 - 비교(추정): 현재 Higgsfield 경유 1080p 6초 컷 = 21크레딧 × $0.04~0.07 = $0.84~1.47 → **초당 $0.14~0.25**. Kling API 직접은 초당 약 $0.08~0.17 → **약 30~60% 절감 가능(추정)**.
 - 단점: 선불 최소 $500(약 70만 원, 추정), 개발 작업(API 연동) 필요, 시작 이미지 생성 등 Higgsfield가 묶어주는 기능은 따로 해결. API 데이터 학습 제외 여부는 확인 못 함(06-8 문제와 연결 → 영업팀 서면 확인 필요).
 - 판단: **월 30건 넘기 전엔 Higgsfield 유지**(선불 부담·개발비 대비 절감액 작음). 월 30건+ 되면 Kling API 견적 + 학습 제외 서면 확인 요청. 엔진 하나에 묶이지 않는 것 자체가 리스크 대응(08).
+
+## 2-6. 가격표 설계 심리 (19라운드)
+- 미끼 효과(decoy): 1982년 Huber·Payne·Puto가 처음 실험으로 보임. 이코노미스트 구독 사례(애리얼리): 웹만 $59 / 인쇄만 $125(미끼) / 웹+인쇄 $125 → 16% / 0% / 84%. 출처: https://en.wikipedia.com/wiki/Decoy_effect , https://www.qut.edu.au/insights/business/the-decoy-effect-how-you-are-influenced-to-choose-without-really-knowing-it
+- 극단을 피하고 가운데를 고르는 "타협 효과"(2차 자료, 수치 근거 약함). 출처: https://dealhub.io/glossary/decoy-pricing/ , https://www.shopify.com/enterprise/blog/108418950-decoy-pricing-the-strategies-your-competitors-use-to-get-customers-to-buy-more
+- 모든 옵션이 실제 판매되고 정직하게 설명되면 문제 없음(같은 Shopify 글).
+- 액토 적용(판단): 가격표 3칸 = **맛보기 39,000 / 본편 99,000(강조, "가장 많이 선택") / 본편+가족 버전 149,000**. 맨 오른쪽이 본편을 "합리적"으로 보이게 함. 이전 플랜(베이직 39,000·스탠다드 59,000·프리미엄 129,000)은 가운데가 너무 싸서 원가 구조에 불리(02-1, 01 9라운드).
