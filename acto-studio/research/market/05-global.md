@@ -31,3 +31,17 @@
 - 2026 뗏(설) 소비는 실속 지향으로 이동. 아이 생일 선물은 장난감·옷·학용품이 일반적. 출처: https://b-company.jp/?p=23583 , https://localvietnam.com/culture/people/birthdays-vietnam/
 - 대만·한류 영향·영상 선물 데이터는 이번에 못 찾음.
 - 판단: 베트남 맞춤 선물 시장은 연 약 1,500억 원 규모(추정, 환율 1,400원)로 작고 실속형. 가격대가 맞지 않을 가능성 → **해외 우선순위는 일본 > 미국 > 동남아 유지.** 동남아는 한류 콘텐츠(K-드라마 장면 속 우리 아이) 같은 특화 상품이 생기면 재검토.
+
+## 5-5. 일본 결제·개인정보 (22라운드)
+**결제**
+- KOMOJU: 일본 법인 없이 해외 판매자 가입 가능, 가입비·월 이용료 0원. 카드 3.10%~, PayPay(온라인) 3.45%, JCB·Amex는 더 높음. 해외 정산 수수료 회당 2,500엔. 출처: https://en.komoju.com/uncategorized/komoju-vs-stripe/ , https://help.komoju.com/hc/en-us/articles/4747472702622-About-KOMOJU-Usage-Fees-and-Settlement-Fees , https://www.shopify.com/jp/blog/payments-list-en (수수료는 판매사 자료라 실제 견적으로 다시 확인 필요)
+- Stripe 일본 계정과 Shopify Payments 일본은 일본 법인이 필요함. 출처: 위 KOMOJU 비교 페이지, Shopify 페이지
+- PayPay는 일본 최대 결제 앱(2025년 결제 88.8억 건). 출처: https://en.komoju.com/payment-methods/japan/paypay/
+- ⚠️ KOMOJU 페이지에 '무단 시스템 접근(Unauthorized System Access)' 관련 공지가 있음 → 가입 전 현재 상태를 확인할 것.
+- 판단: 일본 첫 판매는 **KOMOJU(카드+PayPay+편의점 결제)**. 정산 수수료 2,500엔이 고정이니 정산은 월 1회로 몰아서. 건당 ¥4,980 상품이면 수수료 약 4%+정산비 → 순마진 영향은 작음(추정).
+
+**개인정보 (일본 개인정보보호법 APPI)**
+- 해외(한국)로 개인정보를 옮길 때: 본인 동의를 받는 경우 **받는 나라의 개인정보 제도 정보를 미리 알려야 함**(2022.4 시행). 동의 대신 개인정보보호위원회(PPC)가 정한 '적절한 보호 조치'도 근거가 됨. 출처: https://resourcehub.bakermckenzie.com/en/resources/global-data-and-cyber-handbook/asia-pacific/japan/topics/international-data-transfer , https://fpf.org/blog/new-report-on-limits-of-consent-in-japans-data-protection-law/
+- 2026년 개정법: 2026-07-17 공포(PwC 자료). 일본 밖 회사에도 영향. 세부 내용은 확인 못 함. 출처: https://www.pwc.com/jp/ja/knowledge/news/assets/pdf/legal-20260827-6.pdf
+- 아이 사진 처리에 대한 일본 특칙은 이번 검색으로 확인 못 함 → 미확인.
+- 판단: 일본 주문서에는 ①일본어 개인정보 동의(한국·미국(Higgsfield) 이전 명시, 각 나라 제도 안내 링크) ②보호자 동의 ③30일 삭제 약속을 넣는다. 일본 진출 직전 일본 현지 전문가 1회 검토 권장(비용 미조사).
