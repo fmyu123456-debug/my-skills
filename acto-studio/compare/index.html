@@ -36,7 +36,7 @@ aside dd{margin-top:2px}
 .note{color:var(--dim);font-size:13px;padding:0 clamp(16px,4vw,48px) 32px}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style></head><body>
-<header><div><h1>홈페이지 초안 3종 비교</h1><p>같은 사진과 영상으로 방향만 다르게 만든 세 초안입니다. A를 골라 열 번 고친 것이 최종본입니다. 탭을 눌러 넘기고, 화면 안을 스크롤하면 페이지 끝까지 보입니다.</p></div></header>
+<header><div><h1>홈페이지 초안 3종 비교</h1><p>같은 사진과 영상으로 방향만 다르게 만든 세 초안입니다. 처음엔 A를 골라 다듬었고, 대표님 결정으로 지금은 C를 바탕으로 한 것이 최종본입니다. 탭을 눌러 넘기고, 화면 안을 스크롤하면 페이지 끝까지 보입니다.</p></div></header>
 <nav role="tablist" id="tabs"></nav>
 <main>
 <section><div class="seg"><button type="button" id="desk" aria-pressed="true">데스크톱</button><button type="button" id="phone" aria-pressed="false">폰</button><a id="open" href="#" target="_blank" rel="noopener">새 창에서 열기</a></div>
@@ -47,10 +47,10 @@ aside dd{margin-top:2px}
 <script>
 {
 const D=[
- {id:'a',tab:'A 어두운 영상',src:'drafts/a.html',name:'A. 어두운 영상 중심',score:9,ref:'Park Pictures, The Mill, 돌고래유괴단',look:'검은 배경, 첫 화면 전체가 영상, 로고는 작게',minus:'폰에서 아이 얼굴이 잘림 (최종본에서 고침)',verdict:'채택'},
+ {id:'a',tab:'A 어두운 영상',src:'drafts/a.html',name:'A. 어두운 영상 중심',score:9,ref:'Park Pictures, The Mill, 돌고래유괴단',look:'검은 배경, 첫 화면 전체가 영상, 로고는 작게',minus:'폰에서 아이 얼굴이 잘림',verdict:'처음 채택, 이후 C로 교체'},
  {id:'b',tab:'B 흰 목록',src:'drafts/b.html',name:'B. 흰 배경 목록형',score:8,ref:'Somesuch, Smuggler',look:'잡지처럼 밝고, 작업이 목록으로 정리됨',minus:'첫 화면이 영상이 아님, 서체가 두 종류 섞임',verdict:'탈락'},
- {id:'c',tab:'C 큰 로고',src:'drafts/c.html',name:'C. 큰 로고형',score:9,ref:'쟈니브로스, 자이언트스텝',look:"화면 위쪽에 'ACTO'를 아주 크게",minus:"'연출/제작/편집' 3칸 소개가 AI 티 나는 틀, 영상보다 글자가 주인공",verdict:'탈락'},
- {id:'final',tab:'최종본',src:'home.html',name:'최종본 (A를 10번 수정)',score:10,ref:'A안 + 업계 공통 규칙',look:'끊김 없이 반복되는 첫 화면 영상, 크레딧 캡션, 이름을 넣으면 주연 표시',minus:'없음',verdict:'현재 홈페이지'}
+ {id:'c',tab:'C 큰 로고',src:'drafts/c.html',name:'C. 큰 로고형',score:9,ref:'쟈니브로스, 자이언트스텝',look:"화면 위쪽에 'ACTO'를 아주 크게",minus:"'연출/제작/편집' 3칸 소개가 AI 티 나는 틀, 영상보다 글자가 주인공",verdict:'채택 (3칸 소개는 뺌)'},
+ {id:'final',tab:'최종본',src:'home.html',name:'최종본 (C로 전환)',score:9,ref:'C안 + A안에서 고친 점',look:"영상 위에 큰 'Acto' 로고, 작업은 옆으로 넘기는 한 줄, 이름을 넣으면 주연 표시",minus:'로고 글자가 커서 글자 크기가 4단계 (기준은 3단계 이하)',verdict:'현재 홈페이지'}
 ];
 let cur=D[0],mode='desk';
 const $=i=>document.getElementById(i),tabs=$('tabs'),shot=$('shot'),stage=$('stage');

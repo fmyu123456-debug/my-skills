@@ -37,6 +37,25 @@ function wireVideo() {
   new IntersectionObserver(([e]) => { if (still.matches) return; e.isIntersecting ? v.play().catch(() => {}) : v.pause(); }).observe(v);
 }
 
+// Small clips play only while on screen, never under reduced motion.
+function wireClips() {
+  const still = matchMedia('(prefers-reduced-motion: reduce)');
+  const io = new IntersectionObserver((es) => {
+    for (const e of es) {
+      if (still.matches || !e.isIntersecting) e.target.pause();
+      else e.target.play().catch(() => {});
+    }
+  }, { threshold: 0.4 });
+  document.querySelectorAll('.js-inview').forEach((v) => io.observe(v));
+}
+
+// The big wordmark is the logo on the first screen; the small mark takes over after it.
+function wireMark() {
+  const bar = $('.bar');
+  bar.classList.add('on-hero');
+  new IntersectionObserver(([e]) => bar.classList.toggle('on-hero', e.intersectionRatio > 0.35), { threshold: [0, 0.35, 1] }).observe($('.word'));
+}
+
 function wireMenu() {
   const bar = $('.bar'), btn = $('#menu-btn');
   const set = (open) => { bar.classList.toggle('open', open); btn.setAttribute('aria-expanded', String(open)); };
@@ -62,6 +81,8 @@ async function init() {
   });
   wireMenu();
   wireVideo();
+  wireClips();
+  wireMark();
 }
 
 init();

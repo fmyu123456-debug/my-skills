@@ -12,7 +12,7 @@ async function open(opts = {}) {
   const ctx = await browser.newContext({ locale: 'ko-KR', ...opts });
   const page = await ctx.newPage();
   await page.goto(URL);
-  await page.waitForSelector('h1:not(:empty)');
+  await page.waitForSelector('h1[aria-label]');
   return page;
 }
 
@@ -32,10 +32,18 @@ test('typing a name turns the kids credits into a starring credit', async () => 
   assert.equal((await page.locator('.js-starring').first().textContent()).trim(), 'Acto Kids 샘플, 2026');
 });
 
-test('studio comes first: h1 is the studio name and four works carry credits', async () => {
+test('studio comes first: the big wordmark is the h1, named for screen readers, and five works carry credits', async () => {
   const page = await open();
-  assert.equal((await page.textContent('h1')).trim(), '액토 스튜디오');
-  assert.equal(await page.locator('.work .cap b:not(:empty)').count(), 4);
+  assert.equal(await page.getAttribute('h1', 'aria-label'), '액토 스튜디오');
+  assert.equal((await page.textContent('h1')).trim(), 'Acto');
+  assert.equal(await page.locator('.work .cap b:not(:empty)').count(), 5);
+});
+
+test('the small top-left mark hides while the big wordmark is on screen', async () => {
+  const page = await open();
+  await page.waitForFunction(() => document.querySelector('.bar').classList.contains('on-hero'));
+  await page.evaluate(() => window.scrollTo(0, window.innerHeight * 1.5));
+  await page.waitForFunction(() => !document.querySelector('.bar').classList.contains('on-hero'));
 });
 
 test('home shows no prices and at most one AI mention', async () => {
@@ -49,7 +57,7 @@ test('EN switch persists across reload', async () => {
   const page = await open();
   await page.click('#lang-toggle');
   await page.waitForFunction(() => document.documentElement.lang === 'en');
-  assert.equal((await page.textContent('h1')).trim(), 'Acto Studio');
+  assert.equal(await page.getAttribute('h1', 'aria-label'), 'Acto Studio');
   await page.reload();
   await page.waitForFunction(() => document.documentElement.lang === 'en');
 });

@@ -27,40 +27,42 @@
       <source src="media/hero-stag-960.mp4" type="video/mp4" media="(max-width: 760px)">
       <source src="media/hero-stag.mp4" type="video/mp4">
     </video>
-    <h1 class="sr" data-i18n="brand.name"></h1>
-    <p class="credit"><b data-i18n="works.stag.title"></b><span class="js-starring" data-starring-key="works.stag.line"></span></p>
+    <h1 class="word" data-i18n-attr="aria-label:brand.name"><span aria-hidden="true">Acto</span></h1>
+    <p class="credit"><i aria-hidden="true"></i><b data-i18n="works.stag.title"></b><span class="js-starring" data-starring-key="works.stag.line"></span></p>
   </section>
+
+  <section id="work" class="strip" aria-labelledby="work-h">
+    <h2 class="sr" id="work-h" data-i18n="nav.work"></h2>
+    <figure class="work">
+      <div class="frame"><img src="media/still-awe.jpg" alt="" loading="lazy" style="object-position:58% 50%"></div>
+      <figcaption class="cap"><b data-i18n="works.awe.title"></b><span class="js-starring" data-starring-key="works.awe.line"></span></figcaption>
+    </figure>
+    <figure class="work">
+      <div class="frame"><img src="media/W2.jpg" alt="" loading="lazy"></div>
+      <figcaption class="cap"><b data-i18n="works.wedding.title"></b><span data-i18n="works.wedding.line"></span></figcaption>
+    </figure>
+    <figure class="work">
+      <div class="frame"><img src="media/W3.jpg" alt="" loading="lazy"></div>
+      <figcaption class="cap"><b data-i18n="works.family.title"></b><span data-i18n="works.family.line"></span></figcaption>
+    </figure>
+    <figure class="work">
+      <div class="frame"><img src="media/W4.jpg" alt="" loading="lazy" style="object-position:50% 35%"></div>
+      <figcaption class="cap"><b data-i18n="works.brand.title"></b><span data-i18n="works.brand.line"></span></figcaption>
+    </figure>
+    <figure class="work">
+      <div class="frame"><video class="js-inview" muted playsinline loop preload="none" poster="media/H01.jpg" src="media/clips/H01.mp4" aria-hidden="true"></video></div>
+      <figcaption class="cap"><b data-i18n="refs.H01"></b><span class="js-starring" data-starring-key="works.awe.line"></span></figcaption>
+    </figure>
+  </section>
+  <p class="note" data-i18n="works.note"></p>
 
   <section id="studio" class="intro">
     <h2 data-i18n="studio.label"></h2>
     <p data-i18n="studio.body"></p>
   </section>
 
-  <section id="work" aria-labelledby="work-h">
-    <h2 class="sr" id="work-h" data-i18n="nav.work"></h2>
-    <article class="work wide">
-      <div class="frame"><img src="media/still-awe.jpg" alt="" loading="lazy" style="object-position:58% 40%"></div>
-      <p class="cap"><b data-i18n="works.awe.title"></b><span class="js-starring" data-starring-key="works.awe.line"></span><span>2026</span></p>
-    </article>
-    <div class="pair">
-      <article class="work">
-        <div class="frame"><img src="media/W2.jpg" alt="" loading="lazy"></div>
-        <p class="cap"><b data-i18n="works.wedding.title"></b><span data-i18n="works.wedding.line"></span><span>2026</span></p>
-      </article>
-      <article class="work">
-        <div class="frame"><img src="media/W3.jpg" alt="" loading="lazy"></div>
-        <p class="cap"><b data-i18n="works.family.title"></b><span data-i18n="works.family.line"></span><span>2026</span></p>
-      </article>
-    </div>
-    <article class="work wide">
-      <div class="frame"><img src="media/W4.jpg" alt="" loading="lazy" style="object-position:50% 35%"></div>
-      <p class="cap"><b data-i18n="works.brand.title"></b><span data-i18n="works.brand.line"></span><span>2026</span></p>
-    </article>
-    <p class="note" data-i18n="works.note"></p>
-  </section>
-
   <section id="kids" class="kids">
-    <div class="kframe"><img src="media/P01.jpg" alt="" loading="lazy"></div>
+    <div class="kframe"><video class="js-inview" muted playsinline loop preload="none" poster="media/P01.jpg" src="media/clips/P01.mp4" aria-hidden="true"></video></div>
     <div class="ktext">
       <h2 data-i18n="kids.label"></h2>
       <p data-i18n="kids.body"></p>
