@@ -2,14 +2,14 @@ import { t, pickLang, applyI18n, loadDict, LANG_KEY } from './i18n.js';
 import { normalizeName } from './order-logic.js';
 
 const NAME_KEY = 'acto.childName';
-const state = { lang: 'ko', dict: {}, refs: [], line: 'hero' };
+const state = { lang: 'ko', dict: {}, refs: [], works: [], line: 'hero' };
 const $ = (s) => document.querySelector(s);
 
 function currentName() { return normalizeName($('#child-name').value); }
 
 function renderTitles() {
   const name = currentName();
-  $('#hero-title').textContent = name ? t(state.dict, 'hero.titleNamed', { name }) : t(state.dict, 'hero.titleDefault');
+  $('#kids-title').textContent = name ? t(state.dict, 'kids.titleNamed', { name }) : t(state.dict, 'kids.titleDefault');
   $('#final-title').textContent = name ? t(state.dict, 'final.titleNamed', { name }) : t(state.dict, 'final.titleDefault');
   document.querySelectorAll('.js-order-link').forEach((a) => {
     a.href = name ? `order.html?name=${encodeURIComponent(name)}` : 'order.html';
@@ -31,10 +31,24 @@ function renderCards() {
       : `<img src="${r.poster}" alt="" loading="lazy">`;
     li.innerHTML = `<a href="${href}"><div class="frame">${media}</div><h3></h3><span class="pick"></span></a>`;
     li.querySelector('h3').textContent = t(state.dict, r.titleKey);
-    li.querySelector('.pick').textContent = t(state.dict, 'gallery.pick');
+    li.querySelector('.pick').textContent = t(state.dict, 'kids.pick');
     ul.append(li);
   }
   watchVideos();
+}
+
+function renderWorks() {
+  const ul = $('#works-grid');
+  ul.innerHTML = '';
+  for (const w of state.works) {
+    const li = document.createElement('li');
+    li.className = 'work';
+    const fig = `<figure><div class="frame"><img src="${w.image}" alt="" loading="lazy"></div><figcaption><span class="name"></span><span class="status"></span></figcaption></figure>`;
+    li.innerHTML = w.href ? `<a href="${w.href}" style="text-decoration:none">${fig}</a>` : fig;
+    li.querySelector('.name').textContent = t(state.dict, w.lineKey);
+    li.querySelector('.status').textContent = t(state.dict, w.open ? 'works.open' : 'works.soon');
+    ul.append(li);
+  }
 }
 
 let observer;
@@ -64,6 +78,7 @@ async function setLang(lang) {
   applyI18n(document, state.dict);
   renderTitles();
   renderCards();
+  renderWorks();
 }
 
 async function init() {
@@ -71,7 +86,7 @@ async function init() {
   try { saved = localStorage.getItem(LANG_KEY); } catch {}
   const input = $('#child-name');
   try { input.value = sessionStorage.getItem(NAME_KEY) || ''; } catch {}
-  state.refs = await (await fetch('data/references.json')).json();
+  [state.refs, state.works] = await Promise.all(['data/references.json', 'data/works.json'].map((u) => fetch(u).then((r) => r.json())));
   await setLang(pickLang(navigator.language, saved));
 
   input.addEventListener('input', () => {

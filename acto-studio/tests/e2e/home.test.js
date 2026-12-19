@@ -29,12 +29,19 @@ test('princess tab hides hero cards', async () => {
   assert.ok(await page.locator('.card[data-line=princess]:visible').count() > 0);
 });
 
-test('typing a name personalizes the title', async () => {
+test('typing a name personalizes the kids title and final line', async () => {
   const page = await open();
   await page.fill('#child-name', '하준');
-  assert.equal((await page.textContent('h1')).trim(), '하준, 주인공이 되다');
+  assert.equal((await page.textContent('#kids-title')).trim(), '하준, 주연을 맡다');
+  assert.equal((await page.textContent('#final-title')).trim(), '다음 주연은 하준');
   await page.fill('#child-name', '');
-  assert.equal((await page.textContent('h1')).trim(), '우리 아이가 주인공이 되는 순간');
+  assert.equal((await page.textContent('#kids-title')).trim(), '우리 아이가 주연인 영화');
+});
+
+test('brand comes first: hero speaks for the studio, kids is one line among works', async () => {
+  const page = await open();
+  assert.equal((await page.textContent('h1')).trim(), '당신의 이야기를 영화로');
+  assert.equal(await page.locator('.work').count(), 4);
 });
 
 test('EN switch persists across reload', async () => {
@@ -42,7 +49,7 @@ test('EN switch persists across reload', async () => {
   await page.click('#lang-toggle');
   await page.waitForFunction(() => document.documentElement.lang === 'en');
   const h = await page.textContent('h1');
-  assert.match(h, /star/i);
+  assert.match(h, /film/i);
   await page.reload();
   await page.waitForFunction(() => document.documentElement.lang === 'en');
 });

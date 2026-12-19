@@ -1,16 +1,12 @@
 :root {
-  --curtain: #140e1f;
-  --curtain-2: #1e1630;
-  --screen: #f7f1e6;
-  --dust: #a59db5;
-  --ember: #ff7a3d;
-  --lilac: #c4aaff;
-  --marquee: #f5c95c;
-  --line: rgba(247, 241, 230, 0.14);
-  --display: "Black Han Sans", "Pretendard Variable", Pretendard, sans-serif;
+  --black: #0c0b0a;
+  --panel: #161411;
+  --paper: #ece6dc;
+  --ash: #8e887e;
+  --line: rgba(236, 230, 220, 0.14);
+  --serif: "Noto Serif KR", "Nanum Myeongjo", serif;
   --body: "Pretendard Variable", Pretendard, -apple-system, "Apple SD Gothic Neo", sans-serif;
-  --r-card: 18px;
-  --r-pill: 999px;
+  --r: 4px;
   --gutter: clamp(20px, 5vw, 72px);
-  --max: 1200px;
+  --max: 1280px;
 }
