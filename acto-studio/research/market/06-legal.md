@@ -63,3 +63,9 @@
 - 간이과세 기준 직전 연도 공급대가 1억 400만 원 미만(블로그). 경비율은 국세청 고시 제2026-14호에서 확인. 출처: https://hometax-go.kr/simplified-vat-rate-2026/ , https://nts.go.kr/nts/na/ntt/selectNttInfo.do?nttSn=1350024
 - 창작자 창업감면 가능성 사례. 출처: https://guide.taxmedicenter.com/case/creator-startup-relief/
 - 판단: 처음 1년은 간이과세로 시작하면 부가세 부담이 낮다(추정). 단 간이과세자는 통신판매업 면제 대상이어도 PG 연동 때 신고증 필요(6-4).
+
+## 6-10. 개인정보 국외 이전 (16라운드, 전문가 확인 필요)
+- 국외 이전은 제3자 제공·처리 위탁·보관으로 나뉨. 기존엔 **처리 위탁·보관은 처리방침 공개나 개별 통지로 가능**, 2023 개정법은 국외 이전 조항을 제28조의8~11로 묶고 요건을 추가. 출처: https://www.cio.com/article/3523247/ , https://itwiki.kr/w/%EA%B0%9C%EC%9D%B8%EC%A0%95%EB%B3%B4_%EB%B3%B4%ED%98%B8%EB%B2%95_%EC%A0%9C28%EC%A1%B0%EC%9D%988
+- 시행령 제31조: 국외 이전 근거와 이전 항목(받는 자, 국가, 시기·방법, 목적, 보유기간 등)을 처리방침에 기재. 출처: https://wikidocs.net/230549 (2024 기준)
+- 2026-09 시행령 개정, AI 특례 법률(2026-09-08 공포, 2027-03 시행 추정)이 있어 조항별 시행일 확인 필요. 출처: https://www.law.go.kr/LSW/eng/engLsInfoR.do?lsiSeq=289537 , https://www.lawtimes.co.kr/news/articleViewAmp.html?idxno=226126
+- 액토 적용(판단): 개인정보 처리방침에 "국외 처리 위탁: Higgsfield(미국), 이전 항목 = 얼굴 사진·생성 영상, 목적 = AI 영상 생성, 보유 = 납품 직후 삭제, 방법 = 암호화된 업로드"를 적는다. **아동 사진이라 보수적으로 주문서에서 별도 동의 체크박스도 받는다.** 처리방침 초안은 전문가 검토 1회 권장(비용은 다음 확인).
