@@ -1,0 +1,27 @@
+# 05. 해외진출
+
+## 5-1. 일본 — 행사 영상 문화가 강함
+- 시치고산(七五三, 3·5·7세 축하) 영상 제작 대행이 이미 판매 중(코코나라: 기획·BGM·수정 1회·2일 납품). 출처: https://coconala.com/services/4073112 , https://coconala.com/services/1567021
+- 출장 촬영 시간당 1만5천~1만8천 엔, 편집 5분당 1만5천 엔(쿠라마). 출처: https://curama.jp/videographer/SER585568271/
+- 사진관 시치고산 기본 플랜 5만 엔대(의상·앨범·헤어 포함). 출처: https://page.line.me/082niicp/showcase/1911735941964161
+- AI로 아이를 주인공으로 만든 영상의 일본 가격은 이번 조사에서 확인 못 함.
+- 판단: 일본은 **"행사(시치고산·오미야마이리·졸업) + 영상"을 돈 내고 사는 습관이 이미 있다.** 액토 상품을 "시치고산 영화" 같은 행사명으로 포장하면 맞는다. 첫 해외 후보 1순위(추정).
+
+## 5-2. 미국 — 개인화 생일 영상 시장
+- Etsy·Fiverr에 아이 맞춤 생일 영상·초대장 $25~70. 캐릭터 IP(블루이 등) 무단 사용 상품이 많음 → 액토는 IP 금지 원칙 유지(대표 결정)라 오히려 신뢰 포인트. 출처: https://www.etsy.com/ca/shop/StudioMomentai , https://fiverr.com/funlivery/create-a-custom-bluey-birthday-video-with-personalized-message
+- Cameo Kids: 블리피·코코멜론 캐릭터 생일 영상(정식 라이선스). 출처: https://malaysia.news.yahoo.com/cameo-launches-cameo-kids-personalized-140714063.html
+- HeyGen 등 무료 셀프 툴도 있음 → 미국에선 "직접 만들기" 경쟁이 세다. 출처: https://www.heygen.com/tool/ai-birthday-video-maker
+- 판단: 미국 가격대 $25~70 ≈ 3.5만~10만 원(추정, 환율 1,400원) → 국내 가격과 비슷하거나 높음. 하지만 광고비가 비싸고 셀프 툴 경쟁이 셈 → 처음엔 Etsy 같은 마켓 입점으로 수요만 테스트.
+
+## 5-3. 해외 결제
+- Stripe는 한국 법인 없이도 "한국 고객에게 팔기"는 지원하지만, **한국 개인사업자가 해외에 팔 때 Stripe 가입이 되는지는 공식 확인 안 됨.** 한 사용자 후기: 한국 개인사업자 "PayPal 됨, Stripe 안 됨". 출처: https://docs.stripe.com/payments/countries/korea , https://community.shopify.com/t/foreign-merchant-registered-in-korea-selling-internationally-need-card-payments-in-usd-gbp-eur-paid-out-to-korean-bank/637097
+- 판단: 해외 첫 테스트는 **Etsy/코코나라 같은 마켓(결제를 마켓이 대신 처리)** 또는 PayPal. 토스페이먼츠 해외결제는 다음 라운드에서 확인.
+
+## 해외진출 순서 (현재 판단)
+1. 국내에서 후기 30개 + 제작 공정 안정 (해외는 그 뒤)
+2. 일본 코코나라에 "시치고산 무비" 출품(일본어 상세페이지·납품은 대행 가능)
+3. 미국 Etsy에 생일 영상 출품(IP 없는 오리지널 테마)
+4. 반응 좋은 쪽만 자체 사이트 다국어화 (사이트는 이미 한/영 전환 지원)
+
+## 다음 라운드
+- 동남아(대만·베트남) 가능성, 토스페이먼츠 해외결제, 일본 개인정보·광고 규제
