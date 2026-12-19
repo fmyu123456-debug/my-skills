@@ -41,3 +41,12 @@ test('phone: no horizontal scroll, no third-party names', async () => {
   assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth));
   assert.deepEqual(findBannedTerms(await page.innerText('body')), []);
 });
+
+test('scene cards play muted looping clips when a clip exists', async () => {
+  const page = await open();
+  const n = await page.locator('.refs video').count();
+  assert.ok(n >= 1, 'at least one clip');
+  const v = page.locator('.refs video').first();
+  assert.equal(await v.evaluate((el) => el.muted && el.loop && el.playsInline), true);
+  assert.ok(await v.getAttribute('poster'));
+});

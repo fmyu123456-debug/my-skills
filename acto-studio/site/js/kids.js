@@ -4,6 +4,18 @@ import { normalizeName } from './order-logic.js';
 const NAME_KEY = 'acto.childName';
 const state = { lang: 'ko', dict: {}, refs: [] };
 const $ = (s) => document.querySelector(s);
+const reduceMotion = () => window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+let io = null;
+function watchVideo(v) {
+  if (reduceMotion() || !('IntersectionObserver' in window)) return;
+  io ??= new IntersectionObserver((es) => {
+    for (const e of es) {
+      if (e.isIntersecting) e.target.play().catch(() => {});
+      else e.target.pause();
+    }
+  }, { threshold: 0.4 });
+  io.observe(v);
+}
 const currentName = () => normalizeName($('#child-name').value);
 
 function orderHref(extra = {}) {
@@ -16,12 +28,20 @@ function orderHref(extra = {}) {
 
 function renderRefs() {
   for (const ul of document.querySelectorAll('.refs')) {
+    if (io) ul.querySelectorAll('video').forEach((v) => io.unobserve(v));
     ul.innerHTML = '';
     for (const r of state.refs.filter((x) => x.line === ul.dataset.line)) {
       const li = document.createElement('li');
       li.innerHTML = `<a><div class="frame"><img alt="" loading="lazy"></div><p class="cap"><b></b><span></span></p></a>`;
       li.querySelector('a').href = orderHref({ ref: r.id });
       li.querySelector('img').src = r.poster;
+      if (r.video) {
+        const v = document.createElement('video');
+        Object.assign(v, { muted: true, loop: true, playsInline: true, preload: 'none', poster: r.poster, src: r.video });
+        v.setAttribute('muted', ''); v.setAttribute('playsinline', ''); v.setAttribute('aria-hidden', 'true');
+        li.querySelector('.frame').replaceChildren(v);
+        watchVideo(v);
+      }
       li.querySelector('b').textContent = t(state.dict, r.titleKey);
       li.querySelector('span').textContent = t(state.dict, 'kidsPage.pick');
       ul.append(li);
