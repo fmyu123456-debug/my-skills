@@ -5,8 +5,8 @@
 
 | 파일 | 주제 | 상태 |
 |---|---|---|
-| 01-revenue-benchmarks.md | 잘 되는 곳 매출 (국내·해외, AI 사진/영상, 사진관) | 1라운드 시작 |
-| 02-unit-economics.md | 원가·가격·마진 (Kling/Higgsfield, 인건비, 결제수수료) | 비어 있음 |
+| 01-revenue-benchmarks.md | 잘 되는 곳 매출 (국내·해외, AI 사진/영상, 사진관) | 1라운드 |
+| 02-unit-economics.md | 원가·가격·마진 (Kling/Higgsfield, 인건비, 결제수수료) | 2라운드: 크레딧 원가, PG 수수료, Wonderbly |
 | 03-instagram-youtube.md | 인스타·유튜브 조회수 전략 | 비어 있음 |
 | 04-korea-promotion.md | 국내 홍보 채널 (맘카페, 네이버 블로그, 당근, 체험단, 인플루언서) | 비어 있음 |
 | 05-global.md | 해외진출 (일본·미국·동남아) | 비어 있음 |
