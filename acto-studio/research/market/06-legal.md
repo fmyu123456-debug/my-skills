@@ -45,3 +45,21 @@
   1. 고객에게 "영상 이용권(개인·가족 비상업 사용)"을 준다고 약관에 적는다. "저작권 양도"라고 쓰지 않는다(AI 부분은 저작권 자체가 약할 수 있음).
   2. 액토의 자산 = 콘티·대본·장면 구성(사람이 만든 것) → 이걸 템플릿으로 쌓고 기록을 남긴다.
   3. 샘플·홍보 사용은 고객 별도 동의(06-3과 같음).
+
+## 6-8. Higgsfield 약관 — 중요 발견 (15라운드)
+- 결과물 소유권은 사용자, **상업 이용은 모든 사용자에게 허용**(별도 상업 라이선스 없음). 유료 플랜은 워터마크 없는 다운로드. 출처: https://higgsfield.ai/creator-hub/help-center/account-and-privacy/who-owns-my-generations-and-can-i-use-them-commercially , https://higgsfield.ai/terms
+- ⚠️ **Higgsfield는 올린 콘텐츠를 모델 학습에 쓸 수 있다. 소비자 플랜에서 막는 방법은 콘텐츠(또는 계정) 삭제뿐**, Enterprise 계약만 학습 제외. 출처: 같은 약관, https://mindstudio.ai/blog/higgsfield-terms-of-service-backlash (제3자), https://higgsfield.ai/es/blog/terms-of-use-privacy-policy-update (2026-08-27 개정)
+- 제3자 IP 분쟁 면책은 Enterprise만.
+- **8라운드·10라운드 결론과 충돌:** 액토는 고객에게 "사진을 학습에 쓰지 않는다"고 약속하려 했는데, 엔진 쪽 약관이 그걸 보장하지 않는다.
+- 대응(판단, 우선순위 높음):
+  1. 고객 약속 문구를 "액토는 학습에 쓰지 않으며, 제작에 쓴 외부 도구에서도 납품 후 즉시 삭제합니다"로 정확하게 바꾼다(지킬 수 있는 것만 약속).
+  2. **납품 직후 Higgsfield에서 해당 주문의 업로드 사진과 생성물을 삭제하는 절차**를 운영 체크리스트에 넣는다.
+  3. 개인정보 처리방침에 "국외 이전·처리 위탁(Higgsfield, 미국)"을 적고 동의를 받는다(개인정보보호법상 국외 이전 고지 필요 — 다음 확인 대상).
+  4. 주문이 월 수십 건이 되면 Enterprise 문의(학습 제외 + 면책).
+  5. 가능하면 아이 원본 사진 대신 시작 이미지를 먼저 만들어 그걸로 영상화(원본 업로드 최소화).
+
+## 6-9. 세금 (15라운드, 세무사 확인 필요)
+- 업종코드 후보: 921502 영화·비디오물 제작, 59120 후반작업, 724000 영상물 제공. 실제 업무 기준으로 선택. 출처: https://upjong.co.kr/business-code/upjong-921502/ , https://upjong.co.kr/korean-standard-industry-classification/ksic-59112/
+- 간이과세 기준 직전 연도 공급대가 1억 400만 원 미만(블로그). 경비율은 국세청 고시 제2026-14호에서 확인. 출처: https://hometax-go.kr/simplified-vat-rate-2026/ , https://nts.go.kr/nts/na/ntt/selectNttInfo.do?nttSn=1350024
+- 창작자 창업감면 가능성 사례. 출처: https://guide.taxmedicenter.com/case/creator-startup-relief/
+- 판단: 처음 1년은 간이과세로 시작하면 부가세 부담이 낮다(추정). 단 간이과세자는 통신판매업 면제 대상이어도 PG 연동 때 신고증 필요(6-4).
