@@ -28,3 +28,11 @@ Claude가 그 주소를 `site/js/config.js`에 넣고, 테스트 신청 1건을 
 2. Cloudflare 대시보드 → **Workers & Pages → 만들기 → Pages → 파일 업로드(Upload assets)**.
 3. 프로젝트 이름 `acto-studio` → zip 파일을 끌어다 놓기 → **배포**.
 4. 나온 주소(`acto-studio.pages.dev`)가 사이트 주소입니다. 도메인(acto.studio 등)은 나중에 **사용자 지정 도메인**에서 연결합니다.
+
+## 배포 후 채울 것 (홈페이지)
+
+1. `site/js/config.js`
+   - `INSTAGRAM`: 인스타 계정 이름(@ 없이). 비어 있으면 문의 링크가 instagram.com으로 갑니다.
+   - `PEOPLE`: 연출·편집 이름. 채우면 Studio 문단 아래 크레딧으로 나옵니다.
+   - `BUSINESS`: 상호·대표·사업자등록번호·통신판매업 신고번호·주소·전화·이메일. `regNo`를 채우면 푸터에 나타납니다. 판매(결제) 시작 전에 꼭 채웁니다.
+2. 링크 미리보기: `index.html`, `kids.html`, `order.html`의 `og:image`를 배포 주소가 붙은 전체 주소로 바꿉니다. 예: `https://사이트주소/media/og.jpg` (카카오톡은 전체 주소만 읽습니다).

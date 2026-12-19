@@ -1,5 +1,6 @@
 import { t, pickLang, applyI18n, loadDict, LANG_KEY } from './i18n.js';
 import { normalizeName } from './order-logic.js';
+import { INSTAGRAM, PEOPLE, BUSINESS } from './config.js';
 
 const NAME_KEY = 'acto.childName';
 const state = { lang: 'ko', dict: {} };
@@ -19,6 +20,32 @@ function renderStarring() {
   });
 }
 
+// Phone: the work strip scrolls sideways, so show where you are in it.
+function renderCount() {
+  const strip = $('.strip'), out = $('#strip-count');
+  const cards = [...strip.querySelectorAll('.work')];
+  const w = cards[0].getBoundingClientRect().width + 12;
+  const n = Math.min(cards.length, Math.round(strip.scrollLeft / w) + 1);
+  out.textContent = t(state.dict, 'strip.count', { n, total: cards.length });
+}
+
+// Details the owner fills in js/config.js; each block stays hidden while empty.
+function renderOwnerInfo() {
+  const ig = $('#ig');
+  if (INSTAGRAM) ig.href = `https://www.instagram.com/${encodeURIComponent(INSTAGRAM)}/`;
+  const people = Object.entries(PEOPLE).filter(([, v]) => v);
+  const pp = $('#people');
+  pp.hidden = !people.length;
+  pp.textContent = people.map(([k, v]) => `${t(state.dict, 'people.' + k)} ${v}`).join('   ');
+  const biz = $('#biz');
+  biz.hidden = !BUSINESS.regNo;
+  biz.replaceChildren(...Object.entries(BUSINESS).filter(([, v]) => v).flatMap(([k, v]) => {
+    const dt = document.createElement('dt'), dd = document.createElement('dd');
+    dt.textContent = t(state.dict, 'biz.' + k); dd.textContent = v;
+    return [dt, dd];
+  }));
+}
+
 async function setLang(lang) {
   state.lang = lang;
   state.dict = await loadDict(lang);
@@ -26,6 +53,8 @@ async function setLang(lang) {
   document.title = t(state.dict, 'meta.title');
   applyI18n(document, state.dict);
   renderStarring();
+  renderCount();
+  renderOwnerInfo();
 }
 
 function wireVideo() {
@@ -82,6 +111,7 @@ async function init() {
   wireMenu();
   wireVideo();
   wireClips();
+  $('.strip').addEventListener('scroll', renderCount, { passive: true });
   wireMark();
 }
 

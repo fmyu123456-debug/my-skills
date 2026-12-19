@@ -29,7 +29,7 @@ test('typing a name turns the kids credits into a starring credit', async () => 
   assert.equal((await page.locator('.js-starring').first().textContent()).trim(), '주연 하준');
   assert.match(await page.getAttribute('.js-order-link', 'href'), /order\.html\?name=%ED%95%98%EC%A4%80/);
   await page.fill('#child-name', '');
-  assert.equal((await page.locator('.js-starring').first().textContent()).trim(), 'Acto Kids 샘플, 2026');
+  assert.equal((await page.locator('.js-starring').first().textContent()).trim(), 'Acto Kids 샘플');
 });
 
 test('studio comes first: the big wordmark is the h1, named for screen readers, and five works carry credits', async () => {
@@ -69,6 +69,22 @@ test('phone: no horizontal scroll and the menu button opens the nav', async () =
   await page.click('#menu-btn');
   assert.equal(await page.locator('#menu a').first().isVisible(), true);
   assert.equal(await page.getAttribute('#menu-btn', 'aria-expanded'), 'true');
+});
+
+test('work cards are clips labelled with their look, and the phone strip shows a position counter', async () => {
+  const page = await open({ viewport: { width: 390, height: 844 } });
+  assert.equal(await page.locator('.strip video.js-inview').count(), 5);
+  assert.equal(await page.locator('.cap em:not(:empty)').count(), 5);
+  assert.equal((await page.textContent('#strip-count')).trim(), '1 / 5');
+  await page.evaluate(() => { const s = document.querySelector('.strip'); s.scrollLeft = s.scrollWidth; });
+  await page.waitForFunction(() => document.querySelector('#strip-count').textContent.trim() === '5 / 5');
+});
+
+test('share preview tags exist and owner-only blocks stay hidden while unfilled', async () => {
+  const page = await open();
+  assert.equal(await page.getAttribute('meta[property="og:image"]', 'content'), 'media/og.jpg');
+  assert.equal(await page.locator('#biz').isVisible(), false);
+  assert.equal(await page.locator('#people').isVisible(), false);
 });
 
 test('apply link goes to the order page', async () => {

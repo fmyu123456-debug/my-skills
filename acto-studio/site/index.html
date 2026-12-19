@@ -5,6 +5,14 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>액토 스튜디오</title>
 <meta name="description" content="한 사람의 이야기로 짧은 영화를 만드는 스튜디오.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="액토 스튜디오">
+<meta property="og:title" content="액토 스튜디오">
+<meta property="og:description" content="한 사람의 이야기로 짧은 영화를 만드는 스튜디오.">
+<meta property="og:image" content="media/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="preload" href="fonts/PretendardVariable-ko.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="fonts/fonts.css">
 <link rel="stylesheet" href="css/home.css">
@@ -23,42 +31,46 @@
 </header>
 <main id="top">
   <section class="reel">
-    <video muted playsinline autoplay loop preload="metadata" poster="media/hero-stag.jpg" data-i18n-attr="aria-label:hero.alt">
-      <source src="media/hero-stag-960.mp4" type="video/mp4" media="(max-width: 760px)">
-      <source src="media/hero-stag.mp4" type="video/mp4">
+    <video muted playsinline autoplay loop preload="metadata" poster="media/hero-wed.jpg" data-i18n-attr="aria-label:hero.alt">
+      <source src="media/hero-wed-960.mp4" type="video/mp4" media="(max-width: 760px)">
+      <source src="media/hero-wed.mp4" type="video/mp4">
     </video>
     <h1 class="word" data-i18n-attr="aria-label:brand.name"><span aria-hidden="true">Acto</span></h1>
-    <p class="credit"><i aria-hidden="true"></i><b data-i18n="works.stag.title"></b><span class="js-starring" data-starring-key="works.stag.line"></span></p>
+    <p class="credit"><i aria-hidden="true"></i><b data-i18n="hero.title"></b><span data-i18n="hero.line"></span></p>
   </section>
 
   <section id="work" class="strip" aria-labelledby="work-h">
     <h2 class="sr" id="work-h" data-i18n="nav.work"></h2>
     <figure class="work">
-      <div class="frame"><img src="media/still-awe.jpg" alt="" loading="lazy" style="object-position:58% 50%"></div>
-      <figcaption class="cap"><b data-i18n="works.awe.title"></b><span class="js-starring" data-starring-key="works.awe.line"></span></figcaption>
+      <div class="frame"><video class="js-inview" muted playsinline loop preload="none" poster="media/still-awe.jpg" src="media/clips/awe.mp4" aria-hidden="true" style="object-position:58% 50%"></video></div>
+      <figcaption class="cap"><b data-i18n="works.awe.title"></b><span class="js-starring" data-starring-key="works.awe.line"></span><em data-i18n="looks.awe"></em></figcaption>
     </figure>
     <figure class="work">
-      <div class="frame"><img src="media/W2.jpg" alt="" loading="lazy"></div>
-      <figcaption class="cap"><b data-i18n="works.wedding.title"></b><span data-i18n="works.wedding.line"></span></figcaption>
+      <div class="frame"><video class="js-inview" muted playsinline loop preload="none" poster="media/W2.jpg" src="media/clips/wedding.mp4" aria-hidden="true"></video></div>
+      <figcaption class="cap"><b data-i18n="works.wedding.title"></b><span data-i18n="works.wedding.line"></span><em data-i18n="looks.wedding"></em></figcaption>
     </figure>
     <figure class="work">
-      <div class="frame"><img src="media/W3.jpg" alt="" loading="lazy"></div>
-      <figcaption class="cap"><b data-i18n="works.family.title"></b><span data-i18n="works.family.line"></span></figcaption>
+      <div class="frame"><video class="js-inview" muted playsinline loop preload="none" poster="media/W3.jpg" src="media/clips/family.mp4" aria-hidden="true"></video></div>
+      <figcaption class="cap"><b data-i18n="works.family.title"></b><span data-i18n="works.family.line"></span><em data-i18n="looks.family"></em></figcaption>
     </figure>
     <figure class="work">
-      <div class="frame"><img src="media/W4.jpg" alt="" loading="lazy" style="object-position:50% 35%"></div>
-      <figcaption class="cap"><b data-i18n="works.brand.title"></b><span data-i18n="works.brand.line"></span></figcaption>
+      <div class="frame"><video class="js-inview" muted playsinline loop preload="none" poster="media/W4.jpg" src="media/clips/brand.mp4" aria-hidden="true" style="object-position:50% 35%"></video></div>
+      <figcaption class="cap"><b data-i18n="works.brand.title"></b><span data-i18n="works.brand.line"></span><em data-i18n="looks.brand"></em></figcaption>
     </figure>
     <figure class="work">
       <div class="frame"><video class="js-inview" muted playsinline loop preload="none" poster="media/H01.jpg" src="media/clips/H01.mp4" aria-hidden="true"></video></div>
-      <figcaption class="cap"><b data-i18n="refs.H01"></b><span class="js-starring" data-starring-key="works.awe.line"></span></figcaption>
+      <figcaption class="cap"><b data-i18n="refs.H01"></b><span class="js-starring" data-starring-key="works.awe.line"></span><em data-i18n="looks.storm"></em></figcaption>
     </figure>
   </section>
+  <p class="count" id="strip-count" aria-hidden="true"></p>
   <p class="note" data-i18n="works.note"></p>
 
   <section id="studio" class="intro">
     <h2 data-i18n="studio.label"></h2>
-    <p data-i18n="studio.body"></p>
+    <div>
+      <p data-i18n="studio.body"></p>
+      <p class="people" id="people" hidden></p>
+    </div>
   </section>
 
   <section id="kids" class="kids">
@@ -72,7 +84,8 @@
   </section>
 </main>
 <footer id="contact">
-  <p class="contact"><span data-i18n="contact.body"></span> <a href="https://www.instagram.com/" rel="noopener" data-i18n="contact.cta"></a></p>
+  <p class="contact"><span data-i18n="contact.body"></span> <a id="ig" href="https://www.instagram.com/" rel="noopener" data-i18n="contact.cta"></a></p>
+  <dl class="biz" id="biz" hidden></dl>
   <p class="legal"><span data-i18n="brand.name"></span><span>© 2026</span></p>
 </footer>
 <script type="module" src="js/home.js"></script>

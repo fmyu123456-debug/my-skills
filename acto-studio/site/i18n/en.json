@@ -14,7 +14,9 @@
     "lang": "KO"
   },
   "hero": {
-    "alt": "A child in a yellow raincoat holds a lantern beside a giant stag"
+    "alt": "A bride with her veil lifted by sea wind beside the groom on a Jeju beach",
+    "title": "Jeju, a Windy Day",
+    "line": "Wedding film draft, 2026"
   },
   "studio": {
     "label": "Acto Studio",
@@ -163,5 +165,28 @@
     "phone": "Check your mobile number.",
     "notReady": "We are not taking applications yet. Please message us on Instagram.",
     "network": "It did not go through. Your answers are kept; press Send again."
+  },
+  "looks": {
+    "awe": "35mm feature",
+    "wedding": "Cinema documentary",
+    "family": "1990s family album",
+    "brand": "Documentary",
+    "storm": "Fantasy feature"
+  },
+  "people": {
+    "director": "Director",
+    "editor": "Editor"
+  },
+  "biz": {
+    "name": "Company",
+    "owner": "Owner",
+    "regNo": "Business reg. no.",
+    "mailOrderNo": "Mail-order reg.",
+    "address": "Address",
+    "phone": "Phone",
+    "email": "Email"
+  },
+  "strip": {
+    "count": "{n} / {total}"
   }
 }
