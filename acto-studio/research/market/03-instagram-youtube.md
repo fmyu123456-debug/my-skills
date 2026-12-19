@@ -32,3 +32,12 @@
 - Socialinsider: 작은 계정은 월 8개 릴스, 큰 계정은 월 20개. 출처: https://www.socialinsider.io/blog/instagram-benchmark-study/
 - 브랜드들의 릴스 게시량 2026 초 전년 대비 약 +35%(경쟁 심화). 출처: https://metricool.com/instagram-trends/
 - 액토 적용(판단): 혼자 운영 기준 **릴스 주 4회 + 쇼츠는 같은 영상 재활용(워터마크 없는 원본)**. 소재는 체험단 영상 20편 + 제작 과정 + 비포/애프터로 첫 두 달치(약 35개) 확보 가능(추정).
+
+## 3-6. 유튜브 광고수익은 기대하지 말 것 + AI 콘텐츠 수익화 정책 (24라운드)
+- 쇼츠 RPM(1,000회당 수익)은 대략 $0.01~0.10, 평균 약 $0.06. 롱폼은 $1~30. 한국 단독 수치는 공개 안 됨. 출처: https://mubert.com/ko/blog/how-much-does-youtube-pay-per-1000-views-shorts , https://snshelper.com/kr/blog/youtube-shorts-rpm
+- 계산(추정): 쇼츠 100만 회 조회 ≈ $60 ≈ 8만 원대. **광고수익은 사업 모델이 아니다. 쇼츠의 역할은 오직 '주문 유입'.**
+- 유튜브 정책: 2025-07 '반복 콘텐츠'를 '진정성 없는(inauthentic) 콘텐츠'로 이름 변경. **템플릿으로 찍어낸 거의 같은 영상은 수익화 불가, 채널 전체가 수익화 박탈될 수 있음.** 2026-07 세 범주로 명확화: ①일반적·반복적 콘텐츠 ②불쾌한 콘텐츠 ③민감 주제 AI 인물. AI 사용 자체는 금지 아님. 출처: https://support.google.com/youtube/answer/1311392 , https://techcrunch.com/2026/07/20/youtube-clarifies-policies-around-ai-slop-and-upsetting-videos/ , https://www.tubefilter.com/2026/07/13/youtube-inauthentic-content-monetization-policy-update/
+- 액토에 미치는 영향(판단):
+  - 위험: "아이 얼굴만 바꾼 같은 판타지 영상" 20개를 연속 업로드하면 반복 콘텐츠로 볼 수 있음. 수익화보다 **알고리즘 노출이 줄어드는 게 더 큰 손해**(추정).
+  - 대응: 매 영상마다 ①실제 고객 사연(동의 받은 것) ②제작 과정 비하인드 ③부모 반응 영상 ④세계관이 다른 장면을 섞는다. 3-5의 주 4회 계획을 '같은 포맷 2회 연속 금지' 규칙으로 보완.
+  - 수익화(YPP) 신청은 서두르지 않는다. 채널 목적은 판매.
