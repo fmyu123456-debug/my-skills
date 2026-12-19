@@ -56,3 +56,15 @@
 - 극단을 피하고 가운데를 고르는 "타협 효과"(2차 자료, 수치 근거 약함). 출처: https://dealhub.io/glossary/decoy-pricing/ , https://www.shopify.com/enterprise/blog/108418950-decoy-pricing-the-strategies-your-competitors-use-to-get-customers-to-buy-more
 - 모든 옵션이 실제 판매되고 정직하게 설명되면 문제 없음(같은 Shopify 글).
 - 액토 적용(판단): 가격표 3칸 = **맛보기 39,000 / 본편 99,000(강조, "가장 많이 선택") / 본편+가족 버전 149,000**. 맨 오른쪽이 본편을 "합리적"으로 보이게 함. 이전 플랜(베이직 39,000·스탠다드 59,000·프리미엄 129,000)은 가운데가 너무 싸서 원가 구조에 불리(02-1, 01 9라운드).
+
+## 2-7. 영상 엔진 단가 하락 추세 (33라운드)
+- 2026년 API 단가 범위: 초당 $0.02~0.70(공식가 정규화), 12월 기준 대략 $0.04~0.60. 출처: https://invideo.io/blog/ai-video-model-pricing , https://devtk.ai/en/blog/ai-video-generation-pricing-2026/
+- Veo: 2025-09 Veo 3 초당 $0.75→$0.40, 2026-03 Veo 3.1 Lite 720p 초당 $0.05(일부 자료 $0.03), Fast $0.15→$0.10. 출처: https://dev.to/skilaai/google-just-made-ai-video-50-cheaper-openai-killed-sora-heres-the-new-pricing-math-1ag4 , https://json2video.com/video-models/
+- Kling 3.0: 재판매처(fal.ai)에서 초당 약 $0.029라는 자료와 $0.15라는 자료가 엇갈림. 출처: https://modelslab.com/blog/veo-3-1-vs-kling-3-0-vs-sora-2-ai-video-api-pricing-2026/ , https://apiframe.ai/blog/ai-video-api-pricing-2026
+- Sora 2 API는 2026-09-24 종료(1개 자료). 출처: dev.to 위 글
+- 주의: 초당 정가보다 **다시 뽑기·불량 컷 때문에 실제 '쓸 수 있는 1초' 비용이 더 큼**. 출처: https://www.digitalapplied.com/blog/ai-video-cost-per-finished-second-reference
+- 판단:
+  - 02-5의 "Kling API $0.084/s" 가정은 지금 가격대 안에 있음(유지). 1년 안에 같은 품질 단가가 절반 이하로 떨어질 가능성 높음(추정, Veo 1년 사이 $0.75→$0.40→Lite $0.05 흐름 근거).
+  - 의미 ①: 원가는 계속 내려감 → 마진은 좋아지지만 **경쟁자 진입 비용도 내려감**(01-10 공급 과잉 위험과 같은 방향). 가격을 원가에 맞추지 말고 연출·완성도·신뢰에 맞춘다.
+  - 의미 ②: 엔진 하나에 묶이지 말 것. Sora API 종료처럼 엔진이 사라질 수 있음 → 작업 흐름(콘티·스타일 지침)을 엔진과 분리해 둔다.
+  - 원가 계산은 "정가 × 1.5~2배(다시 뽑기)"로 잡는 게 안전(추정).
