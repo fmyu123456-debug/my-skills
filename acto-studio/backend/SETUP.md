@@ -21,3 +21,10 @@ Claude가 그 주소를 `site/js/config.js`에 넣고, 테스트 신청 1건을 
 - `검수 OK` 체크박스: 대표님이 초안을 보고 체크한 것만 손님에게 보냅니다.
 - 같은 신청 번호가 두 번 오면(버튼 두 번 누름, 재전송) 한 줄만 남습니다.
 - 사진 폴더는 완성본 전달 30일 뒤 지웁니다(동의 문구에 적힌 약속).
+
+# 사이트 올리기 (Cloudflare Pages, 무료)
+
+1. Claude가 `bash acto-studio/scripts/pack.sh`로 `dist/acto-site.zip`을 만들어 드립니다(테스트를 모두 통과해야 만들어짐).
+2. Cloudflare 대시보드 → **Workers & Pages → 만들기 → Pages → 파일 업로드(Upload assets)**.
+3. 프로젝트 이름 `acto-studio` → zip 파일을 끌어다 놓기 → **배포**.
+4. 나온 주소(`acto-studio.pages.dev`)가 사이트 주소입니다. 도메인(acto.studio 등)은 나중에 **사용자 지정 도메인**에서 연결합니다.
