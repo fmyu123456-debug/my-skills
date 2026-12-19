@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Acto Studio 홈페이지 초안 비교</title>
+<meta name="claude:search" content="액토 스튜디오 홈페이지 초안 세 가지와 최종본을 한 화면에서 번갈아 보는 비교 페이지. 탭으로 초안을 고르고 데스크톱과 폰 화면 전체 캡처를 스크롤해 본다. 어두운 배경에 각 초안의 점수와 고른 이유가 함께 나온다.">
+<link rel="stylesheet" href="fonts/fonts.css">
+<style>
+:root{color-scheme:dark;--bg:#0e0e0d;--fg:#e8e4dc;--dim:#8a867f;--line:rgba(232,228,220,.16);--acc:#e8e4dc}
+*{box-sizing:border-box;min-width:0;margin:0}
+body{background:var(--bg);color:var(--fg);font:400 15px/1.5 "Inter Tight",Pretendard,sans-serif;overflow-x:clip;word-break:keep-all}
+header{padding:28px clamp(16px,4vw,48px) 0;display:flex;flex-wrap:wrap;gap:12px 32px;align-items:end;justify-content:space-between}
+h1{font-size:clamp(22px,2.6vw,32px);font-weight:600;letter-spacing:-.02em;line-height:1.1}
+header p{color:var(--dim);max-width:46em;margin-top:6px}
+nav{display:flex;flex-wrap:wrap;gap:4px;padding:20px clamp(16px,4vw,48px) 0;border-bottom:1px solid var(--line)}
+nav button,.seg button{font:inherit;color:var(--dim);background:none;border:0;padding:10px 14px;min-height:44px;cursor:pointer;border-bottom:2px solid transparent}
+nav button[aria-selected=true]{color:var(--fg);border-color:var(--fg)}
+button:focus-visible,a:focus-visible{outline:2px solid var(--fg);outline-offset:2px}
+main{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:32px;padding:24px clamp(16px,4vw,48px) 48px}
+@media(max-width:900px){main{grid-template-columns:minmax(0,1fr)}}
+.stage{background:#1a1a18;max-height:78vh;overflow-y:auto;display:flex;justify-content:center;align-items:flex-start}
+#shot{display:block;width:100%;height:auto}.stage.ph #shot{width:min(100%,390px)}
+.seg{display:flex;gap:4px;margin-bottom:12px;align-items:center;flex-wrap:wrap}
+.seg button[aria-pressed=true]{color:var(--fg);border-color:var(--fg)}
+.seg a{margin-left:auto;color:var(--dim)}
+aside h2{font-size:22px;font-weight:600;letter-spacing:-.01em}
+aside .score{font-size:44px;font-weight:600;line-height:1;margin:16px 0 4px}
+aside .score small{font-size:15px;color:var(--dim);font-weight:400}
+aside dl{margin-top:20px;border-top:1px solid var(--line)}
+aside dt{color:var(--dim);font-size:13px;margin-top:14px}
+aside dd{margin-top:2px}
+.bars{margin-top:28px;border-top:1px solid var(--line);padding-top:14px}
+.bars p{font-size:13px;color:var(--dim)}
+.bar{display:grid;grid-template-columns:4.5em minmax(0,1fr) 2.5em;gap:8px;align-items:center;margin-top:8px;font-size:13px}
+.bar i{display:block;height:6px;background:var(--line)}
+.bar i b{display:block;height:100%;background:var(--fg)}
+.bar.on span{color:var(--fg);font-weight:600}
+.note{color:var(--dim);font-size:13px;padding:0 clamp(16px,4vw,48px) 32px}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style></head><body>
+<header><div><h1>홈페이지 초안 3종 비교</h1><p>같은 사진과 영상으로 방향만 다르게 만든 세 초안입니다. A를 골라 열 번 고친 것이 최종본입니다. 탭을 눌러 넘기고, 화면 안을 스크롤하면 페이지 끝까지 보입니다.</p></div></header>
+<nav role="tablist" id="tabs"></nav>
+<main>
+<section><div class="seg"><button type="button" id="desk" aria-pressed="true">데스크톱</button><button type="button" id="phone" aria-pressed="false">폰</button><a id="open" href="#" target="_blank" rel="noopener">새 창에서 열기</a></div>
+<div class="stage" id="stage"><img id="shot" alt=""></div></section>
+<aside id="info" aria-live="polite"></aside>
+</main>
+<p class="note">점수는 업계 31곳 분석으로 만든 10개 기준(첫 화면 영상, 크레딧 캡션, 서체 1종, 글자 크기 3단계 이하 등)으로 매겼습니다. 사진과 영상은 생성 모델로 만든 시안입니다.</p>
+<script>
+{
+const D=[
+ {id:'a',tab:'A 어두운 영상',src:'drafts/a.html',name:'A. 어두운 영상 중심',score:9,ref:'Park Pictures, The Mill, 돌고래유괴단',look:'검은 배경, 첫 화면 전체가 영상, 로고는 작게',minus:'폰에서 아이 얼굴이 잘림 (최종본에서 고침)',verdict:'채택'},
+ {id:'b',tab:'B 흰 목록',src:'drafts/b.html',name:'B. 흰 배경 목록형',score:8,ref:'Somesuch, Smuggler',look:'잡지처럼 밝고, 작업이 목록으로 정리됨',minus:'첫 화면이 영상이 아님, 서체가 두 종류 섞임',verdict:'탈락'},
+ {id:'c',tab:'C 큰 로고',src:'drafts/c.html',name:'C. 큰 로고형',score:9,ref:'쟈니브로스, 자이언트스텝',look:"화면 위쪽에 'ACTO'를 아주 크게",minus:"'연출/제작/편집' 3칸 소개가 AI 티 나는 틀, 영상보다 글자가 주인공",verdict:'탈락'},
+ {id:'final',tab:'최종본',src:'home.html',name:'최종본 (A를 10번 수정)',score:10,ref:'A안 + 업계 공통 규칙',look:'끊김 없이 반복되는 첫 화면 영상, 크레딧 캡션, 이름을 넣으면 주연 표시',minus:'없음',verdict:'현재 홈페이지'}
+];
+let cur=D[0],mode='desk';
+const $=i=>document.getElementById(i),tabs=$('tabs'),shot=$('shot'),stage=$('stage');
+tabs.innerHTML=D.map(d=>`<button type="button" role="tab" id="t-${d.id}" aria-selected="false">${d.tab}</button>`).join('');
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function fit(){shot.src=`caps/${cur.id}-${mode}.jpg`;shot.alt=`${cur.name} ${mode==='desk'?'데스크톱':'폰'} 화면 전체`;stage.classList.toggle('ph',mode==='phone');stage.scrollTop=0;}
+function show(d){cur=d;for(const x of D)$('t-'+x.id).setAttribute('aria-selected',String(x===d));$('open').href=d.src;
+$('info').innerHTML=`<h2>${esc(d.name)}</h2><p class="score">${d.score}<small> / 10 · ${esc(d.verdict)}</small></p><dl><dt>느낌</dt><dd>${esc(d.look)}</dd><dt>참고한 곳</dt><dd>${esc(d.ref)}</dd><dt>깎인 점</dt><dd>${esc(d.minus)}</dd></dl><div class="bars"><p>점수 비교</p>${D.map(x=>`<div class="bar${x===d?' on':''}"><span>${esc(x.tab.split(' ')[0])}</span><i><b style="width:${x.score*10}%"></b></i><span>${x.score}</span></div>`).join('')}</div>`;
+if(location.hash!=='#'+d.id)history.replaceState(null,'','#'+d.id);fit();}
+tabs.addEventListener('click',e=>{const b=e.target.closest('button');if(b)show(D.find(d=>'t-'+d.id===b.id));});
+tabs.addEventListener('keydown',e=>{if(!/Arrow(Left|Right)/.test(e.key))return;const i=D.indexOf(cur)+(e.key==='ArrowRight'?1:-1);const d=D[(i+D.length)%D.length];show(d);$('t-'+d.id).focus();});
+for(const m of ['desk','phone'])$(m).addEventListener('click',()=>{mode=m;$('desk').setAttribute('aria-pressed',String(m==='desk'));$('phone').setAttribute('aria-pressed',String(m==='phone'));fit();});
+const start=()=>show(D.find(d=>'#'+d.id===location.hash)||D[0]);
+addEventListener('hashchange',start);start();
+}
+</script>
+</body></html>
