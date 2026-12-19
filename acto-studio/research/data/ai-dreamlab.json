@@ -1,0 +1,69 @@
+{
+  "url": "https://lumalabs.ai/dreamlab",
+  "slug": "ai-dreamlab",
+  "ok": true,
+  "title": "",
+  "bodyBg": "rgb(10, 10, 10)",
+  "bodyColor": "rgb(255, 255, 255)",
+  "body": null,
+  "h1": null,
+  "h2": {
+    "sel": "h2",
+    "text": "Page Not Found",
+    "family": "\"Avenir Next\"",
+    "size": "36px",
+    "weight": "500",
+    "lineHeight": "43.2px",
+    "letterSpacing": "1.8px",
+    "transform": "none",
+    "color": "rgb(255, 255, 255)"
+  },
+  "nav": null,
+  "faces": [
+    {
+      "family": "\"Avenir Next\"",
+      "src": "url(\"https://cdn-luma.com/public/captures.lumalabs.ai/fonts/avenir-next-thin.ttf\") format(\"truetype\")",
+      "weight": ""
+    },
+    {
+      "family": "\"Avenir Next\"",
+      "src": "url(\"https://cdn-luma.com/public/captures.lumalabs.ai/fonts/avenir-next-regular.ttf\") format(\"truetype\")",
+      "weight": "400"
+    },
+    {
+      "family": "\"Avenir Next\"",
+      "src": "url(\"https://cdn-luma.com/public/captures.lumalabs.ai/fonts/avenir-next-medium.ttf\") format(\"truetype\")",
+      "weight": ""
+    },
+    {
+      "family": "\"Avenir Next\"",
+      "src": "url(\"https://cdn-luma.com/public/captures.lumalabs.ai/fonts/avenir-next-bold.ttf\") format(\"truetype\")",
+      "weight": "700"
+    }
+  ],
+  "loadedFonts": [
+    "Avenir Next normal normal"
+  ],
+  "videoCount": 0,
+  "autoplayVideos": 0,
+  "firstScreenVideo": false,
+  "imgCount": 3,
+  "navLinks": [],
+  "firstText": [
+    "Page Not Found",
+    "Luma Dream Machine",
+    "Genie",
+    "App",
+    "Flythroughs",
+    "Web",
+    "API",
+    "Team",
+    "Discord",
+    "Join",
+    "Media Kit",
+    "Terms of Service",
+    "Privacy Policy",
+    "©"
+  ],
+  "pageHeight": 900
+}

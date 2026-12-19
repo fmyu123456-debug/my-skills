@@ -1,0 +1,77 @@
+{
+  "url": "https://www.iconoclast.tv",
+  "slug": "gl-iconoclast",
+  "ok": true,
+  "title": "ICONOCLAST U.S.",
+  "bodyBg": "rgb(9, 9, 9)",
+  "bodyColor": "rgb(255, 255, 255)",
+  "body": null,
+  "h1": null,
+  "h2": {
+    "sel": "h2",
+    "text": "Megaforce",
+    "family": "Lineto, \"Helvetica Neue\", Arial, sans-serif",
+    "size": "38px",
+    "weight": "400",
+    "lineHeight": "38px",
+    "letterSpacing": "normal",
+    "transform": "uppercase",
+    "color": "rgb(255, 255, 255)"
+  },
+  "nav": null,
+  "faces": [
+    {
+      "family": "Lineto",
+      "src": "url(\"/_next/static/media/ReplicaStd.d5cf63c3.woff2\") format(\"woff2\"), url(\"/_next/static/media/ReplicaStd.22798ac5.woff\") format(\"woff\")",
+      "weight": "400"
+    },
+    {
+      "family": "Lineto",
+      "src": "url(\"/_next/static/media/ReplicaStd-Bold.7565d6d4.woff2\") format(\"woff2\"), url(\"/_next/static/media/ReplicaStd-Bold.9ae23688.woff\") format(\"woff\")",
+      "weight": "700"
+    },
+    {
+      "family": "Lineto",
+      "src": "url(\"/_next/static/media/ReplicaStd-Heavy.1bc49a39.woff2\") format(\"woff2\"), url(\"/_next/static/media/ReplicaStd-Heavy.023a1df2.woff\") format(\"woff\")",
+      "weight": "850"
+    }
+  ],
+  "loadedFonts": [
+    "Lineto 400 normal",
+    "Lineto 700 normal",
+    "Lineto 850 normal"
+  ],
+  "videoCount": 1,
+  "autoplayVideos": 1,
+  "firstScreenVideo": true,
+  "imgCount": 0,
+  "navLinks": [],
+  "firstText": [
+    "D",
+    "i",
+    "r",
+    "e",
+    "c",
+    "t",
+    "o",
+    "r",
+    "s",
+    "f",
+    "i",
+    "l",
+    "m",
+    "+",
+    "t",
+    "v",
+    "M",
+    "a",
+    "n",
+    "a",
+    "g",
+    "e",
+    "m",
+    "e",
+    "n"
+  ],
+  "pageHeight": 900
+}

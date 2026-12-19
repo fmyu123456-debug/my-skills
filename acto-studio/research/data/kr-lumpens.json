@@ -1,0 +1,20 @@
+{
+ "url": "http://lumpens.com/",
+ "slug": "kr-lumpens",
+ "source": "firecrawl-branding (browser hit captcha)",
+ "branding": {
+  "colorScheme": "dark",
+  "fonts": [
+   "Apple SD Gothic Neo",
+   "Malgun Gothic"
+  ],
+  "colors": {
+   "background": "#000000",
+   "text": "#FFFFFF"
+  },
+  "fontSizes": {
+   "body": "14px"
+  },
+  "platform": "WordPress 4.3 + Bootstrap + MasterSlider"
+ }
+}

@@ -1,0 +1,133 @@
+{
+  "url": "https://runwayml.com/aif",
+  "slug": "ai-aif",
+  "ok": true,
+  "title": "Runway | Intelligent tools for scaling content and teams.",
+  "bodyBg": "rgba(0, 0, 0, 0)",
+  "bodyColor": "rgb(64, 64, 64)",
+  "body": {
+    "sel": "p",
+    "text": "We and our third-party partners use cookies, pixels, and other technologies to c",
+    "family": "sans-serif",
+    "size": "15px",
+    "weight": "400",
+    "lineHeight": "24px",
+    "letterSpacing": "0.5px",
+    "transform": "none",
+    "color": "rgb(20, 20, 20)"
+  },
+  "h1": null,
+  "h2": {
+    "sel": "h2",
+    "text": "This page doesn’t exist.",
+    "family": "abcNormal, \"abcNormal Fallback\"",
+    "size": "56px",
+    "weight": "400",
+    "lineHeight": "53.76px",
+    "letterSpacing": "-2.5px",
+    "transform": "none",
+    "color": "rgb(255, 255, 255)"
+  },
+  "nav": {
+    "sel": "header a, nav a",
+    "text": "Creative",
+    "family": "abcNormal, \"abcNormal Fallback\"",
+    "size": "16px",
+    "weight": "500",
+    "lineHeight": "24px",
+    "letterSpacing": "normal",
+    "transform": "none",
+    "color": "rgb(169, 169, 169)"
+  },
+  "faces": [
+    {
+      "family": "abcNormal",
+      "src": "url(\"/_next/static/immutable/media/ABCNormal_Book-s.p.21kfti5c116f2.woff2\") format(\"woff2\")",
+      "weight": "300"
+    },
+    {
+      "family": "abcNormal",
+      "src": "url(\"/_next/static/immutable/media/ABCNormal_Regular-s.p.1b_g1ycxls7-a.woff2\") format(\"woff2\")",
+      "weight": "400"
+    },
+    {
+      "family": "abcNormal",
+      "src": "url(\"/_next/static/immutable/media/ABCNormal_Neutral-s.p.2n7_-unbs3n48.woff2\") format(\"woff2\")",
+      "weight": "500"
+    },
+    {
+      "family": "abcNormal",
+      "src": "url(\"/_next/static/immutable/media/ABCNormal_Neutral-s.p.2n7_-unbs3n48.woff2\") format(\"woff2\")",
+      "weight": "600"
+    },
+    {
+      "family": "\"abcNormal Fallback\"",
+      "src": "local(\"Arial\")",
+      "weight": ""
+    },
+    {
+      "family": "timesNow",
+      "src": "url(\"/_next/static/immutable/media/JHA_Times_Now_SemiLight-s.2ghfssy70hg0q.otf\") format(\"opentype\")",
+      "weight": ""
+    },
+    {
+      "family": "\"timesNow Fallback\"",
+      "src": "local(\"Arial\")",
+      "weight": ""
+    }
+  ],
+  "loadedFonts": [
+    "abcNormal 400 normal",
+    "abcNormal 500 normal",
+    "abcNormal 600 normal"
+  ],
+  "videoCount": 1,
+  "autoplayVideos": 1,
+  "firstScreenVideo": true,
+  "imgCount": 20,
+  "navLinks": [
+    "Creative",
+    "Dev",
+    "Robotics",
+    "Research",
+    "Resources",
+    "Enterprise",
+    "Pricing",
+    "OverviewOne creative workspace",
+    "AgentYour 24/7 creative agent",
+    "Runway AdsNewPerformance marketing engine",
+    "App StudioNew↗Build your own creative apps",
+    "PricingTry today, cancel anytime",
+    "iOS app↗",
+    "Android app↗",
+    "ChatGPT pluginCreate from ChatGPT"
+  ],
+  "firstText": [
+    "Consent",
+    "Details",
+    "[#IABV2SETTINGS#]",
+    "About",
+    "We and our third-party partners use cookies, pixels, and other technologies to collect, record, and share information you provide as well as information about your interactions with our site for ad targeting, analytics, personalization, and site functionality purposes.",
+    "By continuing to use the site or by clicking one of the buttons below, you agree to the use of these technologies (as described in our",
+    "and subject to your settings) and our",
+    "(which contains important waivers).",
+    "Consent Selection",
+    "Show details",
+    "Necessary",
+    "17",
+    "These cookies and other technologies are necessary to enable the basic functions of this website, such as page navigation and access to secure areas of the website. Without these cookies and technologies, the website cannot function properly and would not be able to provide the services you are seeking. As a result, you cannot turn this category OFF.",
+    "This cookie is used to distinguish between humans and bots.",
+    "Stores the user's cookie consent state for the current domain",
+    "Some of the data collected by this provider is for the purposes of personalization and measuring advertising effectiveness. The provider may use the IP Addresses for ads measurement and ads personalization.",
+    "Used to check if the user's browser supports cookies.",
+    "Used in order to detect spam and improve the website's security.",
+    "Stores the user's cookie consent state for the current domain",
+    "This cookie is a part of the services provided by Cloudflare - Including load-balancing, deliverance of website content and serving DNS connection for website operators.",
+    "This cookie is used to distinguish between humans and bots.",
+    "This cookie is used to distinguish between humans and bots. This is beneficial for the website, in order to make valid reports on the use of their website.",
+    "Stores the user's cookie consent state for the current domain",
+    "Preserves the visitor's session state across page requests.",
+    "Functional"
+  ],
+  "pageHeight": 1871
+}

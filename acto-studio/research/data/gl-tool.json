@@ -1,0 +1,137 @@
+{
+  "url": "https://www.toolofna.com",
+  "slug": "gl-tool",
+  "ok": true,
+  "title": "Tool",
+  "bodyBg": "rgb(0, 0, 0)",
+  "bodyColor": "rgb(255, 255, 255)",
+  "body": {
+    "sel": "p",
+    "text": "we are a creative studio  that specializes in",
+    "family": "\"Neue Machina\", sans-serif",
+    "size": "38px",
+    "weight": "400",
+    "lineHeight": "41.8px",
+    "letterSpacing": "-0.38px",
+    "transform": "uppercase",
+    "color": "rgb(250, 249, 246)"
+  },
+  "h1": null,
+  "h2": null,
+  "nav": {
+    "sel": "header a, nav a",
+    "text": "News",
+    "family": "\"Neue Machina\", sans-serif",
+    "size": "20px",
+    "weight": "400",
+    "lineHeight": "normal",
+    "letterSpacing": "normal",
+    "transform": "none",
+    "color": "rgb(255, 255, 255)"
+  },
+  "faces": [
+    {
+      "family": "\"Nouvelle Grotesk\"",
+      "src": "url(\"/_nuxt/fonts/NNNouvelleGrotesk-Thin.f5fff52.woff2\") format(\"woff2\"), url(\"/_nuxt/fonts/NNNouvelleGrotesk-Thin.b56a7e6.woff\") format(\"woff\")",
+      "weight": "100"
+    },
+    {
+      "family": "\"Nouvelle Grotesk\"",
+      "src": "url(\"/_nuxt/fonts/NNNouvelleGrotesk-ThinDiagonal.f006a15.woff2\") format(\"woff2\"), url(\"/_nuxt/fonts/NNNouvelleGrotesk-ThinDiagonal.c35daf1.woff\") format(\"woff\")",
+      "weight": "100"
+    },
+    {
+      "family": "\"Nouvelle Grotesk\"",
+      "src": "url(\"/_nuxt/fonts/NNNouvelleGrotesk-Normal.0a653bd.woff2\") format(\"woff2\"), url(\"/_nuxt/fonts/NNNouvelleGrotesk-Normal.d1d4622.woff\") format(\"woff\")",
+      "weight": "400"
+    },
+    {
+      "family": "\"Nouvelle Grotesk\"",
+      "src": "url(\"/_nuxt/fonts/NNNouvelleGrotesk-NormalDiagonal.f1f6467.woff2\") format(\"woff2\"), url(\"/_nuxt/fonts/NNNouvelleGrotesk-NormalDiagonal.49757c8.woff\") format(\"woff\")",
+      "weight": "400"
+    },
+    {
+      "family": "\"Nouvelle Grotesk\"",
+      "src": "url(\"/_nuxt/fonts/NNNouvelleGrotesk-Medium.e40c906.woff2\") format(\"woff2\"), url(\"/_nuxt/fonts/NNNouvelleGrotesk-Medium.9623b80.woff\") format(\"woff\")",
+      "weight": ""
+    },
+    {
+      "family": "\"Nouvelle Grotesk\"",
+      "src": "url(\"/_nuxt/fonts/NNNouvelleGrotesk-MediumDiagonal.b5a349c.woff2\") format(\"woff2\"), url(\"/_nuxt/fonts/NNNouvelleGrotesk-MediumDiagonal.8b0b3f7.woff\") format(\"woff\")",
+      "weight": ""
+    },
+    {
+      "family": "\"Nouvelle Grotesk\"",
+      "src": "url(\"/_nuxt/fonts/NNNouvelleGrotesk-Bold.8e0b8c9.woff2\") format(\"woff2\"), url(\"/_nuxt/fonts/NNNouvelleGrotesk-Bold.90c1f22.woff\") format(\"woff\")",
+      "weight": "700"
+    },
+    {
+      "family": "\"Nouvelle Grotesk\"",
+      "src": "url(\"/_nuxt/fonts/NNNouvelleGrotesk-BoldDiagonal.9281a93.woff2\") format(\"woff2\"), url(\"/_nuxt/fonts/NNNouvelleGrotesk-BoldDiagonal.7aca6d8.woff\") format(\"woff\")",
+      "weight": "700"
+    },
+    {
+      "family": "\"Nouvelle Grotesk\"",
+      "src": "url(\"/_nuxt/fonts/NNNouvelleGrotesk-Black.3292521.woff2\") format(\"woff2\"), url(\"/_nuxt/fonts/NNNouvelleGrotesk-Black.1681fed.woff\") format(\"woff\")",
+      "weight": "900"
+    },
+    {
+      "family": "\"Nouvelle Grotesk\"",
+      "src": "url(\"/_nuxt/fonts/NNNouvelleGrotesk-BlackDiagonal.9a39d3a.woff2\") format(\"woff2\"), url(\"/_nuxt/fonts/NNNouvelleGrotesk-BlackDiagonal.47bc055.woff\") format(\"woff\")",
+      "weight": "900"
+    },
+    {
+      "family": "\"Neue Machina\"",
+      "src": "url(\"/_nuxt/fonts/PPNeueMachina-PlainRegular.e3f13ef.woff2\") format(\"woff2\"), url(\"/_nuxt/fonts/PPNeueMachina-PlainRegular.4039a09.woff\") format(\"woff\")",
+      "weight": "400"
+    },
+    {
+      "family": "\"Neue Machina\"",
+      "src": "url(\"/_nuxt/fonts/PPNeueMachina-PlainRegularItalic.4af39ee.woff2\") format(\"woff2\"), url(\"/_nuxt/fonts/PPNeueMachina-PlainRegularItalic.2b78434.woff\") format(\"woff\")",
+      "weight": "400"
+    }
+  ],
+  "loadedFonts": [
+    "Nouvelle Grotesk 400 normal",
+    "Nouvelle Grotesk normal normal",
+    "Neue Machina 400 normal"
+  ],
+  "videoCount": 6,
+  "autoplayVideos": 0,
+  "firstScreenVideo": true,
+  "imgCount": 6,
+  "navLinks": [
+    "News",
+    "About",
+    "Contact",
+    "Content",
+    "AI",
+    "Experience",
+    "Content",
+    "AI",
+    "Experience"
+  ],
+  "firstText": [
+    "Tool",
+    "Tool is a creative production partner. We help brands and agencies create breakthrough content and experiences that drive cultural conversation.",
+    "News",
+    "About",
+    "Contact",
+    "News",
+    "About",
+    "Contact",
+    "Content",
+    "AI",
+    "Experience",
+    "Content",
+    "AI",
+    "Experience",
+    "Visit Us",
+    "Newsletter",
+    "Instagram",
+    "Linkedin",
+    "Facebook",
+    "© Tool of NA 2026"
+  ],
+  "pageHeight": 900
+}

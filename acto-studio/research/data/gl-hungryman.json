@@ -1,0 +1,97 @@
+{
+  "url": "https://www.hungryman.com",
+  "slug": "gl-hungryman",
+  "ok": true,
+  "title": "hungryman",
+  "bodyBg": "rgb(247, 244, 237)",
+  "bodyColor": "rgb(35, 35, 35)",
+  "body": {
+    "sel": "p",
+    "text": "See All Directors →",
+    "family": "NeueMontreal, sans-serif",
+    "size": "38.4px",
+    "weight": "400",
+    "lineHeight": "41.472px",
+    "letterSpacing": "0.192px",
+    "transform": "none",
+    "color": "rgb(35, 35, 35)"
+  },
+  "h1": null,
+  "h2": null,
+  "nav": {
+    "sel": "header a, nav a",
+    "text": "hungryman Productions",
+    "family": "NeueMontreal, sans-serif",
+    "size": "16px",
+    "weight": "400",
+    "lineHeight": "24px",
+    "letterSpacing": "normal",
+    "transform": "none",
+    "color": "rgb(255, 255, 255)"
+  },
+  "faces": [
+    {
+      "family": "NeueMontreal",
+      "src": "url(\"/fonts/PPNeueMontreal-Regular.woff2\") format(\"woff2\")",
+      "weight": "400"
+    },
+    {
+      "family": "NeueMontreal",
+      "src": "url(\"/fonts/PPNeueMontreal-Bold.woff2\") format(\"woff2\")",
+      "weight": "700"
+    }
+  ],
+  "loadedFonts": [
+    "NeueMontreal 400 normal",
+    "NeueMontreal 700 normal"
+  ],
+  "videoCount": 0,
+  "autoplayVideos": 0,
+  "firstScreenVideo": false,
+  "imgCount": 1,
+  "navLinks": [
+    "hungryman Productions",
+    "Directors",
+    "About",
+    "Entertainment",
+    "Contact",
+    "News & Awards",
+    "Instagram",
+    "LinkedIn",
+    "Facebook",
+    "X",
+    "Home",
+    "Directors",
+    "About",
+    "Entertainment",
+    "Contact"
+  ],
+  "firstText": [
+    "Toggle Menu",
+    "Directors",
+    "About",
+    "Entertainment",
+    "Contact",
+    "News & Awards",
+    "Instagram",
+    "LinkedIn",
+    "Facebook",
+    "X",
+    "Lay's",
+    "Taika Waititi",
+    "ResistDance: \"John\"",
+    "Bryan Buckley",
+    "Rose Delights",
+    "Dan Opsal",
+    "Pick N Pay",
+    "Fausto Becatti",
+    "ResistDance vs Redaction",
+    "Bryan Buckley",
+    "ResistDance",
+    "Bryan Buckley",
+    "Jurassic World... Works",
+    "Taika Waititi",
+    "The Last Harvest"
+  ],
+  "pageHeight": 1330
+}

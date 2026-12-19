@@ -1,0 +1,81 @@
+{
+  "url": "https://www.biscuitfilmworks.com",
+  "slug": "gl-biscuit",
+  "ok": true,
+  "title": "Biscuit Filmworks - Commercial",
+  "bodyBg": "rgb(0, 0, 0)",
+  "bodyColor": "rgb(255, 255, 255)",
+  "body": null,
+  "h1": {
+    "sel": "h1",
+    "text": "Biscuit.",
+    "family": "HelveticaNowDisplay, sans-serif",
+    "size": "76px",
+    "weight": "900",
+    "lineHeight": "76px",
+    "letterSpacing": "normal",
+    "transform": "none",
+    "color": "rgb(255, 255, 255)"
+  },
+  "h2": null,
+  "nav": null,
+  "faces": [
+    {
+      "family": "HelveticaNowDisplay",
+      "src": "url(\"/_nuxt/fonts/3A93A3_0_0.8c07a73.woff2\") format(\"woff2\"), url(\"/_nuxt/fonts/3A93A3_0_0.9d55ecf.woff\") format(\"woff\")",
+      "weight": "400"
+    },
+    {
+      "family": "HelveticaNowDisplay",
+      "src": "url(\"/_nuxt/fonts/3A93A3_1_0.4010c2d.woff2\") format(\"woff2\"), url(\"/_nuxt/fonts/3A93A3_1_0.6c75a50.woff\") format(\"woff\")",
+      "weight": "400"
+    },
+    {
+      "family": "HelveticaNowDisplay",
+      "src": "url(\"/_nuxt/fonts/3A93A3_2_0.6241932.woff2\") format(\"woff2\"), url(\"/_nuxt/fonts/3A93A3_2_0.8a232ca.woff\") format(\"woff\")",
+      "weight": "800"
+    },
+    {
+      "family": "HelveticaNowDisplay",
+      "src": "url(\"/_nuxt/fonts/3A93A3_3_0.a09bd80.woff2\") format(\"woff2\"), url(\"/_nuxt/fonts/3A93A3_3_0.dc24884.woff\") format(\"woff\")",
+      "weight": "800"
+    }
+  ],
+  "loadedFonts": [
+    "HelveticaNowDisplay 400 normal",
+    "HelveticaNowDisplay 800 normal"
+  ],
+  "videoCount": 1,
+  "autoplayVideos": 1,
+  "firstScreenVideo": true,
+  "imgCount": 1,
+  "navLinks": [],
+  "firstText": [
+    "Commercial",
+    "B",
+    "i",
+    "s",
+    "c",
+    "u",
+    "i",
+    "t",
+    ".",
+    "D",
+    "i",
+    "r",
+    "e",
+    "c",
+    "t",
+    "o",
+    "r",
+    "s",
+    "M",
+    "u",
+    "s",
+    "i",
+    "c",
+    "V",
+    "i"
+  ],
+  "pageHeight": 900
+}

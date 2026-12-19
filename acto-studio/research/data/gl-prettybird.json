@@ -1,0 +1,92 @@
+{
+  "url": "https://www.prettybird.co",
+  "slug": "gl-prettybird",
+  "ok": true,
+  "title": "PRETTYBIRD",
+  "bodyBg": "rgb(0, 0, 0)",
+  "bodyColor": "rgb(255, 255, 255)",
+  "body": null,
+  "h1": null,
+  "h2": {
+    "sel": "h2",
+    "text": "Lucrecia on Superpowers, Spontaneity and Balancing Control with Chaos LBB",
+    "family": "Buch, sans-serif",
+    "size": "60px",
+    "weight": "400",
+    "lineHeight": "66px",
+    "letterSpacing": "normal",
+    "transform": "none",
+    "color": "rgb(255, 255, 255)"
+  },
+  "nav": null,
+  "faces": [
+    {
+      "family": "Buch",
+      "src": "url(\"/_nuxt/fonts/buch.bc27527.woff2\") format(\"woff2\")",
+      "weight": "400"
+    },
+    {
+      "family": "Buch",
+      "src": "url(\"/_nuxt/fonts/buch-kursiv.fddd332.woff2\") format(\"woff2\")",
+      "weight": "400"
+    },
+    {
+      "family": "Kraftig",
+      "src": "url(\"/_nuxt/fonts/kraftig.cefdde7.woff2\") format(\"woff2\")",
+      "weight": "500"
+    },
+    {
+      "family": "Kraftig",
+      "src": "url(\"/_nuxt/fonts/kraftig-kursiv.cc4f06a.woff2\") format(\"woff2\")",
+      "weight": "500"
+    },
+    {
+      "family": "Halbfett",
+      "src": "url(\"/_nuxt/fonts/soehne-halbfett.2f04151.woff2\") format(\"woff2\")",
+      "weight": "700"
+    },
+    {
+      "family": "Halbfett",
+      "src": "url(\"/_nuxt/fonts/soehne-halbfett-kursiv.1d7363e.woff2\") format(\"woff2\")",
+      "weight": "700"
+    }
+  ],
+  "loadedFonts": [
+    "Buch 400 normal",
+    "Kraftig 500 normal",
+    "Halbfett 700 normal"
+  ],
+  "videoCount": 12,
+  "autoplayVideos": 12,
+  "firstScreenVideo": true,
+  "imgCount": 24,
+  "navLinks": [],
+  "firstText": [
+    "PRETTYBIRD",
+    "Regions",
+    "Americas",
+    "Europe",
+    "News",
+    "About",
+    "Team",
+    "Info",
+    "Brand Content",
+    "Music Content",
+    "Live & Experiential",
+    "Instagram",
+    "Twitter",
+    "Ventureland",
+    "Dela Revoluciøn",
+    "Creators",
+    "Artistic Intelligence",
+    "Brand Content",
+    "Music Video",
+    "For Your Consideration",
+    "News",
+    "About",
+    "Team",
+    "Info",
+    "Brand Content"
+  ],
+  "pageHeight": 21941
+}

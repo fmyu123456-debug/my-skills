@@ -4,8 +4,8 @@
   --paper: #ece6dc;
   --ash: #8e887e;
   --line: rgba(236, 230, 220, 0.14);
-  --serif: "Noto Serif KR", "Nanum Myeongjo", serif;
-  --body: "Pretendard Variable", Pretendard, -apple-system, "Apple SD Gothic Neo", sans-serif;
+  --serif: "Inter Tight", Pretendard, sans-serif;
+  --body: "Inter Tight", Pretendard, -apple-system, "Apple SD Gothic Neo", sans-serif;
   --r: 4px;
   --gutter: clamp(20px, 5vw, 72px);
   --max: 1280px;

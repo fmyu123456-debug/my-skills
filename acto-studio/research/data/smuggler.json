@@ -1,0 +1,177 @@
+{
+  "url": "https://www.smugglersite.com",
+  "slug": "smuggler",
+  "ok": true,
+  "title": "SMUGGLER",
+  "bodyBg": "rgba(0, 0, 0, 0)",
+  "bodyColor": "rgb(0, 0, 0)",
+  "body": {
+    "sel": "p",
+    "text": "Creative Review: Mark Molloy’s “Backyard Legends” ranks #1 on the Best Ads of 20",
+    "family": "\"ABC Diatype\", sans-serif",
+    "size": "16px",
+    "weight": "500",
+    "lineHeight": "20.8px",
+    "letterSpacing": "0.08px",
+    "transform": "none",
+    "color": "rgb(190, 178, 142)"
+  },
+  "h1": null,
+  "h2": {
+    "sel": "h2",
+    "text": "News",
+    "family": "\"ABC Diatype\", sans-serif",
+    "size": "22px",
+    "weight": "500",
+    "lineHeight": "25.3px",
+    "letterSpacing": "normal",
+    "transform": "none",
+    "color": "rgb(135, 152, 152)"
+  },
+  "nav": {
+    "sel": "header a, nav a",
+    "text": "Smuggler",
+    "family": "\"ABC Diatype\", sans-serif",
+    "size": "57.6px",
+    "weight": "800",
+    "lineHeight": "57.6px",
+    "letterSpacing": "-1.8px",
+    "transform": "uppercase",
+    "color": "rgb(190, 178, 142)"
+  },
+  "faces": [
+    {
+      "family": "\"ABC Diatype\"",
+      "src": "url(\"/_nuxt/fonts/ABCDiatype-Thin.2dd86a6.woff2\") format(\"woff2\")",
+      "weight": "100"
+    },
+    {
+      "family": "\"ABC Diatype\"",
+      "src": "url(\"/_nuxt/fonts/ABCDiatype-ThinItalic.c04803a.woff2\") format(\"woff2\")",
+      "weight": "100"
+    },
+    {
+      "family": "\"ABC Diatype\"",
+      "src": "url(\"/_nuxt/fonts/ABCDiatype-Light.0998e80.woff2\") format(\"woff2\")",
+      "weight": "300"
+    },
+    {
+      "family": "\"ABC Diatype\"",
+      "src": "url(\"/_nuxt/fonts/ABCDiatype-LightItalic.a726d2e.woff2\") format(\"woff2\")",
+      "weight": "300"
+    },
+    {
+      "family": "\"ABC Diatype\"",
+      "src": "url(\"/_nuxt/fonts/ABCDiatype-Regular.709ebc3.woff2\") format(\"woff2\")",
+      "weight": "400"
+    },
+    {
+      "family": "\"ABC Diatype\"",
+      "src": "url(\"/_nuxt/fonts/ABCDiatype-RegularItalic.44e26fd.woff2\") format(\"woff2\")",
+      "weight": "400"
+    },
+    {
+      "family": "\"ABC Diatype\"",
+      "src": "url(\"/_nuxt/fonts/ABCDiatype-Medium.d21679e.woff2\") format(\"woff2\")",
+      "weight": "500"
+    },
+    {
+      "family": "\"ABC Diatype\"",
+      "src": "url(\"/_nuxt/fonts/ABCDiatype-MediumItalic.ce22b9c.woff2\") format(\"woff2\")",
+      "weight": "500"
+    },
+    {
+      "family": "\"ABC Diatype\"",
+      "src": "url(\"/_nuxt/fonts/ABCDiatype-Bold.38f510d.woff2\") format(\"woff2\")",
+      "weight": "600"
+    },
+    {
+      "family": "\"ABC Diatype\"",
+      "src": "url(\"/_nuxt/fonts/ABCDiatype-BoldItalic.2199170.woff2\") format(\"woff2\")",
+      "weight": "600"
+    },
+    {
+      "family": "\"ABC Diatype\"",
+      "src": "url(\"/_nuxt/fonts/ABCDiatype-Heavy.83dd929.woff2\") format(\"woff2\")",
+      "weight": "700"
+    },
+    {
+      "family": "\"ABC Diatype\"",
+      "src": "url(\"/_nuxt/fonts/ABCDiatype-HeavyItalic.5044b7e.woff2\") format(\"woff2\")",
+      "weight": "700"
+    },
+    {
+      "family": "\"ABC Diatype\"",
+      "src": "url(\"/_nuxt/fonts/ABCDiatype-Black.eb7a579.woff2\") format(\"woff2\")",
+      "weight": "800"
+    },
+    {
+      "family": "\"ABC Diatype\"",
+      "src": "url(\"/_nuxt/fonts/ABCDiatype-BlackItalic.1774e5d.woff2\") format(\"woff2\")",
+      "weight": "800"
+    },
+    {
+      "family": "\"ABC Diatype\"",
+      "src": "url(\"/_nuxt/fonts/ABCDiatype-Ultra.0313d91.woff2\") format(\"woff2\")",
+      "weight": "900"
+    },
+    {
+      "family": "\"ABC Diatype\"",
+      "src": "url(\"/_nuxt/fonts/ABCDiatype-UltraItalic.3993927.woff2\") format(\"woff2\")",
+      "weight": "900"
+    }
+  ],
+  "loadedFonts": [
+    "ABC Diatype 400 normal",
+    "ABC Diatype 500 normal",
+    "ABC Diatype 700 normal",
+    "ABC Diatype 800 normal"
+  ],
+  "videoCount": 1,
+  "autoplayVideos": 1,
+  "firstScreenVideo": true,
+  "imgCount": 10,
+  "navLinks": [
+    "Smuggler",
+    "Commercial",
+    "Music Video",
+    "Theatre&Live",
+    "Film&TV",
+    "Work",
+    "About",
+    "Commercial",
+    "Music Video",
+    "Theatre&Immersive",
+    "Film&TV",
+    "Work",
+    "About"
+  ],
+  "firstText": [
+    "SMUGGLER",
+    "Smuggler",
+    "Commercial",
+    "Music Video",
+    "Theatre&Live",
+    "Film&TV",
+    "Work",
+    "About",
+    "Commercial",
+    "Music Video",
+    "Theatre&Immersive",
+    "Film&TV",
+    "Work",
+    "About",
+    "Commercial",
+    "Music Video",
+    "Theatre&Live",
+    "Film&TV",
+    "Work",
+    "About",
+    "Commercial",
+    "Music Video",
+    "Theatre&Immersive",
+    "Film&TV",
+    "Work"
+  ],
+  "pageHeight": 6938
+}

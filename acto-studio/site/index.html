@@ -1,141 +1,78 @@
 <!doctype html>
 <html lang="ko">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Acto Studio</title>
-  <meta name="claude:search" content="Homepage draft for Acto Studio, a premium film studio that turns photos and stories into cinematic video. Dark, restrained film-still look with a full-bleed hero, a works grid for kids, wedding, family and brand films, a craft section, and the Acto Kids line where a parent types a child's name into a movie credit line.">
-  <meta name="description" data-i18n-attr="content:meta.desc" content="">
-  <meta property="og:image" content="media/hero-wide.jpg">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@500;600&display=swap">
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-  <link rel="stylesheet" href="css/tokens.css">
-  <link rel="stylesheet" href="css/base.css">
-  <link rel="stylesheet" href="css/home.css">
-  <link rel="preload" as="image" href="media/hero-wide.jpg">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>액토 스튜디오</title>
+<meta name="description" content="한 사람의 이야기로 짧은 영화를 만드는 스튜디오.">
+<link rel="preload" href="fonts/PretendardVariable-ko.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="fonts/fonts.css">
+<link rel="stylesheet" href="css/home.css">
 </head>
 <body>
-  <header class="site-header">
-    <a class="wordmark" href="index.html">Acto Studio</a>
-    <nav class="site-nav">
-      <a class="text" href="#works" data-i18n="nav.works"></a>
-      <a class="text" href="#kids" data-i18n="nav.kids"></a>
-      <button id="lang-toggle" class="btn btn-line btn-small" type="button" data-i18n="nav.lang"></button>
-      <a class="btn btn-solid btn-small js-order-link" href="order.html" data-i18n="nav.apply"></a>
-    </nav>
-  </header>
+<header class="bar">
+  <a class="mark" href="#top" aria-label="Acto Studio">ACTO STUDIO</a>
+  <button class="menu-btn" id="menu-btn" aria-expanded="false" aria-controls="menu" data-i18n="nav.menu">메뉴</button>
+  <nav id="menu">
+    <a href="#work" data-i18n="nav.work">Work</a>
+    <a href="#kids" data-i18n="nav.kids">Acto Kids</a>
+    <a href="#studio" data-i18n="nav.studio">Studio</a>
+    <a href="#contact" data-i18n="nav.contact">Contact</a>
+    <button id="lang-toggle" type="button" data-i18n="nav.lang">EN</button>
+  </nav>
+</header>
+<main id="top">
+  <section class="reel">
+    <video muted playsinline autoplay loop preload="metadata" poster="media/hero-stag.jpg" data-i18n-attr="aria-label:hero.alt">
+      <source src="media/hero-stag-960.mp4" type="video/mp4" media="(max-width: 760px)">
+      <source src="media/hero-stag.mp4" type="video/mp4">
+    </video>
+    <h1 class="sr" data-i18n="brand.name">액토 스튜디오</h1>
+    <p class="credit"><b data-i18n="works.stag.title">숲의 손님</b><span class="js-starring" data-starring-key="works.stag.line">Acto Kids 샘플, 2026</span></p>
+  </section>
 
-  <main>
-    <section class="hero" aria-labelledby="hero-title">
-      <div class="hero-media">
-        <video muted playsinline autoplay loop preload="none" poster="media/hero-wide.jpg" aria-hidden="true"></video>
-      </div>
-      <div class="wrap">
-        <div class="hero-copy">
-          <h1 id="hero-title" data-i18n="hero.title"></h1>
-          <p data-i18n="hero.sub"></p>
-          <div class="actions">
-            <a class="btn btn-solid" href="#works" data-i18n="hero.works"></a>
-            <a class="btn btn-line cta js-order-link" href="order.html" data-i18n="hero.apply"></a>
-          </div>
-        </div>
-      </div>
-    </section>
+  <section id="studio" class="intro">
+    <h2 data-i18n="studio.label">액토 스튜디오</h2>
+    <p data-i18n="studio.body">한 사람의 이야기로 짧은 영화를 만듭니다.</p>
+  </section>
 
-    <section id="works" aria-labelledby="works-title">
-      <div class="wrap">
-        <div class="head">
-          <div>
-            <h2 id="works-title" data-i18n="works.title"></h2>
-            <p class="lead" data-i18n="works.lead"></p>
-          </div>
-        </div>
-        <ul class="works-grid" id="works-grid"></ul>
-        <p class="sample-note" data-i18n="works.note"></p>
-      </div>
-    </section>
-
-    <section class="craft" aria-labelledby="craft-title">
-      <div class="wrap">
-        <h2 id="craft-title" data-i18n="craft.title"></h2>
-        <p class="lead" data-i18n="craft.lead"></p>
-        <ol class="craft-list">
-          <li><h3 data-i18n="craft.c1t"></h3><p data-i18n="craft.c1d"></p></li>
-          <li><h3 data-i18n="craft.c2t"></h3><p data-i18n="craft.c2d"></p></li>
-          <li><h3 data-i18n="craft.c3t"></h3><p data-i18n="craft.c3d"></p></li>
-        </ol>
-      </div>
-    </section>
-
-    <section class="kids" id="kids" aria-labelledby="kids-title">
-      <div class="wrap">
-        <div class="kids-top">
-          <div>
-            <p class="line-name"><span data-i18n="kids.line"></span>, Acto Kids</p>
-            <h2 id="kids-title"></h2>
-            <p class="lead" data-i18n="kids.lead"></p>
-          </div>
-          <dl class="billing">
-            <dt><label for="child-name" data-i18n="kids.starring"></label></dt>
-            <dd><input id="child-name" type="text" maxlength="20" autocomplete="off" data-i18n-attr="placeholder:kids.namePlaceholder,aria-label:kids.nameLabel"></dd>
-            <dt data-i18n="kids.director"></dt>
-            <dd class="studio" data-i18n="brand.name"></dd>
-          </dl>
-        </div>
-
-        <div class="tabs" role="tablist">
-          <button class="tab" role="tab" data-tab="hero" aria-selected="true" data-i18n="kids.tabHero"></button>
-          <button class="tab" role="tab" data-tab="princess" aria-selected="false" data-i18n="kids.tabPrincess"></button>
-        </div>
-        <ul class="cards" id="cards"></ul>
-
-        <ol class="steps">
-          <li><h3 data-i18n="kids.s1t"></h3><p data-i18n="kids.s1d"></p></li>
-          <li><h3 data-i18n="kids.s2t"></h3><p data-i18n="kids.s2d"></p></li>
-          <li><h3 data-i18n="kids.s3t"></h3><p data-i18n="kids.s3d"></p></li>
-        </ol>
-
-        <ul class="tiers">
-          <li class="tier"><h3 data-i18n="kids.basic"></h3><p class="price">39,000<small data-i18n="kids.won"></small></p><p data-i18n="kids.basicD"></p></li>
-          <li class="tier"><h3><b data-i18n="kids.std"></b><span data-i18n="kids.stdTag"></span></h3><p class="price">59,000<small data-i18n="kids.won"></small></p><p data-i18n="kids.stdD"></p></li>
-          <li class="tier"><h3 data-i18n="kids.prem"></h3><p class="price">129,000<small data-i18n="kids.won"></small></p><p data-i18n="kids.premD"></p></li>
-        </ul>
-        <p class="price-note" data-i18n="kids.priceNote"></p>
-
-        <div class="kids-cta">
-          <a class="btn btn-solid js-order-link" href="order.html" data-i18n="kids.apply"></a>
-          <p data-i18n="kids.free"></p>
-        </div>
-      </div>
-    </section>
-
-    <section class="trust" aria-labelledby="trust-title">
-      <div class="wrap">
-        <h2 id="trust-title" data-i18n="trust.title"></h2>
-        <div class="trust-grid">
-          <div><h3 data-i18n="trust.photoT"></h3><p data-i18n="trust.photoD"></p></div>
-          <div><h3 data-i18n="trust.origT"></h3><p data-i18n="trust.origD"></p></div>
-        </div>
-      </div>
-    </section>
-
-    <section class="final" aria-labelledby="final-title">
-      <div class="wrap">
-        <h2 id="final-title"></h2>
-        <div class="actions"><a class="btn btn-solid js-order-link" href="order.html" data-i18n="final.apply"></a></div>
-      </div>
-    </section>
-  </main>
-
-  <footer class="site-footer">
-    <div class="wrap">
-      <span data-i18n="footer.copy"></span>
-      <span data-i18n="footer.biz"></span>
+  <section id="work" aria-labelledby="work-h">
+    <h2 class="sr" id="work-h" data-i18n="nav.work">Work</h2>
+    <article class="work wide">
+      <div class="frame"><img src="media/still-awe.jpg" alt="" loading="lazy" style="object-position:58% 40%"></div>
+      <p class="cap"><b data-i18n="works.awe.title"></b><span class="js-starring" data-starring-key="works.awe.line"></span><span>2026</span></p>
+    </article>
+    <div class="pair">
+      <article class="work">
+        <div class="frame"><img src="media/W2.jpg" alt="" loading="lazy"></div>
+        <p class="cap"><b data-i18n="works.wedding.title"></b><span data-i18n="works.wedding.line"></span><span>2026</span></p>
+      </article>
+      <article class="work">
+        <div class="frame"><img src="media/W3.jpg" alt="" loading="lazy"></div>
+        <p class="cap"><b data-i18n="works.family.title"></b><span data-i18n="works.family.line"></span><span>2026</span></p>
+      </article>
     </div>
-  </footer>
+    <article class="work wide">
+      <div class="frame"><img src="media/W4.jpg" alt="" loading="lazy" style="object-position:50% 35%"></div>
+      <p class="cap"><b data-i18n="works.brand.title"></b><span data-i18n="works.brand.line"></span><span>2026</span></p>
+    </article>
+    <p class="note" data-i18n="works.note"></p>
+  </section>
 
-  <script type="module" src="js/home.js"></script>
+  <section id="kids" class="kids">
+    <div class="kframe"><img src="media/P01.jpg" alt="" loading="lazy"></div>
+    <div class="ktext">
+      <h2 data-i18n="kids.label">Acto Kids</h2>
+      <p data-i18n="kids.body"></p>
+      <label class="name"><span data-i18n="kids.nameLabel">주연 이름</span><input id="child-name" maxlength="20" autocomplete="off" data-i18n-attr="placeholder:kids.namePh"></label>
+      <a class="apply js-order-link" href="order.html" data-i18n="kids.apply">주연 신청하기</a>
+    </div>
+  </section>
+</main>
+<footer id="contact">
+  <p class="contact"><span data-i18n="contact.body"></span> <a href="https://www.instagram.com/" rel="noopener" data-i18n="contact.cta">인스타그램 DM으로 문의</a></p>
+  <p class="legal"><span data-i18n="brand.name">액토 스튜디오</span><span>© 2026</span></p>
+</footer>
+<script type="module" src="js/home.js"></script>
 </body>
 </html>

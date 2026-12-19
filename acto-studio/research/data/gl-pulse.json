@@ -1,0 +1,65 @@
+{
+  "url": "https://www.pulsefilms.com",
+  "slug": "gl-pulse",
+  "ok": true,
+  "title": "Pulse Films",
+  "bodyBg": "rgb(20, 36, 31)",
+  "bodyColor": "rgb(20, 36, 31)",
+  "body": null,
+  "h1": {
+    "sel": "h1",
+    "text": "Pulse Films",
+    "family": "\"Aether AMono\", monospace",
+    "size": "16px",
+    "weight": "400",
+    "lineHeight": "24px",
+    "letterSpacing": "normal",
+    "transform": "uppercase",
+    "color": "rgb(235, 234, 219)"
+  },
+  "h2": null,
+  "nav": {
+    "sel": "header a, nav a",
+    "text": "Directors",
+    "family": "\"Aether AMono\", monospace",
+    "size": "16px",
+    "weight": "400",
+    "lineHeight": "23.84px",
+    "letterSpacing": "1.12px",
+    "transform": "uppercase",
+    "color": "rgb(235, 234, 219)"
+  },
+  "faces": [
+    {
+      "family": "\"Aether AMono\"",
+      "src": "url(\"/fonts/AetherTRIAL-AMono.otf\") format(\"opentype\")",
+      "weight": "400"
+    },
+    {
+      "family": "\"GT Pressura Mono\"",
+      "src": "url(\"/fonts/gt-pressura-mono-regular-webfont.ttf\") format(\"truetype\")",
+      "weight": "400"
+    }
+  ],
+  "loadedFonts": [
+    "Aether AMono 400 normal",
+    "GT Pressura Mono 400 normal"
+  ],
+  "videoCount": 0,
+  "autoplayVideos": 0,
+  "firstScreenVideo": false,
+  "imgCount": 1,
+  "navLinks": [
+    "Directors",
+    "Work",
+    "About",
+    "Contact"
+  ],
+  "firstText": [
+    "Directors",
+    "Work",
+    "About",
+    "Contact"
+  ],
+  "pageHeight": 900
+}

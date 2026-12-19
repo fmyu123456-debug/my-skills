@@ -1,0 +1,140 @@
+{
+  "url": "https://www.dolphiners.com",
+  "slug": "kr-dolphiners",
+  "ok": true,
+  "title": "돌고래유괴단",
+  "bodyBg": "rgb(0, 0, 0)",
+  "bodyColor": "rgba(255, 255, 255, 0.9)",
+  "body": {
+    "sel": "p",
+    "text": "164-3, Samseong-dong, Gangnam-gu, Seoul, Republic of Korea",
+    "family": "acier-bat-solid",
+    "size": "17px",
+    "weight": "400",
+    "lineHeight": "20.4px",
+    "letterSpacing": "0.34px",
+    "transform": "capitalize",
+    "color": "rgb(255, 255, 255)"
+  },
+  "h1": null,
+  "h2": null,
+  "nav": null,
+  "faces": [
+    {
+      "family": "\"Source Code Pro\"",
+      "src": "url(\"https://file.squarespace-cdn.com/content/v2/namespaces/fonts/libraries/sqsp/assets/537d6335-3c37-49e9-b750-1990be08105c/greek.woff2\") format(\"woff2\")",
+      "weight": "400"
+    },
+    {
+      "family": "\"Source Code Pro\"",
+      "src": "url(\"https://file.squarespace-cdn.com/content/v2/namespaces/fonts/libraries/sqsp/assets/4dd61408-0cb1-4fad-8aa8-5fc24a36f777/latin.woff2\") format(\"woff2\")",
+      "weight": "400"
+    },
+    {
+      "family": "\"Source Code Pro\"",
+      "src": "url(\"https://file.squarespace-cdn.com/content/v2/namespaces/fonts/libraries/sqsp/assets/3a64b3a9-56ce-4016-9de0-4c92bffe37d4/latin-ext.woff2\") format(\"woff2\")",
+      "weight": "400"
+    },
+    {
+      "family": "\"Source Code Pro\"",
+      "src": "url(\"https://file.squarespace-cdn.com/content/v2/namespaces/fonts/libraries/sqsp/assets/48e8621b-998e-4836-a616-b168d3b4e9d2/vietnamese.woff2\") format(\"woff2\")",
+      "weight": "400"
+    },
+    {
+      "family": "\"Source Code Pro\"",
+      "src": "url(\"https://file.squarespace-cdn.com/content/v2/namespaces/fonts/libraries/sqsp/assets/603d441f-4bf3-4d4c-bab6-7480d94299d7/cyrillic.woff2\") format(\"woff2\")",
+      "weight": "400"
+    },
+    {
+      "family": "\"Source Code Pro\"",
+      "src": "url(\"https://file.squarespace-cdn.com/content/v2/namespaces/fonts/libraries/sqsp/assets/2086c8e5-1ace-4cf9-a6ab-a46d53910150/cyrillic-ext.woff2\") format(\"woff2\")",
+      "weight": "400"
+    },
+    {
+      "family": "\"Libre Franklin\"",
+      "src": "url(\"https://file.squarespace-cdn.com/content/v2/namespaces/fonts/libraries/sqsp/assets/fe06f129-c224-4229-b36d-96169875b88d/latin-ext.woff2\") format(\"woff2\")",
+      "weight": "400"
+    },
+    {
+      "family": "\"Libre Franklin\"",
+      "src": "url(\"https://file.squarespace-cdn.com/content/v2/namespaces/fonts/libraries/sqsp/assets/91266143-7eed-4f4b-92b4-17f126dd7d62/vietnamese.woff2\") format(\"woff2\")",
+      "weight": "400"
+    },
+    {
+      "family": "\"Libre Franklin\"",
+      "src": "url(\"https://file.squarespace-cdn.com/content/v2/namespaces/fonts/libraries/sqsp/assets/e65d77f4-968a-40e8-b8db-997d29750811/cyrillic.woff2\") format(\"woff2\")",
+      "weight": "400"
+    },
+    {
+      "family": "\"Libre Franklin\"",
+      "src": "url(\"https://file.squarespace-cdn.com/content/v2/namespaces/fonts/libraries/sqsp/assets/7022a888-060e-4e22-8d8c-6ee5659e0b5c/latin.woff2\") format(\"woff2\")",
+      "weight": "400"
+    },
+    {
+      "family": "\"Libre Franklin\"",
+      "src": "url(\"https://file.squarespace-cdn.com/content/v2/namespaces/fonts/libraries/sqsp/assets/70b0ccd6-c6d0-4745-923d-fd2e40f41619/cyrillic-ext.woff2\") format(\"woff2\")",
+      "weight": "400"
+    },
+    {
+      "family": "\"Fjalla One\"",
+      "src": "url(\"https://file.squarespace-cdn.com/content/v2/namespaces/fonts/libraries/sqsp/assets/e2698111-1dd9-40fa-9a53-26f03096b9f1/latin.woff2\") format(\"woff2\")",
+      "weight": "400"
+    },
+    {
+      "family": "\"Fjalla One\"",
+      "src": "url(\"https://file.squarespace-cdn.com/content/v2/namespaces/fonts/libraries/sqsp/assets/bb6d51af-690f-474b-a3fb-0d168833b4d0/latin-ext.woff2\") format(\"woff2\")",
+      "weight": "400"
+    },
+    {
+      "family": "\"Fjalla One\"",
+      "src": "url(\"https://file.squarespace-cdn.com/content/v2/namespaces/fonts/libraries/sqsp/assets/c11e2ea9-81a6-4f2d-8d15-b4e30e53c51d/cyrillic-ext.woff2\") format(\"woff2\")",
+      "weight": "400"
+    },
+    {
+      "family": "\"Fjalla One\"",
+      "src": "url(\"https://file.squarespace-cdn.com/content/v2/namespaces/fonts/libraries/sqsp/assets/4b0690c2-5fa8-45d2-abc1-9eae7a7adb16/vietnamese.woff2\") format(\"woff2\")",
+      "weight": "400"
+    },
+    {
+      "family": "\"Source Code Pro\"",
+      "src": "url(\"https://file.squarespace-cdn.com/content/v2/namespaces/fonts/libraries/sqsp/assets/88994724-61ec-4340-ad29-be170875989e/cyrillic.woff2\") format(\"woff2\")",
+      "weight": "500"
+    },
+    {
+      "family": "\"Source Code Pro\"",
+      "src": "url(\"https://file.squarespace-cdn.com/content/v2/namespaces/fonts/libraries/sqsp/assets/5cb01bf5-d624-4428-84cf-fc58dbc366e0/latin.woff2\") format(\"woff2\")",
+      "weight": "500"
+    },
+    {
+      "family": "\"Source Code Pro\"",
+      "src": "url(\"https://file.squarespace-cdn.com/content/v2/namespaces/fonts/libraries/sqsp/assets/227b74d9-a052-47eb-b2f1-4382a54cf016/greek-ext.woff2\") format(\"woff2\")",
+      "weight": "500"
+    },
+    {
+      "family": "\"Source Code Pro\"",
+      "src": "url(\"https://file.squarespace-cdn.com/content/v2/namespaces/fonts/libraries/sqsp/assets/ed8677ab-d0b1-4650-8383-b305bee4c3b2/greek.woff2\") format(\"woff2\")",
+      "weight": "500"
+    },
+    {
+      "family": "\"Source Code Pro\"",
+      "src": "url(\"https://file.squarespace-cdn.com/content/v2/namespaces/fonts/libraries/sqsp/assets/e23f9b9b-4523-41ba-b6a6-105eb876d50c/latin-ext.woff2\") format(\"woff2\")",
+      "weight": "500"
+    }
+  ],
+  "loadedFonts": [
+    "acier-bat-solid 400 normal"
+  ],
+  "videoCount": 0,
+  "autoplayVideos": 0,
+  "firstScreenVideo": false,
+  "imgCount": 2,
+  "navLinks": [
+    "-"
+  ],
+  "firstText": [
+    "-",
+    "164-3, Samseong-dong, Gangnam-gu, Seoul, Republic of Korea",
+    "+82.2.323.2046"
+  ],
+  "pageHeight": 1153
+}

@@ -1,0 +1,181 @@
+{
+  "url": "https://www.moonvalley.com",
+  "slug": "ai-moonvalley",
+  "ok": true,
+  "title": "moonvalley - the imagination research company",
+  "bodyBg": "rgb(16, 12, 8)",
+  "bodyColor": "rgb(0, 0, 0)",
+  "body": {
+    "sel": "p",
+    "text": "PRODUCTS",
+    "family": "Inter, \"Inter Placeholder\", sans-serif",
+    "size": "14px",
+    "weight": "500",
+    "lineHeight": "14px",
+    "letterSpacing": "0.02px",
+    "transform": "none",
+    "color": "rgb(219, 218, 198)"
+  },
+  "h1": {
+    "sel": "h1",
+    "text": "DIRECT EVERY DETAIL",
+    "family": "\"PP Neue Corp Compact Medium\", \"PP Neue Corp Compact Medium Placeholder\", sans-serif",
+    "size": "80px",
+    "weight": "400",
+    "lineHeight": "76.8px",
+    "letterSpacing": "normal",
+    "transform": "none",
+    "color": "rgb(219, 218, 198)"
+  },
+  "h2": {
+    "sel": "h2",
+    "text": "FULLY LICENSED, Commercially safe.",
+    "family": "\"PP Neue Corp Compact Semibold\", \"PP Neue Corp Compact Semibold Placeholder\", sans-serif",
+    "size": "68px",
+    "weight": "400",
+    "lineHeight": "74.8px",
+    "letterSpacing": "normal",
+    "transform": "uppercase",
+    "color": "rgb(189, 219, 211)"
+  },
+  "nav": {
+    "sel": "header a, nav a",
+    "text": "PRODUCTS",
+    "family": "sans-serif",
+    "size": "12px",
+    "weight": "400",
+    "lineHeight": "normal",
+    "letterSpacing": "normal",
+    "transform": "none",
+    "color": "rgb(0, 0, 0)"
+  },
+  "faces": [
+    {
+      "family": "\"Fragment Mono\"",
+      "src": "url(\"https://fonts.gstatic.com/s/fragmentmono/v6/4iCr6K5wfMRRjxp0DA6-2CLnB45HhrUI.woff2\") format(\"woff2\")",
+      "weight": "400"
+    },
+    {
+      "family": "\"Fragment Mono\"",
+      "src": "url(\"https://fonts.gstatic.com/s/fragmentmono/v6/4iCr6K5wfMRRjxp0DA6-2CLnB41HhrUI.woff2\") format(\"woff2\")",
+      "weight": "400"
+    },
+    {
+      "family": "\"Fragment Mono\"",
+      "src": "url(\"https://fonts.gstatic.com/s/fragmentmono/v6/4iCr6K5wfMRRjxp0DA6-2CLnB4NHhg.woff2\") format(\"woff2\")",
+      "weight": "400"
+    },
+    {
+      "family": "\"Space Mono\"",
+      "src": "url(\"https://fonts.gstatic.com/s/spacemono/v17/i7dNIFZifjKcF5UAWdDRYERMSHK_IwU.woff2\") format(\"woff2\")",
+      "weight": "400"
+    },
+    {
+      "family": "\"Space Mono\"",
+      "src": "url(\"https://fonts.gstatic.com/s/spacemono/v17/i7dNIFZifjKcF5UAWdDRYERMSXK_IwU.woff2\") format(\"woff2\")",
+      "weight": "400"
+    },
+    {
+      "family": "\"Space Mono\"",
+      "src": "url(\"https://fonts.gstatic.com/s/spacemono/v17/i7dNIFZifjKcF5UAWdDRYERMR3K_.woff2\") format(\"woff2\")",
+      "weight": "400"
+    },
+    {
+      "family": "\"Space Mono\"",
+      "src": "url(\"https://fonts.gstatic.com/s/spacemono/v17/i7dSIFZifjKcF5UAWdDRYERE_FeqEySRV3U.woff2\") format(\"woff2\")",
+      "weight": "700"
+    },
+    {
+      "family": "\"Space Mono\"",
+      "src": "url(\"https://fonts.gstatic.com/s/spacemono/v17/i7dSIFZifjKcF5UAWdDRYERE_FeqEiSRV3U.woff2\") format(\"woff2\")",
+      "weight": "700"
+    },
+    {
+      "family": "\"Space Mono\"",
+      "src": "url(\"https://fonts.gstatic.com/s/spacemono/v17/i7dSIFZifjKcF5UAWdDRYERE_FeqHCSR.woff2\") format(\"woff2\")",
+      "weight": "700"
+    },
+    {
+      "family": "\"Space Mono\"",
+      "src": "url(\"https://fonts.gstatic.com/s/spacemono/v17/i7dPIFZifjKcF5UAWdDRYE58RWq7.woff2\") format(\"woff2\")",
+      "weight": "400"
+    },
+    {
+      "family": "\"Space Mono\"",
+      "src": "url(\"https://fonts.gstatic.com/s/spacemono/v17/i7dPIFZifjKcF5UAWdDRYE98RWq7.woff2\") format(\"woff2\")",
+      "weight": "400"
+    },
+    {
+      "family": "\"Space Mono\"",
+      "src": "url(\"https://fonts.gstatic.com/s/spacemono/v17/i7dPIFZifjKcF5UAWdDRYEF8RQ.woff2\") format(\"woff2\")",
+      "weight": "400"
+    },
+    {
+      "family": "\"Space Mono\"",
+      "src": "url(\"https://fonts.gstatic.com/s/spacemono/v17/i7dMIFZifjKcF5UAWdDRaPpZUFqaHjyV.woff2\") format(\"woff2\")",
+      "weight": "700"
+    },
+    {
+      "family": "\"Space Mono\"",
+      "src": "url(\"https://fonts.gstatic.com/s/spacemono/v17/i7dMIFZifjKcF5UAWdDRaPpZUFuaHjyV.woff2\") format(\"woff2\")",
+      "weight": "700"
+    },
+    {
+      "family": "\"Space Mono\"",
+      "src": "url(\"https://fonts.gstatic.com/s/spacemono/v17/i7dMIFZifjKcF5UAWdDRaPpZUFWaHg.woff2\") format(\"woff2\")",
+      "weight": "700"
+    },
+    {
+      "family": "Geist",
+      "src": "url(\"https://fonts.gstatic.com/s/geist/v4/gyBhhwUxId8gMGYQMKR3pzfaWI_RnOM4mJPby1QNtA.woff2\")",
+      "weight": "400"
+    },
+    {
+      "family": "Geist",
+      "src": "url(\"https://fonts.gstatic.com/s/geist/v4/gyBhhwUxId8gMGYQMKR3pzfaWI_RruM4mJPby1QNtA.woff2\")",
+      "weight": "500"
+    },
+    {
+      "family": "Geist",
+      "src": "url(\"https://fonts.gstatic.com/s/geist/v4/gyBhhwUxId8gMGYQMKR3pzfaWI_RQuQ4mJPby1QNtA.woff2\")",
+      "weight": "600"
+    },
+    {
+      "family": "\"IBM Plex Mono\"",
+      "src": "url(\"https://fonts.gstatic.com/s/ibmplexmono/v20/-F6qfjptAgt5VM-kVkqdyU8n3twJ8lJPg-IUDNg.woff2\")",
+      "weight": "500"
+    },
+    {
+      "family": "\"IBM Plex Mono\"",
+      "src": "url(\"https://fonts.gstatic.com/s/ibmplexmono/v20/-F6qfjptAgt5VM-kVkqdyU8n3pQP8lJPg-IUDNg.woff2\")",
+      "weight": "700"
+    }
+  ],
+  "loadedFonts": [
+    "PP Neue Corp Compact Medium normal normal",
+    "PP Neue Corp Compact Semibold normal normal",
+    "Inter 500 normal",
+    "Inter 400 normal",
+    "Inter 600 normal"
+  ],
+  "videoCount": 25,
+  "autoplayVideos": 2,
+  "firstScreenVideo": true,
+  "imgCount": 10,
+  "navLinks": [
+    "PRODUCTS",
+    "RESOURCES",
+    "ABOUT US",
+    "CONTACT SALES"
+  ],
+  "firstText": [
+    "PRODUCTS",
+    "RESOURCES",
+    "ABOUT US",
+    "CONTACT SALES",
+    "DIRECT EVERY DETAIL",
+    "Studio-grade quality. Frame-perfect control. Trained on licensed data. Powered by Marey.",
+    "START CREATING"
+  ],
+  "pageHeight": 14008
+}

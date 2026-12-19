@@ -1,0 +1,92 @@
+{
+  "url": "https://www.parkpictures.com",
+  "slug": "gl-park",
+  "ok": true,
+  "title": "Park Pictures - home",
+  "bodyBg": "rgb(255, 255, 255)",
+  "bodyColor": "rgb(0, 0, 0)",
+  "body": {
+    "sel": "p",
+    "text": "We use analytics cookies to understand how this site is used. You can accept or ",
+    "family": "UntitledSans-Regular, sans-serif",
+    "size": "14px",
+    "weight": "400",
+    "lineHeight": "19.6px",
+    "letterSpacing": "-0.05px",
+    "transform": "none",
+    "color": "rgb(255, 255, 255)"
+  },
+  "h1": {
+    "sel": "h1",
+    "text": "Park Pictures",
+    "family": "UntitledSans-Regular, sans-serif",
+    "size": "0px",
+    "weight": "400",
+    "lineHeight": "0px",
+    "letterSpacing": "-0.05px",
+    "transform": "none",
+    "color": "rgb(255, 255, 255)"
+  },
+  "h2": {
+    "sel": "h2",
+    "text": "Kelsey Lu - So Help Me God",
+    "family": "UntitledSans-Regular, sans-serif",
+    "size": "36px",
+    "weight": "400",
+    "lineHeight": "43.2px",
+    "letterSpacing": "-0.05px",
+    "transform": "none",
+    "color": "rgb(255, 255, 255)"
+  },
+  "nav": {
+    "sel": "header a, nav a",
+    "text": "Park Pictures",
+    "family": "UntitledSans-Regular, sans-serif",
+    "size": "0px",
+    "weight": "400",
+    "lineHeight": "0px",
+    "letterSpacing": "-0.05px",
+    "transform": "none",
+    "color": "rgb(255, 255, 255)"
+  },
+  "faces": [
+    {
+      "family": "UntitledSans-Regular",
+      "src": "url(\"/assets/fonts/untitled-sans-regular.woff2\") format(\"woff\")",
+      "weight": "400"
+    },
+    {
+      "family": "swiper-icons",
+      "src": "url(\"data:application/font-woff;charset=utf-8;base64, d09GRgABAAAAAAZgABAAAAAADAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABGRlRNAAAGRAAAABoAAAAci6qHkUdERUYAAAWgAAAAIwAAACQAYABXR1BPUwAABhQAAAAuAAAANuAY7+xHU1VCAA",
+      "weight": "400"
+    }
+  ],
+  "loadedFonts": [
+    "UntitledSans-Regular 400 normal"
+  ],
+  "videoCount": 6,
+  "autoplayVideos": 6,
+  "firstScreenVideo": false,
+  "imgCount": 21,
+  "navLinks": [
+    "Park Pictures",
+    "Directors",
+    "Work",
+    "Film & Television",
+    "About",
+    "News",
+    "Contact"
+  ],
+  "firstText": [
+    "Directors",
+    "Work",
+    "Film & Television",
+    "About",
+    "News",
+    "Contact",
+    "Kelsey Lu - So Help Me God",
+    "Savanah Leaf",
+    "Privacy Policy"
+  ],
+  "pageHeight": 7862
+}

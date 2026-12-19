@@ -1,0 +1,151 @@
+{
+  "url": "https://www.4thparty.co.kr",
+  "slug": "kr-4thparty",
+  "ok": true,
+  "title": "포스크리에이티브파티 4th CREATIVE PARTY",
+  "bodyBg": "rgb(241, 241, 241)",
+  "bodyColor": "rgb(103, 103, 103)",
+  "body": {
+    "sel": "p",
+    "text": "4th CREATIVE PARTY는, 20년간 다양한 경험을 가진 전문 인력들이 모여\nVFX제작, 애니메이션 그리고 테마파크 콘텐츠, 뉴미디어 ",
+    "family": "\"Noto Sans KR\", sans-serif",
+    "size": "16px",
+    "weight": "400",
+    "lineHeight": "26px",
+    "letterSpacing": "normal",
+    "transform": "none",
+    "color": "rgb(103, 103, 103)"
+  },
+  "h1": null,
+  "h2": {
+    "sel": "h2",
+    "text": "Game Cinematic ‘Blade & Soul 2’, The Winner of AEAF Awards 2019",
+    "family": "\"Noto Sans KR\", sans-serif",
+    "size": "24px",
+    "weight": "400",
+    "lineHeight": "30px",
+    "letterSpacing": "-0.5px",
+    "transform": "none",
+    "color": "rgb(0, 0, 0)"
+  },
+  "nav": {
+    "sel": "header a, nav a",
+    "text": "About",
+    "family": "\"Noto Sans KR\", sans-serif",
+    "size": "18px",
+    "weight": "700",
+    "lineHeight": "25.2px",
+    "letterSpacing": "normal",
+    "transform": "uppercase",
+    "color": "rgb(255, 255, 255)"
+  },
+  "faces": [
+    {
+      "family": "fc",
+      "src": "url(\"../fontello/font/fc.woff?61304469\") format(\"woff\"), url(\"../fontello/font/fc.ttf?61304469\") format(\"truetype\")",
+      "weight": "normal"
+    },
+    {
+      "family": "FontAwesome",
+      "src": "url(\"../fonts/fontawesome-webfont.woff2?v=4.6.3\") format(\"woff2\"), url(\"../fonts/fontawesome-webfont.woff?v=4.6.3\") format(\"woff\"), url(\"../fonts/fontawesome-webfont.ttf?v=4.6.3\") format(\"truetype\")",
+      "weight": "normal"
+    },
+    {
+      "family": "revicons",
+      "src": "url(\"../fonts/revicons/revicons.woff?5510888\") format(\"woff\"), url(\"../fonts/revicons/revicons.ttf?5510888\") format(\"truetype\")",
+      "weight": "normal"
+    },
+    {
+      "family": "FontAwesome",
+      "src": "url(\"fonts/fontawesome-webfont.woff?v=4.2\") format(\"woff\"), url(\"fonts/fontawesome-webfont.ttf?v=4.2\") format(\"truetype\")",
+      "weight": "normal"
+    },
+    {
+      "family": "\"Open Sans\"",
+      "src": "url(\"css/fonts/OpenSans-Light-webfont.woff\") format(\"woff\"), url(\"css/fonts/OpenSans-Light-webfont.ttf\") format(\"truetype\")",
+      "weight": "300"
+    },
+    {
+      "family": "\"Open Sans\"",
+      "src": "url(\"css/fonts/OpenSans-Regular-webfont.woff\") format(\"woff\"), url(\"css/fonts/OpenSans-Regular-webfont.ttf\") format(\"truetype\")",
+      "weight": "400"
+    },
+    {
+      "family": "\"Open Sans\"",
+      "src": "url(\"css/fonts/OpenSans-Semibold-webfont.woff\") format(\"woff\"), url(\"css/fonts/OpenSans-Semibold-webfont.ttf\") format(\"truetype\")",
+      "weight": "600"
+    },
+    {
+      "family": "\"Open Sans\"",
+      "src": "url(\"css/fonts/OpenSansBold-webfont.woff\") format(\"woff\"), url(\"css/fonts/OpenSansBold-webfont.ttf\") format(\"truetype\")",
+      "weight": "700"
+    },
+    {
+      "family": "icomoon",
+      "src": "url(\"css/fonts/icomoon.woff\") format(\"woff\"), url(\"css/fonts/icomoon.ttf\") format(\"truetype\")",
+      "weight": "normal"
+    },
+    {
+      "family": "linecons",
+      "src": "url(\"css/fonts/linecons.ttf\") format(\"truetype\"), url(\"css/fonts/linecons.woff\") format(\"woff\")",
+      "weight": "400"
+    },
+    {
+      "family": "steadysets",
+      "src": "url(\"css/fonts/steadysets.ttf\") format(\"truetype\"), url(\"css/fonts/steadysets.woff\") format(\"woff\")",
+      "weight": "400"
+    }
+  ],
+  "loadedFonts": [
+    "Noto Sans KR 400 normal",
+    "Noto Sans KR 700 normal",
+    "revicons normal normal",
+    "FontAwesome normal normal",
+    "icomoon normal normal",
+    "Open Sans 400 normal",
+    "Open Sans 700 normal",
+    "Roboto 500 normal"
+  ],
+  "videoCount": 1,
+  "autoplayVideos": 1,
+  "firstScreenVideo": false,
+  "imgCount": 57,
+  "navLinks": [
+    "About",
+    "Visual Effects",
+    "Animation",
+    "New Media",
+    "Inside 4th",
+    "CAREER",
+    "Contact",
+    "Notice"
+  ],
+  "firstText": [
+    "About",
+    "Visual Effects",
+    "Animation",
+    "New Media",
+    "Inside 4th",
+    "CAREER",
+    "Contact",
+    "Notice",
+    "No menu assigned!",
+    "4th CREATIVE PARTY는,",
+    "다양한 경험을 가진 전문 인력들이",
+    "모여",
+    "VFX 제작, 애니메이션, 테마파크 콘텐츠, 그리고 뉴 미디어 기술 개발까지",
+    "높은 수준의 제작 기술 역량과 창의적인 기획력을 바탕으로",
+    "Read More",
+    "0",
+    "Read More",
+    "0",
+    "Read More",
+    "0",
+    "Read More",
+    "0",
+    "Read More",
+    "0",
+    "Read More"
+  ],
+  "pageHeight": 3832
+}

@@ -16,53 +16,56 @@ async function open(opts = {}) {
   return page;
 }
 
-test('hero video autoplays muted inline with a poster', async () => {
+test('hero is one muted inline video with a poster and nothing to click', async () => {
   const page = await open();
-  const v = page.locator('.hero video');
+  const v = page.locator('.reel video');
   for (const a of ['muted', 'playsinline', 'autoplay', 'poster']) assert.ok(await v.getAttribute(a) !== null, a);
+  assert.equal(await page.locator('.reel a, .reel button').count(), 0);
 });
 
-test('princess tab hides hero cards', async () => {
-  const page = await open();
-  await page.click('[data-tab=princess]');
-  assert.equal(await page.locator('.card[data-line=hero]:visible').count(), 0);
-  assert.ok(await page.locator('.card[data-line=princess]:visible').count() > 0);
-});
-
-test('typing a name personalizes the kids title and final line', async () => {
+test('typing a name turns the kids credits into a starring credit', async () => {
   const page = await open();
   await page.fill('#child-name', '하준');
-  assert.equal((await page.textContent('#kids-title')).trim(), '하준, 주연을 맡다');
-  assert.equal((await page.textContent('#final-title')).trim(), '다음 주연은 하준');
+  assert.equal((await page.locator('.js-starring').first().textContent()).trim(), '주연 하준');
+  assert.match(await page.getAttribute('.js-order-link', 'href'), /order\.html\?name=%ED%95%98%EC%A4%80/);
   await page.fill('#child-name', '');
-  assert.equal((await page.textContent('#kids-title')).trim(), '우리 아이가 주연인 영화');
+  assert.equal((await page.locator('.js-starring').first().textContent()).trim(), 'Acto Kids 샘플, 2026');
 });
 
-test('brand comes first: hero speaks for the studio, kids is one line among works', async () => {
+test('studio comes first: h1 is the studio name and four works carry credits', async () => {
   const page = await open();
-  assert.equal((await page.textContent('h1')).trim(), '당신의 이야기를 영화로');
-  assert.equal(await page.locator('.work').count(), 4);
+  assert.equal((await page.textContent('h1')).trim(), '액토 스튜디오');
+  assert.equal(await page.locator('.work .cap b:not(:empty)').count(), 4);
+});
+
+test('home shows no prices and at most one AI mention', async () => {
+  const page = await open();
+  const text = await page.innerText('body');
+  assert.doesNotMatch(text, /\d[\d,]*\s*원|₩/);
+  assert.ok((text.match(/\bAI\b/g) || []).length <= 1);
 });
 
 test('EN switch persists across reload', async () => {
   const page = await open();
   await page.click('#lang-toggle');
   await page.waitForFunction(() => document.documentElement.lang === 'en');
-  const h = await page.textContent('h1');
-  assert.match(h, /film/i);
+  assert.equal((await page.textContent('h1')).trim(), 'Acto Studio');
   await page.reload();
   await page.waitForFunction(() => document.documentElement.lang === 'en');
 });
 
-test('no horizontal scroll on a phone', async () => {
+test('phone: no horizontal scroll and the menu button opens the nav', async () => {
   const page = await open({ viewport: { width: 390, height: 844 } });
-  const ok = await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth);
-  assert.ok(ok);
+  assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth));
+  assert.equal(await page.locator('#menu a').first().isVisible(), false);
+  await page.click('#menu-btn');
+  assert.equal(await page.locator('#menu a').first().isVisible(), true);
+  assert.equal(await page.getAttribute('#menu-btn', 'aria-expanded'), 'true');
 });
 
-test('apply button goes to order page with the scene', async () => {
+test('apply link goes to the order page', async () => {
   const page = await open();
-  await page.click('.hero .cta');
+  await page.click('.js-order-link');
   await page.waitForURL(/order\.html/);
 });
 

@@ -1,0 +1,108 @@
+{
+  "url": "https://www.psyop.com",
+  "slug": "ai-psyop",
+  "ok": true,
+  "title": "Psyop Group",
+  "bodyBg": "rgba(0, 0, 0, 0)",
+  "bodyColor": "rgb(0, 0, 0)",
+  "body": null,
+  "h1": {
+    "sel": "h1",
+    "text": "An independent, artist-led studio collective built on craft and innovation",
+    "family": "\"New Heterodox Mono\", monospace",
+    "size": "56px",
+    "weight": "400",
+    "lineHeight": "50.4px",
+    "letterSpacing": "0.56px",
+    "transform": "uppercase",
+    "color": "rgb(0, 0, 0)"
+  },
+  "h2": null,
+  "nav": {
+    "sel": "header a, nav a",
+    "text": "Work",
+    "family": "\"Ft Calhern\", sans-serif",
+    "size": "12px",
+    "weight": "500",
+    "lineHeight": "10.8px",
+    "letterSpacing": "0.48px",
+    "transform": "uppercase",
+    "color": "rgb(0, 0, 0)"
+  },
+  "faces": [
+    {
+      "family": "\"New Heterodox Mono\"",
+      "src": "local(\"New Heterodox Mono Regular\"), local(\"New Heterodox Mono\"), url(\"../fonts/new-heterodox-mono-400.woff2\") format(\"woff2\"), url(\"../fonts/new-heterodox-mono-400.woff\") format(\"woff\")",
+      "weight": "400"
+    },
+    {
+      "family": "\"New Heterodox Mono\"",
+      "src": "local(\"New Heterodox Mono Bold\"), url(\"../fonts/new-heterodox-mono-700.woff2\") format(\"woff2\"), url(\"../fonts/new-heterodox-mono-700.woff\") format(\"woff\")",
+      "weight": "700"
+    },
+    {
+      "family": "\"Ft Calhern\"",
+      "src": "url(\"../fonts/ft-calhern-300.woff2\") format(\"woff2\"), url(\"../fonts/ft-calhern-300.woff\") format(\"woff\")",
+      "weight": "300"
+    },
+    {
+      "family": "\"Ft Calhern\"",
+      "src": "url(\"../fonts/ft-calhern-500.woff2\") format(\"woff2\"), url(\"../fonts/ft-calhern-500.woff\") format(\"woff\")",
+      "weight": "500"
+    },
+    {
+      "family": "\"Ft Calhern\"",
+      "src": "url(\"../fonts/FTCalhern-RegularItalic.woff2\") format(\"woff2\"), url(\"../fonts/FTCalhern-RegularItalic.woff\") format(\"woff\")",
+      "weight": "300"
+    },
+    {
+      "family": "\"Ft Calhern\"",
+      "src": "url(\"../fonts/FTCalhern-Semibold.woff2\") format(\"woff2\"), url(\"../fonts/FTCalhern-Semibold.woff\") format(\"woff\")",
+      "weight": "600"
+    }
+  ],
+  "loadedFonts": [
+    "New Heterodox Mono 400 normal",
+    "Ft Calhern 300 normal",
+    "Ft Calhern 500 normal"
+  ],
+  "videoCount": 0,
+  "autoplayVideos": 0,
+  "firstScreenVideo": false,
+  "imgCount": 1,
+  "navLinks": [
+    "Work",
+    "Collective",
+    "About",
+    "Psyop Studio",
+    "Contact"
+  ],
+  "firstText": [
+    "Work",
+    "Collective",
+    "About",
+    "Psyop Studio",
+    "Contact",
+    "An independent, artist-led studio collective built on craft and innovation",
+    "An independent,",
+    "An independent,",
+    "artist-led",
+    "studio collective",
+    "studio collective",
+    "built on craft",
+    "built on craft",
+    "and innovation",
+    "built on craft and innovation",
+    "(All Work)",
+    "PSYOP GROUP",
+    "Psyop Group Partners with Free Agents",
+    "•",
+    "Psyop Group Partners with Free Agents",
+    "•",
+    "Psyop Group Partners with Free Agents",
+    "•",
+    "Psyop Group Partners with Free Agents",
+    "•"
+  ],
+  "pageHeight": 900
+}

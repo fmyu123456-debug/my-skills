@@ -1,0 +1,156 @@
+{
+  "url": "https://territorystudio.com",
+  "slug": "ai-territory",
+  "ok": true,
+  "title": "Homepage - Territory Studio",
+  "bodyBg": "rgb(10, 10, 10)",
+  "bodyColor": "rgb(255, 255, 255)",
+  "body": null,
+  "h1": null,
+  "h2": null,
+  "nav": null,
+  "faces": [
+    {
+      "family": "\"Playfair Display\"",
+      "src": "url(\"https://fonts.gstatic.com/s/playfairdisplay/v40/nuFkD-vYSZviVYUb_rj3ij__anPXDTnohkk7yRZrPJ-M.woff2\") format(\"woff2\")",
+      "weight": "400"
+    },
+    {
+      "family": "\"Playfair Display\"",
+      "src": "url(\"https://fonts.gstatic.com/s/playfairdisplay/v40/nuFkD-vYSZviVYUb_rj3ij__anPXDTnojUk7yRZrPJ-M.woff2\") format(\"woff2\")",
+      "weight": "400"
+    },
+    {
+      "family": "\"Playfair Display\"",
+      "src": "url(\"https://fonts.gstatic.com/s/playfairdisplay/v40/nuFkD-vYSZviVYUb_rj3ij__anPXDTnojEk7yRZrPJ-M.woff2\") format(\"woff2\")",
+      "weight": "400"
+    },
+    {
+      "family": "\"Playfair Display\"",
+      "src": "url(\"https://fonts.gstatic.com/s/playfairdisplay/v40/nuFkD-vYSZviVYUb_rj3ij__anPXDTnogkk7yRZrPA.woff2\") format(\"woff2\")",
+      "weight": "400"
+    },
+    {
+      "family": "\"Playfair Display\"",
+      "src": "url(\"https://fonts.gstatic.com/s/playfairdisplay/v40/nuFkD-vYSZviVYUb_rj3ij__anPXDTnohkk7yRZrPJ-M.woff2\") format(\"woff2\")",
+      "weight": "700"
+    },
+    {
+      "family": "\"Playfair Display\"",
+      "src": "url(\"https://fonts.gstatic.com/s/playfairdisplay/v40/nuFkD-vYSZviVYUb_rj3ij__anPXDTnojUk7yRZrPJ-M.woff2\") format(\"woff2\")",
+      "weight": "700"
+    },
+    {
+      "family": "\"Playfair Display\"",
+      "src": "url(\"https://fonts.gstatic.com/s/playfairdisplay/v40/nuFkD-vYSZviVYUb_rj3ij__anPXDTnojEk7yRZrPJ-M.woff2\") format(\"woff2\")",
+      "weight": "700"
+    },
+    {
+      "family": "\"Playfair Display\"",
+      "src": "url(\"https://fonts.gstatic.com/s/playfairdisplay/v40/nuFkD-vYSZviVYUb_rj3ij__anPXDTnogkk7yRZrPA.woff2\") format(\"woff2\")",
+      "weight": "700"
+    },
+    {
+      "family": "\"Playfair Display\"",
+      "src": "url(\"https://fonts.gstatic.com/s/playfairdisplay/v40/nuFkD-vYSZviVYUb_rj3ij__anPXDTnohkk7yRZrPJ-M.woff2\") format(\"woff2\")",
+      "weight": "900"
+    },
+    {
+      "family": "\"Playfair Display\"",
+      "src": "url(\"https://fonts.gstatic.com/s/playfairdisplay/v40/nuFkD-vYSZviVYUb_rj3ij__anPXDTnojUk7yRZrPJ-M.woff2\") format(\"woff2\")",
+      "weight": "900"
+    },
+    {
+      "family": "\"Playfair Display\"",
+      "src": "url(\"https://fonts.gstatic.com/s/playfairdisplay/v40/nuFkD-vYSZviVYUb_rj3ij__anPXDTnojEk7yRZrPJ-M.woff2\") format(\"woff2\")",
+      "weight": "900"
+    },
+    {
+      "family": "\"Playfair Display\"",
+      "src": "url(\"https://fonts.gstatic.com/s/playfairdisplay/v40/nuFkD-vYSZviVYUb_rj3ij__anPXDTnogkk7yRZrPA.woff2\") format(\"woff2\")",
+      "weight": "900"
+    },
+    {
+      "family": "\"Playfair Display\"",
+      "src": "url(\"https://fonts.gstatic.com/s/playfairdisplay/v40/nuFiD-vYSZviVYUb_rj3ij__anPXDTjYgEM86xRbPQ.woff2\") format(\"woff2\")",
+      "weight": "400"
+    },
+    {
+      "family": "\"Playfair Display\"",
+      "src": "url(\"https://fonts.gstatic.com/s/playfairdisplay/v40/nuFiD-vYSZviVYUb_rj3ij__anPXDTPYgEM86xRbPQ.woff2\") format(\"woff2\")",
+      "weight": "400"
+    },
+    {
+      "family": "\"Playfair Display\"",
+      "src": "url(\"https://fonts.gstatic.com/s/playfairdisplay/v40/nuFiD-vYSZviVYUb_rj3ij__anPXDTLYgEM86xRbPQ.woff2\") format(\"woff2\")",
+      "weight": "400"
+    },
+    {
+      "family": "\"Playfair Display\"",
+      "src": "url(\"https://fonts.gstatic.com/s/playfairdisplay/v40/nuFiD-vYSZviVYUb_rj3ij__anPXDTzYgEM86xQ.woff2\") format(\"woff2\")",
+      "weight": "400"
+    },
+    {
+      "family": "\"Playfair Display\"",
+      "src": "url(\"https://fonts.gstatic.com/s/playfairdisplay/v40/nuFiD-vYSZviVYUb_rj3ij__anPXDTjYgEM86xRbPQ.woff2\") format(\"woff2\")",
+      "weight": "700"
+    },
+    {
+      "family": "\"Playfair Display\"",
+      "src": "url(\"https://fonts.gstatic.com/s/playfairdisplay/v40/nuFiD-vYSZviVYUb_rj3ij__anPXDTPYgEM86xRbPQ.woff2\") format(\"woff2\")",
+      "weight": "700"
+    },
+    {
+      "family": "\"Playfair Display\"",
+      "src": "url(\"https://fonts.gstatic.com/s/playfairdisplay/v40/nuFiD-vYSZviVYUb_rj3ij__anPXDTLYgEM86xRbPQ.woff2\") format(\"woff2\")",
+      "weight": "700"
+    },
+    {
+      "family": "\"Playfair Display\"",
+      "src": "url(\"https://fonts.gstatic.com/s/playfairdisplay/v40/nuFiD-vYSZviVYUb_rj3ij__anPXDTzYgEM86xQ.woff2\") format(\"woff2\")",
+      "weight": "700"
+    }
+  ],
+  "loadedFonts": [
+    "Playfair Display 400 normal",
+    "Tin 400 normal",
+    "Tin 700 normal",
+    "Tin 100 normal",
+    "Font Awesome 5 Brands 400 normal"
+  ],
+  "videoCount": 0,
+  "autoplayVideos": 0,
+  "firstScreenVideo": false,
+  "imgCount": 8,
+  "navLinks": [
+    "Contact"
+  ],
+  "firstText": [
+    "Explore",
+    "Contact",
+    "Screen Graphics",
+    "Design & VFX",
+    "Titles Design",
+    "Creative Advertising",
+    "Gaming",
+    "Experiential",
+    "Territory For Brands",
+    "Digital Product",
+    "About Us",
+    "Jobs",
+    "Work Experience",
+    "News",
+    "Contact",
+    "© Territory Studio 2026",
+    "Terms and Conditions",
+    "Privacy Policy",
+    "Screen Graphics",
+    "Design & VFX",
+    "Titles Design",
+    "Creative Advertising",
+    "Gaming",
+    "Experiential",
+    "Territory For Brands"
+  ],
+  "pageHeight": 900
+}

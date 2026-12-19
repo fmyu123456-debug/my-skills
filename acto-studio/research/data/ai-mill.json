@@ -1,0 +1,118 @@
+{
+  "url": "https://www.themill.com",
+  "slug": "ai-mill",
+  "ok": true,
+  "title": "Creative craft, designed to scale. — The Mill",
+  "bodyBg": "rgba(0, 0, 0, 0)",
+  "bodyColor": "rgb(0, 0, 0)",
+  "body": {
+    "sel": "p",
+    "text": "We value your privacy",
+    "family": "Metric, ui-sans-serif, system-ui, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
+    "size": "18px",
+    "weight": "700",
+    "lineHeight": "24px",
+    "letterSpacing": "normal",
+    "transform": "none",
+    "color": "rgb(208, 208, 208)"
+  },
+  "h1": {
+    "sel": "h1",
+    "text": "Creative craft,designed to scale.",
+    "family": "Copernicus, serif",
+    "size": "30px",
+    "weight": "400",
+    "lineHeight": "37.5px",
+    "letterSpacing": "-1.05px",
+    "transform": "none",
+    "color": "rgb(255, 255, 255)"
+  },
+  "h2": {
+    "sel": "h2",
+    "text": "The Mill is a global creative studio with more than 36 years of experience desig",
+    "family": "Copernicus, serif",
+    "size": "46px",
+    "weight": "400",
+    "lineHeight": "50.6px",
+    "letterSpacing": "-1.61px",
+    "transform": "none",
+    "color": "rgb(255, 255, 255)"
+  },
+  "nav": {
+    "sel": "header a, nav a",
+    "text": "Work",
+    "family": "Metric, ui-sans-serif, system-ui, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
+    "size": "16px",
+    "weight": "500",
+    "lineHeight": "24px",
+    "letterSpacing": "normal",
+    "transform": "none",
+    "color": "rgba(255, 255, 255, 0.6)"
+  },
+  "faces": [
+    {
+      "family": "Copernicus",
+      "src": "url(\"../fonts/Copernicus-Book.woff2\") format(\"woff2\")",
+      "weight": "400"
+    },
+    {
+      "family": "Copernicus",
+      "src": "url(\"../fonts/Copernicus-BookItalic.woff2\") format(\"woff2\")",
+      "weight": "400"
+    },
+    {
+      "family": "Metric",
+      "src": "url(\"../fonts/metric-regular.woff2\") format(\"woff2\")",
+      "weight": "400"
+    },
+    {
+      "family": "Metric",
+      "src": "url(\"../fonts/metric-medium.woff2\") format(\"woff2\")",
+      "weight": "500"
+    }
+  ],
+  "loadedFonts": [
+    "Copernicus 400 normal",
+    "Copernicus 400 italic",
+    "Metric 400 normal",
+    "Metric 500 normal"
+  ],
+  "videoCount": 19,
+  "autoplayVideos": 1,
+  "firstScreenVideo": true,
+  "imgCount": 29,
+  "navLinks": [
+    "Work",
+    "News",
+    "About Us",
+    "Contact"
+  ],
+  "firstText": [
+    "We value your privacy",
+    "We use cookies to enhance your browsing experience, serve personalised ads or content, and analyse our traffic. By clicking \"Accept All\", you consent to our use of cookies.",
+    "No cookies to display.",
+    "No cookies to display.",
+    "Work",
+    "News",
+    "About Us",
+    "Contact",
+    "World-class campaigns",
+    "Storytelling beyond the screen",
+    "Brand & Content",
+    "Film & Series",
+    "Louis Vuitton",
+    "Ralph Lauren",
+    "UrbanSoccer",
+    "News",
+    "News",
+    "News",
+    "News",
+    "News",
+    "News",
+    "Work",
+    "News",
+    "About",
+    "Contact"
+  ],
+  "pageHeight": 5547
+}
