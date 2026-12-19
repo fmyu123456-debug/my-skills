@@ -60,3 +60,18 @@
 ## 20라운드 재확인: 스노우 AI 프로필
 - "출시 2개월 150억 원"은 여전히 출처 하나(제목이 맞지 않는 페이지)뿐 → **검증 안 됨으로 격하.** 인용하지 않는다.
 - 공식 확인된 것: 네이버 보도자료 — 스노우 AI 아바타 서비스 보름 만에 사용자 20만 명 이상(2023-01), 에픽 AI 크리스마스 176개국 동시 출시(2023-12). 출처: https://www.navercorp.com/media/pressReleasesDetail?seq=31037 , https://www.navercorp.com/media/pressReleasesDetail?seq=31536
+
+## 1-10. 26라운드: 포토부스 실적(인접 업종)과 해외 키즈 AI 영상 투자
+**국내 포토부스 (사진 찍는 경험 상품의 교훈)**
+- 포토이즘(서북) 2025 매출 569억 원(2022년 250억에서 성장), 다만 판관비 증가로 영업적자 해도 있음. 인생네컷(엘케이벤쳐스) 매출 2022년 약 250억 → 2025년 126억, 영업이익 45억 → -52억. 진입장벽이 낮아 "가게가 손님보다 많아짐". 출처: https://brunch.co.kr/@tommyhslee/175 , https://www.asiae.co.kr/en/article/2026021709433718191
+- 키즈 사진관 개별 매출 공시는 못 찾음 → 공정위 가맹사업 정보공개서(franchise.ftc.go.kr)에서 브랜드별 확인 필요(미조사).
+- 교훈(판단): 유행 상품은 따라 하기 쉬우면 2~3년 안에 공급 과잉. 액토도 "AI로 아이 영상"은 금방 흔해짐 → 쉽게 못 베끼는 것(연출·이야기·고객 데이터·재구매 관계)에 돈을 써야 함. 01의 결론과 같음.
+
+**해외 키즈 AI 영상 투자 (시장이 있다는 신호)**
+- Giant: 아이가 등장하는 맞춤 에피소드 앱, 시드 800만 달러(2026 초 발표), 2025-05 출시 후 맞춤 에피소드 20만 편 이상 생성. 출처: https://gamesbeat.com/giant-raises-8m-to-build-interactive-storytelling-for-kids/ , https://edtechinnovationhub.com/news/giant-raises-8m-to-scale-ai-driven-interactive-storytelling-for-children
+- Magic Story: AI 에이전트로 아이 맞춤 모험 이야기, 시드 400만 달러. 출처: https://gamesbeat.com/magic-story-launches-ai-based-media-platform-for-children-to-create-their-own-adventures
+- Pixley(YC 2025): 가족용 AI 만화를 몇 분 만에. 출처: https://ycombinator.com/companies/pixley-ai
+- Animaj: AI 키즈 콘텐츠 8,500만 달러(2025-06), 구글 AI Futures Fund 100만 달러(2026-03). 출처: https://www.animationmagazine.net/2025/06/ai-kids-media-co-animaj-scores-85m-investment-from-harbourview-bpifrance , https://www.bloomberg.com/news/articles/2026-03-11/google-backs-animaj-studio-using-ai-to-make-content-for-kids-on-youtube
+- 판단:
+  - 긍정: "아이가 주인공인 AI 영상"에 투자자 돈이 들어오고 있음 → 수요 검증 신호.
+  - 위험: Giant 같은 앱이 한국어를 지원하면 **셀프 앱(저가·즉시) vs 액토(감독 제작·행사용 프리미엄)** 구도가 됨. 액토는 앱과 가격으로 싸우지 않고 "행사날 틀어줄 완성 영화 + 사람 감독"으로 간다. 08-4(무료 경쟁)와 같은 결론.
