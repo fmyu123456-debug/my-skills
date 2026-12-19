@@ -32,3 +32,9 @@
 
 ## 다음 라운드
 - 생일 날짜 기반 리마인드 마케팅(재구매), 선물하기 플랫폼(카톡 선물하기 입점 조건)
+
+## 7-4. 재구매 (13라운드)
+- 이커머스 평균 재구매율 약 28%(Metrilo) / 약 16.5%(Bluecore, 100+ 리테일러). 업종마다 차이 큼. 출처: https://www.brevo.com/blog/ecommerce-customer-retention-strategies/
+- 생일 이메일은 일반 프로모션 대비 거래율 3~5배라는 주장(Klaviyo 2025 인용, 원문 미확인). 발송 시점: 생일 7~14일 전 + 당일 + 월중 리마인드. 출처: https://everything-pr.com/marketing-and-birthday-emails , https://www.rivo.io/blog/birthday-rewards-delight-journey
+- 액토 적용(판단): 액토는 **주문서에 아이 생일을 이미 받는다** → 매년 생일 14일 전 카카오 알림톡 "올해 영상 만들까요?"(알림톡 수신 동의 필요). 아이는 해마다 자라니 "1살·2살·3살 영화 시리즈"가 자연스러운 재구매 이유. 생일 외에 입학·졸업·어린이날도 같은 방식.
+- 재구매율 20%만 돼도 고객 100명 → 다음 해 20건 자동 매출(추정).
