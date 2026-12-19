@@ -25,3 +25,10 @@
 
 ## 다음 라운드
 - 업로드 빈도·시간대 데이터, 국내 육아 계정 협업 단가
+
+## 3-5. 업로드 빈도 (11라운드)
+- Buffer(200만+ 게시물): **주 3~5회가 도달·성장·지속성의 균형점.** 주 6~9회는 주 1~2회보다 팔로워 증가율 약 3.7배(0.44%), 그 이상은 효과 체감. 단, 인과가 아닌 상관. 출처: https://buffer.com/resources/how-often-to-post-on-instagram/
+- Netinfluencer(7억+ 게시물): 주 2~3회 성장 19% → 주 10회+ 79%. 출처: https://www.netinfluencer.com/?p=39617
+- Socialinsider: 작은 계정은 월 8개 릴스, 큰 계정은 월 20개. 출처: https://www.socialinsider.io/blog/instagram-benchmark-study/
+- 브랜드들의 릴스 게시량 2026 초 전년 대비 약 +35%(경쟁 심화). 출처: https://metricool.com/instagram-trends/
+- 액토 적용(판단): 혼자 운영 기준 **릴스 주 4회 + 쇼츠는 같은 영상 재활용(워터마크 없는 원본)**. 소재는 체험단 영상 20편 + 제작 과정 + 비포/애프터로 첫 두 달치(약 35개) 확보 가능(추정).
