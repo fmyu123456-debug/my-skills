@@ -36,7 +36,9 @@ async function fillValid(page, n = 3) {
   await page.fill('#story', '공룡을 좋아하고 하늘을 나는 게 꿈이에요.');
   await page.fill('#parent-name', '김예원');
   await page.fill('#phone', '010-1234-5678');
+  await page.check('#consent-guardian');
   await page.check('#consent-required');
+  await page.check('#consent-review');
 }
 
 test('ref in the URL preselects that scene', async () => {
@@ -63,6 +65,29 @@ test('double click sends one order with three jpeg photos', async () => {
   for (const p of sent[0].photos) assert.ok(p.dataUrl.startsWith('data:image/jpeg'));
   assert.match(sent[0].orderId, /^AK-\d{6}-[A-Z0-9]{4}$/);
   assert.match(await page.textContent('#done'), new RegExp(sent[0].orderId));
+});
+
+test('guardian and review consents are required, birthday and alimtalk are sent when given', async () => {
+  const { page, sent } = await open();
+  await fillValid(page);
+  await page.uncheck('#consent-guardian');
+  await page.uncheck('#consent-review');
+  await page.click('#submit');
+  await page.waitForSelector('#errors li');
+  const errs = await page.textContent('#errors');
+  assert.match(errs, /법정대리인/);
+  assert.match(errs, /후기/);
+  assert.equal(sent.length, 0);
+  await page.check('#consent-guardian');
+  await page.check('#consent-review');
+  await page.check('#consent-alimtalk');
+  await page.fill('#birthday', '2025-06-01');
+  await page.click('#submit');
+  await page.waitForSelector('#done:not([hidden])');
+  assert.equal(sent[0].consentGuardian, true);
+  assert.equal(sent[0].consentReview, true);
+  assert.equal(sent[0].consentAlimtalk, true);
+  assert.equal(sent[0].birthday, '2025-06-01');
 });
 
 test('a file that is not an image shows the decode message', async () => {

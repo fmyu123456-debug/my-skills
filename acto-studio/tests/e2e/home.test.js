@@ -49,7 +49,7 @@ test('the small top-left mark hides while the big wordmark is on screen', async 
 test('home shows no prices and at most one AI mention', async () => {
   const page = await open();
   const text = await page.innerText('body');
-  assert.doesNotMatch(text, /\d[\d,]*\s*원|₩/);
+  assert.doesNotMatch(text, /\d[\d,]*\s*(만\s*)?원|₩/);
   assert.ok((text.match(/\bAI\b/g) || []).length <= 1);
 });
 

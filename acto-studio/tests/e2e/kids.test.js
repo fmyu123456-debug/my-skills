@@ -33,7 +33,7 @@ test('a typed name reaches the scene links and the closing line', async () => {
 test('launch prices are shown as planned prices', async () => {
   const page = await open();
   const text = await page.innerText('.price');
-  for (const p of ['39,000', '59,000', '129,000', '29,000', '+20,000']) assert.ok(text.includes(p), p);
+  for (const p of ['39,000', '99,000', '149,000', '99,000~', '29,000', '+20,000']) assert.ok(text.includes(p), p);
 });
 
 test('phone: no horizontal scroll, no third-party names', async () => {

@@ -6,7 +6,8 @@
 var SHEET_NAME = '주문';
 var ROOT_FOLDER = 'Acto Studio 주문';
 var HEADERS = ['접수시각', '주문번호', '상태', '라인', '레퍼런스', '아이이름', '스토리', '신청자', '휴대폰', '인스타',
-  '홍보동의', '사진폴더', '초안링크', '검수 OK', '완성링크', '사용크레딧', '메모'];
+  '홍보동의', '사진폴더', '초안링크', '검수 OK', '완성링크', '사용크레딧', '메모',
+  '보호자확인', '후기표시동의', '알림톡동의', '생일', '힉스필드삭제'];
 var LINES = { hero: '히어로', princess: '공주' };
 var ID_PATTERN = /^AK-\d{6}-[A-Z0-9]{4}$/;
 
@@ -20,7 +21,9 @@ function buildRow(body, receivedAt, folderUrl) {
   return [
     receivedAt, safeCell(body.orderId), '접수', LINES[body.line] || safeCell(body.line), safeCell(body.referenceId),
     safeCell(body.childName), safeCell(body.story), safeCell(c.name), safeCell(c.phone), safeCell(c.instagram),
-    body.consentPromo ? '예' : '아니오', folderUrl, '', false, '', '', ''
+    body.consentPromo ? '예' : '아니오', folderUrl, '', false, '', '', '',
+    body.consentGuardian ? '예' : '아니오', body.consentReview ? '예' : '아니오',
+    body.consentAlimtalk ? '예' : '아니오', body.consentAlimtalk ? safeCell(body.birthday) : '', false
   ];
 }
 
@@ -51,7 +54,9 @@ function doPost(e) {
   try {
     var body = JSON.parse(e.postData.contents);
     if (!ID_PATTERN.test(body.orderId || '')) return json({ ok: false, error: 'orderId' });
-    if (body.consentRequired !== true) return json({ ok: false, error: 'consent' });
+    if (body.consentRequired !== true || body.consentGuardian !== true || body.consentReview !== true) {
+      return json({ ok: false, error: 'consent' });
+    }
     var photos = body.photos || [];
     if (photos.length < 3 || photos.length > 5) return json({ ok: false, error: 'photos' });
 
@@ -69,6 +74,7 @@ function doPost(e) {
 
     sh.appendRow(buildRow(body, new Date(), folder.getUrl()));
     sh.getRange(sh.getLastRow(), 14).insertCheckboxes();
+    sh.getRange(sh.getLastRow(), 22).insertCheckboxes();
     return json({ ok: true, orderId: body.orderId });
   } catch (err) {
     return json({ ok: false, error: 'server' });

@@ -20,7 +20,19 @@ export function validateOrder(o) {
   if (!o.referenceId) errors.push('err.reference');
   if ([...String(o.story ?? '')].length > 1000) errors.push('err.storyLong');
   if (o.consentRequired !== true) errors.push('err.consent');
+  if (o.consentGuardian !== true) errors.push('err.guardian');
+  if (o.consentReview !== true) errors.push('err.review');
+  if (o.birthday && !isValidBirthday(o.birthday)) errors.push('err.birthday');
   return { ok: errors.length === 0, errors };
+}
+
+// Optional child birthday, YYYY-MM-DD, a real date from 2010 up to today.
+export function isValidBirthday(s, today = new Date()) {
+  const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(s));
+  if (!m) return false;
+  const d = new Date(Date.UTC(+m[1], +m[2] - 1, +m[3]));
+  if (d.getUTCMonth() !== +m[2] - 1 || d.getUTCDate() !== +m[3]) return false;
+  return +m[1] >= 2010 && d.getTime() <= today.getTime();
 }
 
 export function makeOrderId(now, rand = Math.random) {

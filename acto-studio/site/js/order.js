@@ -6,11 +6,13 @@ import { ORDER_ENDPOINT } from './config.js';
 const DRAFT_KEY = 'acto.draft';
 const $ = (s) => document.querySelector(s);
 const state = { lang: 'ko', dict: {}, refs: [], photos: [], sending: false, orderId: null };
-const TEXT_FIELDS = ['child-name', 'story', 'parent-name', 'phone', 'instagram'];
+const TEXT_FIELDS = ['child-name', 'story', 'parent-name', 'phone', 'instagram', 'birthday'];
+const CHECKS = { promo: 'consent-promo', alimtalk: 'consent-alimtalk' };
 
 // ---------- draft (everything but photos survives a reload or a dropped connection)
 function saveDraft() {
-  const d = { ref: selectedRef(), promo: $('#consent-promo').checked, orderId: state.orderId };
+  const d = { ref: selectedRef(), orderId: state.orderId };
+  for (const [k, id] of Object.entries(CHECKS)) d[k] = $(`#${id}`).checked;
   for (const id of TEXT_FIELDS) d[id] = $(`#${id}`).value;
   try { sessionStorage.setItem(DRAFT_KEY, JSON.stringify(d)); } catch {}
 }
@@ -85,8 +87,12 @@ function collect() {
     childName: normalizeName($('#child-name').value),
     referenceId: selectedRef(),
     story: $('#story').value.trim(),
+    birthday: $('#birthday').value,
     consentRequired: $('#consent-required').checked,
+    consentGuardian: $('#consent-guardian').checked,
+    consentReview: $('#consent-review').checked,
     consentPromo: $('#consent-promo').checked,
+    consentAlimtalk: $('#consent-alimtalk').checked,
     contact: { name: $('#parent-name').value.trim(), phone: $('#phone').value.trim(), instagram: $('#instagram').value.trim() },
     photos: state.photos.map(({ name, dataUrl }) => ({ name, dataUrl })),
   };
@@ -154,7 +160,7 @@ async function init() {
   renderRefs(q.get('ref') || draft.ref || '');
   for (const id of TEXT_FIELDS) if (draft[id]) $(`#${id}`).value = draft[id];
   if (q.get('name') && !draft['child-name']) $('#child-name').value = q.get('name').slice(0, 20);
-  $('#consent-promo').checked = !!draft.promo;
+  for (const [k, id] of Object.entries(CHECKS)) $(`#${id}`).checked = !!draft[k];
   updateStory();
   saveDraft();
 

@@ -43,7 +43,7 @@
       "title": "Hands",
       "line": "Brand film draft"
     },
-    "note": "Every frame on this page is a sample or draft Acto Studio made with generative models. We will swap them for client work as it comes in."
+    "note": "Every frame on this page is a sample or draft Acto Studio made with generative models, and the people in them are fictional. In client films, how closely a face matches depends on the photos, so we show you a draft before anything is final."
   },
   "kids": {
     "label": "Acto Kids",
@@ -84,7 +84,7 @@
     "parentName": "Your name",
     "phone": "Mobile number (we send the draft on KakaoTalk)",
     "instagram": "Instagram handle (optional)",
-    "consentRequired": "(Required) I agree that the photos and story are used only to make the film, are sent to an overseas video generation service (Higgsfield) for that purpose, and are deleted 30 days after delivery.",
+    "consentRequired": "(Required) I agree that the photos and story are used only to make this film, that photos showing my child's face are used for AI video synthesis, and that processing is entrusted to a video generation service in the United States (Higgsfield). Photos are deleted there right after delivery and by Acto after 30 days.",
     "consentPromo": "(Optional) I agree that the finished film may be used to promote the Acto Studio reviewer program.",
     "submit": "Apply",
     "sending": "Sending…",
@@ -93,7 +93,12 @@
     "doneId": "Application number",
     "doneNext": "We will make drafts in order and send yours on KakaoTalk. Please mention your application number if you contact us.",
     "back": "Home",
-    "soon": "The application page is coming soon"
+    "soon": "The application page is coming soon",
+    "consentGuardian": "(Required) I am the parent or legal guardian of the child in the photos.",
+    "consentReview": "(Required) When I post a review, I will state that Acto Studio gave me the film for free.",
+    "consentAlimtalk": "(Optional) Send me draft and delivery updates and birthday greetings on KakaoTalk.",
+    "birthday": "Child's birthday (optional, used only for a birthday message)",
+    "privacy": "Details are in our privacy policy."
   },
   "contact": {
     "label": "Contact",
@@ -103,7 +108,7 @@
   "kidsPage": {
     "title": "Acto Kids — Acto Studio",
     "h1": "Acto Kids",
-    "lead": "A fantasy short starring your child. From a few photos and a story, we make a 30-second film with their face clearly on screen.",
+    "lead": "A fantasy short starring your child. From a few photos and a story, we make a 15-second to 1-minute film with their face clearly on screen.",
     "scenes": "Pick a scene",
     "hero": "Hero",
     "heroSub": "Your child faces an original creature one on one.",
@@ -121,26 +126,31 @@
     "f4d": "Once you like the draft, we render it again in 1080p and send it over.",
     "priceH": "Pricing",
     "priceNote": "Planned launch prices in KRW. Right now we only take reviewer applications.",
-    "promiseH": "Our promise",
-    "p1": "At the draft stage, we remake it for free within your revision count.",
-    "p2": "If we cannot get your child's face right, you get a full refund.",
-    "p3": "Photos are used only to make the film and deleted 30 days after delivery.",
-    "p4": "No characters or costumes from other companies. Every creature and princess world is an Acto Studio original.",
+    "promiseH": "The Acto promise",
+    "p1": "Every price is on this page. Nothing is added after you pay.",
+    "p2": "We never sell the 1080p file separately. It comes with every plan.",
+    "p3": "Full refund until you approve the draft. After that we refund the work not yet done, as set out in our terms.",
+    "p4": "Your child's photos are never used for training. We delete them from the production tool right after delivery, and our own copy after 30 days.",
     "faqH": "Questions",
     "cast": "Who stars next?",
     "castNamed": "Next, starring {name}",
-    "cta": "Apply as a reviewer"
+    "cta": "Apply as a reviewer",
+    "p5": "No characters or costumes from other companies. Every creature and princess world is an Acto Studio original.",
+    "p6": "Every finished film is marked as made with AI."
   },
   "price": {
-    "basic": "Basic",
-    "basicD": "One 30-second vertical film, 1 revision",
-    "standard": "Standard",
-    "standardD": "Adds a name title, thumbnail, horizontal cut, 2 revisions",
-    "premium": "Premium",
-    "premiumD": "90-second horizontal film for a first birthday, 3 scenes, closing message",
+    "taste": "Taster",
+    "tasteD": "15-second vertical film, 1 to 2 scenes. For a first try",
+    "main": "Feature",
+    "mainD": "30 to 60 seconds, 4 to 8 scenes, music and captions, 2 revisions",
+    "family": "Feature + family cut",
+    "familyD": "Adds scenes with parents and siblings",
+    "dol": "First-birthday opening film",
+    "dolD": "1-minute horizontal film plus a 15-second vertical invitation",
     "sibling": "Add a sibling",
     "siblingD": "One more child in the same film",
-    "open": "Launch price, Standard, first 30 orders"
+    "open": "Launch price, Taster, first 30 orders",
+    "file": "The 1080p final file is included with every plan at no extra cost."
   },
   "faq": {
     "q1": "Which photos work best?",
@@ -150,7 +160,7 @@
     "q3": "Can you add my child's favorite cartoon character?",
     "a3": "We cannot use other companies' characters. Tell us their favorite colors, animals or powers and we will build an original scene around them.",
     "q4": "What do reviewers do?",
-    "a4": "Reviewers receive the finished film and post it on Instagram with us. We ask for that consent separately when you apply."
+    "a4": "Reviewers get the film for free and post about it on Instagram. Every post must say the film was provided for free. Using your film in our promotion needs a separate consent at sign-up."
   },
   "err": {
     "name": "Enter your child's name in 1 to 20 characters.",
@@ -164,7 +174,10 @@
     "parentName": "Enter your name.",
     "phone": "Check your mobile number.",
     "notReady": "We are not taking applications yet. Please message us on Instagram.",
-    "network": "It did not go through. Your answers are kept; press Send again."
+    "network": "It did not go through. Your answers are kept; press Send again.",
+    "guardian": "Please confirm you are the parent or legal guardian.",
+    "review": "Please agree to the review disclosure.",
+    "birthday": "Please check the birthday date."
   },
   "looks": {
     "awe": "35mm feature",
