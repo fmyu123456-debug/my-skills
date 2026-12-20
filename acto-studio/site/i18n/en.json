@@ -84,7 +84,7 @@
     "parentName": "Your name",
     "phone": "Mobile number (we send the draft on KakaoTalk)",
     "instagram": "Instagram handle (optional)",
-    "consentRequired": "(Required) I agree that the photos and story are used only to make this film, that photos showing my child's face are used for AI video synthesis, and that processing is entrusted to a video generation service in the United States (Higgsfield). Photos are deleted there right after delivery and by Acto after 30 days.",
+    "consentRequired": "(Required) I agree that the photos and story are used only to make this film, that photos showing my child's face are used for AI video synthesis, and that processing is entrusted to an overseas AI video service (named, with its country, in our privacy policy). Photos are deleted there right after delivery and by Acto after 30 days.",
     "consentPromo": "(Optional) I agree that the finished film may be used to promote the Acto Studio reviewer program.",
     "submit": "Apply",
     "sending": "Sending…",
@@ -160,7 +160,11 @@
     "q3": "Can you add my child's favorite cartoon character?",
     "a3": "We cannot use other companies' characters. Tell us their favorite colors, animals or powers and we will build an original scene around them.",
     "q4": "What do reviewers do?",
-    "a4": "Reviewers get the film for free and post about it on Instagram. Every post must say the film was provided for free. Using your film in our promotion needs a separate consent at sign-up."
+    "a4": "Reviewers get the film for free and post about it on Instagram. Every post must say the film was provided for free. Using your film in our promotion needs a separate consent at sign-up.",
+    "q5": "How do refunds work?",
+    "a5": "Full refund until you approve the draft. After approval we refund the work not yet done, and if we cannot get your child's face right you get everything back. We explain this before you pay.",
+    "q6": "What happens to the photos I send?",
+    "a6": "They are used only to make the film, never for AI training. We delete them from the video tool on delivery day, delete our own copy after 30 days, and let you know when it is done."
   },
   "err": {
     "name": "Enter your child's name in 1 to 20 characters.",

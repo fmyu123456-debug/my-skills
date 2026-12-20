@@ -1,7 +1,7 @@
 // Pure helpers shared with Code.gs (kept in sync by hand; Code.gs has no modules).
 export const HEADERS = ['접수시각', '주문번호', '상태', '라인', '레퍼런스', '아이이름', '스토리', '신청자', '휴대폰', '인스타',
   '홍보동의', '사진폴더', '초안링크', '검수 OK', '완성링크', '사용크레딧', '메모',
-  '보호자확인', '후기표시동의', '알림톡동의', '생일', '힉스필드삭제'];
+  '보호자확인', '후기표시동의', '알림톡동의', '생일', '제작도구삭제'];
 
 const LINES = { hero: '히어로', princess: '공주' };
 
