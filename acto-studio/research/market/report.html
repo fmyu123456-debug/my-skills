@@ -1,0 +1,498 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>액토 시장조사 리포트</title>
+<meta name="claude:search" content="AI 맞춤 영상 스튜디오의 수익화 시장조사 리포트. 경쟁 가격 지도, 원가와 마진, 고객과 시즌, 홍보 채널, 해외 진출, 법·규제, 리스크와 긍정 요인, 결정할 일을 한 페이지에 정리했다. 검은 표지 띠와 밝은 종이색 본문, 가격 막대 그래프와 표로 구성된 사업 보고서.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#f3efe8,#12110f);--card:light-dark(#fffdf9,#1c1a17);--ink:light-dark(#141210,#ece6dc);
+--sub:light-dark(#5f5a52,#a49d92);--line:light-dark(#ddd5c8,#2d2a25);--acc:#2f5bff;--acc2:light-dark(#e6ecff,#1a2550);
+--warn:light-dark(#b3261e,#ff8a80);--warnbg:light-dark(#fdecea,#3a1714);--ok:light-dark(#1d6b45,#7fd6a6);
+--hero:#0c0b0a;--paper:#ece6dc;
+--f:"Pretendard Variable",Pretendard,"Inter Tight",-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.65 var(--f);overflow-x:clip;word-break:keep-all}
+a{color:var(--acc)}
+h1,h2,h3{line-height:1.15;margin:0;letter-spacing:-.02em}
+h2{font-size:clamp(26px,3.4vw,40px);font-weight:800}
+h3{font-size:19px;font-weight:700;margin-top:28px}
+p{margin:.6em 0}
+.w{max-width:1240px;margin:0 auto}
+.band{padding:clamp(36px,5vw,72px) max(5vw,16px)}
+.band+.band{border-top:1px solid var(--line)}
+.lede{color:var(--sub);max-width:68ch;margin-top:10px}
+.est{font-size:13px;color:var(--sub)}
+.tag{display:inline-block;font-size:13px;padding:1px 8px;border-radius:99px;background:var(--acc2);color:var(--acc);font-weight:600;vertical-align:2px}
+:root[data-theme=dark] .tag{color:#9fb4ff}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .tag{color:#9fb4ff}}
+.tag.w2{background:var(--warnbg);color:var(--warn)}
+
+/* hero */
+header{background:var(--hero);color:var(--paper);padding:clamp(28px,4vw,56px) max(5vw,16px) clamp(32px,4vw,56px)}
+header .top{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:14px;color:#a49d92}
+header h1{font-size:clamp(34px,5.6vw,64px);font-weight:800;margin-top:clamp(22px,3vw,40px);max-width:16ch}
+header .thesis{font-size:clamp(17px,1.8vw,21px);max-width:60ch;margin-top:18px;color:#d8d1c5}
+header .thesis b{color:#fff}
+.five{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin-top:28px}
+.five div{border-top:2px solid #3a3631;padding-top:10px;font-size:15px;color:#d8d1c5}
+.five div b{display:block;color:#fff;font-size:17px;margin-bottom:2px}
+.five div:first-child{border-color:var(--acc)}
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:34px}
+.kpis div{font-size:14px;color:#a49d92}
+.kpis b{display:block;font:800 clamp(26px,3.2vw,40px)/1.1 "Inter Tight",var(--f);color:#fff;margin-bottom:4px}
+@media(max-width:760px){.five{grid-template-columns:1fr 1fr}.kpis{grid-template-columns:1fr 1fr}}
+
+nav.scroll{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);display:flex;gap:6px;padding:10px max(5vw,16px);white-space:nowrap}
+nav.scroll a{color:var(--ink);text-decoration:none;font-size:14.5px;padding:8px 12px;border-radius:99px;border:1px solid var(--line);min-height:40px;display:inline-flex;align-items:center}
+nav.scroll a:hover,nav.scroll a:focus-visible{border-color:var(--acc);color:var(--acc);outline:none}
+@media(max-width:900px){nav.scroll{position:static}}
+pre,.scroll{overflow-x:auto}.scroll a{flex:none}
+
+/* steps */
+.steps{list-style:none;padding:0;margin:22px 0 0;display:grid;gap:10px}
+.steps li{display:grid;grid-template-columns:44px minmax(0,1fr);gap:14px;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px}
+.steps li>i{font:800 22px/1 "Inter Tight",sans-serif;font-style:normal;color:var(--acc);padding-top:3px}
+.steps li b{font-size:17px}
+.steps li p{margin:4px 0 0;color:var(--sub);font-size:15.5px}
+
+/* grid */
+.g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:22px}
+.g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:22px}
+.g4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:22px}
+@media(max-width:900px){.g3,.g4{grid-template-columns:1fr 1fr}}
+@media(max-width:620px){.g2,.g3,.g4{grid-template-columns:1fr}}
+.box{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:18px}
+.box h3{margin-top:0;font-size:17px}
+.box ul{margin:8px 0 0;padding-left:18px}.box li{margin:4px 0;font-size:15.5px}
+.big{font:800 clamp(28px,3vw,38px)/1.1 "Inter Tight",var(--f);display:block;margin:6px 0}
+.big.acc{color:var(--acc)}
+
+/* tables */
+.tw{overflow-x:auto;margin-top:18px;border:1px solid var(--line);border-radius:10px;background:var(--card)}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:11px 14px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:13.5px;color:var(--sub);font-weight:600;background:color-mix(in srgb,var(--card) 70%,var(--line))}
+tr:last-child td{border-bottom:0}
+td.n{white-space:nowrap;font-weight:700}
+tr.hl td{background:var(--acc2)}
+@media(max-width:600px){table{font-size:13.5px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 14px;padding-inline-start:calc(8em + 14px);text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--sub);font-size:12.5px}.stack td:empty{display:none}}
+
+/* price map */
+.pmap{margin-top:22px;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:18px 18px 10px}
+.prow{display:grid;grid-template-columns:minmax(120px,15em) minmax(0,1fr);gap:12px;align-items:center;padding:6px 0;font-size:14.5px}
+.prow .lab b{display:block;font-size:14.5px}.prow .lab span{font-size:13px;color:var(--sub)}
+.track{position:relative;height:26px;background:repeating-linear-gradient(90deg,transparent 0 calc(25% - 1px),var(--line) calc(25% - 1px) 25%)}
+.seg{position:absolute;top:5px;height:16px;border-radius:3px;background:var(--sub);opacity:.55;min-width:8px}
+.prow.a .seg{background:var(--acc);opacity:1}
+.prow.a .lab b{color:var(--acc)}
+.axis{display:grid;grid-template-columns:minmax(120px,15em) minmax(0,1fr);gap:12px;font-size:13px;color:var(--sub);margin-top:4px}
+.axis div:last-child{display:flex;justify-content:space-between}
+.gap{border-left:3px solid var(--acc);padding:6px 0 6px 14px;margin-top:16px}
+@media(max-width:560px){.prow,.axis{grid-template-columns:1fr}.axis div:first-child{display:none}}
+
+/* bars */
+.bars{margin-top:14px;display:grid;gap:8px}
+.bar{display:grid;grid-template-columns:minmax(90px,12em) minmax(0,1fr) auto;gap:10px;align-items:center;font-size:14.5px}
+.bar .t{height:18px;background:var(--line);border-radius:3px;overflow:hidden}
+.bar .t i{display:block;height:100%;background:var(--sub)}
+.bar.a .t i{background:var(--acc)}
+.bar .v{font-weight:700;white-space:nowrap;font-variant-numeric:tabular-nums}
+
+/* months */
+.months{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:4px;margin-top:18px}
+.months div{border-radius:6px;padding:10px 4px;text-align:center;font-size:13px;background:var(--card);border:1px solid var(--line);min-height:92px}
+.months div b{display:block;font-size:15px}
+.months .h2{background:var(--acc);color:#fff;border-color:var(--acc)}
+.months .h1{background:var(--acc2);border-color:var(--acc2)}
+@media(max-width:760px){.months{grid-template-columns:repeat(6,minmax(0,1fr))}}
+
+/* two col risk */
+.rg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:22px}
+@media(max-width:720px){.rg{grid-template-columns:1fr}}
+.rg ul{list-style:none;padding:0;margin:10px 0 0}
+.rg li{padding:10px 0;border-top:1px solid var(--line);font-size:15.5px}
+.rg li small{color:var(--sub)}
+.rg h3{margin:0;font-size:18px}
+.rg .neg h3{color:var(--warn)}.rg .pos h3{color:var(--ok)}
+
+.callout{background:var(--warnbg);border-radius:10px;padding:14px 18px;margin-top:18px;font-size:15.5px}
+.callout b{color:var(--warn)}
+details{margin-top:18px;border-top:1px solid var(--line);padding-top:12px}
+summary{cursor:pointer;font-weight:600;color:var(--sub);min-height:32px}
+details ul{font-size:14px;padding-left:18px}details li{margin:3px 0;overflow-wrap:anywhere}
+footer{background:var(--hero);color:#a49d92;font-size:14px;padding:28px max(5vw,16px)}
+footer b{color:var(--paper)}
+:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+
+<header>
+ <div class="w">
+  <div class="top"><span>액토 스튜디오 · 수익화 시장조사 최종 리포트</span><span>2026-12-19 ~ 12-20 · 39라운드</span></div>
+  <h1>사진이 움직이는 건 이제 공짜다. 돈은 '이야기'에서 나온다.</h1>
+  <p class="thesis">"우리 가족이 주인공인 영상"은 돈이 되는 시장이다. 하지만 구글 포토와 메타가 짧은 사진 영상을 무료로 만들어 준다. 액토가 돈을 받는 이유는 <b>①감독이 짠 이야기 ②장면마다 같은 얼굴 ③음악·자막까지 완성본 ④돌·칠순 같은 행사 맞춤 ⑤아이 사진을 지키는 약속</b>, 이 다섯이다. 가격은 본편 99,000원 중심으로 올리고, 체험단 → 자체 채널 → 유료 광고 순서로 간다.</p>
+  <div class="five">
+   <div><b>감독의 이야기</b>콘티·연출이 액토의 자산</div>
+   <div><b>같은 얼굴</b>장면이 바뀌어도 일관성</div>
+   <div><b>완성본</b>1080p·음악·자막 포함</div>
+   <div><b>행사 맞춤</b>돌·칠순·입학·웨딩</div>
+   <div><b>사진 보호</b>납품 후 삭제·투명한 가격</div>
+  </div>
+  <div class="kpis">
+   <div><b>99,000원</b>주력 본편 가격(제안)</div>
+   <div><b>10~15%</b>본편 판매가 대비 영상 원가<span class="est" style="color:#8e887e"> (추정)</span></div>
+   <div><b>월 40~60건</b>1인 현실 처리량<span class="est" style="color:#8e887e"> (추정)</span></div>
+   <div><b>84%</b>AI의 아이 데이터 악용을 걱정하는 부모</div>
+  </div>
+ </div>
+</header>
+
+<nav class="scroll" aria-label="목차">
+ <a href="#todo">먼저 할 일</a><a href="#price">상품·가격</a><a href="#cost">원가·마진</a><a href="#customer">고객·시즌</a><a href="#promo">홍보</a><a href="#sns">인스타·유튜브</a><a href="#global">해외</a><a href="#legal">법·규제</a><a href="#risk">리스크·기회</a><a href="#decide">결정할 것</a><a href="#unknown">미확인</a>
+</nav>
+
+<section class="band" id="todo"><div class="w">
+ <h2>이번 달부터 1월까지, 이 순서로 하면 된다</h2>
+ <p class="lede">돈이 나가기 전에 해야 할 순서다. 순서를 바꾸면 지원금을 놓치거나 상표를 뺏길 수 있다.</p>
+ <ol class="steps">
+  <li><i>1</i><div><b>정부 창업지원 공고부터 확인 → 그다음 사업자 등록·통신판매업 신고</b><p>2027년부터 창업 지원이 "모두의창업"으로 통합(예산 4,411억 원, 연 2회 약 2만 명). 예비 창업자용 지원은 보통 사업자 등록 전이어야 신청 가능. 공고는 1~2월에 몰릴 가능성. 2026년 예비창업패키지는 평균 4천만 원이었다.</p></div></li>
+  <li><i>2</i><div><b>KIPRIS에서 "액토/ACTO" 검색 → 비어 있으면 바로 출원</b><p>한국은 먼저 출원한 사람이 권리를 가진다. 영상 제작(41류)·광고(35류)·영상 파일(9류). 미국에 "ACTO" 영상 분류 출원(2025-09)이 이미 있어서 해외용은 "Acto Studio"처럼 붙여 쓴다.</p></div></li>
+  <li><i>3</i><div><b>개인정보처리방침: 무료 생성기 초안 → 액토 항목 추가 → 변호사 '검토만'</b><p>처리방침이 없으면 과태료 최대 1,000만 원. 남의 문서를 베끼면 아이 사진 같은 실제 항목이 빠져 그 자체로 위반. 추가할 항목: 아이 얼굴 사진, 보호자 동의, 미국(Higgsfield) 국외 이전, 납품 후 삭제.</p></div></li>
+  <li><i>4</i><div><b>홈페이지 맨 위에 "액토의 약속" 4줄</b><p>가격 전부 공개 · 최종 파일 추가금 없음 · 환불 기준 결제 전 공개 · 현장 추가 결제 없음. 사진 촬영업 소비자 상담이 1.38만 건일 만큼 업계 불신이 크다. 투명함 자체가 차별점이 된다.</p></div></li>
+  <li><i>5</i><div><b>체험단 20곳 직접 섭외 + 돌잔치 장소·촬영 업체 제휴 2곳 제안</b><p>체험단 보상은 영상 1편 무료 제작(원가 1만~1.5만 원) → 20곳 약 30만 원(추정). 돌잔치 장소는 행사 6개월 전에 예약하니, 그때가 영업 시점이다.</p></div></li>
+ </ol>
+</div></section>
+
+<section class="band" id="price"><div class="w">
+ <h2>경쟁 가격 지도: 3만 원 슬라이드쇼와 70만 원 연출 영상 사이가 비어 있다</h2>
+ <p class="lede">회색은 시장(크몽·숨고 판매가), 파란색은 액토 제안가. 가로축은 금액이 커질수록 간격이 좁아지는 로그 눈금이다.</p>
+ <div class="pmap" id="pmap"></div>
+ <div class="gap"><b>읽는 법.</b> 사진을 이어 붙인 슬라이드쇼(3만~10만 원)와 사람이 연출하는 영상(50만~150만 원) 사이가 비어 있다. 액토는 이 구간에서 "사진만으로 만든 영화"를 판다. 이전 가격표(39,000 / 59,000 / 129,000)는 가운데가 너무 싸서 원가 구조에 불리했다.</div>
+
+ <h3>제안 상품·가격표</h3>
+ <div class="tw"><table class="stack">
+  <thead><tr><th>상품</th><th>내용</th><th>가격(제안)</th><th>근거</th></tr></thead>
+  <tbody>
+   <tr><td><b>맛보기</b></td><td>15초, 1~2장면</td><td class="n">39,000원</td><td>첫 구매 문턱. 오픈 기념 30명 29,000원</td></tr>
+   <tr class="hl"><td><b>본편 (강조)</b></td><td>30~60초, 4~8장면, 음악·자막</td><td class="n">99,000원</td><td>크몽 AI 영상 3.9만~21.9만, 기념일 영상 25만~35만</td></tr>
+   <tr><td><b>본편+가족판</b></td><td>가족·형제 등장 버전 추가</td><td class="n">149,000원</td><td>맨 오른쪽이 가운데를 합리적으로 보이게 하는 효과</td></tr>
+   <tr><td><b>돌잔치 오프닝 무비</b></td><td>성장영상 앞 1분 판타지 영화 + 15초 세로 초대장 덤</td><td class="n">99,000원~</td><td>크몽 1분 오프닝 4.9만, 성장영상 4.9만~9.9만</td></tr>
+   <tr><td><b>행사 영상</b></td><td>돌·환갑·칠순 1~3분, 카톡 링크·재생기 납품</td><td class="n">19만~49만 원</td><td>형제가 나눠 냄, 호텔 돌잔치 1,000만 원대</td></tr>
+   <tr><td><b>웨딩 러브스토리</b></td><td>사진만으로 1~2분, 촬영 인력 없음</td><td class="n">29만~49만 원</td><td>슬라이드쇼 3만~10만과 연출 70만~150만 사이</td></tr>
+   <tr><td><b>선물 코드</b></td><td>이모·고모가 사고, 엄마가 사진 업로드</td><td class="n">상품가 동일</td><td>아이 1명에 어른 여럿이 쓰는 '텐포켓'</td></tr>
+  </tbody></table></div>
+ <p class="est">형제·자매 추가 +20,000원 유지. 가격표 3칸 설계는 '미끼 효과' 연구(이코노미스트 구독 실험: 가운데 선택 0% → 84%)에 근거. 판매가는 제안이며 대표 결정 사항이다.</p>
+
+ <h3>주문부터 삭제까지 6단계 (법·원가·신뢰를 한 번에 잡는 흐름)</h3>
+ <ol class="steps">
+  <li><i>1</i><div><b>주문서</b><p>보호자 동의 + 본인 확인, 국외 처리(Higgsfield, 미국) 별도 동의, 홍보 사용 별도 동의, 아이 생일(재구매용), 알림톡 수신 동의.</p></div></li>
+  <li><i>2</i><div><b>결제 화면</b><p>"초안 승인 후 환불 제한"을 결제 전에 고지. 고지가 없으면 환불 기한이 최대 3개월까지 늘어날 수 있다.</p></div></li>
+  <li><i>3</i><div><b>480p 초안 = 시험사용</b><p>초안 확인 전 취소는 전액 환불. 승인 후 1080p 제작부터 환불 제한. 법적 요건(표시 + 시험사용)과 원가 보호를 같이 잡는다.</p></div></li>
+  <li><i>4</i><div><b>납품</b><p>영상 끝 "AI로 제작" 크레딧. 부모님 세대용 TV·카톡 재생 파일. 행사장 스크린 사전 재생 체크리스트. 저작권 걱정 없는 음악.</p></div></li>
+  <li><i>5</i><div><b>납품 직후 엔진에서 삭제</b><p>Higgsfield는 올린 사진을 학습에 쓸 수 있고, 막는 방법은 삭제뿐이다. 납품 즉시 사진·생성물 삭제, 액토 서버는 30일 뒤 삭제, 삭제 완료 알림.</p></div></li>
+  <li><i>6</i><div><b>오픈 전 준비</b><p>통신판매업 신고(결제 대행사 연동에 필요), 처리방침 검토, 약관은 "가족 개인 이용권"으로(저작권 양도라고 쓰지 않는다).</p></div></li>
+ </ol>
+</div></section>
+
+<section class="band" id="cost"><div class="w">
+ <h2>원가는 판매가의 10~15%, 진짜 한계는 사람 시간이다</h2>
+ <div class="g3">
+  <div class="box"><h3>본편 1편 영상 원가</h3><span class="big">8천~1.5만 원</span><p>완성 6초 컷 1개 ≈ 21크레딧(초안 6 + 1080p 15, 실제 사용 확인). 30초 본편 = 약 145~155크레딧, 다시 뽑기 2배 가정. <span class="est">(추정)</span></p></div>
+  <div class="box"><h3>1건당 사람 시간</h3><span class="big">약 1.5시간</span><p>콘티 15분 · 시작 이미지 20분 · 초안 확인 20분 · 고객 대응 15분 · 편집·납품 20분 · 삭제·기록 5분. 기계 시간은 병목이 아니다. <span class="est">(추정)</span></p></div>
+  <div class="box"><h3>1인 처리 한계</h3><span class="big">월 40~60건</span><p>이론상 최대 80~90건이지만 홍보·상담 시간을 빼면 이 정도. 넘으면 템플릿화·편집 외주·가격 인상 중 하나. <span class="est">(추정)</span></p></div>
+ </div>
+
+ <h3>월 매출 시나리오 <span class="tag">전부 추정</span></h3>
+ <div class="bars" id="rev"></div>
+ <div class="tw"><table class="stack">
+  <thead><tr><th>월 주문</th><th>평균 단가</th><th>월 매출</th><th>영상 원가</th><th>결제 수수료(3.4%)</th><th>광고·인건비 전 남는 돈</th></tr></thead>
+  <tbody>
+   <tr><td class="n">30건</td><td>10만 원</td><td>300만</td><td>45만</td><td>10만</td><td class="n">약 245만</td></tr>
+   <tr class="hl"><td class="n">50건 (1인 한계)</td><td>10만 원</td><td>500만</td><td>75만</td><td>17만</td><td class="n">약 408만</td></tr>
+   <tr><td class="n">100건</td><td>10만 원</td><td>1,000만</td><td>150만 → 직접 API면 약 90만</td><td>34만</td><td class="n">약 870만 (편집 외주 필요)</td></tr>
+  </tbody></table></div>
+
+ <h3>영상 엔진 가격이 1년 사이 크게 떨어졌다 (영상 1초당, 달러)</h3>
+ <div class="bars" id="eng"></div>
+ <div class="g2">
+  <div class="box"><h3>좋은 점</h3><ul><li>원가가 계속 내려가 마진이 좋아진다.</li><li>월 30건이 넘으면 Kling 공식 API로 바꿔 30~60% 절감 가능(선불 최소 $500, 개발 필요). <span class="est">(추정)</span></li></ul></div>
+  <div class="box"><h3>조심할 점</h3><ul><li>경쟁자도 쉽게 들어온다 → 가격은 원가가 아니라 연출·완성도·신뢰 기준으로.</li><li>엔진이 사라질 수 있다(Sora API 2026-09 종료, 1개 자료) → 콘티·스타일 지침을 엔진과 분리.</li><li>원가는 표시 가격 × 1.5~2배로 계산(다시 뽑기). <span class="est">(추정)</span></li></ul></div>
+ </div>
+ <h3>그 밖의 비용</h3>
+ <div class="g3">
+  <div class="box"><h3>결제 수수료</h3><p>토스페이먼츠 온라인 카드 3.4% + 연 관리비 11만 원(계약 전 확인). 신규 사업자는 첫 세금 신고 전까지 우대 수수료 미적용.</p></div>
+  <div class="box"><h3>Higgsfield 요금제</h3><p>Starter $15~19 / Plus $49~59 / Ultra $99~129. 크레딧당 약 $0.033~0.07. 구독 크레딧은 이월 안 됨. 운영은 단가가 가장 낮은 Ultra로.</p></div>
+  <div class="box"><h3>해외 비교: Wonderbly</h3><p>아이 주인공 맞춤 동화책, 140개국 1,100만 권. 2025-06 펭귄랜덤하우스가 인수. 이름만 바꾸는 템플릿형이라 마진이 좋다 → 액토도 장면 템플릿화가 필요.</p></div>
+ </div>
+</div></section>
+
+<section class="band" id="customer"><div class="w">
+ <h2>사는 사람은 넷, 가장 큰 달은 5월</h2>
+ <div class="g4">
+  <div class="box"><span class="big">25.4만 명</span><p>2025년 출생아(+6.7%), 증가분 대부분이 첫째. 2026년 1분기 +14.8%.</p></div>
+  <div class="box"><span class="big">2조 원</span><p>유아동복 시장(+9.1%). 어른 옷 시장은 줄어드는데 아이에게는 더 쓴다.</p></div>
+  <div class="box"><span class="big">1,000만 원</span><p>특급호텔 돌잔치 사례. 프리미엄 돌잔치 건수 +30%, 장소는 6개월 전 예약.</p></div>
+  <div class="box"><span class="big">90만 명</span><p>2027년 칠순을 맞는 1958년생의 출생 당시 인원(통계청 인용 기사).</p></div>
+ </div>
+
+ <h3>네 명의 고객</h3>
+ <div class="tw"><table class="stack">
+  <thead><tr><th>고객</th><th>누구</th><th>왜 사나</th><th>어디서 보나</th><th>지갑</th></tr></thead>
+  <tbody>
+   <tr><td><b>첫째 엄마</b></td><td>30대 중반, 첫째 0~7세, 맞벌이</td><td>지금 이 순간 남기기, SNS 자랑</td><td>릴스, 맘카페, 네이버 블로그</td><td>아이 1명에 집중, 프리미엄 OK</td></tr>
+   <tr><td><b>이모·고모</b></td><td>20~30대, 조카 사랑</td><td>생일·어린이날 선물</td><td>인스타, 카톡 선물하기</td><td>선물 예산 5만~10만 원</td></tr>
+   <tr><td><b>효도 자녀</b></td><td>40~50대, 부모 환갑·칠순</td><td>잔치에서 틀 영상</td><td>네이버 검색, 크몽</td><td>형제가 나눠 내서 단가 높아도 됨</td></tr>
+   <tr><td><b>신혼부부</b></td><td>30대 초중반</td><td>식전·청첩장 영상</td><td>인스타, 웨딩 카페</td><td>웨딩 예산 안에서</td></tr>
+  </tbody></table></div>
+
+ <h3>1년 매출 달력 <span class="tag">추정</span></h3>
+ <div class="months" id="months"></div>
+ <p class="est">1월에 문을 열면 첫 큰 시즌은 3월 입학 → 5월 가정의 달. 체험단 후기를 4월까지 모아야 5월을 잡는다.</p>
+
+ <div class="g3">
+  <div class="box"><h3>돌잔치</h3><ul><li>판매 시점은 장소 예약하는 행사 6개월 전.</li><li>"돌스드메" 꾸러미 옆에 "상영용 영화" 칸을 만든다.</li><li>가족만 모이는 작은 돌잔치는 상영이 그날의 하이라이트 → 1분 영화 + 엔딩 가족 이름 자막.</li><li>경쟁 상품: 크몽 1분 오프닝 4.9만, 촬영+편집 35만~55만(이쪽은 제휴 대상).</li></ul></div>
+  <div class="box"><h3>환갑·칠순</h3><ul><li>2027년 대상: 환갑 1967년생, 칠순 1958년생, 팔순 1948년생.</li><li>결정은 형제 단톡방 → 형제가 나눠 내는 결제 링크. <span class="est">(추정)</span></li><li>부모님 기기 활용 역량은 일반 국민의 56.2% → 카톡 링크·액자형 재생기로 "알아서 보이게".</li><li>연출은 90년대 필름 느낌, AI 티 안 나게.</li></ul></div>
+  <div class="box"><h3>재구매</h3><ul><li>이커머스 평균 재구매율 16.5~28%.</li><li>주문서의 아이 생일로 매년 14일 전 알림톡 "올해 영화 만들까요?"</li><li>"1살·2살·3살 영화 시리즈"가 자연스러운 재구매 이유.</li><li>재구매 20%면 고객 100명 → 다음 해 20건. <span class="est">(추정)</span></li></ul></div>
+ </div>
+</div></section>
+
+<section class="band" id="promo"><div class="w">
+ <h2>광고는 나중이다. 체험단 → 자체 채널 → 유료 광고</h2>
+ <div class="callout"><b>처음부터 메타 광고로 팔면 적자다.</b> 국내 신규 계정 사례는 클릭당 약 5,500원. 100명 중 1~3명이 산다고 보면 고객 1명을 데려오는 데 18만~55만 원이 든다(추정). 본편 99,000원보다 비싸다. 광고는 후기 30개를 모은 뒤, 반응 좋은 후기 영상만 소재로, 하루 1만 원부터.</div>
+ <div class="tw"><table>
+  <thead><tr><th>클릭당 비용</th><th>100명 중 1명 구매</th><th>100명 중 3명 구매</th></tr></thead>
+  <tbody><tr><td>5,500원 (신규 계정 사례)</td><td class="n">55만 원</td><td class="n">18만 원</td></tr><tr><td>1,000원 (목표)</td><td class="n">10만 원</td><td class="n">3.3만 원</td></tr></tbody>
+ </table></div>
+ <p class="est">고객 1명 데려오는 비용 추정. 글로벌 평균은 클릭당 $0.78, 구매 1건당 $38.19.</p>
+
+ <h3>채널 우선순위</h3>
+ <ol class="steps">
+  <li><i>1</i><div><b>육아 계정 체험단 (팔로워 1천~1만)</b><p>이 규모 계정은 참여율 15~25%이고 현금 대신 제품 협찬으로 대부분 섭외된다. 액토는 영상 1편 무료 제작이 곧 보상. 대행 업체(건당 5,000원)는 쓰지 않는다. "구매평 작성" 묶음 상품은 후기 조작 위험. 후기에는 "영상 무료 제공받음" 표시.</p></div></li>
+  <li><i>2</i><div><b>인스타 릴스·유튜브 쇼츠 자체 계정</b><p>장기 자산. 아래 '인스타·유튜브' 규칙 참고.</p></div></li>
+  <li><i>3</i><div><b>네이버 블로그 후기</b><p>부모들은 검색해서 비교한다. 체험단이 쓰는 글로 쌓는다.</p></div></li>
+  <li><i>4</i><div><b>맘카페 제휴 · 돌잔치 장소 제휴</b><p>맘카페는 지역 1~2곳 제휴 게시판으로 시험(몰래 홍보 금지). 돌잔치 장소는 고객용 10% 할인 코드 또는 10% 소개 수수료 중 택1. 고객에게 보이는 할인 코드가 신뢰에 유리. 업체를 소개만 하는 장소부터.</p></div></li>
+  <li><i>5</i><div><b>메타·당근 유료 광고</b><p>후기 30개 뒤. 당근은 온라인 배송형인 액토와는 궁합이 약해 우선순위 낮음.</p></div></li>
+ </ol>
+
+ <h3>2027년 홍보 달력 <span class="tag">추정</span></h3>
+ <div class="tw"><table class="stack">
+  <thead><tr><th>시기</th><th>할 일</th><th>비용</th><th>목표</th></tr></thead>
+  <tbody>
+   <tr><td class="n">1월</td><td>체험단 20곳 무료 제작("제공받음" 표시), 인스타 개설</td><td>약 30만 원</td><td>후기 20</td></tr>
+   <tr><td class="n">1월~</td><td>릴스 주 4회 + 쇼츠, 같은 형식 2번 연속 금지</td><td>시간</td><td>DM 공유, 쇼츠 시청 선택 70%+</td></tr>
+   <tr><td class="n">1월~</td><td>돌잔치 장소·촬영 업체에 제휴 제안</td><td>0</td><td>제휴 2곳</td></tr>
+   <tr><td class="n">1~2월</td><td>사업자 등록 전 정부 창업지원 공고·조건 확인</td><td>0</td><td>지원 신청</td></tr>
+   <tr><td class="n">2월</td><td>어린이집 1곳 "원생 전원 주인공 졸업영화" 시범</td><td>원가</td><td>기관 판매 검증</td></tr>
+   <tr><td class="n">3월</td><td>입학 상품, 블로그 후기 누적, 맘카페 1~2곳 제휴</td><td>소액</td><td>후기 30</td></tr>
+   <tr><td class="n">4~5월</td><td>메타 광고 일 1만 원 테스트, 가정의 달 아이+효도 묶음</td><td>소액</td><td>첫 흑자 달</td></tr>
+   <tr><td class="n">6·10월</td><td>웨딩 러브스토리 라인</td><td>소액</td><td>고단가</td></tr>
+   <tr><td class="n">하반기</td><td>일본 "시치고산 무비", 미국 Etsy 생일 영상</td><td>소액</td><td>해외 반응</td></tr>
+   <tr><td class="n">매년</td><td>생일 14일 전 알림톡 "올해 영화"</td><td>0</td><td>재구매 20%</td></tr>
+  </tbody></table></div>
+ <div class="g2">
+  <div class="box"><h3>카카오톡 선물하기</h3><p>2026-10 '선물하기 큐레이터' 출시(판매자 수수료 3%)지만 교환권 상품은 제외. 액토 선물 코드는 교환권형이라 대상이 아니다. 처음엔 자체 사이트에 "선물하기" 기능으로 시작.</p></div>
+  <div class="box"><h3>어린이집 졸업 영상</h3><p>기관용 슬라이드쇼는 2만~4만 원이라 들어갈 시장이 아니다. 대신 "원생 전원이 주인공인 졸업 영화"를 원 단위로 팔고 부모에게 개별 본편을 권한다. 아이마다 보호자 동의가 필요해 운영이 복잡 → 1곳 시범부터.</p></div>
+ </div>
+</div></section>
+
+<section class="band" id="sns"><div class="w">
+ <h2>조회수는 판매 수단이다. 같은 걸 반복하면 둘 다 막힌다</h2>
+ <div class="g4">
+  <div class="box"><span class="big">8만 원대</span><p>쇼츠 100만 회 광고수익(1,000회당 $0.01~0.10). 광고수익은 사업 모델이 아니다. <span class="est">(추정)</span></p></div>
+  <div class="box"><span class="big">214명</span><p>한 달 조회수 53만인 AI 영상 계정의 팔로워 수. AI 영상은 조회수가 팔로워로 잘 안 이어진다.</p></div>
+  <div class="box"><span class="big">주 3~5회</span><p>도달·성장·지속성의 균형점(Buffer, 200만+ 게시물). 액토 계획은 릴스 주 4회.</p></div>
+  <div class="box"><span class="big">70%+</span><p>쇼츠 "시청 선택" 비율 목표. 50% 아래면 확산이 멈춘다는 보고.</p></div>
+ </div>
+ <div class="g2">
+  <div class="box"><h3>플랫폼이 보는 것</h3><ul><li>인스타 핵심 신호: 시청 시간, 도달 대비 좋아요, 도달 대비 DM 공유.</li><li>인스타 랭킹 1순위는 독창성. 2026-04부터 사진·카드형 게시물까지 확대, 한 달치 게시물을 묶어서 판단.</li><li>유튜브: 템플릿으로 찍어낸 거의 같은 AI 영상은 채널 전체 수익화 박탈 가능(2025-07, 2026-07 명확화). AI 사용 자체는 괜찮다.</li></ul></div>
+  <div class="box"><h3>액토 규칙</h3><ul><li><b>매번 새로 만든 원본, 같은 형식 연속 금지.</b> 고객 사연·제작 과정·부모 반응·세계관이 다른 장면을 섞는다.</li><li>워터마크 없는 원본을 플랫폼마다 따로 올린다.</li><li>사람 흔적을 넣는다: 감독이 콘티 짜는 손, 영상 보고 우는 부모(동의 받은 체험단).</li><li>첫 1초에 아이 실제 사진 → 영화 속 주인공으로(비포/애프터).</li><li>"이 영상 누구한테 보여주고 싶나요?"로 DM 공유 유도.</li><li>고객 후기는 그대로 공유하지 않고 감독 코멘트를 붙인 새 편집본으로.</li></ul></div>
+ </div>
+</div></section>
+
+<section class="band" id="global"><div class="w">
+ <h2>해외는 일본 → 미국 → 동남아, 국내 후기 30개 뒤에</h2>
+ <div class="g3">
+  <div class="box"><span class="tag">1순위</span><h3 style="margin-top:8px">일본</h3><ul><li>시치고산(3·5·7세 축하) 영상 대행이 이미 팔린다. 행사 + 영상을 사는 습관이 있다.</li><li>사진관 시치고산 기본 플랜 5만 엔대, 편집 5분당 1.5만 엔.</li><li>결제는 KOMOJU: 일본 법인 불필요, 고정비 0원, 카드 3.1%~, PayPay 3.45%, 해외 정산 회당 2,500엔(판매사 자료, 재확인 필요).</li><li>⚠️ KOMOJU 보안 공지 확인 필요.</li><li>개인정보: 한국으로 옮길 때 한국 제도를 미리 안내해야 한다. 2026-07 개정법 공포(세부 미확인).</li></ul></div>
+  <div class="box"><span class="tag">2순위</span><h3 style="margin-top:8px">미국</h3><ul><li>Etsy·Fiverr 아이 맞춤 생일 영상 $25~70.</li><li>캐릭터 IP 무단 사용 상품이 많다 → 액토의 IP 금지 원칙이 오히려 신뢰 포인트.</li><li>셀프 툴(HeyGen 등) 경쟁이 세고 광고비가 비싸다 → Etsy 입점으로 수요만 테스트.</li><li>한국 개인사업자의 Stripe 가입은 미확인(사용자 후기 "PayPal 됨, Stripe 안 됨").</li></ul></div>
+  <div class="box"><span class="tag">보류</span><h3 style="margin-top:8px">베트남</h3><ul><li>맞춤 선물 시장 1.05억 달러(2025) → 2.94억 달러(2034 전망).</li><li>생일이 수요의 32%, 사진 선물이 28%로 1위.</li><li>실속형이라 가격대가 맞지 않을 가능성. 한류 특화 상품이 생기면 재검토.</li></ul></div>
+ </div>
+ <p class="est">진출 순서: 국내 후기 30개·제작 공정 안정 → 일본 코코나라 출품 → 미국 Etsy 출품 → 반응 좋은 쪽만 자체 사이트 다국어화(사이트는 이미 한/영 지원).</p>
+</div></section>
+
+<section class="band" id="legal"><div class="w">
+ <h2>법은 '표시하고, 동의받고, 지울 것'으로 요약된다</h2>
+ <p class="lede">변호사 자문이 아니다. 오픈 전에 전문가 확인이 필요하다.</p>
+ <div class="tw"><table class="stack">
+  <thead><tr><th>항목</th><th>핵심</th><th>액토가 할 일</th></tr></thead>
+  <tbody>
+   <tr><td><b>AI 기본법</b></td><td>2026-01-22 시행. 사람처럼 보이는 합성물은 표시 필수, 과태료 최대 3,000만 원(계도기간 후 2027년 이후 부과 예상)</td><td>영상 끝 "AI로 제작" 크레딧 + 메타데이터 유지</td></tr>
+   <tr><td><b>공정위 추천·보증 지침</b></td><td>2026-06-01 개정. 광고에 AI 가상인물이 나오면 표시 의무</td><td>샘플·광고에 "가상인물 포함", 체험단 후기에 "무료 제공받음"</td></tr>
+   <tr><td><b>공정위 AI 광고 가이드(안)</b></td><td>2026-10 초안. 'AI' 표현은 실제 기능과 일치, 입증 책임은 사업자</td><td>샘플 아래 한계 문구, 제작 기록 보관</td></tr>
+   <tr><td><b>아동 개인정보</b></td><td>만 14세 미만은 부모 동의 + 동의 확인 의무</td><td>보호자 동의 체크 + 결제자 = 보호자 확인</td></tr>
+   <tr><td><b>얼굴 사진</b></td><td>일반 얼굴 사진은 민감정보 아님(식별·인증용 처리 시 민감정보)</td><td>"AI 합성을 위해 얼굴을 처리" 명시, 식별용 사용 안 함</td></tr>
+   <tr><td><b>국외 이전</b></td><td>국외 처리 위탁은 처리방침에 받는 곳·국가·항목·목적·보유기간 기재</td><td>Higgsfield(미국) 명시 + 주문서 별도 동의</td></tr>
+   <tr><td><b>Higgsfield 약관</b></td><td>상업 이용 허용. 단 올린 콘텐츠를 학습에 쓸 수 있고 막는 방법은 삭제뿐(Enterprise 제외)</td><td>"학습에 안 씀 + 외부 도구에서도 즉시 삭제"만 약속, 납품 직후 삭제 절차</td></tr>
+   <tr><td><b>환불</b></td><td>맞춤 디지털 콘텐츠는 "철회 불가 표시 + 시험사용" 있어야 환불 제한 가능</td><td>480p 초안 = 시험사용, 결제 전 고지</td></tr>
+   <tr><td><b>저작권</b></td><td>AI 단독 부분은 보호 안 됨. 사람의 구성·선별·배열만 보호</td><td>고객에겐 "가족 개인 이용권", 콘티·구성 기록 보관</td></tr>
+   <tr><td><b>통신판매업</b></td><td>소규모는 면제 가능하지만 결제 대행사 연동 때 신고증 요구가 많음</td><td>오픈 전 신고</td></tr>
+   <tr><td><b>세금</b></td><td>간이과세 기준 직전 연도 1억 400만 원 미만. 업종코드 후보 921502 등</td><td>첫해 간이과세 검토, 세무사 확인</td></tr>
+   <tr><td><b>처리방침</b></td><td>없거나 비공개면 과태료 최대 1,000만 원, 검토 비용은 견적제</td><td>무료 생성기 → 액토 항목 → 변호사 검토만(견적 3곳)</td></tr>
+   <tr><td><b>상표</b></td><td>국내 등록 여부 미확인. 미국 "ACTO" 41류 출원(2025-09) 존재</td><td>KIPRIS 검색 후 41·35·9류 출원, 해외는 "Acto Studio"</td></tr>
+  </tbody></table></div>
+</div></section>
+
+<section class="band" id="risk"><div class="w">
+ <h2>가장 큰 위험은 부모의 불안이고, 그걸 뒤집으면 가장 큰 무기다</h2>
+ <div class="g3">
+  <div class="box"><span class="big acc">84%</span><p>부모가 "AI가 아이 데이터를 악용할까" 걱정(Common Sense Media, 2026-03).</p></div>
+  <div class="box"><span class="big acc">65.7%</span><p>AI로 의심되는 광고를 보면 브랜드 신뢰가 떨어진다는 부모(Azaria 2026).</p></div>
+  <div class="box"><span class="big acc">86%</span><p>"AI 콘텐츠는 밝혀야 한다". 단 엔터테인먼트·광고에선 수용도가 높다(Meltwater·YouGov).</p></div>
+ </div>
+ <div class="rg">
+  <div class="neg"><h3>현실 문제</h3><ul id="neg"></ul></div>
+  <div class="pos"><h3>긍정 요인</h3><ul id="pos"></ul></div>
+ </div>
+</div></section>
+
+<section class="band" id="decide"><div class="w">
+ <h2>대표님이 정할 것 6가지</h2>
+ <ol class="steps">
+  <li><i>1</i><div><b>가격표를 39,000 / 99,000 / 149,000원 3칸으로 바꿀지</b><p>권장: 바꾼다. 가운데 본편을 "가장 많이 선택"으로 강조.</p></div></li>
+  <li><i>2</i><div><b>처리방침을 "무료 생성기 → 액토 항목 → 변호사 검토만" 순서로 갈지</b><p>권장: 이 순서. 견적 3곳 비교.</p></div></li>
+  <li><i>3</i><div><b>체험단 20곳 시작 시점</b><p>권장: 1월. 5월 가정의 달 전에 후기 30개.</p></div></li>
+  <li><i>4</i><div><b>웨딩 러브스토리 라인을 언제 열지</b><p>권장: 결혼 성수기 6월 전. 29만~49만 원 구간.</p></div></li>
+  <li><i>5</i><div><b>사업자 등록을 정부 지원 공고 확인 뒤로 미룰지</b><p>권장: 공고·조건 확인 후 등록. 이미 다른 사업자가 있다면 받을 수 있는 지원 종류가 달라질 수 있다.</p></div></li>
+  <li><i>6</i><div><b>상표로 출원할 이름</b><p>권장: 국내 "액토 스튜디오", 해외용은 "Acto Studio" 같은 조합.</p></div></li>
+ </ol>
+</div></section>
+
+<section class="band" id="unknown"><div class="w">
+ <h2>아직 확인 못 한 숫자</h2>
+ <p class="lede">아래는 쓰기 전에 다시 확인해야 한다. 매출 시나리오·고객 획득비·원가 배수는 전부 추정이라, 1월 체험단 20건의 실제 제작 시간과 구매 전환율로 1월 말에 다시 계산한다.</p>
+ <div class="g3">
+  <div class="box"><h3>비용</h3><ul><li>처리방침 변호사 검토 비용(견적제)</li><li>돌잔치 장소 제휴 수수료율</li><li>KOMOJU 실제 수수료·보안 공지 상태</li></ul></div>
+  <div class="box"><h3>시장</h3><ul><li>돌잔치·칠순 잔치 평균 비용</li><li>1958·1967년생 현재 인원(KOSIS)</li><li>키즈 사진관 업체별 매출(공정위 정보공개서)</li></ul></div>
+  <div class="box"><h3>제도</h3><ul><li>2027 '모두의창업' 신청 조건(공고 전)</li><li>국내 "액토" 상표 등록 여부(KIPRIS)</li><li>일본 아동 사진 특칙, 2026 일본 개정법 세부</li></ul></div>
+ </div>
+
+ <details><summary>주요 출처 보기</summary>
+  <ul id="src"></ul>
+  <p class="est">전체 출처 URL은 저장소 acto-studio/research/market/ 의 01~08 파일에 항목별로 붙어 있다.</p>
+ </details>
+</div></section>
+
+<footer><div class="w"><b>액토 스튜디오</b> · 수익화 시장조사 최종 리포트 · 2026-12-19 21:27 ~ 12-20 00:30 UTC, 39라운드. (추정) 표시는 직접 계산했거나 2차 자료라 확인이 필요한 숫자.</div></footer>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+// price map: log scale 20k..1.6M
+const lo=Math.log(2),hi=Math.log(160);
+const pos=v=>(Math.log(v)-lo)/(hi-lo)*100;
+const P=[
+ ['웨딩 슬라이드쇼','크몽 저가',3,10,0],
+ ['일반 AI 영상','크몽 3단계',3.9,21.9,0],
+ ['돌잔치 1분 오프닝','크몽',4.9,4.9,0],
+ ['돌잔치 성장영상','크몽 3단계',4.9,9.9,0],
+ ['기념일 영상','크몽 생일·감사',25,35,0],
+ ['웨딩 본식 영상','숨고 평균 37.5만',30,50,0],
+ ['돌잔치 촬영+편집','크몽 1인 2캠',35,55,0],
+ ['웨딩 식전영상(전문가)','평균 70~90만',50,150,0],
+ ['맛보기','액토 제안',3.9,3.9,1],
+ ['본편 · 가족판','액토 제안',9.9,14.9,1],
+ ['행사 영상','액토 제안',19,49,1],
+ ['웨딩 러브스토리','액토 제안',29,49,1]
+];
+$('pmap').innerHTML=P.map(([n,s,a,b,x])=>{const l=pos(a),w=Math.max(pos(b)-l,1.2);const r=a===b?a+'만':a+'만~'+b+'만';return `<div class="prow${x?' a':''}"><div class="lab"><b>${esc(n)}</b><span>${esc(s)} · ${esc(r)}</span></div><div class="track"><div class="seg" style="left:${l}%;width:${w}%"></div></div></div>`}).join('')+
+ `<div class="axis"><div></div><div><span>2만</span><span>6만</span><span>18만</span><span>53만</span><span>160만</span></div></div>`;
+
+const bars=(id,rows,max,unit)=>{$(id).innerHTML=rows.map(([n,v,lab,a])=>`<div class="bar${a?' a':''}"><span>${esc(n)}</span><div class="t"><i style="width:${Math.max(v/max*100,1.5)}%"></i></div><span class="v">${esc(lab)}</span></div>`).join('')};
+bars('rev',[['30건',245,'약 245만'],['50건 (1인 한계)',408,'약 408만',1],['100건',870,'약 870만']],870);
+bars('eng',[['Veo 3 (2025-09 전)',.75,'$0.75'],['Veo 3 (2025-09 인하)',.40,'$0.40'],['액토 현재 (Higgsfield 경유)',.25,'$0.14~0.25',1],['Veo 3.1 Fast',.10,'$0.10'],['Kling 공식 API',.084,'$0.084'],['Veo 3.1 Lite 720p',.05,'$0.05']],.75);
+
+const M=[['1월','오픈·체험단',0],['2월','졸업',1],['3월','입학',1],['4월','후기 모으기',0],['5월','어린이날·어버이날',2],['6월','웨딩',1],['7월','생일·돌',0],['8월','생일·돌',0],['9월','추석',1],['10월','웨딩·추석',1],['11월','생일·돌',0],['12월','크리스마스',1]];
+$('months').innerHTML=M.map(([m,t,h])=>`<div class="${h===2?'h2':h?'h1':''}"><b>${m}</b>${esc(t)}</div>`).join('');
+
+const NEG=[
+ ['"사진이 움직이는 것"은 무료가 됐다','구글 포토 6초 무료, 메타 Muse Video 2 최대 30초'],
+ ['쉽게 따라 할 수 있어 공급 과잉 위험','인생네컷 매출 250억 → 126억, 적자 전환'],
+ ['엔진 단가 급락으로 경쟁자 진입이 쉬워짐','Veo 1년 사이 초당 $0.75 → $0.05'],
+ ['해외 셀프 앱이 한국어를 지원하면 저가 경쟁','Giant 맞춤 에피소드 20만 편'],
+ ['엔진 약관상 사진이 학습에 쓰일 수 있음','삭제 절차 없으면 약속 위반'],
+ ['초기 광고비가 객단가보다 높을 가능성','고객 1명 18만~55만 원 (추정)'],
+ ['AI 영상 계정은 조회수가 팔로워로 잘 안 이어짐','조회수 53만 · 팔로워 214명 사례'],
+ ['재탕·반복 콘텐츠는 노출·수익화 불이익','유튜브·인스타 모두'],
+ ['1인 처리 한계','월 40~60건 (추정)'],
+ ['AI 단독 결과물은 저작권이 약함','액토 자산은 콘티·구성'],
+ ['해외에서 "ACTO" 단독 이름은 충돌 가능','미국 41류 출원 존재'],
+ ['처리방침 미비 시 과태료','최대 1,000만 원']
+];
+const POS=[
+ ['출생 2년 연속 증가, 첫째 중심','2025 +6.7%, 2026 1분기 +14.8%'],
+ ['아이 1명에 어른 여럿이 쓰는 텐포켓','유아동복 2조 원(+9.1%)'],
+ ['돌잔치 고급화·예약 경쟁','호텔 돌잔치 1,000만 원대, 프리미엄 +30%'],
+ ['2027 칠순 대상은 인원이 많은 1958년생','출생 당시 90만 명대'],
+ ['업계 불신이 커서 투명성이 곧 차별점','사진촬영업 상담 1.38만 건'],
+ ['엔터테인먼트 맥락 AI는 수용도가 높음','86%는 "숨기지만 말라"'],
+ ['해외 투자가 수요를 증명','Giant $8M, Animaj $85M'],
+ ['원가 하락으로 마진 개선','본편 원가 10~15%'],
+ ['체험단 보상이 곧 우리 상품','20곳 약 30만 원 (추정)'],
+ ['경쟁자 대부분이 개인 프리랜서','브랜드·연출·신뢰로 차별'],
+ ['정부 창업지원 예산','2027년 4,411억 원, 연 2만 명'],
+ ['일본은 법인 없이 결제 가능','KOMOJU 고정비 0원']
+];
+const li=a=>a.map(([t,s])=>`<li>${esc(t)}<br><small>${esc(s)}</small></li>`).join('');
+$('neg').innerHTML=li(NEG);$('pos').innerHTML=li(POS);
+
+const S=[
+ ['Kling ARR 2.4억 달러','https://kuaishou.gcs-web.com/news-releases/news-release-details/kling-ai-annualized-revenue-run-rate-hits-usd240-million'],
+ ['크몽 기념일 영상 25만~35만','https://kmong.com/gig/632748'],
+ ['크몽 일반 AI 영상 3.9만~21.9만','https://kmong.com/gig/810272'],
+ ['크몽 웨딩 식전영상 가이드','https://kmong.com/article/3338'],
+ ['크몽 돌잔치 1분 오프닝','https://kmong.com/gig/870794'],
+ ['포토부스 실적(포토이즘·인생네컷)','https://brunch.co.kr/@tommyhslee/175'],
+ ['Giant 시드 800만 달러','https://gamesbeat.com/giant-raises-8m-to-build-interactive-storytelling-for-kids/'],
+ ['Wonderbly 인수','https://global.penguinrandomhouse.com/announcements/prh-acquires-wonderbly-one-of-the-uks-fastest-growing-independent-publishers-and-leader-in-personalized-gift-books/'],
+ ['Higgsfield 요금제','https://higgsfield.ai/blog/higgsfield-pricing-explained'],
+ ['Higgsfield 약관(학습·상업 이용)','https://higgsfield.ai/terms'],
+ ['Kling API 요금','https://costbench.com/software/ai-media-apis/kling-api/'],
+ ['AI 영상 엔진 단가 2026','https://invideo.io/blog/ai-video-model-pricing'],
+ ['토스페이먼츠 수수료','https://www.tosspayments.com/blog/articles/semo-135'],
+ ['2025 출생 통계','https://www.newsis.com/view/NISX20260225_0003525439'],
+ ['돌잔치 흐름 2026','https://v.daum.net/v/20260109060234111'],
+ ['1958년생 인원','https://www.khan.co.kr/article/20100509160415A/'],
+ ['메타 광고 단가','https://metricool.com/meta-ads-cost/'],
+ ['국내 신규 계정 클릭당 비용 사례','https://www.i-boss.co.kr/ab-6141-73484'],
+ ['인스타 알고리즘 신호','https://buffer.com/resources//instagram-algorithms/'],
+ ['인스타 독창성 기준 확대','https://petapixel.com/2026/04/30/new-instagram-policies-target-reposted-content/'],
+ ['유튜브 반복 콘텐츠 정책','https://support.google.com/youtube/answer/1311392'],
+ ['업로드 빈도(Buffer)','https://buffer.com/resources/how-often-to-post-on-instagram/'],
+ ['KOMOJU 수수료','https://help.komoju.com/hc/en-us/articles/4747472702622-About-KOMOJU-Usage-Fees-and-Settlement-Fees'],
+ ['일본 국외 이전 규정','https://resourcehub.bakermckenzie.com/en/resources/global-data-and-cyber-handbook/asia-pacific/japan/topics/international-data-transfer'],
+ ['AI 기본법 시행','https://www.newsis.com/view/NISX20260121_0003484769'],
+ ['공정위 가상인물 표시','https://www.lawtimes.co.kr/news/articleView.html?idxno=222498'],
+ ['아동 개인정보 법정대리인 동의','https://www.privacy.go.kr/front/contents/cntntsView.do?contsNo=78'],
+ ['처리방침 과태료','https://www.lawtalk.co.kr/posts/41116'],
+ ['미국 ACTO 상표 출원','https://markinton.com/trademark/acto-79437355'],
+ ['부모 84% AI 데이터 걱정','https://www.commonsensemedia.org/press-releases/common-sense-media-releases-new-research-on-ai-attitudes-among-families'],
+ ['사진촬영업 소비자 피해','https://www.khan.co.kr/article/202604221600001/'],
+ ['2027 모두의창업','https://brunch.co.kr/@spark612/94'],
+ ['구글 포토 사진 → 영상','https://blog.google/products/photos/photo-to-video-remix-create-tab/']
+];
+$('src').innerHTML=S.map(([t,u])=>`<li>${esc(t)} — <a href="${esc(u)}">${esc(u)}</a></li>`).join('');
+}
+</script>
+</body>
+</html>
