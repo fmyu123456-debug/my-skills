@@ -83,3 +83,14 @@
 - 무료 도구: 개인정보보호 포털의 '개인정보처리방침 만들기'로 초안 작성 가능. 출처: https://cheongchul.com/blog/개인정보-변호사-스타트업을-위한-개인정보-처리방침-작성-가이드
 - 이용자 규모에 따라 처리방침 수준을 달리 작성. 출처: https://www.lawtalk.co.kr/posts/52066
 - 판단(바뀐 순서): ①포털 도구로 초안(무료) ②액토만의 항목 직접 추가 — 아이 얼굴 사진, 보호자 동의, 미국(Higgsfield) 국외 이전(6-10), 30일 삭제(6-8), 일본 고객용 안내(5-5) ③**개인정보 분야 변호사 1회 검토만** 견적 받기. 전체 작성 의뢰보다 '검토'만 맡기면 비용이 줄어듦(추정). SUMMARY 결정사항 2번(법률 검토)은 이 순서로 진행 권장.
+
+## 6-13. 상표 "액토/ACTO" 사전 점검 (36라운드)
+- 웹 검색으로는 한국 KIPRIS의 "액토" 영상 제작 관련 상표를 확인하지 못함 → **KIPRIS(kipris.or.kr) 직접 검색 필요**(미확인). 출처 안내: https://m.korea.kr/news/reporterView.do?newsId=148960054
+- 해외 "ACTO" 상표 존재:
+  - ACTO Technologies Inc. 미국 출원(79437355, 2025-09, 9·35·41·42류, 미등록 상태로 표기) — **41류(교육·엔터테인먼트·영상 제작 포함 분류)가 겹침**. 출처: https://markinton.com/trademark/acto-79437355
+  - 중국 Shenzhen ACTO Digital Video Technology(영상 장비) 상표. 출처: https://trademarks.justia.com/owners/shenzhen-acto-digital-video-technologyco-ltd-2979906
+  - 미국 ACTO(3·5류, 화장품·의약 쪽). 출처: https://trademark.justia.com/882/87/acto-88287301.html
+- 판단:
+  - 국내: 41류(영상 제작·편집)·35류(광고)·9류(내려받는 영상 파일)로 "액토 스튜디오" 출원 검토. KIPRIS에서 유사 상표가 없으면 빨리 출원하는 게 유리(선출원주의).
+  - ⚠️ **해외 진출 시 "ACTO" 단독 영문명은 미국 41류에서 충돌 가능성** → 해외용은 "Acto Studio" 또는 다른 조합으로 쓰고, 미국·일본 진출 전 현지 상표 검색 필수.
+  - 비용·출원 대행은 지원금 용도(08-5)로 처리 검토.
