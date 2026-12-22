@@ -26,4 +26,4 @@
 - 원본은 아티팩트 안의 data 파일이다. index.html을 통째로 읽거나 scripts/build_dashboard.py로 다시 만들어 올리지 않는다(새 주제가 옛것으로 덮인다).
 - 주제·자료 = data/plan.js · 새 작업 = data/work.js · 끝난 작업 = data/work-done.js · 실사화 장면 = data/picks.js · 버튼·기록·잔액 = data/etc.js
 - 고칠 때는 edit_version에 path를 넣어 그 줄만 바꾼다. 스킬에 있는 'work-log.json에 추가 → build_dashboard.py'는 'data/work.js에 한 줄 추가'로 읽는다.
-- 대시보드에서 온 명령은 'Kling 4.5 제작 폴더' 세션만 처리한다.
+- 대시보드에서 온 명령은 담당 세션만 처리한다(2026-12-22 대표 지시). 블로그·파사모 제작 = '스킬대시보드 블로그/파사모 제작 정책' 세션(session_01CLjq7sQkjVV7ZMR8DU2urL), 나머지(영상 등) = 'Kling 4.5 제작 폴더' 세션. 담당이 아니면 작업도 답글도 하지 않는다.
