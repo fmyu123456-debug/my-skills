@@ -394,7 +394,7 @@ function brief(t){const l=parts(t).filter(x=>x.trim()),a=l.find(x=>SHORT.slice(0
 // 주문날짜: 적힌 주문일 → 주문번호 앞 8자리 → 일정을 넣은 날
 function odate(e){const d=(field(e.desc,"주문일|주문날짜|주문 날짜|주문일자").match(/(20\d\d)\D{0,3}(\d{1,2})\D{0,3}(\d{1,2})/)||[]).slice(1),n=(e.o.no.match(/^(20\d\d)(\d\d)(\d\d)/)||[]).slice(1);
   for(const x of[d,n]){const k=x.length&&[x[0],x[1].padStart(2,"0"),x[2].padStart(2,"0")].join("-");if(k&&okDay(k))return k}return e.made||e.day}
-const saveAs=x=>[BN[G.b],x.name.replace(/\s*\d+\s*명$/,""),x.e.o?brief(x.e.o.work||x.e.title):x.e.title.replace(/^[^·]*·\s*/,"").replace(/\s*\d+\s*개/g,"").replace(/\s*\+\s*/g,"+"),kday(x.e.o?odate(x.e):x.e.day)].map(t=>t.replace(/\./g," ").trim()).filter(Boolean).join(".");
+const saveAs=x=>[x.e.cat==="rev"?"체험단":BN[G.b],x.name.replace(/\s*\d+\s*명$/,""),x.e.o?brief(x.e.o.work||x.e.title):x.e.title.replace(/^[^·]*·\s*/,"").replace(/\s*\d+\s*개/g,"").replace(/\s*\+\s*/g,"+"),kday(x.e.o?odate(x.e):x.e.day)].map(t=>t.replace(/\./g," ").trim()).filter(Boolean).join(".");
 const telOf=e=>((e.desc.match(/(?<!\d)01\d[- ]?\d{3,4}[- ]?\d{4}(?!\d)/)||[])[0]||"").replace(/\D/g,""),has=(e,n)=>KIND.find(k=>k[0]===n)[1].test(e.o.work||e.title);
 const G={b:"",r:"day",k:"",no:new Set()},BN={pla:"플랜테",mon:"몬스터파크"};
 function people(){
