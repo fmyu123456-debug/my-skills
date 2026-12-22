@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<title>몬스터파크 문자 열기</title>
+<style>
+body{margin:0;min-height:100vh;display:grid;place-content:center;justify-items:center;gap:14px;padding:24px;box-sizing:border-box;background:#0a0a0a;color:#fff;font:17px/1.5 "Apple SD Gothic Neo","Noto Sans KR",sans-serif;text-align:center;word-break:keep-all}
+b{font-size:30px}
+[hidden]{display:none!important}a{display:block;box-sizing:border-box;width:min(300px,80vw);padding:18px;border-radius:14px;background:#d81f26;color:#fff;font-weight:700;font-size:20px;text-decoration:none}
+a+a{background:none;border:2px solid #666}
+</style>
+</head>
+<body>
+<b id="n">번호가 없어요</b>
+<a id="s" hidden>문자 보내기</a>
+<a id="t" hidden>전화 걸기</a>
+<p id="m">일정 도감에서 번호를 다시 눌러 주세요.</p>
+<script>
+// 일정 도감에서 넘어온 번호로 문자(또는 전화) 앱을 연다. 번호는 # 뒤에 있어 서버로 전송되지 않는다.
+{
+  const open=()=>{
+    const m=location.hash.match(/^#(call-)?(01\d{8,9})$/);if(!m)return;
+    const d=m[2],$=i=>document.getElementById(i),s=$('s'),t=$('t');
+    $('n').textContent=d.replace(/^(\d{3})(\d+)(\d{4})$/,'$1-$2-$3');
+    s.href='sms:'+d;t.href='tel:'+d;s.hidden=t.hidden=false;
+    $('m').textContent='자동으로 안 열리면 버튼을 눌러 주세요.';
+    history.replaceState(null,'',location.pathname); // 방문 기록에 번호를 남기지 않는다
+    const go=()=>setTimeout(()=>{location.href=(m[1]?t:s).href},150); // 버튼이 먼저 보인 뒤 연다
+    document.readyState==='complete'?go():addEventListener('load',go,{once:true});
+  };
+  open();addEventListener('hashchange',open);
+}
+</script>
+</body>
+</html>

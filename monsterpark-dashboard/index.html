@@ -203,12 +203,13 @@ const hit=e=>{const q=S.q.trim().toLowerCase();if(!q)return true;const t=(e.s+" 
 const show=e=>!off.has(e.cat)&&hit(e),on=k=>all.filter(e=>e.day<=k&&k<=e.last&&show(e));
 
 /* ---------- 그리기 ---------- */
-// 휴대폰에서는 번호를 누르면 문자, 컴퓨터에서는 전화. 앱이 문자 링크를 막는 경우를 대비해 번호도 복사해 둔다
+// 휴대폰에서는 번호를 누르면 문자, 컴퓨터에서는 전화. Claude 앱이 sms:·tel: 링크를 막아서 사이트의 sms.html을 거쳐 연다
+const HOP="https://monsterpark.yoosangho-firstmeet.workers.dev/sms#";
 function phone(d){
   const t=d.replace(/^(\d{3})(\d+)(\d{4})$/,"$1-$2-$3");
   if(!matchMedia("(pointer:coarse)").matches)return[h("a",{href:"tel:"+d},t)];
   const n=h("span",{class:"cp",role:"status"});
-  return[h("a",{class:"sms",href:"sms:"+d,"aria-label":t+" 문자 보내기",onclick:()=>{navigator.clipboard?.writeText(t).then(()=>{n.textContent="번호도 복사했어요"},()=>{})}},t+" 문자"),h("a",{class:"tel",href:"tel:"+d,"aria-label":t+" 전화 걸기"},"전화"),n]}
+  return[h("a",{class:"sms",target:"_blank",rel:"noopener noreferrer",href:HOP+d,"aria-label":t+" 문자 보내기",onclick:()=>{navigator.clipboard?.writeText(t).then(()=>{n.textContent="번호도 복사했어요"},()=>{})}},t+" 문자"),h("a",{class:"tel",target:"_blank",rel:"noopener noreferrer",href:HOP+"call-"+d,"aria-label":t+" 전화 걸기"},"전화"),n]}
 function linked(t){
   const out=[],re=/(https?:\/\/[^\s<>"]+)|((?<!\d)01\d[- ]?\d{3,4}[- ]?\d{4}(?!\d))/g;let i=0,m;
   while(m=re.exec(t)){out.push(t.slice(i,m.index));
