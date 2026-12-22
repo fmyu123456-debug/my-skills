@@ -249,7 +249,7 @@ const CAP=8,GAP=20*6e4;let cls8=[];
 const seat=e=>e.ad?0:/^(손님|체험단)$/.test(e.tag)?e.n||1:e.tag==="몬스터파크"?e.n||(/체험단|손님|예약/.test(e.title)?1:0):0;
 const occ=t=>cls8.reduce((n,g)=>g.a<=t&&t<g.b?n+g.n:n,0);
 const peak=k=>cls8.filter(g=>g.day===k).reduce((m,g)=>{const n=occ(g.a);return n>m.n?{n,time:g.time}:m},{n:0});
-let hol=new Map(),errs=new Map(),all=[];
+let hol=new Map([["2026-12-25 크리스마스,2027-01-01 새해첫날,2027-02-07 설날,2027-02-08 설날 연휴,2027-02-09 쉬는 날 설날,2027-03-01 삼일절,2027-05-01 노동절,2027-05-03 쉬는 날 노동절,2027-05-05 어린이날,2027-05-13 부처님오신날,2027-06-06 현충일,2027-07-17 제헌절,2027-07-19 쉬는 날 제헌절,2027-08-15 광복절,2027-08-16 쉬는 날 광복절,2027-09-14 추석 연휴,2027-09-15 추석,2027-09-16 추석 연휴,2027-10-03 개천절,2027-10-04 쉬는 날 개천절,2027-10-09 한글날,2027-10-11 쉬는 날 한글날,2027-12-25 크리스마스,2027-12-27 쉬는 날 크리스마스",true],["2026-12-24 크리스마스 이브,2026-12-31 섣달 그믐날,2027-04-05 식목일,2027-05-08 어버이날,2027-05-15 스승의날,2027-10-01 국군의날,2027-12-24 크리스마스 이브,2027-12-31 섣달 그믐날",false]].flatMap(([t,off])=>t.split(",").map(x=>[x.slice(0,10),{name:x.slice(11),off}]))),errs=new Map(),all=[];
 
 function cat(tag,title){
   if(tag==="손님")return"guest";
@@ -300,7 +300,7 @@ const cost=m=>m&&[h("b",{},won(m.g+m.s)),m.s||m.g?` (${won(m.g)} + 배송비 ${m
 const row=(k,...v)=>[h("dt",{},k),h("dd",{},v.flat())];
 function orderInfo(e){
   const o=e.o,rest=e.desc.split("\n").filter(l=>!/^\s*[-•·]?\s*(이름|성함|전화번호|연락처|휴대폰|작품|사이즈|레이아웃|추가상품|상품금액|배송비|합계)\s*[::]/.test(l)||(/연락처|전화번호|휴대폰/.test(l)&&!o.tel)).join("\n").trim();
-  return[(o.ls.length||o.as.length)&&h("div",{class:"pic2"},o.ls.map(x=>h("figure",{class:"lay"},psq(x[1],""),x[0])),o.as.map(x=>h("figure",{},psq(x[1],""),x[0]))),
+  return[(o.ls.length||o.as.length)>0&&h("div",{class:"pic2"},o.ls.map(x=>h("figure",{class:"lay"},psq(x[1],""),x[0])),o.as.map(x=>h("figure",{},psq(x[1],""),x[0]))),
     h("dl",{},row("이름",o.name||"적혀 있지 않음"),row("전화번호",o.tel?phone(o.tel):"적혀 있지 않음"),!o.ship&&MONEY&&row("금액",cost(e.m)||"적혀 있지 않음")),rest&&h("p",{},linked(rest))]}
 function item(e){
   const nm=CATS.find(c=>c[0]===e.cat)[1],o=e.o,g=!o&&e.title.match(/^(.+?\s+\d+\s*명)\s*·\s*(.+)$/),P=o?o.img&&psq(o.img):pics(e).slice(0,1).map(img);

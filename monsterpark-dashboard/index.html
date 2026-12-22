@@ -320,7 +320,7 @@ const cost=m=>m&&[h("b",{},won(m.g+m.s)),m.s||m.g?` (${won(m.g)} + 배송비 ${m
 const row=(k,...v)=>[h("dt",{},k),h("dd",{},v.flat())];
 function orderInfo(e){
   const o=e.o,rest=e.desc.split("\n").filter(l=>!/^\s*[-•·]?\s*(이름|성함|전화번호|연락처|휴대폰|작품|사이즈|레이아웃|추가상품|상품금액|배송비|합계)\s*[::]/.test(l)||(/연락처|전화번호|휴대폰/.test(l)&&!o.tel)).join("\n").trim();
-  return[(o.ls.length||o.as.length)&&h("div",{class:"pic2"},o.ls.map(x=>h("figure",{class:"lay"},psq(x[1],""),x[0])),o.as.map(x=>h("figure",{},psq(x[1],""),x[0]))),
+  return[(o.ls.length||o.as.length)>0&&h("div",{class:"pic2"},o.ls.map(x=>h("figure",{class:"lay"},psq(x[1],""),x[0])),o.as.map(x=>h("figure",{},psq(x[1],""),x[0]))),
     h("dl",{},row("이름",o.name||"적혀 있지 않음"),row("전화번호",o.tel?phone(o.tel):"적혀 있지 않음"),!o.ship&&MONEY&&row("금액",cost(e.m)||"적혀 있지 않음")),rest&&h("p",{},linked(rest))]}
 // 체험단 블로그·인스타 바로 열기. 어디 아이디인지 안 적혀 있으면 둘 다, 이름만 있으면 네이버 블로그 검색으로 연다
 function snsLinks(e){
