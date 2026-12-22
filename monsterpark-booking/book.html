@@ -191,9 +191,10 @@ a.cl .go{font-size:14px;font-weight:700;color:var(--g);margin-top:6px}
     <label>시간<select id="bTime" required></select></label>
    </div>
    <div class="two">
-    <label>예약자 성함<input id="bName" autocomplete="name" placeholder="네이버 예약자와 같은 이름" required><small style="color:var(--red);font-weight:700">반드시 네이버에서 예약(주문)하신 분과 똑같은 이름으로 적어 주세요. 이름이 다르면 예약 확인이 어려워요.</small></label>
+    <label>예약자 성함<input id="bName" autocomplete="name" aria-describedby="nameNote" required></label>
     <label>인원<select id="bPpl" required></select></label>
    </div>
+   <p id="nameNote" style="margin:-4px 0 0;color:var(--red);font-weight:700;font-size:15px;line-height:1.5">성함은 반드시 네이버에서 예약(주문)하신 분과 똑같은 이름으로 적어 주세요. 이름이 다르면 예약 확인이 어려워요.</p>
    <small>같은 시간에 최대 8명까지 받아요. 9명 이상 단체는 <a href="https://ig.me/m/monster.park_" target="_blank" rel="noopener">인스타 DM</a>으로 문의해 주세요.</small>
    <label>전화번호<input id="bTel" type="tel" inputmode="numeric" autocomplete="tel" placeholder="010-0000-0000" required></label>
    <label>요청사항 <small>(선택)</small><textarea id="bMemo" maxlength="280" placeholder="예: 아이 7살이에요 / 네이버로 예약했어요"></textarea></label>
