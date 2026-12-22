@@ -10,7 +10,7 @@ def cut(a, b, new=''):
     global s
     assert s.count(a) == 1 and s.count(b) >= 1, (a, b); i = s.index(a); j = s.index(b, i); s = s[:i] + new + s[j:]
 s = re.sub(r'<meta name="claude:search"[^>]*>', '<meta name="robots" content="noindex,nofollow">\n<meta name="referrer" content="no-referrer">', s)
-r('몬스터파크 일정 도감</title>', '몬스터파크 일정표</title>'); r('<h1>몬스터파크 일정 도감</h1>', '<h1>몬스터파크 일정표</h1>')
+r('몬스터파크 일정 도감</title>', '몬스터파크 일정표</title>'); r('<h1 id="h1">몬스터파크 일정 도감</h1>', '<h1>몬스터파크 일정표</h1>')
 cut('.wrap{padding-bottom:120px}', '</style>', '''#gate{position:fixed;inset:0;z-index:9;background:#0a0a0a;color:#fff;display:grid;place-content:center;justify-items:center;gap:14px;padding:24px;text-align:center}
 #gate img{width:170px;height:170px}#gate label{font-weight:700;font-size:18px}
 #key{width:min(300px,80vw);height:54px;border:0;border-radius:14px;padding:0 16px;font-size:18px;text-align:center;background:#fff;color:#17181c}
@@ -19,8 +19,11 @@ cut('.wrap{padding-bottom:120px}', '</style>', '''#gate{position:fixed;inset:0;z
 ''')
 cut('<section id="chat"', '<script>', '''<form id="gate" hidden><img src="logo.png" alt="몬스터파크 로고"><label for="key">일정표 비밀번호</label><input id="key" type="password" autocomplete="current-password" autocapitalize="off" spellcheck="false" maxlength="60"><button id="enter">열기</button><p id="gerr" role="alert"></p></form>
 ''')
-r('placeholder="이름, 수업, 전화번호"', 'placeholder="이름, 수업"')
+r('placeholder="이름, 작품, 수업, 전화번호"', 'placeholder="이름, 수업"')
 r(',["pla","플랜테"],["etc","기타"]', '')
+# 공유용은 몬스터파크만, 매출 없이
+cut('<nav id="brand"', '<div id="msg"'); r('brand:"all",view', 'brand:"mon",view'); r('const MONEY=true', 'const MONEY=false')
+r('<img src="plantae.svg" alt="플랜테갤러리 로고" width="172" height="172" hidden>', '')
 r('const SRV="Google Calendar",TOOL="list_events",HOL="ko.south_korea#holiday@group.v.calendar.google.com",POLL=60000', 'const POLL=300000')
 r('off=new Set(),mcp=null,', 'off=new Set(),'); r('"mp-cal-pref",', '"mp-board-pref",'); r('"mp-cal-pref")', '"mp-board-pref")')
 r('"구글 캘린더에서 열기"', '"열기"'); r('캘린더 연결 중</span>', '일정 불러오는 중</span>'); r('textContent="캘린더 연결 중"', 'textContent="일정 불러오는 중"')
