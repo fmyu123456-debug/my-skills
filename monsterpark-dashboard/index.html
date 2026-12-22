@@ -142,7 +142,12 @@ details{margin:2px 0}details+details{border-top:1px solid var(--line)}.slot.solo
 #brand img{flex:none;width:30px;height:30px;object-fit:contain;background:#0a0a0a;border-radius:7px}#brand [aria-pressed=true]{border-color:var(--ink);background:var(--ink);color:var(--bg)}
 #sales{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 22px;margin-bottom:18px;padding:12px 0;border-bottom:1px solid var(--line);font-size:15px}
 #sales>div:first-child{font-weight:600}#sales strong{font-size:26px;line-height:1.2;letter-spacing:-.02em;margin-left:6px}#sales b{font-weight:700}#sales small{font-size:14px;color:var(--sub);flex-basis:100%}
-@media(max-width:680px){.cell{min-height:58px}.chips button{min-height:38px;padding:0 7px;font-size:14px;gap:5px}#brand{gap:6px;grid-template-columns:.72fr 1.25fr 1.1fr}#brand button{font-size:14px;gap:4px;padding:0 3px;min-height:48px;white-space:nowrap}#brand img{width:24px;height:24px}#sales strong{font-size:24px}#sales>div{flex-basis:100%}#sales{margin-bottom:12px;padding-top:4px}#day{padding:18px 14px 10px}.slot{grid-template-columns:44px minmax(0,1fr)}}
+@media(max-width:680px){#gr button,#gk button{padding:0 9px;font-size:14px}.cell{min-height:58px}.chips button{min-height:38px;padding:0 7px;font-size:14px;gap:5px}#brand{gap:6px;grid-template-columns:.72fr 1.25fr 1.1fr}#brand button{font-size:14px;gap:4px;padding:0 3px;min-height:48px;white-space:nowrap}#brand img{width:24px;height:24px}#sales strong{font-size:24px}#sales>div{flex-basis:100%}#sales{margin-bottom:12px;padding-top:4px}#day{padding:18px 14px 10px}.slot{grid-template-columns:44px minmax(0,1fr)}}
+#sales{border:0;margin-bottom:0}#grpb{display:flex;flex-wrap:wrap;gap:8px;padding:0 0 14px;margin-bottom:18px;border-bottom:1px solid var(--line)}
+#grpb button,#gr button,#gk button,#gg button,#gx{min-height:44px;padding:0 14px;border:1.5px solid var(--line);border-radius:10px;font-size:15px;font-weight:600}#grpb [aria-expanded=true],#gr [aria-pressed=true],#gk [aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+#grp{border:2px solid var(--ink);border-radius:16px;padding:14px;margin:-6px 0 20px;max-width:620px}.gh{display:flex;align-items:center;justify-content:space-between}.gh h3{margin:0;font-size:18px}.gr,.go2{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
+#gl{max-height:260px;overflow-y:auto;border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin-bottom:10px}#gl label{display:flex;align-items:center;gap:10px;min-height:44px;border-bottom:1px solid var(--line)}#gl label:last-child{border:0}#gl input{flex:none;width:20px;height:20px;accent-color:var(--acc)}#gl b{font-weight:600}#gl small{font-size:14px;color:var(--sub);margin-left:auto;text-align:right}
+#gm{display:block;width:100%;margin-top:4px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:inherit;font:inherit}#gg a{display:inline-flex;align-items:center;min-height:48px;padding:0 18px;border-radius:10px;background:#d81f26;color:#fff;font-weight:700;text-decoration:none}#gg .sub{background:none;color:inherit;border:1.5px solid var(--line);font-weight:600;font-size:15px;padding:0 14px}#gn{margin:0;font-size:14px;color:var(--sub)}
 .wrap{padding-bottom:120px}
 #chat{position:fixed;z-index:5;left:0;right:0;bottom:0;background:#0a0a0a;color:#fff;border-top:4px solid #d81f26;padding:10px max(12px,calc((100vw - 860px)/2)) 12px}
 #log{max-height:min(46vh,420px);overflow-y:auto;display:flex;flex-direction:column;gap:8px;padding:4px 0 12px}
@@ -166,6 +171,11 @@ details{margin:2px 0}details+details{border-top:1px solid var(--line)}.slot.solo
 <div class="wrap">
 <nav id="brand" aria-label="브랜드 고르기"><button data-b="all">전체보기</button><button data-b="pla"><img src="plantae.svg" alt="" width="30" height="30">플랜테갤러리</button><button data-b="mon"><img src="logo.png" alt="" width="30" height="30">몬스터파크</button></nav>
 <div id="sales" aria-label="예상 매출"></div>
+<div id="grpb"></div>
+<section id="grp" aria-label="단체 문자" hidden><div class="gh"><h3 id="gt"></h3><button type="button" id="gx">닫기</button></div>
+<div class="gr" id="gr"></div><div class="gr" id="gk"></div><div id="gl"></div>
+<label for="gm">보낼 내용</label><textarea id="gm" rows="3" maxlength="1000" placeholder="비워 두고 문자 앱에서 적어도 돼요"></textarea>
+<div class="go2" id="gg"></div><p id="gn" role="status"></p></section>
 <div id="msg" role="status" hidden></div>
 <main>
 <section id="day" aria-label="선택한 날 일정"></section>
@@ -365,12 +375,53 @@ function head(m){
   $("sales").replaceChildren(h("div",{},`${+m.slice(5)}월 예상 매출`,h("strong",{},won(r.t))),
     ...(b!=="mon"?[h("div",{},b==="all"?["플랜테 ",h("b",{},won(r.pla+r.ship)),` (배송비 ${won(r.ship)} 포함)`]:`상품 ${won(r.pla)} + 배송비 ${won(r.ship)}`)]:[]),...(b==="all"?[h("div",{},"몬스터파크 ",h("b",{},won(r.mon)))]:[]),
     ...(r.est||r.miss?[h("small",{},[r.est&&`${r.est}건은 가격표로 어림한 금액`,r.miss&&`${r.miss}건은 금액이 없어 빠짐`].filter(Boolean).join(", "))]:[]))}
+/* ---------- 단체 문자: 브랜드마다 따로, 한 번호는 한 번만 ---------- */
+// 플랜테는 아래 네 작품을 주문한 분에게만 보낸다 (대표 지시)
+const KIND=[["백스크린",/(?<!사이드\s*)백\s*스크린/],["풀세트",/풀\s*세트/],["올인원",/올인원/],["포레스트",/포레스트/]];
+// "백스크린만": 어느 주문에도 풀세트·올인원·포레스트가 없는 사람. 전체 기간은 지난 주문까지 캘린더에서 따로 읽는다
+const ONLY="백스크린만";let past=null,pastErr="",pastBusy=false;
+async function loadPast(){
+  if(pastBusy||!mcp)return;pastBusy=true;pastErr="";group();
+  try{const t=today(),q={startTime:add(t,-1095)+"T00:00:00",endTime:add(t,365)+"T00:00:00",timeZone:"Asia/Seoul",orderBy:"startTime",pageSize:250,fullText:"플랜테"},l=[];let tok,n=0;
+    do{const p=body(await mcp.callTool(SRV,TOOL,tok?{...q,pageToken:tok}:q));l.push(...(p.events||[]));tok=p.nextPageToken}while(tok&&++n<20);
+    if(tok)throw{};past=l.filter(e=>e.status!=="cancelled").map(norm).filter(e=>e&&e.cat==="pla");for(const e of past)e.o=order(e)}
+  catch{pastErr="지난 주문을 읽지 못했어요. 다시 눌러 주세요."}
+  pastBusy=false;group()}
+// 휴대폰 연락처 이름 (대표 지시): 몬스터파크.이름.예약한프로그램.방문날짜, 플랜테도 같은 순서로 플랜테.이름.작품.발송날짜
+const saveAs=x=>[BN[G.b],x.name.replace(/\s*\d+\s*명$/,""),(x.e.o?x.e.o.work||x.e.title:x.e.title.replace(/^[^·]*·\s*/,"")).replace(/\s*\d+\s*개/g,"").replace(/\s*\+\s*/g,"+"),`${+x.e.day.slice(5,7)}월${+x.e.day.slice(8)}일`].map(t=>t.replace(/\./g," ").trim()).filter(Boolean).join(".");
+const telOf=e=>((e.desc.match(/(?<!\d)01\d[- ]?\d{3,4}[- ]?\d{4}(?!\d)/)||[])[0]||"").replace(/\D/g,""),has=(e,n)=>KIND.find(k=>k[0]===n)[1].test(e.o.work||e.title);
+const G={b:"",r:"day",k:"",no:new Set()},BN={pla:"플랜테",mon:"몬스터파크"};
+function people(){
+  const m=S.sel.slice(0,7),t=today(),o=new Map(),src=G.b==="pla"&&past?[...new Map([...past,...all.filter(e=>e.o)].map(e=>[e.id+e.day,e])).values()].sort((a,b)=>a.day<b.day?1:-1):all;
+  const other=new Set(G.k===ONLY?src.filter(e=>e.o&&KIND.slice(1).some(k=>has(e,k[0]))).map(telOf):[]);
+  for(const e of src){if(brandOf(e.cat)!==G.b||(G.b==="mon"&&off.has(e.cat)))continue;
+    if(!(G.r==="all"||(G.r==="day"?e.day<=S.sel&&S.sel<=e.last:G.r==="month"?e.day.slice(0,7)===m:e.last>=t)))continue;
+    const d=telOf(e);if(!d||o.has(d))continue;
+    if(G.b==="pla"&&!(G.k===ONLY?has(e,"백스크린")&&!other.has(d):KIND.some(([n])=>(!G.k||G.k===n)&&has(e,n))))continue;
+    o.set(d,{d,name:e.o?.name||e.title.replace(/\s*·.*$/,""),e})}
+  return[...o.values()]}
+function group(){
+  const B=$("grpb");if(!B)return;const bs=S.brand==="all"?["pla","mon"]:[S.brand];if(G.b&&!bs.includes(G.b))G.b="";
+  B.replaceChildren(...bs.map(b=>h("button",{type:"button","data-k":"g"+b,"aria-expanded":String(G.b===b),"aria-controls":"grp",onclick:()=>{G.b=G.b===b?"":b;G.k="";if(G.r==="all")G.r="day";G.no.clear();$("gn").textContent="";group()}},BN[b]+" 단체 문자")),...(S.brand==="mon"?[]:[h("button",{type:"button","data-k":"gonly",onclick:()=>{G.b="pla";G.k=ONLY;G.r="all";G.no.clear();$("gn").textContent="";past?group():loadPast()}},"백스크린만 주문한 분 전체")]));
+  if(G.b==="mon"&&G.r==="all")G.r="day";
+  $("grp").hidden=!G.b;if(!G.b)return;
+  const wait=G.r==="all"&&!past,l=wait?[]:people(),on=l.filter(x=>!G.no.has(x.d)),y=$("gl").scrollTop;$("gt").textContent=`${BN[G.b]} 단체 문자`;
+  $("gr").replaceChildren(...[["day",`${mdw(S.sel)} 하루`],["month",`${+S.sel.slice(5,7)}월 전체`],["next","오늘부터 전부"],...(G.b==="pla"?[["all","전체 기간"]]:[])].map(([k,n])=>h("button",{type:"button","data-k":"r"+k,"aria-pressed":String(G.r===k),onclick:()=>{G.r=k;G.no.clear();k==="all"&&!past?loadPast():group()}},n)));
+  $("gk").hidden=G.b!=="pla";$("gk").replaceChildren(...[["","네 작품 모두"],[ONLY,ONLY],...KIND.slice(1).map(([n])=>[n,n])].map(([k,n])=>h("button",{type:"button","data-k":"k"+k,"aria-pressed":String(G.k===k),onclick:()=>{G.k=k;G.no.clear();group()}},n)));
+  $("gl").replaceChildren(...(l.length?l.map(x=>h("label",{},h("input",{type:"checkbox","data-k":"p"+x.d,checked:!G.no.has(x.d),onchange:()=>{G.no.has(x.d)?G.no.delete(x.d):G.no.add(x.d);group()}}),h("b",{},x.name),h("small",{},`${mdw(x.e.day)}${x.e.cat==="rev"?", 체험단":G.b==="pla"?" "+KIND.filter(([,re])=>re.test(x.e.o.work||x.e.title)).map(x=>x[0]).join("·"):""}, 끝 ${x.d.slice(-4)}`))):[h("p",{class:"none"},wait?pastErr||"지난 주문까지 읽는 중입니다.":G.b==="pla"?"전화번호가 적힌 백스크린, 풀세트, 올인원, 포레스트 주문이 없습니다.":"전화번호가 적힌 일정이 없습니다.")]));$("gl").scrollTop=y;
+  // 문자 앱이 한 번에 받는 사람 수를 생각해 20명씩 나눈다
+  const ds=on.map(x=>x.d),cut=[];for(let i=0;i<ds.length;i+=20)cut.push(ds.slice(i,i+20));
+  const link=c=>HOP+"to-"+c.join(",")+($("gm").value.trim()?"?"+encodeURIComponent($("gm").value.trim()):"");
+  $("gg").replaceChildren(...cut.map((c,i)=>h("a",{target:"_blank",rel:"noopener noreferrer",href:link(c),onclick:ev=>{ev.currentTarget.href=link(c)}},cut.length>1?`${i*20+1}~${i*20+c.length}번째 문자 열기`:`${c.length}명에게 문자 열기`)),
+    ds.length&&h("button",{type:"button",onclick:()=>navigator.clipboard?.writeText(ds.join(", ")).then(()=>{$("gn").textContent=`번호 ${ds.length}개를 복사했어요. 문자 앱의 받는 사람 칸에 붙여 넣으세요.`},()=>{$("gn").textContent="복사하지 못했어요."})},"번호 복사")||"",
+    // 연락처 파일: 문자 여는 페이지가 만들어 준다
+    ds.length&&h("a",{class:"sub",target:"_blank",rel:"noopener noreferrer",href:HOP+"v-"+encodeURIComponent(JSON.stringify(on.slice(0,300).map(x=>[saveAs(x),x.d])))},"연락처에 저장")||"")}
 function draw(){
   const f=document.activeElement?.dataset?.k,q=!!S.q.trim(),m=S.sel.slice(0,7);
   if(S.view==="week"&&!q){const a=add(S.sel,-dow(S.sel));$("ttl").textContent=`${md(a)} – ${md(add(a,6))}`}
   else $("ttl").textContent=q?"검색":`${+m.slice(0,4)}년 ${+m.slice(5)}월`;
   for(const b of $("tabs").children)b.setAttribute("aria-pressed",b.dataset.v===S.view);
-  head(m);
+  head(m);group();
   $("chips").replaceChildren(...CATS.filter(c=>S.brand==="all"||(S.brand==="mon"&&brandOf(c[0])==="mon")).map(([c,n])=>h("button",{c,"data-k":"c"+c,"aria-pressed":String(!off.has(c)),title:off.has(c)?"다시 보이기":"숨기기",onclick:()=>{off.has(c)?off.delete(c):off.add(c);save();draw()}},h("i",{class:"d"}),n,h("span",{},String(all.filter(e=>e.cat===c&&e.day.slice(0,7)===m).length)))));
   document.body.classList.toggle("lst",S.view==="list"||q);
   drawDay();$("view").replaceChildren(...(q?list():S.view==="month"?month():S.view==="week"?week():list()));
@@ -569,6 +620,7 @@ function move(n){
   if(S.view==="week")S.sel=add(S.sel,7*n);else{const m=addM(S.sel.slice(0,7),n);S.sel=m===today().slice(0,7)?today():m+"-01"}
   need();draw()}
 $("prev").onclick=()=>move(-1);$("fwd").onclick=()=>move(1);$("now").onclick=()=>pick(today());$("live").onclick=retry;
+if($("grp")){$("gx").onclick=()=>{G.b="";group()};$("gm").oninput=group}
 if($("brand"))$("brand").onclick=e=>{const b=e.target.closest("button")?.dataset.b;if(b){S.brand=b;save();draw()}};
 $("tabs").onclick=e=>{const v=e.target.dataset.v;if(v){S.view=v;S.q=$("q").value="";save();draw()}};
 $("q").oninput=e=>{S.q=e.target.value;draw()};

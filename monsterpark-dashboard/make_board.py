@@ -23,6 +23,8 @@ r('placeholder="이름, 작품, 수업, 전화번호"', 'placeholder="이름, �
 r(',["pla","플랜테"],["etc","기타"]', '')
 # 공유용은 몬스터파크만, 매출 없이
 cut('<nav id="brand"', '<div id="msg"'); r('brand:"all",view', 'brand:"mon",view'); r('const MONEY=true', 'const MONEY=false')
+cut('/* ---------- 단체 문자', '// 위 선택 단추' if s.index('// 위 선택 단추') > s.index('/* ---------- 단체 문자') else 'function draw(){'); r('head(m);group();', 'head(m);')
+cut('if($("grp")){', 'if($("brand"))$("brand").onclick')
 r('<img src="plantae.svg" alt="플랜테갤러리 로고" width="172" height="172" hidden>', '')
 r('const SRV="Google Calendar",TOOL="list_events",HOL="ko.south_korea#holiday@group.v.calendar.google.com",POLL=60000', 'const POLL=300000')
 r('off=new Set(),mcp=null,', 'off=new Set(),'); r('"mp-cal-pref",', '"mp-board-pref",'); r('"mp-cal-pref")', '"mp-board-pref")')
