@@ -394,7 +394,13 @@ function brief(t){const l=parts(t).filter(x=>x.trim()),a=l.find(x=>SHORT.slice(0
 // 주문날짜: 적힌 주문일 → 주문번호 앞 8자리 → 일정을 넣은 날
 function odate(e){const d=(field(e.desc,"주문일|주문날짜|주문 날짜|주문일자").match(/(20\d\d)\D{0,3}(\d{1,2})\D{0,3}(\d{1,2})/)||[]).slice(1),n=(e.o.no.match(/^(20\d\d)(\d\d)(\d\d)/)||[]).slice(1);
   for(const x of[d,n]){const k=x.length&&[x[0],x[1].padStart(2,"0"),x[2].padStart(2,"0")].join("-");if(k&&okDay(k))return k}return e.made||e.day}
-const saveAs=x=>[x.e.cat==="rev"?"체험단":BN[G.b],x.name.replace(/\s*\d+\s*명$/,""),x.e.o?brief(x.e.o.work||x.e.title):x.e.title.replace(/^[^·]*·\s*/,"").replace(/\s*\d+\s*개/g,"").replace(/\s*\+\s*/g,"+"),kday(x.e.o?odate(x.e):x.e.day)].map(t=>t.replace(/\./g," ").trim()).filter(Boolean).join(".");
+// 체험단.이름.블로그명이나 인스타명: "@아이디", "블로그 이름", 주소, 아이디만 적은 것까지 이름만 남긴다
+function sns(e){
+  const v=field(e.desc,"블로그 ?/ ?인스타|블로그|인스타그램|인스타")||(e.desc.match(/(?:블로그|인스타(?:그램)?)[ ]+(?!체험|클립|DM)([^,\n]+)/)||[])[1]||"",u=v.match(/(?:blog\.naver\.com|instagram\.com|tistory\.com)\/(?:PostList\.\w+\?blogId=)?([\w.-]+)/i)||v.match(/https?:\/\/([\w-]+)\.tistory/i);
+  return(u?u[1]:v.replace(/^(?:네이버\s*)?(?:블로그|인스타(?:그램)?)\s*[::]?\s*/,"").split(/\s*[,/]\s*/)[0].replace(/^@/,"")).trim().slice(0,30)}
+const dots=t=>t.replace(/\./g," ").trim();
+const saveAs=x=>x.e.cat==="rev"?["체험단",dots(field(x.e.desc,"성함|이름")||x.name.replace(/\s*(?:체험단|\(|\s-\s|\d+\s*명).*$/,"")),sns(x.e)].filter(Boolean).join("."):
+  [BN[G.b],x.name.replace(/\s*\d+\s*명$/,""),x.e.o?brief(x.e.o.work||x.e.title):x.e.title.replace(/^[^·]*·\s*/,"").replace(/\s*\d+\s*개/g,"").replace(/\s*\+\s*/g,"+"),kday(x.e.o?odate(x.e):x.e.day)].map(dots).filter(Boolean).join(".");
 const telOf=e=>((e.desc.match(/(?<!\d)01\d[- ]?\d{3,4}[- ]?\d{4}(?!\d)/)||[])[0]||"").replace(/\D/g,""),has=(e,n)=>KIND.find(k=>k[0]===n)[1].test(e.o.work||e.title);
 const G={b:"",r:"day",k:"",no:new Set()},BN={pla:"플랜테",mon:"몬스터파크"};
 function people(){
