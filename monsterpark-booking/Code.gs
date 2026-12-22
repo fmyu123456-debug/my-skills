@@ -4,7 +4,8 @@
 
 const CAP = 8;          // 같은 시간 최대 인원 (바꾸려면 이 숫자만 고치고 새 버전으로 배포)
 const GAP = 20;         // 수업 뒤 정리 시간(분). 1시간 수업이면 1시간 20분 동안 자리를 차지합니다.
-const OPEN = 600, CLOSE = 1200, STEP = 10; // 10:00 ~ 20:00, 10분 칸
+const OPEN = 0, CLOSE = 1440; // 신청받는 시작 시간(분). 0~1440 = 하루 전체, 10시~20시로 줄이려면 600, 1200
+const STEP = 10;        // 자리 계산 칸(분)
 
 function doPost(e) {
   const lock = LockService.getScriptLock();
@@ -19,6 +20,8 @@ function doPost(e) {
     if (!name || !tel || !cls || !/^\d{4}-\d{2}-\d{2}$/.test(date) || !/^\d{2}:\d{2}$/.test(time)) {
       return out({ ok: false, error: '빠진 칸이 있어요' });
     }
+    const at = Number(time.slice(0, 2)) * 60 + Number(time.slice(3));
+    if (at < OPEN || at >= CLOSE) return out({ ok: false, error: '신청받지 않는 시간이에요' });
     const mins = Math.min(Math.max(Number(d.mins) || 60, 10), 240);
     const count = Number(d.people);
     if (!Number.isInteger(count) || count < 1) return out({ ok: false, error: '인원을 확인해 주세요' });
@@ -97,7 +100,7 @@ function busy() {
     const todays = list.filter(function (g) { return g.s < day + DAY && g.e > day; });
     if (!todays.length) continue;
     const row = {};
-    for (let m = OPEN; m < CLOSE; m += STEP) {
+    for (let m = 0; m < 1440; m += STEP) {
       const n = peak(todays, day + m * MIN, day + (m + STEP) * MIN);
       if (n) row[m] = n;
     }
@@ -108,7 +111,7 @@ function busy() {
 
 function doGet(e) {
   if (e && e.parameter && e.parameter.slots) {
-    try { return out({ ok: true, cap: CAP, gap: GAP, step: STEP, busy: busy() }); }
+    try { return out({ ok: true, cap: CAP, gap: GAP, step: STEP, open: OPEN, close: CLOSE, busy: busy() }); }
     catch (err) { return out({ ok: false, error: '자리 확인 실패' }); }
   }
   return out({ ok: true, msg: '몬스터파크 예약 연결됨' });
