@@ -1,6 +1,6 @@
 === pt-31
 title: 크레스티드게코사육장 가습기 써도 될까 | 겨울 건조한 방 습도 맞추기
-when: 2027-01-15(금) 10:00
+when: 2026-12-26(토) 20:00
 cat: 크레 사육장 이야기
 tags: #크레습도 #크레가습기 #겨울습도 #크레탈피 #사육장습도
 poster: title=가습기
@@ -74,11 +74,11 @@ A. 방용이면 둘 다 괜찮아요. 어느 쪽이든 물통을 매일 씻어 �
 💬 지금 여러분 방 습도는 몇 %인가요? 댓글로 알려 주세요.
 
 📚 참고: ReptiFiles 습도 편, RSPCA, PetMD (2026-12-22 확인)
-@end 올인원: https://smartstore.naver.com/plantaegallery/products/10681193848 | 크레가 눈을 핥는 이유 | jan
+@end 올인원: https://smartstore.naver.com/plantaegallery/products/10681193848 | 크레가 눈을 핥는 이유 | dec
 
 === pt-32
 title: 크레스티드게코 눈 핥는 이유 | 눈꺼풀 없는 도마뱀의 습관
-when: 2027-01-16(토) 10:00
+when: 2026-12-27(일) 14:00
 cat: 크레 사육장 이야기
 tags: #크레눈 #크레행동 #크레눈핥기 #도마뱀눈 #크레상식
 poster: title=눈
@@ -152,11 +152,11 @@ A. 정해진 횟수는 없어요. 평소보다 갑자기 많아졌는지를 보�
 
 📚 참고: PetMD 크레스티드게코 안내, a-z-animals 게코 눈 편 (2026-12-22 확인)
 ※ 눈이 이상해 보이면 파충류를 보는 동물병원에 가 주세요.
-@end 백스크린: https://smartstore.naver.com/plantaegallery/products/7350316939 | 꼬리가 떨어졌을 때 첫날 해야 할 일 | jan
+@end 백스크린: https://smartstore.naver.com/plantaegallery/products/7350316939 | 꼬리가 떨어졌을 때 첫날 해야 할 일 | dec
 
 === pt-33
 title: 크레스티드게코 꼬리 떨어졌을 때 | 첫날 해야 할 일
-when: 2027-01-17(일) 10:00
+when: 2026-12-27(일) 20:00
 cat: 크레 사육장 이야기
 tags: #크레꼬리 #크레꼬리끊김 #크레응급 #크레꼬리재생 #크레건강
 poster: title=꼬리
@@ -235,11 +235,11 @@ A. 상처가 완전히 마르고 밥을 잘 먹을 때까지 기다려 주세요
 
 📚 참고: RSPCA, PetMD, Chewy 크레스티드게코 꼬리 안내 (2026-12-22 확인)
 ※ 이 글은 일반 정보예요. 상처가 걱정되면 파충류를 보는 동물병원에 가 주세요.
-@end 백스크린: https://smartstore.naver.com/plantaegallery/products/7350316939 | 사육장 냄새 줄이는 겨울 환기 | jan
+@end 백스크린: https://smartstore.naver.com/plantaegallery/products/7350316939 | 사육장 냄새 줄이는 겨울 환기 | dec
 
 === pt-34
 title: 크레스티드게코사육장 냄새 줄이기 | 겨울 환기 시간 정하는 법
-when: 2027-01-18(월) 10:00
+when: 2026-12-28(월) 14:00
 cat: 크레 사육장 이야기
 tags: #크레사육장냄새 #크레청소 #겨울환기 #사육장청소 #크레관리
 poster: title=냄새
@@ -314,4 +314,4 @@ A. 묽거나 색이 이상하면 병원에 가 보세요. 기생충 때문일 �
 💬 여러분만의 냄새 줄이는 방법이 있나요? 댓글로 나눠 주세요.
 
 📚 참고: RSPCA, PetMD 청소 안내 (2026-12-22 확인)
-@end 백스크린: https://smartstore.naver.com/plantaegallery/products/7350316939 / 펠트지·부속: https://smartstore.naver.com/plantaegallery/products/10723409008 | 백스크린 레이아웃, 숨는 크레와 오르는 크레 | jan
+@end 백스크린: https://smartstore.naver.com/plantaegallery/products/7350316939 / 펠트지·부속: https://smartstore.naver.com/plantaegallery/products/10723409008 | 크레 분양 받을 때 확인할 5가지 | dec

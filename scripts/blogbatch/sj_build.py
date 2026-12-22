@@ -15,6 +15,7 @@ for l in open(SJ + 'ph/credit.tsv', encoding='utf-8'):
     if l.strip():
         f, art, lic, _ = l.rstrip('\n').split('\t')
         CRED[f.rsplit('.', 1)[0]] = (art, lic)
+POSTER = os.path.join(os.path.dirname(os.path.abspath(__file__)), '../../plugins/saju160-blog/skills/saju160-naver-blog/assets/test-poster.jpg')  # 0-0절 ⑧: 모든 글 끝
 AI = '이 글은 AI 도움을 받아 정리했습니다.'
 
 
@@ -96,6 +97,7 @@ def make(p):
 💬 {a[0]}
 
 ※ 사주 풀이는 재미와 참고용이에요.''')
+                pcs.append({'img': POSTER, 'cap': 'MBTI×사주 검사 포스터'})
                 pcs.append(AI)
         else:
             buf.append(ln)
@@ -110,6 +112,6 @@ if __name__ == '__main__':
         for p in parse(fn):
             print('…', p['id'], flush=True)
             posts.append(make(p))
-    spec = {'brand': '160+ 사주냥이 블로그', 'theme': '#6a1b9a', 'posts': posts}
+    spec = {'brand': '160+ 사주냥이 블로그', 'theme': '#6a1b9a', 'page_title': os.environ.get('PAGE_TITLE', ''), 'posts': posts}
     json.dump(spec, open(out + '.spec.json', 'w'), ensure_ascii=False, indent=0)
     subprocess.run(['python3', kit.R + '/scripts/batch_page.py', out + '.spec.json', out], check=True)

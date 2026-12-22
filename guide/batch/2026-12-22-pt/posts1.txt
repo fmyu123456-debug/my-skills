@@ -1,6 +1,6 @@
 === pt-21
-title: 크레스티드게코사육장 1월 한파 대비 | 자기 전 확인할 것 4가지
-when: 2027-01-05(화) 10:00
+title: 크레스티드게코사육장 한파 대비 | 자기 전 확인할 것 4가지
+when: 2026-12-23(수) 14:00
 cat: 크레 사육장 이야기
 tags: #크레겨울나기 #크레온도 #한파대비 #크레사육장온도 #파충류보온
 poster: title=한파 대비
@@ -63,11 +63,11 @@ A. 온도를 조절할 수 없어서 사육장 안에 넣는 건 권하지 않�
 💬 여러분 집은 새벽에 몇 도까지 내려가나요? 지역과 함께 댓글로 알려 주세요.
 
 📚 참고: RSPCA 크레스티드게코 돌봄 안내, ReptiFiles 온도·습도 편 (2026-12-22 확인)
-@end 백스크린: https://smartstore.naver.com/plantaegallery/products/7350316939 | 크레가 물을 안 마시는 것 같을 때 | jan
+@end 백스크린: https://smartstore.naver.com/plantaegallery/products/7350316939 | 크레가 물을 안 마시는 것 같을 때 | dec
 
 === pt-22
 title: 크레스티드게코 물 안 마시는 것 같을 때 | 분무와 물그릇 차이
-when: 2027-01-06(수) 10:00
+when: 2026-12-23(수) 20:00
 cat: 크레 사육장 이야기
 tags: #크레물 #크레분무 #크레탈수 #크레물그릇 #크레키우기
 poster: title=물
@@ -136,11 +136,11 @@ A. 잠깐은 괜찮아요. 얕은 그릇을 쓰고, 계속 들어가 있다면 �
 
 📚 참고: ReptiFiles 먹이·습도 편, RSPCA, PetMD 크레스티드게코 안내 (2026-12-22 확인)
 ※ 기운이 없고 눈이 들어가 보이면 파충류를 보는 동물병원에 가 주세요.
-@end 크레행거: https://smartstore.naver.com/plantaegallery/products/13876143741 | 겨울에 밥을 안 먹을 때 온도부터 보는 순서 | jan
+@end 크레행거: https://smartstore.naver.com/plantaegallery/products/13876143741 | 겨울에 밥을 안 먹을 때 온도부터 보는 순서 | dec
 
 === pt-23
 title: 크레스티드게코 겨울에 밥 안 먹을 때 | 온도부터 확인하는 순서
-when: 2027-01-07(목) 10:00
+when: 2026-12-24(목) 14:00
 cat: 크레 사육장 이야기
 tags: #크레거식 #크레밥안먹어요 #크레겨울 #크레슈퍼푸드 #크레온도
 poster: title=밥
@@ -209,11 +209,11 @@ A. 가끔 간식으로만요. 자주 주면 슈퍼푸드를 안 먹으려고 할
 
 📚 참고: ReptiFiles 온도·먹이 편, RSPCA 크레스티드게코 안내 (2026-12-22 확인)
 ※ 이 글은 일반 정보예요. 아파 보이면 파충류를 보는 동물병원에 꼭 가 주세요.
-@end 크레행거: https://smartstore.naver.com/plantaegallery/products/13876143741 / 올인원: https://smartstore.naver.com/plantaegallery/products/10681193848 | 백스크린 303045 89,900원, 넣으면 달라지는 것 | jan
+@end 크레행거: https://smartstore.naver.com/plantaegallery/products/13876143741 / 올인원: https://smartstore.naver.com/plantaegallery/products/10681193848 | 백스크린 303045 89,900원, 넣으면 달라지는 것 | dec
 
 === pt-24
 title: 크레스티드게코사육장 백스크린 303045 | 89,900원에 달라지는 것
-when: 2027-01-08(금) 10:00
+when: 2026-12-24(목) 20:00
 cat: 크레 사육장 이야기
 tags: #크레백스크린 #303045사육장 #사육장백스크린 #크레사육장꾸미기 #크레비바리움
 poster: title=백스크린
@@ -281,11 +281,11 @@ A. 배송비에 10,000원을 더하면 교환을 도와드려요. 사진을 남�
 
 💬 여러분이라면 가지, 암석, 코코넛 중 어떤 걸 고르시겠어요? 댓글로 알려 주세요.
 
-@end 백스크린: https://smartstore.naver.com/plantaegallery/products/7350316939 / 풀세트 303045: https://smartstore.naver.com/plantaegallery/products/8755391839 | 크레 분양 받을 때 확인할 5가지 | jan
+@end 백스크린: https://smartstore.naver.com/plantaegallery/products/7350316939 / 풀세트 303045: https://smartstore.naver.com/plantaegallery/products/8755391839 | 작은 집에서 큰 집으로, 옮기는 시기와 순서 | dec
 
 === pt-25
 title: 크레스티드게코 분양 받을 때 확인할 것 | 새해 첫 입양 체크 5가지
-when: 2027-01-09(토) 10:00
+when: 2026-12-28(월) 20:00
 cat: 크레 사육장 이야기
 tags: #크레분양 #크레입양 #크레고르는법 #크레초보 #새해입양
 poster: title=분양
@@ -360,4 +360,4 @@ A. 넣어는 두되, 안 먹어도 걱정하지 마세요. 며칠 적응할 시�
 💬 여러분은 크레의 어떤 점을 보고 데려오셨나요? 댓글로 들려주세요.
 
 📚 참고: RSPCA, PetMD, ReptiFiles 크레스티드게코 안내 (2026-12-22 확인)
-@end 풀세트 303045: https://smartstore.naver.com/plantaegallery/products/8755391839 / 풀세트 252535: https://smartstore.naver.com/plantaegallery/products/11646709915 | 크레 체중 재는 법과 성장 기록표 | jan
+@end 풀세트 303045: https://smartstore.naver.com/plantaegallery/products/8755391839 / 풀세트 252535: https://smartstore.naver.com/plantaegallery/products/11646709915 | 크레 체중 재는 법과 성장 기록표 | dec
