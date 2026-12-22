@@ -55,7 +55,8 @@ def grad():
         for x in range(W): px[x,y]=(0,0,0,a)
     im.save(f'{P}/grad.png')
 print(SUBS);print(CH)
-for i,(a,b,t) in enumerate(SUBS): sub(i,t)
+SUBY=cfg.get('sub_y',1400)
+for i,(a,b,t) in enumerate(SUBS): sub(i,t,cy=SUBY)
 for n,l,a,b in CH: chapter(n,l)
 title(); grad()
 def wm():
@@ -65,8 +66,13 @@ def wm():
     t2='@monster.park_'; draw_line(im,W-60-d.textlength(t2,font=fs),204,t2,fs,(255,255,255,200))
     im.save(f'{P}/wm.png')
 wm()
+# 마지막 2초 몬스터파크 안내 (2026-12-11)
+PROMO=cfg.get('promo')
+if PROMO:
+    im=Image.new('RGBA',(W,H),(0,0,0,0)); f=_tt(FBd,44,700); d=ImageDraw.Draw(im)
+    draw_line(im,(W-d.textlength(PROMO,font=f))/2-15,1500,PROMO,f); im.save(f'{P}/promo.png')
 # 합성: 오버레이(페이드 인/아웃) + 오디오
-OV=[('grad.png',0,END,0),('wm.png',0,END,0)]+[('title.png',0,CA,0.2)]+[(f'ch{n}.png',a,b,0.2) for n,l,a,b in CH]+[(f'sub{i:02d}.png',a,b,0.12) for i,(a,b,t) in enumerate(SUBS)]
+OV=[('grad.png',0,END,0),('wm.png',0,END,0)]+[('title.png',0,CA,0.2)]+[(f'ch{n}.png',a,b,0.2) for n,l,a,b in CH]+[(f'sub{i:02d}.png',a,b,0.12) for i,(a,b,t) in enumerate(SUBS)]+([('promo.png',END-2,END,0.2)] if PROMO else [])
 ins=f'-i {E}/base.mp4 '+' '.join(f'-loop 1 -framerate 30 -t {END} -i {P}/{o[0]}' for o in OV)
 fc=''; last='0:v'
 for k,(fn,a,b,fd) in enumerate(OV):

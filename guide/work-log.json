@@ -1,0 +1,2682 @@
+{
+ "_설명": "작업 현황판 데이터. 영상·글을 완성하거나 업로드 신청·예약·업로드할 때마다 Claude가 한 줄을 고치거나 더하고 build_dashboard.py로 대시보드를 다시 만든다. 시간은 한국 시간(KST). status: 제작중 | 완성 | 업로드대기 | 업로드신청 | 예약 | 업로드됨 | 확인필요 | 폐기 · 영상은 upload 칸(ai_label 켜기/끄기, thumbnail 링크, caption=인스타·유튜브 캡션 txt 링크, file=고화질 원본 링크, note)을 채운다 — 기준은 guide/upload-settings.md. open 링크(드라이브 미리보기)는 압축본이라 업로드에 쓰지 않는다. · 대표가 \"인수인계해\"라고 하면 guide/upload-settings.md 0절(뮤즈 인수인계)대로 썸네일·캡션·업로드 세팅을 준비하고 status를 업로드대기로.",
+ "items": [
+  {
+   "id": "saju-blog-p006",
+   "kind": "블로그",
+   "account": "160+ 사주냥이 블로그 (blog.naver.com/160malp)",
+   "title": "을목 INFP 특징, 덩굴처럼 휘어도 꺾이지 않는 INFP의 연애와 인간관계",
+   "status": "포스팅됨",
+   "made": "2026-12-12 19:45",
+   "requested": "",
+   "scheduled": "2026-12-13 08:00",
+   "uploaded": "2026-12-15 21:15",
+   "open": "https://claude.ai/artifact/7eKayMidpz7wR5v6y1uYJs",
+   "open_label": "복붙 페이지",
+   "platforms": [
+    {
+     "name": "네이버 블로그",
+     "status": "포스팅됨",
+     "note": "추천 12/13(일) 08:00 · 슬롯 A 조합 도감 · p006"
+    }
+   ],
+   "note": "공백 제외 약 2,580자 · 그림 27장(카드 20+스티커 5+끝 구역 2: 사이트 을목 INFP 화면·ig p5, 끝 구역에 새로 만든 냥이 10마리 1장 포함) · 태그 10개. 유형 번호 No.025·이름 '유연한 몽상가'는 160plus.kr/t/eul-infp.html에서 확인. 관련 글 링크 칸 비어 있음."
+  },
+  {
+   "id": "saju-blog-p007",
+   "kind": "블로그",
+   "account": "160+ 사주냥이 블로그 (blog.naver.com/160malp)",
+   "title": "ENFP 사주, 같은 ENFP도 태어난 날 따라 10가지로 갈리는 이유",
+   "status": "포스팅됨",
+   "made": "2026-12-12 19:45",
+   "requested": "",
+   "scheduled": "2026-12-13 12:00",
+   "uploaded": "2026-12-15 21:15",
+   "open": "https://claude.ai/artifact/5Tz4LNM5ZJEs3jzdLPBHAi",
+   "open_label": "복붙 페이지",
+   "platforms": [
+    {
+     "name": "네이버 블로그",
+     "status": "포스팅됨",
+     "note": "추천 12/13(일) 12:00 · 슬롯 B 정보 허브 · p007"
+    }
+   ],
+   "note": "공백 제외 약 2,330자 · 그림 23장(카드 15+스티커 5+끝 구역 3: 사이트 ENFP 화면·ig p8·사이트 유형 전체 화면). 번호 10개(No.001~145)·이름은 160plus.kr/mbti/enfp.html 확인. ig p8 '프로필 링크' 문구 아래 주소 한 줄 넣음. 관련 글 링크 칸 비어 있음."
+  },
+  {
+   "id": "saju-blog-p008",
+   "kind": "블로그",
+   "account": "160+ 사주냥이 블로그 (blog.naver.com/160malp)",
+   "title": "1월 운세 일간별, 소한부터 시작되는 2027년 신축월 10가지 흐름",
+   "status": "포스팅됨",
+   "made": "2026-12-12 19:45",
+   "requested": "",
+   "scheduled": "2026-12-13 18:00",
+   "uploaded": "2026-12-15 21:15",
+   "open": "https://claude.ai/artifact/5WDDnvCzUtDhDhq8fJ6Qhk",
+   "open_label": "복붙 페이지",
+   "platforms": [
+    {
+     "name": "네이버 블로그",
+     "status": "포스팅됨",
+     "note": "추천 12/13(일) 18:00 · 슬롯 C 시즌·운세(월운) · p008"
+    }
+   ],
+   "note": "공백 제외 약 2,140자 · 그림 22장(카드 15+스티커 5+끝 구역 2: 사이트 첫 화면·ig p7). 절기 시각·월주·십성은 manseryeok 계산(소한 1/5 23:10, 대한 1/20 16:30, 입춘 2/4 10:46 KST). 관련 글 링크 칸 비어 있음."
+  },
+  {
+   "id": "saju-blog-p009",
+   "kind": "블로그",
+   "account": "160+ 사주냥이 블로그 (blog.naver.com/160malp)",
+   "title": "십성 뜻, 비견부터 정인까지 사주 속 10가지 관계 쉽게 정리",
+   "status": "포스팅됨",
+   "made": "2026-12-12 19:45",
+   "requested": "",
+   "scheduled": "2026-12-13 21:00",
+   "uploaded": "2026-12-15 21:15",
+   "open": "https://claude.ai/artifact/MPARarfJkuRVKViYFvVeBi",
+   "open_label": "복붙 페이지",
+   "platforms": [
+    {
+     "name": "네이버 블로그",
+     "status": "포스팅됨",
+     "note": "추천 12/13(일) 21:00 · 슬롯 B 정보 허브(사주 기초) — 12/13 이슈 글감 없음(today_issues.js ⭐ 넥슨뿐)이라 D 대신 · p009"
+    }
+   ],
+   "note": "공백 제외 약 2,110자 · 그림 24장(카드 17+스티커 5+끝 구역 2: ig p6·사이트 을목 일간 화면). 갑목 기준 십성표는 manseryeok getTenGod 값. 관련 글 링크 칸 비어 있음."
+  },
+  {
+   "id": "saju-blog-p003",
+   "kind": "블로그",
+   "account": "160+ 사주냥이 블로그 (blog.naver.com/160malp)",
+   "title": "내 일간 찾는 법, 생년월일만으로 사주 속 '진짜 나' 1분 만에 찾기",
+   "status": "포스팅됨",
+   "made": "2026-12-12 06:20",
+   "requested": "",
+   "scheduled": "2026-12-12 12:00",
+   "uploaded": "2026-12-12 08:20",
+   "open": "https://blog.naver.com/160malp/224513161050",
+   "open_label": "블로그 글",
+   "platforms": [
+    {
+     "name": "네이버 블로그",
+     "status": "포스팅됨",
+     "note": "추천 12/12(토) 12:00 · 슬롯 B 정보 허브 · p003"
+    }
+   ],
+   "note": "그림 32장 · 예시 계산은 만세력으로 실제 계산. 일간 페이지 링크 10개라 외부 링크가 많음(붙일 때 줄여도 됨). 관련 글 두 번째 칸 비어 있음."
+  },
+  {
+   "id": "saju-blog-p004",
+   "kind": "블로그",
+   "account": "160+ 사주냥이 블로그 (blog.naver.com/160malp)",
+   "title": "2027 신년운세 MBTI별, 정미년에 16유형마다 터지는 운 한눈에",
+   "status": "포스팅됨",
+   "made": "2026-12-12 06:18",
+   "requested": "",
+   "scheduled": "2026-12-12 18:00",
+   "uploaded": "2026-12-12 12:20",
+   "open": "https://blog.naver.com/160malp/224513161594",
+   "open_label": "블로그 글",
+   "platforms": [
+    {
+     "name": "네이버 블로그",
+     "status": "대기",
+     "note": "추천 12/12(토) 18:00 · 슬롯 C 시즌 운세 · p004"
+    }
+   ],
+   "note": "공백 제외 3,386자 · 그림 32장. 우리 경험담 1줄 없음(대표가 주면 08 소제목 근처). 관련 글 칸 비어 있음."
+  },
+  {
+   "id": "saju-blog-p005",
+   "kind": "블로그",
+   "account": "160+ 사주냥이 블로그 (blog.naver.com/160malp)",
+   "title": "지예은 바타 결혼, 사주냥이가 본 오늘의 웨딩 커플 궁합",
+   "status": "포스팅됨",
+   "made": "2026-12-12 06:15",
+   "requested": "",
+   "scheduled": "2026-12-12 21:00",
+   "uploaded": "2026-12-12 15:20",
+   "open": "https://blog.naver.com/160malp/224513162146",
+   "open_label": "블로그 글",
+   "platforms": [
+    {
+     "name": "네이버 블로그",
+     "status": "대기",
+     "note": "추천 12/12(토) 21:00 · 슬롯 D 오늘 이슈 · p005 · 결혼 당일에 올려야 함"
+    }
+   ],
+   "note": "공백 제외 2,425자 · 그림 25장. 생일 2곳 이상 확인(지예은 1994-07-26 계수 / 바타 1994-12-12 임수), MBTI는 미확인이라 안 씀. 관련 글 칸 비어 있음."
+  },
+  {
+   "id": "saju-blog-p002",
+   "kind": "블로그",
+   "account": "160+ 사주냥이 블로그 (blog.naver.com/160malp)",
+   "title": "갑목 ENFP 특징, 큰 나무 같은 ENFP가 연애·일에서 다른 이유",
+   "status": "포스팅됨",
+   "made": "2026-12-12 06:10",
+   "requested": "",
+   "scheduled": "2026-12-12 08:00",
+   "uploaded": "2026-12-12 18:30",
+   "open": "https://blog.naver.com/160malp/224513162722",
+   "open_label": "블로그 글",
+   "platforms": [
+    {
+     "name": "네이버 블로그",
+     "status": "대기",
+     "note": "추천 12/12(토) 08:00 · 슬롯 A 조합 도감 · p002"
+    }
+   ],
+   "note": "공백 제외 2,425자 · 그림 26장 · 태그 10개. 관련 글 칸은 p001 발행 후 주소 넣기."
+  },
+  {
+   "id": "saju-cat-ep20-jjapinix",
+   "kind": "영상",
+   "account": "사주냥이 (인스타 @160plus.saju)",
+   "title": "주식 물타기 장인 등장 📉 무냥이(무토×INTJ) vs 갑냥이(갑목×ENFP) — 짭이닉스 (사주냥이 20편)",
+   "status": "업로드됨",
+   "made": "2026-12-11 17:47",
+   "requested": "",
+   "scheduled": "",
+   "uploaded": "2026-12-15 21:15",
+   "open": "https://drive.google.com/file/d/1oH-9lKArnDUPUjFSPYjHdY-BvK9oD467/view",
+   "open_label": "영상 보기",
+   "platforms": [
+    {
+     "name": "인스타",
+     "status": "업로드됨",
+     "note": "대표가 직접 올림 — 예약 안 걸음 · AI 표기 켜기"
+    }
+   ],
+   "note": "대표가 직접 올림 — 드라이브에 올려 두기만. 30.2초 1080x1920(원본 ep20_1080.mp4 9.6MB → 드라이브용 6.5MB). 크레딧은 이 기록에 없음(다른 세션 제작).",
+   "upload": {
+    "ai_label": true,
+    "file": "https://drive.google.com/file/d/1oH-9lKArnDUPUjFSPYjHdY-BvK9oD467/view",
+    "thumbnail": "https://drive.google.com/file/d/1a5zmlPD64z2MRj06X-pAjPkieK3f742w/view",
+    "caption": "https://drive.google.com/file/d/1rEiPSFSYSNA0ytoYrOGvC8xrXSl6d8LG/view",
+    "note": "드라이브 '업로드용원본_2026-12-12' 폴더 · 캡션에 '※ 투자 권유 아님, 재미로 보는 상황극' 포함"
+   }
+  },
+  {
+   "id": "fm-top5-sogaeting-01",
+   "kind": "영상",
+   "account": "연애 (인스타 first.meet.kr · 유튜브 쇼츠)",
+   "title": "소개팅할 때 별로인 사람 TOP5 (v2 귀여운 그림체)",
+   "status": "업로드됨",
+   "made": "2026-12-11",
+   "scheduled": "2026-12-11 22:30",
+   "uploaded": "2026-12-15 21:15",
+   "platforms": [
+    {
+     "name": "인스타 first.meet.kr",
+     "status": "업로드됨",
+     "note": "12-11(금) 22:30 릴스 · AI 표기 켜기 · 커버 지정 · 고정 댓글 · 뮤즈 인수인계 완료"
+    },
+    {
+     "name": "유튜브 쇼츠",
+     "status": "업로드됨",
+     "note": "12-11(금) 22:30 · 공개 · 변경되거나 합성된 콘텐츠: 예 · 뮤즈 인수인계 완료"
+    }
+   ],
+   "note": "romance-top5 v2 · 힉스필드 귀여운 그림체 9장+켄번스 · 애니 1.2배 · 23.0초 · -14.1 LUFS",
+   "credits": {
+    "힉스필드": 18,
+    "ElevenLabs": 78
+   },
+   "upload": {
+    "ai_label": true,
+    "thumbnail": "/tmp/claude-0/s/628460031059/scratchpad/romance_20261211/top5_sogaeting/thumbnail_cover_v2_1080x1920.jpg",
+    "file": "/tmp/claude-0/s/628460031059/scratchpad/romance_20261211/top5_sogaeting/top5_sogaeting_업로드용_v2.mp4",
+    "caption": "/tmp/claude-0/s/628460031059/scratchpad/romance_20261211/top5_sogaeting/captions_insta_youtube_v2.txt",
+    "note": "v2만 사용 · AI 표기 켜기",
+    "drive_file": "https://drive.google.com/file/d/13mlT8B1ycMc9oB3K-FYp52h2AodrPd2g/view",
+    "drive_thumbnail": "https://drive.google.com/file/d/1L0whhdmpxkUcO4_H1fj7ChZu95wIn_8L/view",
+    "drive_caption": "https://drive.google.com/file/d/12QD_vdReJrIoqCsSPdz9HLKSl9yWqx_W/view"
+   },
+   "open": "https://drive.google.com/file/d/13mlT8B1ycMc9oB3K-FYp52h2AodrPd2g/view",
+   "views_forecast": "약 0.1K"
+  },
+  {
+   "id": "saju-cat-christmas-card",
+   "kind": "영상",
+   "account": "사주냥이 (인스타 @160plus.saju)",
+   "title": "크리스마스에 산타 기다렸는데 카드값 왔다 🎄💳 INFP × ISTJ (사주냥이 19편 v2 — 띵동·고지서·서로 뻑큐·궁합 0%)",
+   "status": "업로드됨",
+   "made": "2026-12-11 04:05",
+   "requested": "",
+   "scheduled": "2026-12-11 19:00",
+   "uploaded": "2026-12-11 19:00",
+   "open": "https://www.instagram.com/reel/Dg0HQPLyA-s/",
+   "open_label": "릴스 보기",
+   "platforms": [
+    {
+     "name": "인스타",
+     "status": "대기",
+     "note": "12-11(금) 19:00 · AI 표기 켜기 · 썸네일 v2 · 뮤즈 인수인계 완료"
+    }
+   ],
+   "note": "saju-cat-anime 19편. 29.5초 1080x1920, -14.2 LUFS, Seedance 2.5 480p 9초×3클립(캐시백 81) + 징글벨 오르골 BGM. 캡션 scratchpad/sajucat_20261211/사주냥이19_크리스마스카드값_캡션.txt",
+   "upload": {
+    "ai_label": true,
+    "thumbnail": "/tmp/claude-0/s/628460031059/scratchpad/sajucat_20261211/사주냥이19_썸네일_v2.jpg",
+    "file": "/tmp/claude-0/s/628460031059/scratchpad/sajucat_20261211/사주냥이19_크리스마스카드값_업로드용원본_v2.mp4",
+    "note": "v2(대표 줄거리) 28.9초 · -14.0 LUFS · v1은 쓰지 않음",
+    "caption": "/tmp/claude-0/s/628460031059/scratchpad/sajucat_20261211/사주냥이19_크리스마스카드값_캡션_v2.txt",
+    "drive_file": "https://drive.google.com/file/d/1uVcvnJgsJ8KD5oMQdS3x1H6pdbov3JXG/view",
+    "drive_thumbnail": "https://drive.google.com/file/d/1bmgBzOxFh04Sl24ddR13dq7x0hR3opx4/view",
+    "drive_caption": "https://drive.google.com/file/d/12Et0gF4PG1ya88MW40ev2LkrL1FPDWUw/view"
+   },
+   "credits": {
+    "힉스필드": 81,
+    "ElevenLabs": 0
+   },
+   "credits_note": "힉스필드 81은 캐시백 크레딧(Seedance 2.5 9초×3클립). ElevenLabs 사용 기록 없음",
+   "views_forecast": "약 0.1K",
+   "views": 47,
+   "views_at": "12/12 09:10"
+  },
+  {
+   "id": "mp-class-compare-blog",
+   "kind": "블로그",
+   "account": "몬스터파크 블로그 (dolmoa_)",
+   "title": "부산 원데이클래스 추천 | 포켓몬 클래스 11가지 가격·시간 비교",
+   "status": "포스팅됨",
+   "made": "2026-12-11 04:01",
+   "requested": "",
+   "scheduled": "추천 2026-12-11 09:00",
+   "uploaded": "2026-12-11 09:50",
+   "open": "https://blog.naver.com/dolmoa_/224511941639",
+   "open_label": "블로그 글",
+   "platforms": [],
+   "note": "v5: 정규 7 + 크리스마스 4 = 11종(가격 대표 확인). 나이: 보호자 동반이면 이끼만보·무드등 빼고 전부 가능, 팽도리 스노우돔 중학생 이상 추천·포켓몬 리스 초등 고학년 이상 추천. 사진 20장, 조각 39개. 드라이브 _v5 zip·txt, v4 휴지통 · v6(12-11): 복붙 페이지에 글 선택 탭 버튼 추가(전엔 2번 글이 숫자키 2로만 열려 안 보였음), 이상해씨 글을 3번 탭으로 합침. 01 대표 썸네일을 힉스필드 크리스마스 사진(이브이·팽도리 스노우돔·리스)으로 교체 + 본문 크리스마스 사진 3장 추가('완성 예시 이미지(편집)' 표기). 사진 23장, 조각 43개. 드라이브 _v6 zip·txt, v5 휴지통",
+   "credits": {
+    "Firecrawl": 4,
+    "힉스필드": 0,
+    "캔바": 0
+   },
+   "credits_note": "Firecrawl은 2번 퀴즈 글과 합산"
+  },
+  {
+   "id": "mp-winter-quiz-blog",
+   "kind": "블로그",
+   "account": "몬스터파크 블로그 (dolmoa_)",
+   "title": "겨울 포켓몬 퀴즈 | 도감 한 줄만 보고 이름 맞히기 7문제",
+   "status": "포스팅됨",
+   "made": "2026-12-11 04:01",
+   "requested": "",
+   "scheduled": "추천 2026-12-11 12:00",
+   "uploaded": "2026-12-11 12:00",
+   "open": "https://blog.naver.com/dolmoa_/224511946012",
+   "open_label": "블로그 글",
+   "platforms": [],
+   "note": "이모저모 퀴즈형, 사진 17장, 포켓몬 공식 그림 있음 → 광고 금지. 같은 드라이브 폴더 · v2(12-11): 글 끝 클래스 안내를 테라리움 → 크리스마스 클래스(힉스필드 이브이·팽도리 스노우돔 사진 2장, 가격 4종, 예약·지도 링크)로 교체. 사진 18장. 드라이브 _v2 zip·txt, 옛것 휴지통",
+   "credits": {
+    "힉스필드": 0,
+    "캔바": 0
+   },
+   "credits_note": "Firecrawl은 1번 글에 합산"
+  },
+  {
+   "id": "pl-fts-blog",
+   "kind": "블로그",
+   "account": "플랜테갤러리 블로그 (fmyu23)",
+   "title": "크레스티드게코 꼬리 꺾이는 이유 | 플로피 테일 원인 3가지와 예방법",
+   "status": "포스팅됨",
+   "made": "2026-12-11 04:00",
+   "requested": "",
+   "scheduled": "추천 2026-12-11 15:00",
+   "uploaded": "2026-12-11 15:00",
+   "open": "https://blog.naver.com/fmyu23/224511936172",
+   "open_label": "블로그 글",
+   "platforms": [],
+   "note": "사진 15장·할 일 1칸(관련 글). 드라이브 https://drive.google.com/drive/folders/1ueFzfysDPGuguEVQJNMeKuG_aBkcdgly",
+   "credits": {
+    "Firecrawl": 5,
+    "힉스필드": 0
+   },
+   "credits_note": "Firecrawl 5는 탈출 글과 합산"
+  },
+  {
+   "id": "pl-escape-blog",
+   "kind": "블로그",
+   "account": "플랜테갤러리 블로그 (fmyu23)",
+   "title": "크레스티드게코 탈출했을 때 찾는 법 | 밤에 찾는 이유와 숨는 곳 6군데",
+   "status": "포스팅됨",
+   "made": "2026-12-11 04:00",
+   "requested": "",
+   "scheduled": "2026-12-11 18:00",
+   "uploaded": "2026-12-12 18:50",
+   "open": "https://blog.naver.com/fmyu23/224513151559",
+   "open_label": "블로그 글",
+   "platforms": [],
+   "note": "복붙 페이지에 탈출 글만 남김(플로피 테일 탭은 이미 올려서 뺌) · 사진 16장·할 일 2칸(대표 경험, 관련 글). 같은 드라이브 폴더",
+   "credits": {
+    "힉스필드": 0
+   },
+   "credits_note": "Firecrawl은 꼬리 글에 합산"
+  },
+  {
+   "id": "pa-454560-compare",
+   "kind": "카페",
+   "account": "파사모 카페",
+   "title": "45×45×60 큰 사육장, 레이아웃 3종을 나란히 놓고 비교해 봤어요 (맹그로브·대왕그루터기·맹암맹)",
+   "status": "포스팅됨",
+   "made": "2026-12-11 03:57",
+   "requested": "",
+   "scheduled": "2026-12-11 18:30",
+   "uploaded": "2026-12-15 21:15",
+   "open": "https://claude.ai/artifact/V6hBedcekkUgYe8sz47swB",
+   "open_label": "복붙 페이지",
+   "platforms": [],
+   "note": "비교표형·454560 풀세트·사진 11장, 드라이브 https://drive.google.com/drive/folders/16RyQ9mYMp19Ps4QvJBx6QFdch20Otdzb, 가격은 스마트스토어 확인 후 '할 일' 칸대로 넣기",
+   "upload": {
+    "note": "가격 430,000원(대표 확인 2026-12-11) 반영, 드라이브 본문_v2.txt"
+   },
+   "credits": {
+    "Firecrawl": 8,
+    "힉스필드": 0,
+    "캔바": 0
+   },
+   "credits_note": ""
+  },
+  {
+   "id": "saju-cat-sogaeting",
+   "kind": "영상",
+   "account": "사주냥이 (인스타 @160plus.saju)",
+   "title": "소개팅에서 MBTI 까면 생기는 일 💥 ENFP × ISTP (사주냥이 애니 18편)",
+   "status": "업로드됨",
+   "made": "2026-12-11 01:30",
+   "requested": "",
+   "scheduled": "2026-12-11 21:00",
+   "uploaded": "2026-12-11 21:00",
+   "open": "https://www.instagram.com/reel/DgzrvbzSFd4/",
+   "open_label": "릴스 보기",
+   "platforms": [
+    {
+     "name": "인스타",
+     "status": "대기",
+     "note": "12-11(금) 21:00 · AI 표기 켜기 · 기존 vidIQ 초안 하나만 사용 · 뮤즈 인수인계 완료"
+    }
+   ],
+   "note": "메인 폴더 세션에서 만든 saju-cat-anime 스킬 예제(대표 확정 '이거 좋다 좋아'). 13.1초 720p. 캡션은 plugins/saju-cat-anime/skills/saju-cat-anime/examples/ep18_sogaeting/caption.txt",
+   "upload": {
+    "ai_label": true,
+    "file": "https://drive.google.com/file/d/1FEGsT4Y5Rfqt5eSE4v80XxlI2086QMiB/view",
+    "note": "AI 애니(Seedance) → AI 표기 켜기 · 드라이브 파일이 원본(2.4MB)",
+    "thumbnail": "https://drive.google.com/file/d/1Hv3VP0cjuH5ywSUE52VW0Px4ROq2waTH/view",
+    "caption": "https://drive.google.com/file/d/1T-imhe6T_7VHE5WDlG9SPm_NZmBFKSA8/view"
+   },
+   "credits": {},
+   "credits_note": "다른 세션에서 제작 — 사용량 기록 없음",
+   "views_forecast": "약 0.1K",
+   "views": 113,
+   "views_at": "12/12 09:10"
+  },
+  {
+   "id": "mp-eevee-tmi",
+   "kind": "영상",
+   "account": "몬스터파크 (인스타 monster.park_ · 유튜브 Detective Mal.P)",
+   "title": "이브이 유전자 고장? 사는 곳 따라 몸이 바뀌는 이유 | TMI 도감",
+   "status": "업로드됨",
+   "made": "2026-12-11 00:08",
+   "requested": "2026-12-11 00:50",
+   "scheduled": "",
+   "uploaded": "2026-12-10",
+   "open": "https://drive.google.com/file/d/1lY8qzB7VDCiBql5IoW4cM7w8Wllwx6ce/view",
+   "open_label": "영상 보기",
+   "platforms": [
+    {
+     "name": "인스타",
+     "status": "업로드됨",
+     "note": "대표 확인"
+    },
+    {
+     "name": "유튜브",
+     "status": "업로드됨",
+     "note": "대표 확인"
+    }
+   ],
+   "upload": {
+    "ai_label": false,
+    "thumbnail": "https://drive.google.com/file/d/1JP-EfnjGAcCDSqxK2ebn_3OAcIrNNoes/view",
+    "file_note": "원본 9.9MB · 드라이브 커넥터 한도(7.5MB) 초과로 대기",
+    "note": "공식 아트워크 + 실제 테라리움 사진 + TTS → AI 표기 끄기(필수 아님)"
+   },
+   "credits": {
+    "ElevenLabs": 367,
+    "힉스필드": 0
+   },
+   "credits_note": "",
+   "note": " · 대표 확인: 업로드됨(2026-12-11)",
+   "views_forecast": "약 3.8K",
+   "views": 5900,
+   "views_at": "12/12 09:10"
+  },
+  {
+   "id": "mp-bulba-blog",
+   "kind": "블로그",
+   "account": "몬스터파크 블로그 (dolmoa_)",
+   "title": "부산 원데이클래스 | 이상해씨 화분 어떻게 만들까? 과정 사진·가격·주차",
+   "status": "포스팅됨",
+   "made": "2026-12-11 00:52",
+   "requested": "",
+   "scheduled": "추천 2026-12-11 15:00",
+   "uploaded": "2026-12-11 06:05",
+   "open": "https://blog.naver.com/dolmoa_/224511946518",
+   "open_label": "블로그 글",
+   "platforms": [],
+   "note": "대표 포스터 스티커 도감 B(원티드산스)로 교체, 서식 복사, 사실 고침 · v2(12-11): 01 대표 썸네일을 힉스필드 크리스마스 이상해씨 화분 사진으로 교체, 크리스마스 클래스 안내+사진 2장 추가, 지도 링크. 사진 19장. 같은 페이지 3번 탭에도 들어감",
+   "credits": {
+    "힉스필드": 0,
+    "캔바": 0
+   },
+   "credits_note": ""
+  },
+  {
+   "id": "pl-decor-blog",
+   "kind": "블로그",
+   "account": "플랜테갤러리 블로그 (fmyu23)",
+   "title": "크레스티드게코 사육장 꾸미는 법 | 백스크린 세팅 4가지 비교",
+   "status": "포스팅됨",
+   "made": "2026-12-11 00:52",
+   "requested": "",
+   "scheduled": "추천 2026-12-11 21:00",
+   "uploaded": "2026-12-11 00:59",
+   "open": "https://blog.naver.com/fmyu23/224511844706",
+   "open_label": "블로그 글",
+   "platforms": [],
+   "note": "대표 포스터 스티커 도감 B(원티드산스)로 교체, 서식 복사, 사실 고침",
+   "credits": {
+    "힉스필드": 0,
+    "캔바": 0
+   },
+   "credits_note": ""
+  },
+  {
+   "id": "pa-forest-cafe",
+   "kind": "카페",
+   "account": "파사모 카페",
+   "title": "비바리움 꾸미기 막막할 때 나오는 질문 5개, 렙타일 포레스트로 답해 봤어요 (79,000원~)",
+   "status": "포스팅됨",
+   "made": "2026-12-11 00:52",
+   "requested": "",
+   "scheduled": "추천 2026-12-11 21:30",
+   "uploaded": "2026-12-15 21:15",
+   "open": "https://claude.ai/artifact/5hSZkbPxMD2Nds1YLRyf66",
+   "open_label": "복붙 페이지",
+   "platforms": [],
+   "note": "대표 포스터 스티커 도감 B(원티드산스)로 교체, 서식 복사, 사실 고침",
+   "credits": {
+    "힉스필드": 0,
+    "캔바": 0
+   },
+   "credits_note": ""
+  },
+  {
+   "id": "pl-gecko-shed-v2",
+   "kind": "영상",
+   "account": "플랜테갤러리 (인스타 plantae.gallery · 유튜브)",
+   "title": "크레 탈피 허물 실종 사건 v3d (주아 폰트 + 신나는 BGM + 네이버 검색창 엔딩)",
+   "status": "업로드됨",
+   "made": "2026-12-11 02:09",
+   "requested": "2026-12-11 02:18",
+   "scheduled": "2026-12-11 20:30",
+   "uploaded": "2026-12-11 20:30",
+   "open": "https://www.instagram.com/reel/DgzsjY-uRvU/",
+   "open_label": "릴스 보기",
+   "platforms": [
+    {
+     "name": "인스타 plantae.gallery",
+     "status": "대기",
+     "note": "12-11 17:00 릴스 · AI 정보 라벨 켜기 · 고정 댓글"
+    },
+    {
+     "name": "유튜브",
+     "status": "대기",
+     "note": "12-11 17:00 쇼츠 · 공개 · 올린 뒤 스튜디오 '변경되거나 합성된 콘텐츠: 예'"
+    }
+   ],
+   "note": "v3d: 주아(Jua) 글씨 · 128BPM 신나는 BGM · 효과음은 뽁·띠용·반짝만(전환 휙·틱 뺌) · 엔딩 사육장 장면에 네이버 검색창 \"플랜테갤러리를 검색하세요\"(촬영 배경 문구 뺌) · -14.8 LUFS · 캡션은 v2 캡션 txt 그대로(캡션에 백스크린 303045 언급은 그대로 둠)",
+   "upload": {
+    "ai_label": true,
+    "thumbnail": "https://drive.google.com/file/d/152ssm1YPiITfc-5ilyIYZXs_eaO5k0Mt/view",
+    "file_note": "드라이브용(화질 유지 압축 7.0MB, SSIM 0.992): https://drive.google.com/file/d/1Bp2LFUM6rWoDy3V2atQdZcvE03uAyAy7/view",
+    "note": "v3e(2026-12-11): 1/2 투표 → 저장 필수 + 댓글 '탈피' 체크리스트 DM 교체, 29.6초 · -14.3 LUFS. 20:30 업로드(저녁 20~22시 릴스 시청 집중, 시츄 18:00과 2시간 30분 간격). v3·v3b·v3c·v3d 미리보기와 구 캡션은 휴지통",
+    "caption": "https://drive.google.com/file/d/1dE37wkPYF20CqPJArtyIX76ll1SlXI_Q/view",
+    "file": "/tmp/claude-0/s/628460031059/scratchpad/tests/gecko_video_v3/plantae_크레탈피_허물실종사건_v3e_20261211_업로드용.mp4"
+   },
+   "credits": {
+    "힉스필드": 85.5,
+    "ElevenLabs": 390
+   },
+   "credits_note": "v1 힉스필드 42·ElevenLabs 367 + v2 힉스필드 43.5 + v3e 마무리 나레이션 ElevenLabs 23",
+   "views_forecast": "약 3.6K",
+   "views": 813,
+   "views_at": "12/12 06:10"
+  },
+  {
+   "id": "gp-shihtzu-reel",
+   "kind": "영상",
+   "account": "개팔자 연구소 (인스타 gaepalja.lab)",
+   "title": "시츄특 릴스 v4d — 시츄는 멍청한 게 아님, 귀찮을 뿐임 (체크리스트 06)",
+   "status": "업로드됨",
+   "made": "2026-12-11 02:16",
+   "requested": "2026-12-11 02:19",
+   "scheduled": "2026-12-11 18:00",
+   "uploaded": "2026-12-11 18:00",
+   "open": "https://www.instagram.com/reel/DgzscVkOu4u/",
+   "open_label": "릴스 보기",
+   "platforms": [
+    {
+     "name": "인스타 @gaepalja.lab",
+     "status": "대기",
+     "note": "12-11 16:00 릴스 · 커버 지정 · AI 라벨 끄기 · 첫 댓글"
+    },
+    {
+     "name": "유튜브",
+     "status": "확인필요",
+     "note": "개팔자 유튜브 채널이 있는지 모름 — 있으면 같은 시간 쇼츠"
+    }
+   ],
+   "note": "v4d: v4c에서 장면 넘어갈 때 띠용(boing)이 너무 커서 부드러운 낮은 '통'으로 바꾸고 크기 절반 이하, 체크 띡도 절반 · 24.1초 · -14.5 LUFS · 대표 \"솔직히 별로긴 한데 일단 해 보자\" · 05번 사진 견종 확인 필요",
+   "upload": {
+    "ai_label": false,
+    "thumbnail": "https://drive.google.com/file/d/1hkVDfIn9FtHQdPjvp6idmCN1YWkjP19E/view",
+    "file_note": "드라이브용(화질 유지 압축 7.0MB, SSIM 0.978): https://drive.google.com/file/d/12D9_J01dRv3Q5-dZoL4fVRGO0Rl4x0IU/view",
+    "note": "실제 사진(Unsplash)+합성 소리, AI 생성물 없음 → AI 표기 끄기 · 12-11 재인수인계: 18:00(저녁 반려견 릴스 시청 집중, 크레 20:30과 2시간 30분 간격) · 구버전 미리보기·캡션 휴지통",
+    "caption": "https://drive.google.com/file/d/1FMkxAmwP1YRJa2QxKhQTZlQAh5kstiX3/view",
+    "file": "/tmp/claude-0/s/628460031059/scratchpad/tests/gaepalja_reel_v4/개팔자_시츄특_릴스_v4d_업로드용.mp4"
+   },
+   "credits": {
+    "힉스필드": 0,
+    "ElevenLabs": 0
+   },
+   "credits_note": "Unsplash 사진 + 직접 합성 소리",
+   "views_forecast": "자료 없음(첫 릴스)",
+   "views": 129,
+   "views_at": "12/12 06:10"
+  },
+  {
+   "id": "mp-live-pikachu-v2",
+   "kind": "영상",
+   "account": "몬스터파크 (인스타 monster.park_ · 유튜브 Detective Mal.P)",
+   "title": "피카츄가 현실에 있다면 생기는 일 5가지 (포켓몬 실사화)",
+   "status": "업로드됨",
+   "made": "2026-12-11 03:24",
+   "requested": "2026-12-11 03:26",
+   "scheduled": "2026-12-11 12:30",
+   "uploaded": "2026-12-11",
+   "open": "https://www.instagram.com/reel/DgyxH7fBN6K/",
+   "open_label": "영상 보기",
+   "platforms": [
+    {
+     "name": "인스타 monster.park_",
+     "status": "업로드됨",
+     "note": "12-11(금) 19:00 릴스 · AI 정보 라벨 켜기 · 위치 몬스터파크 · 광고 금지 · 고정 댓글"
+    },
+    {
+     "name": "유튜브 Detective Mal.P",
+     "status": "대기",
+     "note": "12-11(금) 19:00 쇼츠 · 공개 · 올린 뒤 스튜디오 '변경되거나 합성된 콘텐츠: 예'"
+    }
+   ],
+   "note": "실사화 스킬(pokemon-live-action)로 제작 · 도현 나레이션 1테이크(ElevenLabs 171크레딧) 1.2배 · 29.1초 · -14.9 LUFS · 잔잔한 뮤직박스 BGM + 챕터 반짝만(전환 휙 없음) · 01번이 3.0초에 시작(기준 2.2초보다 늦음) · 캡션 txt 드라이브",
+   "upload": {
+    "ai_label": true,
+    "thumbnail": "https://drive.google.com/file/d/1375XOfrdRdl29y8y2H1psfw0L8IXXgjw/view",
+    "caption": "https://drive.google.com/file/d/1yky58n5f6fA7IWpS1m_1CFyOs74ckrWx/view",
+    "file_note": "원본 피카츄_현실에있다면_5가지_업로드용.mp4 (35MB, 1080×1920 9.9Mbps) — 드라이브 커넥터 한도로 못 올림, 채팅으로 받은 파일 사용",
+    "note": "대표 \"금요일 오후 7시 인수인계\" · 실사 같은 AI 영상(Kling) → AI 표기 반드시 켜기 · 포켓몬 영상은 광고 금지 · 2026-12-11 마지막 2초(27.1~29.1s) \"부산 양정 몬스터파크 · 예약은 프로필 링크\" 자막 추가, 대표가 직접 옮김",
+    "file": "/home/user/pikachu/edit/피카츄_현실에있다면_5가지_업로드용_v2_예약자막.mp4"
+   },
+   "credits": {
+    "힉스필드": 91.5,
+    "ElevenLabs": 171
+   },
+   "credits_note": "Nano Banana Pro 12컷 24 + Kling 클립 67.5(막힌 3개 환불 뒤)",
+   "views_forecast": "약 3.8K",
+   "views": 5200,
+   "views_at": "12/12 09:10"
+  },
+  {
+   "id": "mp-live-charizard",
+   "kind": "영상",
+   "account": "몬스터파크 (인스타 monster.park_ · 유튜브 Detective Mal.P)",
+   "title": "리자몽이 현실에 있다면 생기는 일 5가지 (포켓몬 실사화)",
+   "status": "업로드됨",
+   "made": "2026-12-12 04:40",
+   "requested": "2026-12-12 05:05",
+   "open": "https://drive.google.com/file/d/1ospdZVpjolU6r_GTqzbWErsumztzvqb8/view",
+   "open_label": "영상 보기",
+   "platforms": [
+    {
+     "name": "인스타 monster.park_",
+     "status": "업로드됨",
+     "note": "대표 직접 업로드 · 예약 걸지 않음 · AI 정보 켜기 · 광고 금지 · 고정 댓글"
+    },
+    {
+     "name": "유튜브 Detective Mal.P",
+     "status": "업로드됨",
+     "note": "대표 직접 업로드 · 예약 걸지 않음 · 공개 · 스튜디오 '변경되거나 합성된 콘텐츠: 예'"
+    }
+   ],
+   "note": "엔딩: 효과음(밝은 화음+방울)만, 본편 BGM 안 섞임 · v3(12/12): 01 출근길 컷을 역재생으로 교체, 끝 자막 대신 몬스터파크 수업 11종 포스터 2.5초. 32.6초 -14.3 LUFS. 대표가 직접 올림 — 드라이브에 올려 두기만, 예약·업로드 하지 않음 · 실사화 스킬 · 도현 나레이션(다큐체, 1.2배) · 30.0초 · Kling 12컷 · 끝 2초 몬스터파크 예약 자막",
+   "upload": {
+    "ai_label": true,
+    "thumbnail": "https://drive.google.com/file/d/10G_l3r0S0LUqFX-Pgoxm2Cz4d_0T-bhQ/view",
+    "caption": "https://drive.google.com/file/d/10TsBgQek_i_aYcUhJ9KtvtVb1dei0tMn/view",
+    "file": "https://drive.google.com/file/d/1ospdZVpjolU6r_GTqzbWErsumztzvqb8/view",
+    "file_note": "드라이브본은 6.5MB 압축본, 원본 1080p는 채팅으로 받은 파일",
+    "note": "포켓몬 영상은 광고 금지"
+   },
+   "credits": "힉스필드 186 · 일레븐 345",
+   "credits_note": "이미지 24 + Kling 120 + Seedance 시도 27 · 나레이션 애니(반려) 172 + 도현 173",
+   "uploaded": "2026-12-15 21:15"
+  },
+  {
+   "id": "pl-gecko-c013",
+   "kind": "영상",
+   "account": "플랜테 (인스타 plantae.gallery · 유튜브 플랜테 갤러리)",
+   "title": "크레가 입을 쩍! 무슨 뜻? A 배고픔 B 경계 C 하품 (새 방식 C013)",
+   "status": "업로드됨",
+   "made": "2026-12-12 05:01",
+   "requested": "2026-12-12 05:05",
+   "scheduled": "2026-12-12 21:00",
+   "open": "https://drive.google.com/file/d/1hs3PO4SRLYN1kPg5z0OYOM-Y7jwWLihY/view",
+   "open_label": "영상 보기",
+   "platforms": [
+    {
+     "name": "인스타 plantae.gallery",
+     "status": "업로드됨",
+     "note": "12-12(토) 21:00 릴스 · AI 정보 켜기 · 고정 댓글(정답 B)"
+    },
+    {
+     "name": "유튜브 플랜테 갤러리",
+     "status": "업로드됨",
+     "note": "12-12(토) 21:00 쇼츠 · 공개 · 스튜디오 '변경되거나 합성된 콘텐츠: 예'"
+    }
+   ],
+   "note": "새 방식 C013 고르기형 · 낙서체(9c76b5a6) 5컷 + 실사 사육장 1컷 + 흰 배경 홍보 컷 · 애니 나레이션 · 24.0초 · 업비트 BGM",
+   "upload": {
+    "ai_label": true,
+    "thumbnail": "https://drive.google.com/file/d/1d3i_5s_kaQC9fQLr6eBDlEyJRlbZtgG6/view",
+    "caption": "https://drive.google.com/file/d/13Oz6K9g5OfPzXuPciSVrRGUB0hjtJ9Si/view",
+    "file": "/home/user/handoff/plantae_크레입벌림_C013_20261212_업로드용.mp4",
+    "file_note": "드라이브본은 6.5MB 압축본",
+    "note": "근거가 일반 파충류 자료라 고정댓글 표현을 조심스럽게 씀"
+   },
+   "credits": {
+    "힉스필드": 43.5,
+    "ElevenLabs": 122
+   },
+   "uploaded": "2026-12-15 21:15"
+  },
+  {
+   "id": "mp-blog-1212-a",
+   "kind": "블로그",
+   "account": "몬스터파크 블로그 (dolmoa_)",
+   "title": "[부산 원데이클래스] 부산 실내데이트 | 포켓몬 테라리움 몇 시간? Q&A 8가지·가격·주차",
+   "status": "포스팅됨",
+   "made": "2026-12-12 05:05",
+   "scheduled": "2026-12-12 10:00",
+   "open": "https://blog.naver.com/dolmoa_/224513153022",
+   "open_label": "블로그 글",
+   "platforms": [
+    {
+     "name": "몬스터파크 블로그 (dolmoa_)",
+     "status": "예약완료",
+     "note": "2026-12-12 10:00 포스팅"
+    }
+   ],
+   "note": "토요일 오전 데이트 계획 시간 · 확인 필요: 팽도리 스노우돔 약 1시간·40,000원·중학생 이상 문구",
+   "uploaded": "2026-12-12 09:50"
+  },
+  {
+   "id": "mp-blog-1212-b",
+   "kind": "블로그",
+   "account": "몬스터파크 블로그 (dolmoa_)",
+   "title": "[포켓몬 도감 TMI] 레트라 빌딩도 갉아 무너뜨린다? No.0020 TMI 7가지",
+   "status": "포스팅됨",
+   "made": "2026-12-12 05:05",
+   "scheduled": "2026-12-12 13:00",
+   "open": "https://blog.naver.com/dolmoa_/224513153367",
+   "open_label": "블로그 글",
+   "platforms": [
+    {
+     "name": "몬스터파크 블로그 (dolmoa_)",
+     "status": "예약완료",
+     "note": "2026-12-12 13:00 포스팅"
+    }
+   ],
+   "note": "점심 뒤 가볍게 읽는 시간",
+   "uploaded": "2026-12-12 11:50"
+  },
+  {
+   "id": "mp-blog-1212-c",
+   "kind": "블로그",
+   "account": "몬스터파크 블로그 (dolmoa_)",
+   "title": "[포켓몬 괴담] 데스마스 정체, 마스크는 사람이었을 때 얼굴? 도감 반전 7가지",
+   "status": "포스팅됨",
+   "made": "2026-12-12 05:05",
+   "scheduled": "2026-12-12 21:30",
+   "open": "https://blog.naver.com/dolmoa_/224513153692",
+   "open_label": "블로그 글",
+   "platforms": [
+    {
+     "name": "몬스터파크 블로그 (dolmoa_)",
+     "status": "예약완료",
+     "note": "2026-12-12 21:30 포스팅"
+    }
+   ],
+   "note": "괴담은 밤 시간",
+   "uploaded": "2026-12-12 12:50"
+  },
+  {
+   "id": "pl-blog-1212-1",
+   "kind": "블로그",
+   "account": "플랜테 블로그 (fmyu23)",
+   "title": "크레스티드게코 밥 주는 주기는? 나이별 횟수와 곤충 급여 정리",
+   "status": "포스팅됨",
+   "made": "2026-12-12 05:05",
+   "scheduled": "2026-12-12 12:00",
+   "open": "https://blog.naver.com/fmyu23/224513150658",
+   "open_label": "블로그 글",
+   "platforms": [
+    {
+     "name": "플랜테 블로그 (fmyu23)",
+     "status": "예약완료",
+     "note": "2026-12-12 12:00 포스팅"
+    }
+   ],
+   "note": "",
+   "uploaded": "2026-12-12 09:40"
+  },
+  {
+   "id": "pl-blog-1212-2",
+   "kind": "블로그",
+   "account": "플랜테 블로그 (fmyu23)",
+   "title": "크레스티드게코 분무 하루 몇 번? 겨울 습도 맞추는 법과 실수 4가지",
+   "status": "포스팅됨",
+   "made": "2026-12-12 05:05",
+   "scheduled": "2026-12-12 18:00",
+   "open": "https://blog.naver.com/fmyu23/224513150856",
+   "open_label": "블로그 글",
+   "platforms": [
+    {
+     "name": "플랜테 블로그 (fmyu23)",
+     "status": "예약완료",
+     "note": "2026-12-12 18:00 포스팅"
+    }
+   ],
+   "note": "",
+   "uploaded": "2026-12-12 11:40"
+  },
+  {
+   "id": "pl-blog-1212-3",
+   "kind": "블로그",
+   "account": "플랜테 블로그 (fmyu23)",
+   "title": "크레스티드게코 사육장 청소 주기는? 매일·매달 할 일과 실수 4가지",
+   "status": "포스팅됨",
+   "made": "2026-12-12 05:05",
+   "scheduled": "2026-12-12 21:00",
+   "open": "https://blog.naver.com/fmyu23/224513151172",
+   "open_label": "블로그 글",
+   "platforms": [
+    {
+     "name": "플랜테 블로그 (fmyu23)",
+     "status": "예약완료",
+     "note": "2026-12-12 21:00 포스팅"
+    }
+   ],
+   "note": "관련 글 링크 2칸 확인 필요",
+   "uploaded": "2026-12-12 14:40"
+  },
+  {
+   "id": "pa-cafe-1212-a",
+   "kind": "카페",
+   "account": "파사모 카페",
+   "title": "크리스마스에 크레 새 집 선물한다면? 올인원이 맞는 집사 체크리스트 5가지 (94,000원~)",
+   "status": "포스팅됨",
+   "made": "2026-12-12 05:05",
+   "scheduled": "2026-12-12 21:00",
+   "open": "https://claude.ai/artifact/96KRu5Q9zkFvJEAbRiik3N",
+   "open_label": "복붙 페이지 (A 탭)",
+   "platforms": [
+    {
+     "name": "파사모 카페",
+     "status": "포스팅됨",
+     "note": "2026-12-12 21:00 포스팅"
+    }
+   ],
+   "note": "올인원 가격·배송비 스토어 확인 필요",
+   "uploaded": "2026-12-15 21:15"
+  },
+  {
+   "id": "pa-cafe-1212-b",
+   "kind": "카페",
+   "account": "파사모 카페",
+   "title": "쓰던 빈 사육장 그대로 두고, 백스크린 한 장만 붙이면 이렇게 달라져요 (202020 44,900원~)",
+   "status": "포스팅됨",
+   "made": "2026-12-12 05:05",
+   "scheduled": "2026-12-13 21:00",
+   "open": "https://claude.ai/artifact/96KRu5Q9zkFvJEAbRiik3N",
+   "open_label": "복붙 페이지 (B 탭)",
+   "platforms": [
+    {
+     "name": "파사모 카페",
+     "status": "포스팅됨",
+     "note": "2026-12-13 21:00 포스팅"
+    }
+   ],
+   "note": "같은 카페 하루 1편",
+   "uploaded": "2026-12-15 21:15"
+  },
+  {
+   "id": "mp-blog-1213-a",
+   "kind": "블로그",
+   "account": "몬스터파크 블로그 (dolmoa_)",
+   "title": "[부산 원데이클래스] 부산 크리스마스 원데이클래스 | 트리·스노우돔·리스 만들기 4종 몇 시간? 가격·주차",
+   "status": "포스팅됨",
+   "made": "2026-12-12 10:50",
+   "scheduled": "2026-12-13 10:00",
+   "open": "https://claude.ai/artifact/V5e17Y3zGw6dZuZcgNfSvn",
+   "open_label": "복붙 페이지 (1번 탭)",
+   "platforms": [
+    {
+     "name": "몬스터파크 블로그 (dolmoa_)",
+     "status": "포스팅됨",
+     "note": "추천 2026-12-13 10:00 예약"
+    }
+   ],
+   "note": "사진 15장(수업·완성작 9). 팽도리 스노우돔 시간(40분/1시간)·12/13~14 예약 가능 여부 대표 확인, 관련 글 링크 2칸, 지도 첨부. 캔바 0(할당량 초과, 포스터 직접 제작)",
+   "uploaded": "2026-12-15 21:15"
+  },
+  {
+   "id": "mp-blog-1213-b",
+   "kind": "블로그",
+   "account": "몬스터파크 블로그 (dolmoa_)",
+   "title": "[포켓몬 도감 TMI] 깨비참 울음소리가 1km까지 들린다? No.0021 TMI 7가지",
+   "status": "포스팅됨",
+   "made": "2026-12-12 10:50",
+   "scheduled": "2026-12-13 13:00",
+   "open": "https://claude.ai/artifact/V5e17Y3zGw6dZuZcgNfSvn",
+   "open_label": "복붙 페이지 (2번 탭)",
+   "platforms": [
+    {
+     "name": "몬스터파크 블로그 (dolmoa_)",
+     "status": "포스팅됨",
+     "note": "추천 2026-12-13 13:00 예약"
+    }
+   ],
+   "note": "사진 14장. 캔바 비교표 머리글 깨짐(로컬로 고쳐 넣음, 캔바 원본은 편집 필요), 관련 글 링크 2칸. 캔바 1개",
+   "uploaded": "2026-12-15 21:15"
+  },
+  {
+   "id": "pl-blog-1213-1",
+   "kind": "블로그",
+   "account": "플랜테 블로그 (fmyu23)",
+   "title": "크레스티드게코 사육장에 넣어도 되는 식물은? 생화 6가지·고르는 법",
+   "status": "포스팅됨",
+   "made": "2026-12-12 10:50",
+   "scheduled": "2026-12-13 12:00",
+   "open": "https://claude.ai/artifact/V5e17Y3zGw6dZuZcgNfSvn",
+   "open_label": "복붙 페이지 (3번 탭)",
+   "platforms": [
+    {
+     "name": "플랜테 블로그 (fmyu23)",
+     "status": "포스팅됨",
+     "note": "추천 2026-12-13 12:00 예약"
+    }
+   ],
+   "note": "사진 11장. 백스크린 44,900원(202020) 기준, 관련 글 링크 2칸. 캔바 1개",
+   "uploaded": "2026-12-15 21:15"
+  },
+  {
+   "id": "pl-blog-1213-2",
+   "kind": "블로그",
+   "account": "플랜테 블로그 (fmyu23)",
+   "title": "크레스티드게코가 벽에 거꾸로 붙어 자는 이유는? 발바닥 털·잠자는 자리 3가지",
+   "status": "포스팅됨",
+   "made": "2026-12-12 10:50",
+   "scheduled": "2026-12-13 18:00",
+   "open": "https://claude.ai/artifact/V5e17Y3zGw6dZuZcgNfSvn",
+   "open_label": "복붙 페이지 (4번 탭)",
+   "platforms": [
+    {
+     "name": "플랜테 블로그 (fmyu23)",
+     "status": "포스팅됨",
+     "note": "추천 2026-12-13 18:00 예약"
+    }
+   ],
+   "note": "사진 12장. 백스크린 44,900원(202020) 기준, 관련 글 링크 2칸. 캔바 1개",
+   "uploaded": "2026-12-15 21:15"
+  },
+  {
+   "id": "pl-gecko-c070",
+   "kind": "영상",
+   "account": "플랜테 (인스타 plantae.gallery · 유튜브 플랜테 갤러리)",
+   "title": "추울까 봐 보온등 켰는데… 크레 괜찮을까? (새 방식 C070 공유형 · 겨울 과열)",
+   "status": "업로드됨",
+   "made": "2026-12-12 21:27",
+   "requested": "2026-12-12 19:27",
+   "scheduled": "2026-12-13 21:00",
+   "open": "https://drive.google.com/file/d/15jIrMsAuMGhHZK5oMafqM9qpXQC_-nhm/view",
+   "open_label": "영상 보기",
+   "platforms": [
+    {
+     "name": "인스타 plantae.gallery",
+     "status": "업로드됨",
+     "note": "12-13(일) 21:00 릴스 · AI 정보 켜기 · 고정 댓글"
+    },
+    {
+     "name": "유튜브 플랜테 갤러리",
+     "status": "업로드됨",
+     "note": "12-13(일) 21:00 쇼츠 · '변경되거나 합성된 콘텐츠: 예'"
+    }
+   ],
+   "note": "새 방식 C070 공유형 · 낙서체 5컷 + 실사 사육장 1컷 + 흰 배경 홍보 컷 · Pretendard Black·보내기 띠·빨간 와이프·초록 체크·1/2 버튼 · 애니 나레이션 5.81음절/초 · 26.9초 · -14.4 LUFS · 근거 PetMD(2025)·RSPCA",
+   "upload": {
+    "ai_label": true,
+    "thumbnail": "https://drive.google.com/file/d/1K3y6BTShhY_2agELqnDZL_JUPVY0AORp/view",
+    "caption": "https://drive.google.com/file/d/1YC8uoA7X4dgKmShbBsV5Z-DFl48vZqzu/view",
+    "file": "/home/user/gecko_c070/plantae_크레과열_C070_20261212.mp4",
+    "file_note": "드라이브본은 5.4MB 압축본"
+   },
+   "credits": {
+    "힉스필드": 42,
+    "ElevenLabs": 153
+   },
+   "uploaded": "2026-12-15 21:15"
+  },
+  {
+   "id": "pl-blog-dumong-fullset-1212",
+   "kind": "블로그",
+   "account": "플랜테갤러리 블로그 (fmyu23)",
+   "title": "크레스티드게코 사육장 풀세트에는 뭐가 들어 있을까? 두몽이네마뱀이들 303045 구성·세팅 순서",
+   "status": "포스팅됨",
+   "made": "2026-12-12 13:00",
+   "scheduled": "2026-12-13 21:00",
+   "open": "https://claude.ai/artifact/VzooCyTZVKSYQ3W5UUDbV7",
+   "open_label": "복붙 페이지",
+   "platforms": [
+    {
+     "name": "플랜테갤러리 블로그 (fmyu23)",
+     "status": "포스팅됨",
+     "note": "추천 2026-12-13 21:00 예약"
+    }
+   ],
+   "note": "사진 10장. 가격(189,900원~)·자석판 세팅 단계 대표 확인, 관련 글 링크 2칸. 캔바 1개",
+   "uploaded": "2026-12-15 21:15"
+  },
+  {
+   "id": "mp-live-psyduck",
+   "kind": "영상",
+   "account": "몬스터파크 (인스타·유튜브)",
+   "title": "고라파덕이 현실에 있다면 생기는 일 5가지 (포켓몬 실사화)",
+   "status": "업로드됨",
+   "made": "2026-12-12 21:48",
+   "scheduled": "",
+   "open": "https://drive.google.com/file/d/1xSBTBFKG4ALySWEZFdmlj2VEf_RrQ0DQ/view",
+   "open_label": "Drive 영상",
+   "upload": {
+    "ai_label": "켜기",
+    "thumbnail": "https://drive.google.com/file/d/1Xq2xJrD7xyXY6gfd1iLP48IFsXKISVsJ/view",
+    "caption": "https://drive.google.com/file/d/1O6FxzO4I_XnMqcFqrhy94wZ3U9nsMpk4/view",
+    "note": "실사화는 예약 안 함 — 대표 직접 업로드. 추천 12/13(일) 11:30. 광고 금지"
+   },
+   "platforms": [
+    {
+     "name": "몬스터파크",
+     "status": "업로드됨",
+     "note": "대표 직접 업로드"
+    }
+   ],
+   "note": "32.3초(엔딩 포스터 포함), -14.1 LUFS. 힉스필드 141 · 일레븐 178 (첫 장면 교체 포함)",
+   "uploaded": "2026-12-15 21:15"
+  },
+  {
+   "id": "saju-kakao-cast",
+   "kind": "영상",
+   "account": "160+ 사주냥이",
+   "title": "카카오 영상 사주냥이 캐릭터 버전 (신·계·갑·경·무냥이)",
+   "status": "업로드됨",
+   "made": "2026-12-15 21:11",
+   "scheduled": "",
+   "open": "https://drive.google.com/file/d/1_hp33iOJgS0OOE_3QHKQkJ7n3m7-M1Nh/view",
+   "open_label": "Drive 영상",
+   "upload": {
+    "ai_label": "켜기",
+    "note": "사주 영상은 예약 안 함 — 대표 직접 업로드. 원본 음성·자막 사용(타 채널 @hi_tachy 소스 — 저작권 확인)"
+   },
+   "platforms": [
+    {
+     "name": "160+ 사주냥이",
+     "status": "업로드됨",
+     "note": "대표 직접 업로드"
+    }
+   ],
+   "note": "60.9초(노란 엔딩 3.1초 포함) 740x720, -14 LUFS. v6: 2번 컷 넓은 샷 재생성(계냥이 안경 없음·경냥이 깃털 온전·두 냥이 머리~상반신), 이름표 같은 모양·크기·높이로 머리 위, 엔딩 19편식 하드컷+오르골 4음·썰매방울 6번(대사·BGM 없음). 힉스필드 약 210(v6 +8)",
+   "uploaded": "2026-12-15 21:15"
+  },
+  {
+   "id": "saju-blog-p010",
+   "kind": "블로그",
+   "account": "160+ 사주냥이 블로그 (blog.naver.com/160malp)",
+   "title": "전도연 골든글로브 후보, 큰 산 무토 일간으로 본 '최초'를 쓰는 힘",
+   "status": "포스팅됨",
+   "made": "2026-12-12 22:25",
+   "requested": "",
+   "scheduled": "2026-12-14 08:00",
+   "uploaded": "2026-12-15 21:15",
+   "open": "https://claude.ai/artifact/Du7XdUBGfkmH23R8BkYL8C",
+   "open_label": "복붙 페이지",
+   "platforms": [
+    {
+     "name": "네이버 블로그",
+     "status": "포스팅됨",
+     "note": "추천 12/14(월) 08:00 · 슬롯 D 화제 인물(0-0) · p010"
+    }
+   ],
+   "note": "공백 제외 약 2,030자 · 그림 20장. 1973-02-11 무인일(무토). 골든글로브 여우주연상 후보(한국 배우 최초), 시상식 2027-01-10. 끝 구역: 사이트 무토 화면·p005 e1. 관련 글 링크 칸 비어 있음."
+  },
+  {
+   "id": "saju-blog-p011",
+   "kind": "블로그",
+   "account": "160+ 사주냥이 블로그 (blog.naver.com/160malp)",
+   "title": "BTS 빌보드 연간 투어 1위, 사주냥이가 본 일곱 멤버 일간 조합",
+   "status": "포스팅됨",
+   "made": "2026-12-12 22:25",
+   "requested": "",
+   "scheduled": "2026-12-14 12:00",
+   "uploaded": "2026-12-15 21:15",
+   "open": "https://claude.ai/artifact/VP1oS3Lzt5WVhTEuiHLoGK",
+   "open_label": "복붙 페이지",
+   "platforms": [
+    {
+     "name": "네이버 블로그",
+     "status": "포스팅됨",
+     "note": "추천 12/14(월) 12:00 · 슬롯 D 화제 인물(0-0) · p011"
+    }
+   ],
+   "note": "공백 제외 약 2,030자 · 그림 21장. 일곱 멤버 일간(RM 신금·진 갑목·슈가 기토·제이홉 을목·지민 정화·뷔 을목·정국 병화). 빌보드 2026 연말 톱 투어 1위. 한 글에 여러 일간. 끝 구역: 사이트 병화 화면·p005 e2. 관련 글 링크 칸 비어 있음."
+  },
+  {
+   "id": "saju-blog-p012",
+   "kind": "블로그",
+   "account": "160+ 사주냥이 블로그 (blog.naver.com/160malp)",
+   "title": "이승기 어린이병원 깜짝 공연, 바다 같은 임수 일간이 나누는 법",
+   "status": "포스팅됨",
+   "made": "2026-12-12 22:25",
+   "requested": "",
+   "scheduled": "2026-12-14 18:00",
+   "uploaded": "2026-12-15 21:15",
+   "open": "https://claude.ai/artifact/8zMHbp4XiPmRQxynyu3S3u",
+   "open_label": "복붙 페이지",
+   "platforms": [
+    {
+     "name": "네이버 블로그",
+     "status": "포스팅됨",
+     "note": "추천 12/14(월) 18:00 · 슬롯 D 화제 인물(0-0) · p012"
+    }
+   ],
+   "note": "공백 제외 약 1,930자 · 그림 19장. 1987-01-13 임술일(임수). 12/9 서울대어린이병원 공연, 2022년 20억 기부. 끝 구역: 사이트 임수 화면·ig p7. 관련 글 링크 칸 비어 있음."
+  },
+  {
+   "id": "saju-blog-p013",
+   "kind": "블로그",
+   "account": "160+ 사주냥이 블로그 (blog.naver.com/160malp)",
+   "title": "구자욱 308억 FA 계약, 큰 나무 갑목 일간으로 본 새 출발",
+   "status": "포스팅됨",
+   "made": "2026-12-12 22:25",
+   "requested": "",
+   "scheduled": "2026-12-14 21:00",
+   "uploaded": "2026-12-15 21:15",
+   "open": "https://claude.ai/artifact/BPhshWDggWNg6n2s4kt5Ea",
+   "open_label": "복붙 페이지",
+   "platforms": [
+    {
+     "name": "네이버 블로그",
+     "status": "포스팅됨",
+     "note": "추천 12/14(월) 21:00 · 슬롯 D 화제 인물(0-0) · p013"
+    }
+   ],
+   "note": "공백 제외 약 1,910자 · 그림 19장. 1993-02-12 갑자일(갑목). SSG 8년 308억 FA(12/3). 끝 구역: 사이트 갑목 화면·ig p5. 관련 글 링크 칸 비어 있음."
+  },
+  {
+   "id": "saju-blog-p014",
+   "kind": "블로그",
+   "account": "160+ 사주냥이 블로그 (blog.naver.com/160malp)",
+   "title": "김희선 놀면 뭐하니 타임머신 미모, 논밭 기토 일간의 변함없는 매력",
+   "status": "포스팅됨",
+   "made": "2026-12-12 22:25",
+   "requested": "",
+   "scheduled": "2026-12-15 08:00",
+   "uploaded": "2026-12-15 21:15",
+   "open": "https://claude.ai/artifact/Rv7EDpZZysSpFQSDrqws18",
+   "open_label": "복붙 페이지",
+   "platforms": [
+    {
+     "name": "네이버 블로그",
+     "status": "포스팅됨",
+     "note": "추천 12/15(화) 08:00 · 슬롯 D 화제 인물(0-0) · p014"
+    }
+   ],
+   "note": "공백 제외 약 1,920자 · 그림 19장. 1977-06-11 기해일(기토). 놀면 뭐하니 95 서울가요제. 생일 6/11 표기와 호적 2/25 표기 엇갈림 — 확인 필요. 끝 구역: 사이트 기토 화면·ig p8. 관련 글 링크 칸 비어 있음."
+  },
+  {
+   "id": "saju-blog-p015",
+   "kind": "블로그",
+   "account": "160+ 사주냥이 블로그 (blog.naver.com/160malp)",
+   "title": "차승원 편스토랑 밥차, 아궁이 품은 산 무오일주가 차린 따뜻한 한 끼",
+   "status": "포스팅됨",
+   "made": "2026-12-12 22:25",
+   "requested": "",
+   "scheduled": "2026-12-15 12:00",
+   "uploaded": "2026-12-15 21:15",
+   "open": "https://claude.ai/artifact/XoQFCkNp5NCT57of28bptr",
+   "open_label": "복붙 페이지",
+   "platforms": [
+    {
+     "name": "네이버 블로그",
+     "status": "포스팅됨",
+     "note": "추천 12/15(화) 12:00 · 슬롯 D 화제 인물(0-0) · p015"
+    }
+   ],
+   "note": "공백 제외 약 1,840자 · 그림 19장. 1970-06-07 무오일(무토). 편스토랑 밥차(12/10 방송, 같은 무오일). 전도연과 같은 무토라 다른 날 배치. 끝 구역: 사이트 홈 화면·p005 e3. 관련 글 링크 칸 비어 있음."
+  },
+  {
+   "id": "saju-blog-p016",
+   "kind": "블로그",
+   "account": "160+ 사주냥이 블로그 (blog.naver.com/160malp)",
+   "title": "이서진 그냥사람친구, 짐꾼 내려놓은 을목 일간의 여유로운 우정",
+   "status": "포스팅됨",
+   "made": "2026-12-12 22:25",
+   "requested": "",
+   "scheduled": "2026-12-15 18:00",
+   "uploaded": "2026-12-15 21:15",
+   "open": "https://claude.ai/artifact/ExTwHyh3axUDMR2pY2uusF",
+   "open_label": "복붙 페이지",
+   "platforms": [
+    {
+     "name": "네이버 블로그",
+     "status": "포스팅됨",
+     "note": "추천 12/15(화) 18:00 · 슬롯 D 화제 인물(0-0) · p016"
+    }
+   ],
+   "note": "공백 제외 약 1,890자 · 그림 19장. 1971-01-30 을묘일(을목). tvN 그냥사람친구. 출생연도 1971/1973 표기 엇갈림 — 확인 필요. 끝 구역: 사이트 을목 화면·p006 냥이10마리. 관련 글 링크 칸 비어 있음."
+  },
+  {
+   "id": "saju-blog-p017",
+   "kind": "블로그",
+   "account": "160+ 사주냥이 블로그 (blog.naver.com/160malp)",
+   "title": "이창동 가능한 사랑 BBC 올해의 영화, 촛불 정화 일간 감독의 깊은 빛",
+   "status": "포스팅됨",
+   "made": "2026-12-12 22:25",
+   "requested": "",
+   "scheduled": "2026-12-15 21:00",
+   "uploaded": "2026-12-15 21:15",
+   "open": "https://claude.ai/artifact/A9FJMCsAJfm7VE2fuJSuLu",
+   "open_label": "복붙 페이지",
+   "platforms": [
+    {
+     "name": "네이버 블로그",
+     "status": "포스팅됨",
+     "note": "추천 12/15(화) 21:00 · 슬롯 D 화제 인물(0-0) · p017"
+    }
+   ],
+   "note": "공백 제외 약 2,000자 · 그림 19장. 1954-04-01 정해일(정화). 가능한 사랑 BBC 올해의 영화, 골든글로브 4개 부문 후보. 영문 자료에 7/4 표기 있음 — 확인 필요. 끝 구역: 사이트 정화 화면·사이트 유형 화면. 관련 글 링크 칸 비어 있음."
+  },
+  {
+   "id": "mp-blog-1215-01",
+   "kind": "블로그",
+   "account": "몬스터파크 블로그 (blog.naver.com/dolmoa_)",
+   "title": "[부산 원데이클래스] 새해 첫 데이트 | 크리스마스 특집 1월 15일까지, 마지막 기회",
+   "status": "완성",
+   "made": "2026-12-15 23:50",
+   "requested": "",
+   "scheduled": "2027-01-02 10:00",
+   "uploaded": "",
+   "open": "https://claude.ai/artifact/QoTJ8nycWsB8FXruhqaQ1Y",
+   "open_label": "복붙 페이지 1번 탭",
+   "platforms": [
+    {
+     "name": "네이버 블로그",
+     "status": "완성",
+     "note": "추천 2027-01-02(토) 10:00 (새해 뒤에 올리기) · 카테고리 부산 원데이클래스"
+    }
+   ],
+   "note": "사진 12장(포스터·머리말·마무리 카드 포함), 1,500자 이상 확인. 손님 얼굴 자동 흐림. 12/15 제작하기 묶음 1/20."
+  },
+  {
+   "id": "mp-blog-1215-02",
+   "kind": "블로그",
+   "account": "몬스터파크 블로그 (blog.naver.com/dolmoa_)",
+   "title": "[부산 크리스마스] 부산 추운 날 실내데이트 | 포켓몬 리스 만들기 과정 한눈에",
+   "status": "완성",
+   "made": "2026-12-15 23:50",
+   "requested": "",
+   "scheduled": "2026-12-16 12:00",
+   "uploaded": "",
+   "open": "https://claude.ai/artifact/QoTJ8nycWsB8FXruhqaQ1Y",
+   "open_label": "복붙 페이지 2번 탭",
+   "platforms": [
+    {
+     "name": "네이버 블로그",
+     "status": "완성",
+     "note": "추천 12/16(수) 12:00 · 카테고리 크리스마스 클래스"
+    }
+   ],
+   "note": "사진 10장(포스터·머리말·마무리 카드 포함), 1,500자 이상 확인. 손님 얼굴 자동 흐림. 12/15 제작하기 묶음 2/20."
+  },
+  {
+   "id": "mp-blog-1215-03",
+   "kind": "블로그",
+   "account": "몬스터파크 블로그 (blog.naver.com/dolmoa_)",
+   "title": "[포켓몬 괴담] 프리져 전설, 겨울 산 조난자 앞에 나타난다? 도감 문구 7가지",
+   "status": "완성",
+   "made": "2026-12-15 23:50",
+   "requested": "",
+   "scheduled": "2026-12-16 21:30",
+   "uploaded": "",
+   "open": "https://claude.ai/artifact/QoTJ8nycWsB8FXruhqaQ1Y",
+   "open_label": "복붙 페이지 3번 탭",
+   "platforms": [
+    {
+     "name": "네이버 블로그",
+     "status": "완성",
+     "note": "추천 12/16(수) 21:30 · 카테고리 포켓몬 괴담"
+    }
+   ],
+   "note": "사진 11장(포스터·머리말·마무리 카드 포함), 1,500자 이상 확인. 손님 얼굴 자동 흐림. 12/15 제작하기 묶음 3/20."
+  },
+  {
+   "id": "mp-blog-1215-04",
+   "kind": "블로그",
+   "account": "몬스터파크 블로그 (blog.naver.com/dolmoa_)",
+   "title": "[포켓몬 도감 TMI] 깨비드릴조 No.0022 TMI 7가지 | 태곳적 벽화에도 있었다?",
+   "status": "완성",
+   "made": "2026-12-15 23:50",
+   "requested": "",
+   "scheduled": "2026-12-17 16:00",
+   "uploaded": "",
+   "open": "https://claude.ai/artifact/QoTJ8nycWsB8FXruhqaQ1Y",
+   "open_label": "복붙 페이지 4번 탭",
+   "platforms": [
+    {
+     "name": "네이버 블로그",
+     "status": "완성",
+     "note": "추천 12/17(목) 16:00 · 카테고리 포켓몬 도감"
+    }
+   ],
+   "note": "사진 12장(포스터·머리말·마무리 카드 포함), 1,500자 이상 확인. 손님 얼굴 자동 흐림. 12/15 제작하기 묶음 4/20."
+  },
+  {
+   "id": "mp-blog-1215-05",
+   "kind": "블로그",
+   "account": "몬스터파크 블로그 (blog.naver.com/dolmoa_)",
+   "title": "[부산 크리스마스] 서면 크리스마스 데이트 | 둘이 만드는 포켓몬 리스, 실내 코스로 딱인 이유",
+   "status": "완성",
+   "made": "2026-12-15 23:50",
+   "requested": "",
+   "scheduled": "2026-12-17 12:00",
+   "uploaded": "",
+   "open": "https://claude.ai/artifact/QoTJ8nycWsB8FXruhqaQ1Y",
+   "open_label": "복붙 페이지 5번 탭",
+   "platforms": [
+    {
+     "name": "네이버 블로그",
+     "status": "완성",
+     "note": "추천 12/17(목) 12:00 · 카테고리 크리스마스 클래스"
+    }
+   ],
+   "note": "사진 10장(포스터·머리말·마무리 카드 포함), 1,500자 이상 확인. 손님 얼굴 자동 흐림. 12/15 제작하기 묶음 5/20."
+  },
+  {
+   "id": "mp-blog-1215-06",
+   "kind": "블로그",
+   "account": "몬스터파크 블로그 (blog.naver.com/dolmoa_)",
+   "title": "[부산 크리스마스] 아이와 크리스마스 체험 | 이브이 스노우돔, 아이 혼자 만들 수 있을까?",
+   "status": "완성",
+   "made": "2026-12-15 23:50",
+   "requested": "",
+   "scheduled": "2026-12-18 12:00",
+   "uploaded": "",
+   "open": "https://claude.ai/artifact/QoTJ8nycWsB8FXruhqaQ1Y",
+   "open_label": "복붙 페이지 6번 탭",
+   "platforms": [
+    {
+     "name": "네이버 블로그",
+     "status": "완성",
+     "note": "추천 12/18(금) 12:00 · 카테고리 크리스마스 클래스"
+    }
+   ],
+   "note": "사진 11장(포스터·머리말·마무리 카드 포함), 1,500자 이상 확인. 손님 얼굴 자동 흐림. 12/15 제작하기 묶음 6/20."
+  },
+  {
+   "id": "mp-blog-1215-07",
+   "kind": "블로그",
+   "account": "몬스터파크 블로그 (blog.naver.com/dolmoa_)",
+   "title": "[포켓몬 괴담] 얼음 포켓몬 괴담 TOP5 | 겨울에 읽으면 더 오싹한 도감 문구",
+   "status": "완성",
+   "made": "2026-12-15 23:50",
+   "requested": "",
+   "scheduled": "2026-12-18 21:30",
+   "uploaded": "",
+   "open": "https://claude.ai/artifact/QoTJ8nycWsB8FXruhqaQ1Y",
+   "open_label": "복붙 페이지 7번 탭",
+   "platforms": [
+    {
+     "name": "네이버 블로그",
+     "status": "완성",
+     "note": "추천 12/18(금) 21:30 · 카테고리 포켓몬 괴담"
+    }
+   ],
+   "note": "사진 10장(포스터·머리말·마무리 카드 포함), 1,500자 이상 확인. 손님 얼굴 자동 흐림. 12/15 제작하기 묶음 7/20."
+  },
+  {
+   "id": "mp-blog-1215-08",
+   "kind": "블로그",
+   "account": "몬스터파크 블로그 (blog.naver.com/dolmoa_)",
+   "title": "[부산 크리스마스] 크리스마스 선물 만들기 | 팽도리 스노우돔 vs 이브이 스노우돔 고르는 법",
+   "status": "완성",
+   "made": "2026-12-15 23:50",
+   "requested": "",
+   "scheduled": "2026-12-19 10:00",
+   "uploaded": "",
+   "open": "https://claude.ai/artifact/QoTJ8nycWsB8FXruhqaQ1Y",
+   "open_label": "복붙 페이지 8번 탭",
+   "platforms": [
+    {
+     "name": "네이버 블로그",
+     "status": "완성",
+     "note": "추천 12/19(토) 10:00 · 카테고리 크리스마스 클래스"
+    }
+   ],
+   "note": "사진 10장(포스터·머리말·마무리 카드 포함), 1,500자 이상 확인. 손님 얼굴 자동 흐림. 12/15 제작하기 묶음 8/20."
+  },
+  {
+   "id": "mp-blog-1215-09",
+   "kind": "블로그",
+   "account": "몬스터파크 블로그 (blog.naver.com/dolmoa_)",
+   "title": "[포켓몬 이모저모] 크리스마스 포켓몬 TOP7 | 딜리버드·팽도리·눈여아까지",
+   "status": "완성",
+   "made": "2026-12-15 23:50",
+   "requested": "",
+   "scheduled": "2026-12-19 13:00",
+   "uploaded": "",
+   "open": "https://claude.ai/artifact/QoTJ8nycWsB8FXruhqaQ1Y",
+   "open_label": "복붙 페이지 9번 탭",
+   "platforms": [
+    {
+     "name": "네이버 블로그",
+     "status": "완성",
+     "note": "추천 12/19(토) 13:00 · 카테고리 포켓몬 이모저모"
+    }
+   ],
+   "note": "사진 11장(포스터·머리말·마무리 카드 포함), 1,500자 이상 확인. 손님 얼굴 자동 흐림. 12/15 제작하기 묶음 9/20."
+  },
+  {
+   "id": "mp-blog-1215-10",
+   "kind": "블로그",
+   "account": "몬스터파크 블로그 (blog.naver.com/dolmoa_)",
+   "title": "[부산 크리스마스] 부산 크리스마스 할것 | 연말 한정 클래스 Q&A, 60,000원·약 1시간·주차",
+   "status": "완성",
+   "made": "2026-12-15 23:50",
+   "requested": "",
+   "scheduled": "2026-12-20 10:00",
+   "uploaded": "",
+   "open": "https://claude.ai/artifact/QoTJ8nycWsB8FXruhqaQ1Y",
+   "open_label": "복붙 페이지 10번 탭",
+   "platforms": [
+    {
+     "name": "네이버 블로그",
+     "status": "완성",
+     "note": "추천 12/20(일) 10:00 · 카테고리 크리스마스 클래스"
+    }
+   ],
+   "note": "사진 11장(포스터·머리말·마무리 카드 포함), 1,500자 이상 확인. 손님 얼굴 자동 흐림. 12/15 제작하기 묶음 10/20."
+  },
+  {
+   "id": "mp-blog-1215-11",
+   "kind": "블로그",
+   "account": "몬스터파크 블로그 (blog.naver.com/dolmoa_)",
+   "title": "[부산 크리스마스] 부산 크리스마스 갈만한곳 | 크리스마스 특집 4종 한눈에, 30,000원부터 가격순",
+   "status": "완성",
+   "made": "2026-12-15 23:50",
+   "requested": "",
+   "scheduled": "2026-12-20 13:00",
+   "uploaded": "",
+   "open": "https://claude.ai/artifact/QoTJ8nycWsB8FXruhqaQ1Y",
+   "open_label": "복붙 페이지 11번 탭",
+   "platforms": [
+    {
+     "name": "네이버 블로그",
+     "status": "완성",
+     "note": "추천 12/20(일) 13:00 · 카테고리 크리스마스 클래스"
+    }
+   ],
+   "note": "사진 10장(포스터·머리말·마무리 카드 포함), 1,500자 이상 확인. 손님 얼굴 자동 흐림. 12/15 제작하기 묶음 11/20."
+  },
+  {
+   "id": "mp-blog-1215-12",
+   "kind": "블로그",
+   "account": "몬스터파크 블로그 (blog.naver.com/dolmoa_)",
+   "title": "[부산 크리스마스] 크리스마스 선물 직접 만들기 | 사는 선물 vs 만드는 선물, 스노우돔이 좋은 이유 3가지",
+   "status": "완성",
+   "made": "2026-12-15 23:50",
+   "requested": "",
+   "scheduled": "2026-12-21 12:00",
+   "uploaded": "",
+   "open": "https://claude.ai/artifact/QoTJ8nycWsB8FXruhqaQ1Y",
+   "open_label": "복붙 페이지 12번 탭",
+   "platforms": [
+    {
+     "name": "네이버 블로그",
+     "status": "완성",
+     "note": "추천 12/21(월) 12:00 · 카테고리 크리스마스 클래스"
+    }
+   ],
+   "note": "사진 11장(포스터·머리말·마무리 카드 포함), 1,500자 이상 확인. 손님 얼굴 자동 흐림. 12/15 제작하기 묶음 12/20."
+  },
+  {
+   "id": "mp-blog-1215-13",
+   "kind": "블로그",
+   "account": "몬스터파크 블로그 (blog.naver.com/dolmoa_)",
+   "title": "[포켓몬 괴담] 눈여아 정체, 눈 덮인 산에서 길 잃은 사람이었다? 도감 반전 7가지",
+   "status": "완성",
+   "made": "2026-12-15 23:50",
+   "requested": "",
+   "scheduled": "2026-12-21 21:30",
+   "uploaded": "",
+   "open": "https://claude.ai/artifact/QoTJ8nycWsB8FXruhqaQ1Y",
+   "open_label": "복붙 페이지 13번 탭",
+   "platforms": [
+    {
+     "name": "네이버 블로그",
+     "status": "완성",
+     "note": "추천 12/21(월) 21:30 · 카테고리 포켓몬 괴담"
+    }
+   ],
+   "note": "사진 12장(포스터·머리말·마무리 카드 포함), 1,500자 이상 확인. 손님 얼굴 자동 흐림. 12/15 제작하기 묶음 13/20."
+  },
+  {
+   "id": "mp-blog-1215-14",
+   "kind": "블로그",
+   "account": "몬스터파크 블로그 (blog.naver.com/dolmoa_)",
+   "title": "[부산 크리스마스] 부산 아이랑 실내 할만한것 | 겨울방학 스노우돔 체험, 특집은 1월 15일까지",
+   "status": "완성",
+   "made": "2026-12-15 23:50",
+   "requested": "",
+   "scheduled": "2026-12-22 12:00",
+   "uploaded": "",
+   "open": "https://claude.ai/artifact/QoTJ8nycWsB8FXruhqaQ1Y",
+   "open_label": "복붙 페이지 14번 탭",
+   "platforms": [
+    {
+     "name": "네이버 블로그",
+     "status": "완성",
+     "note": "추천 12/22(화) 12:00 · 카테고리 크리스마스 클래스"
+    }
+   ],
+   "note": "사진 11장(포스터·머리말·마무리 카드 포함), 1,500자 이상 확인. 손님 얼굴 자동 흐림. 12/15 제작하기 묶음 14/20."
+  },
+  {
+   "id": "mp-blog-1215-15",
+   "kind": "블로그",
+   "account": "몬스터파크 블로그 (blog.naver.com/dolmoa_)",
+   "title": "[부산 크리스마스] 부산 크리스마스 이색데이트 | 이상해씨 화분 등껍질 꾸미기 60,000원·1시간",
+   "status": "완성",
+   "made": "2026-12-15 23:50",
+   "requested": "",
+   "scheduled": "2026-12-22 18:00",
+   "uploaded": "",
+   "open": "https://claude.ai/artifact/QoTJ8nycWsB8FXruhqaQ1Y",
+   "open_label": "복붙 페이지 15번 탭",
+   "platforms": [
+    {
+     "name": "네이버 블로그",
+     "status": "완성",
+     "note": "추천 12/22(화) 18:00 · 카테고리 이상해씨 화분 클래스"
+    }
+   ],
+   "note": "사진 13장(포스터·머리말·마무리 카드 포함), 1,500자 이상 확인. 손님 얼굴 자동 흐림. 12/15 제작하기 묶음 15/20."
+  },
+  {
+   "id": "mp-blog-1215-16",
+   "kind": "블로그",
+   "account": "몬스터파크 블로그 (blog.naver.com/dolmoa_)",
+   "title": "[부산 크리스마스] 크리스마스 카드 만들기 대신 포켓몬카드 압화 액자 | 70,000원·1시간 30분",
+   "status": "완성",
+   "made": "2026-12-15 23:50",
+   "requested": "",
+   "scheduled": "2026-12-23 12:00",
+   "uploaded": "",
+   "open": "https://claude.ai/artifact/QoTJ8nycWsB8FXruhqaQ1Y",
+   "open_label": "복붙 페이지 16번 탭",
+   "platforms": [
+    {
+     "name": "네이버 블로그",
+     "status": "완성",
+     "note": "추천 12/23(수) 12:00 · 카테고리 포켓몬카드 압화 클래스"
+    }
+   ],
+   "note": "사진 11장(포스터·머리말·마무리 카드 포함), 1,500자 이상 확인. 손님 얼굴 자동 흐림. 12/15 제작하기 묶음 16/20."
+  },
+  {
+   "id": "mp-blog-1215-17",
+   "kind": "블로그",
+   "account": "몬스터파크 블로그 (blog.naver.com/dolmoa_)",
+   "title": "[부산 크리스마스] 크리스마스 아이랑 갈만한곳 | 30분 만에 나만의 포켓몬 카드 30,000원",
+   "status": "완성",
+   "made": "2026-12-15 23:50",
+   "requested": "",
+   "scheduled": "2026-12-23 18:00",
+   "uploaded": "",
+   "open": "https://claude.ai/artifact/QoTJ8nycWsB8FXruhqaQ1Y",
+   "open_label": "복붙 페이지 17번 탭",
+   "platforms": [
+    {
+     "name": "네이버 블로그",
+     "status": "완성",
+     "note": "추천 12/23(수) 18:00 · 카테고리 나만의 포켓몬 카드 클래스"
+    }
+   ],
+   "note": "사진 10장(포스터·머리말·마무리 카드 포함), 1,500자 이상 확인. 손님 얼굴 자동 흐림. 12/15 제작하기 묶음 17/20."
+  },
+  {
+   "id": "mp-blog-1215-18",
+   "kind": "블로그",
+   "account": "몬스터파크 블로그 (blog.naver.com/dolmoa_)",
+   "title": "[부산 크리스마스] 크리스마스 이브 데이트 부산 | 성인 커플 이끼만보 45,000원·1시간",
+   "status": "완성",
+   "made": "2026-12-15 23:50",
+   "requested": "",
+   "scheduled": "2026-12-24 10:00",
+   "uploaded": "",
+   "open": "https://claude.ai/artifact/QoTJ8nycWsB8FXruhqaQ1Y",
+   "open_label": "복붙 페이지 18번 탭",
+   "platforms": [
+    {
+     "name": "네이버 블로그",
+     "status": "완성",
+     "note": "추천 12/24(목) 10:00 · 카테고리 이끼만보 클래스"
+    }
+   ],
+   "note": "사진 11장(포스터·머리말·마무리 카드 포함), 1,500자 이상 확인. 손님 얼굴 자동 흐림. 12/15 제작하기 묶음 18/20."
+  },
+  {
+   "id": "mp-blog-1215-19",
+   "kind": "블로그",
+   "account": "몬스터파크 블로그 (blog.naver.com/dolmoa_)",
+   "title": "[부산 크리스마스] 서면 실내데이트 | 크리스마스 데이트로 메타몽 섬 만들기 50,000원",
+   "status": "완성",
+   "made": "2026-12-15 23:50",
+   "requested": "",
+   "scheduled": "2026-12-24 15:00",
+   "uploaded": "",
+   "open": "https://claude.ai/artifact/QoTJ8nycWsB8FXruhqaQ1Y",
+   "open_label": "복붙 페이지 19번 탭",
+   "platforms": [
+    {
+     "name": "네이버 블로그",
+     "status": "완성",
+     "note": "추천 12/24(목) 15:00 · 카테고리 메타몽 섬 클래스"
+    }
+   ],
+   "note": "사진 11장(포스터·머리말·마무리 카드 포함), 1,500자 이상 확인. 손님 얼굴 자동 흐림. 12/15 제작하기 묶음 19/20."
+  },
+  {
+   "id": "mp-blog-1215-20",
+   "kind": "블로그",
+   "account": "몬스터파크 블로그 (blog.naver.com/dolmoa_)",
+   "title": "[부산 크리스마스] 겨울방학 아이랑 할만한것 | 크리스마스 선물로 포켓몬 테라리움 40,000원·1시간 30분",
+   "status": "완성",
+   "made": "2026-12-15 23:50",
+   "requested": "",
+   "scheduled": "2026-12-25 10:00",
+   "uploaded": "",
+   "open": "https://claude.ai/artifact/QoTJ8nycWsB8FXruhqaQ1Y",
+   "open_label": "복붙 페이지 20번 탭",
+   "platforms": [
+    {
+     "name": "네이버 블로그",
+     "status": "완성",
+     "note": "추천 12/25(금) 10:00 · 카테고리 포켓몬 테라리움 클래스"
+    }
+   ],
+   "note": "사진 12장(포스터·머리말·마무리 카드 포함), 1,500자 이상 확인. 손님 얼굴 자동 흐림. 12/15 제작하기 묶음 20/20."
+  },
+  {
+   "id": "pt-blog-1215-02",
+   "kind": "블로그",
+   "account": "플랜테갤러리 블로그 (blog.naver.com/fmyu23)",
+   "title": "크레스티드게코사육장 선물, 아이에게는 올인원과 풀세트 중 뭐가 맞을까",
+   "status": "완성",
+   "made": "2026-12-16 00:20",
+   "requested": "",
+   "scheduled": "2026-12-16 10:00",
+   "uploaded": "",
+   "open": "https://claude.ai/artifact/CD6NLSVyEVPiD3JQq1YrMR",
+   "open_label": "복붙 페이지 1번 탭",
+   "platforms": [
+    {
+     "name": "네이버 블로그",
+     "status": "완성",
+     "note": "추천 2026-12-16(수) 10:00 · 카테고리 크레 사육장 이야기"
+    }
+   ],
+   "note": "사진 11장(포스터·머리말 포함, 크레 사진은 Unsplash 출처 표기), 1,500자 이상 확인. 12/15 제작하기 묶음 1/20."
+  },
+  {
+   "id": "pt-blog-1215-11",
+   "kind": "블로그",
+   "account": "플랜테갤러리 블로그 (blog.naver.com/fmyu23)",
+   "title": "크레스티드게코사육장 선물 전 꼭 알아야 할 5가지, 수명부터 공간까지",
+   "status": "완성",
+   "made": "2026-12-16 00:20",
+   "requested": "",
+   "scheduled": "2026-12-17 10:00",
+   "uploaded": "",
+   "open": "https://claude.ai/artifact/CD6NLSVyEVPiD3JQq1YrMR",
+   "open_label": "복붙 페이지 2번 탭",
+   "platforms": [
+    {
+     "name": "네이버 블로그",
+     "status": "완성",
+     "note": "추천 2026-12-17(목) 10:00 · 카테고리 크레 사육장 이야기"
+    }
+   ],
+   "note": "사진 11장(포스터·머리말 포함, 크레 사진은 Unsplash 출처 표기), 1,500자 이상 확인. 12/15 제작하기 묶음 2/20."
+  },
+  {
+   "id": "pt-blog-1215-06",
+   "kind": "블로그",
+   "account": "플랜테갤러리 블로그 (blog.naver.com/fmyu23)",
+   "title": "크레스티드게코사육장 303045 풀세트 vs 따로 사기 가격 차이",
+   "status": "완성",
+   "made": "2026-12-16 00:20",
+   "requested": "",
+   "scheduled": "2026-12-18 10:00",
+   "uploaded": "",
+   "open": "https://claude.ai/artifact/CD6NLSVyEVPiD3JQq1YrMR",
+   "open_label": "복붙 페이지 3번 탭",
+   "platforms": [
+    {
+     "name": "네이버 블로그",
+     "status": "완성",
+     "note": "추천 2026-12-18(금) 10:00 · 카테고리 크레 사육장 이야기"
+    }
+   ],
+   "note": "사진 11장(포스터·머리말 포함, 크레 사진은 Unsplash 출처 표기), 1,500자 이상 확인. 12/15 제작하기 묶음 3/20."
+  },
+  {
+   "id": "pt-blog-1215-03",
+   "kind": "블로그",
+   "account": "플랜테갤러리 블로그 (blog.naver.com/fmyu23)",
+   "title": "크레스티드게코사육장 백스크린만 살 때, 사이즈별 가격 한눈에 보기",
+   "status": "완성",
+   "made": "2026-12-16 00:20",
+   "requested": "",
+   "scheduled": "2026-12-19 10:00",
+   "uploaded": "",
+   "open": "https://claude.ai/artifact/CD6NLSVyEVPiD3JQq1YrMR",
+   "open_label": "복붙 페이지 4번 탭",
+   "platforms": [
+    {
+     "name": "네이버 블로그",
+     "status": "완성",
+     "note": "추천 2026-12-19(토) 10:00 · 카테고리 크레 사육장 이야기"
+    }
+   ],
+   "note": "사진 11장(포스터·머리말 포함, 크레 사진은 Unsplash 출처 표기), 1,500자 이상 확인. 12/15 제작하기 묶음 4/20."
+  },
+  {
+   "id": "pt-blog-1215-05",
+   "kind": "블로그",
+   "account": "플랜테갤러리 블로그 (blog.naver.com/fmyu23)",
+   "title": "크레스티드게코사육장 두 개 나란히, 말피리움 303030 조화 세팅",
+   "status": "완성",
+   "made": "2026-12-16 00:20",
+   "requested": "",
+   "scheduled": "2026-12-20 10:00",
+   "uploaded": "",
+   "open": "https://claude.ai/artifact/CD6NLSVyEVPiD3JQq1YrMR",
+   "open_label": "복붙 페이지 5번 탭",
+   "platforms": [
+    {
+     "name": "네이버 블로그",
+     "status": "완성",
+     "note": "추천 2026-12-20(일) 10:00 · 카테고리 크레 사육장 이야기"
+    }
+   ],
+   "note": "사진 11장(포스터·머리말 포함, 크레 사진은 Unsplash 출처 표기), 1,500자 이상 확인. 12/15 제작하기 묶음 5/20."
+  },
+  {
+   "id": "pt-blog-1215-04",
+   "kind": "블로그",
+   "account": "플랜테갤러리 블로그 (blog.naver.com/fmyu23)",
+   "title": "크레스티드게코사육장 입양 준비물 체크리스트, 데려오기 전 10가지",
+   "status": "완성",
+   "made": "2026-12-16 00:20",
+   "requested": "",
+   "scheduled": "2026-12-21 10:00",
+   "uploaded": "",
+   "open": "https://claude.ai/artifact/CD6NLSVyEVPiD3JQq1YrMR",
+   "open_label": "복붙 페이지 6번 탭",
+   "platforms": [
+    {
+     "name": "네이버 블로그",
+     "status": "완성",
+     "note": "추천 2026-12-21(월) 10:00 · 카테고리 크레 사육장 이야기"
+    }
+   ],
+   "note": "사진 11장(포스터·머리말 포함, 크레 사진은 Unsplash 출처 표기), 1,500자 이상 확인. 12/15 제작하기 묶음 6/20."
+  },
+  {
+   "id": "pt-blog-1215-01",
+   "kind": "블로그",
+   "account": "플랜테갤러리 블로그 (blog.naver.com/fmyu23)",
+   "title": "크레스티드게코사육장 풀세트 받는 날, 첫날 세팅 순서 4단계",
+   "status": "완성",
+   "made": "2026-12-16 00:20",
+   "requested": "",
+   "scheduled": "2026-12-22 10:00",
+   "uploaded": "",
+   "open": "https://claude.ai/artifact/CD6NLSVyEVPiD3JQq1YrMR",
+   "open_label": "복붙 페이지 7번 탭",
+   "platforms": [
+    {
+     "name": "네이버 블로그",
+     "status": "완성",
+     "note": "추천 2026-12-22(화) 10:00 · 카테고리 크레 사육장 이야기"
+    }
+   ],
+   "note": "사진 11장(포스터·머리말 포함, 크레 사진은 Unsplash 출처 표기), 1,500자 이상 확인. 12/15 제작하기 묶음 7/20."
+  },
+  {
+   "id": "pt-blog-1215-13",
+   "kind": "블로그",
+   "account": "플랜테갤러리 블로그 (blog.naver.com/fmyu23)",
+   "title": "크레스티드게코사육장 백스크린 붙이는 순서, 자석판 하나로 끝내기",
+   "status": "완성",
+   "made": "2026-12-16 00:20",
+   "requested": "",
+   "scheduled": "2026-12-23 10:00",
+   "uploaded": "",
+   "open": "https://claude.ai/artifact/CD6NLSVyEVPiD3JQq1YrMR",
+   "open_label": "복붙 페이지 8번 탭",
+   "platforms": [
+    {
+     "name": "네이버 블로그",
+     "status": "완성",
+     "note": "추천 2026-12-23(수) 10:00 · 카테고리 크레 사육장 이야기"
+    }
+   ],
+   "note": "사진 11장(포스터·머리말 포함, 크레 사진은 Unsplash 출처 표기), 1,500자 이상 확인. 12/15 제작하기 묶음 8/20."
+  },
+  {
+   "id": "pt-blog-1215-07",
+   "kind": "블로그",
+   "account": "플랜테갤러리 블로그 (blog.naver.com/fmyu23)",
+   "title": "크레스티드게코사육장 겨울 온도, 위아래 어디서 재야 맞을까",
+   "status": "완성",
+   "made": "2026-12-16 00:20",
+   "requested": "",
+   "scheduled": "2026-12-24 10:00",
+   "uploaded": "",
+   "open": "https://claude.ai/artifact/CD6NLSVyEVPiD3JQq1YrMR",
+   "open_label": "복붙 페이지 9번 탭",
+   "platforms": [
+    {
+     "name": "네이버 블로그",
+     "status": "완성",
+     "note": "추천 2026-12-24(목) 10:00 · 카테고리 크레 사육장 이야기"
+    }
+   ],
+   "note": "사진 11장(포스터·머리말 포함, 크레 사진은 Unsplash 출처 표기), 1,500자 이상 확인. 12/15 제작하기 묶음 9/20."
+  },
+  {
+   "id": "pt-blog-1215-12",
+   "kind": "블로그",
+   "account": "플랜테갤러리 블로그 (blog.naver.com/fmyu23)",
+   "title": "크레스티드게코사육장 입양 첫 주, 핸들링 언제부터 해도 될까",
+   "status": "완성",
+   "made": "2026-12-16 00:20",
+   "requested": "",
+   "scheduled": "2026-12-25 10:00",
+   "uploaded": "",
+   "open": "https://claude.ai/artifact/CD6NLSVyEVPiD3JQq1YrMR",
+   "open_label": "복붙 페이지 10번 탭",
+   "platforms": [
+    {
+     "name": "네이버 블로그",
+     "status": "완성",
+     "note": "추천 2026-12-25(금) 10:00 · 카테고리 크레 사육장 이야기"
+    }
+   ],
+   "note": "사진 11장(포스터·머리말 포함, 크레 사진은 Unsplash 출처 표기), 1,500자 이상 확인. 12/15 제작하기 묶음 10/20."
+  },
+  {
+   "id": "pt-blog-1215-09",
+   "kind": "블로그",
+   "account": "플랜테갤러리 블로그 (blog.naver.com/fmyu23)",
+   "title": "크레스티드게코사육장 겨울에 숨어만 있는 크레, 확인할 것 4가지",
+   "status": "완성",
+   "made": "2026-12-16 00:20",
+   "requested": "",
+   "scheduled": "2026-12-26 10:00",
+   "uploaded": "",
+   "open": "https://claude.ai/artifact/CD6NLSVyEVPiD3JQq1YrMR",
+   "open_label": "복붙 페이지 11번 탭",
+   "platforms": [
+    {
+     "name": "네이버 블로그",
+     "status": "완성",
+     "note": "추천 2026-12-26(토) 10:00 · 카테고리 크레 사육장 이야기"
+    }
+   ],
+   "note": "사진 11장(포스터·머리말 포함, 크레 사진은 Unsplash 출처 표기), 1,500자 이상 확인. 12/15 제작하기 묶음 11/20."
+  },
+  {
+   "id": "pt-blog-1215-08",
+   "kind": "블로그",
+   "account": "플랜테갤러리 블로그 (blog.naver.com/fmyu23)",
+   "title": "크레스티드게코사육장 탈피가 덜 벗겨질 때, 습도 맞추는 법",
+   "status": "완성",
+   "made": "2026-12-16 00:20",
+   "requested": "",
+   "scheduled": "2026-12-27 10:00",
+   "uploaded": "",
+   "open": "https://claude.ai/artifact/CD6NLSVyEVPiD3JQq1YrMR",
+   "open_label": "복붙 페이지 12번 탭",
+   "platforms": [
+    {
+     "name": "네이버 블로그",
+     "status": "완성",
+     "note": "추천 2026-12-27(일) 10:00 · 카테고리 크레 사육장 이야기"
+    }
+   ],
+   "note": "사진 11장(포스터·머리말 포함, 크레 사진은 Unsplash 출처 표기), 1,500자 이상 확인. 12/15 제작하기 묶음 12/20."
+  },
+  {
+   "id": "pt-blog-1215-14",
+   "kind": "블로그",
+   "account": "플랜테갤러리 블로그 (blog.naver.com/fmyu23)",
+   "title": "크레스티드게코사육장 바닥재 비교, 키친타월 코코피트 펠트지 뭐가 편할까",
+   "status": "완성",
+   "made": "2026-12-16 00:20",
+   "requested": "",
+   "scheduled": "2026-12-28 10:00",
+   "uploaded": "",
+   "open": "https://claude.ai/artifact/CD6NLSVyEVPiD3JQq1YrMR",
+   "open_label": "복붙 페이지 13번 탭",
+   "platforms": [
+    {
+     "name": "네이버 블로그",
+     "status": "완성",
+     "note": "추천 2026-12-28(월) 10:00 · 카테고리 크레 사육장 이야기"
+    }
+   ],
+   "note": "사진 11장(포스터·머리말 포함, 크레 사진은 Unsplash 출처 표기), 1,500자 이상 확인. 12/15 제작하기 묶음 13/20."
+  },
+  {
+   "id": "pt-blog-1215-15",
+   "kind": "블로그",
+   "account": "플랜테갤러리 블로그 (blog.naver.com/fmyu23)",
+   "title": "크레스티드게코사육장 밥 종류 정리, 슈퍼푸드와 곤충 어떻게 줄까",
+   "status": "완성",
+   "made": "2026-12-16 00:20",
+   "requested": "",
+   "scheduled": "2026-12-29 10:00",
+   "uploaded": "",
+   "open": "https://claude.ai/artifact/CD6NLSVyEVPiD3JQq1YrMR",
+   "open_label": "복붙 페이지 14번 탭",
+   "platforms": [
+    {
+     "name": "네이버 블로그",
+     "status": "완성",
+     "note": "추천 2026-12-29(화) 10:00 · 카테고리 크레 사육장 이야기"
+    }
+   ],
+   "note": "사진 11장(포스터·머리말 포함, 크레 사진은 Unsplash 출처 표기), 1,500자 이상 확인. 12/15 제작하기 묶음 14/20."
+  },
+  {
+   "id": "pt-blog-1215-10",
+   "kind": "블로그",
+   "account": "플랜테갤러리 블로그 (blog.naver.com/fmyu23)",
+   "title": "크레스티드게코사육장 조화 vs 생화, 처음이라면 뭐가 나을까",
+   "status": "완성",
+   "made": "2026-12-16 00:20",
+   "requested": "",
+   "scheduled": "2026-12-30 10:00",
+   "uploaded": "",
+   "open": "https://claude.ai/artifact/CD6NLSVyEVPiD3JQq1YrMR",
+   "open_label": "복붙 페이지 15번 탭",
+   "platforms": [
+    {
+     "name": "네이버 블로그",
+     "status": "완성",
+     "note": "추천 2026-12-30(수) 10:00 · 카테고리 크레 사육장 이야기"
+    }
+   ],
+   "note": "사진 11장(포스터·머리말 포함, 크레 사진은 Unsplash 출처 표기), 1,500자 이상 확인. 12/15 제작하기 묶음 15/20."
+  },
+  {
+   "id": "pt-blog-1215-16",
+   "kind": "블로그",
+   "account": "플랜테갤러리 블로그 (blog.naver.com/fmyu23)",
+   "title": "크레스티드게코사육장 두 마리라면? 303030 vs 303045 비교",
+   "status": "완성",
+   "made": "2026-12-16 00:20",
+   "requested": "",
+   "scheduled": "2026-12-31 10:00",
+   "uploaded": "",
+   "open": "https://claude.ai/artifact/CD6NLSVyEVPiD3JQq1YrMR",
+   "open_label": "복붙 페이지 16번 탭",
+   "platforms": [
+    {
+     "name": "네이버 블로그",
+     "status": "완성",
+     "note": "추천 2026-12-31(목) 10:00 · 카테고리 크레 사육장 이야기"
+    }
+   ],
+   "note": "사진 11장(포스터·머리말 포함, 크레 사진은 Unsplash 출처 표기), 1,500자 이상 확인. 12/15 제작하기 묶음 16/20."
+  },
+  {
+   "id": "pt-blog-1215-20",
+   "kind": "블로그",
+   "account": "플랜테갤러리 블로그 (blog.naver.com/fmyu23)",
+   "title": "크레스티드게코사육장 2027 새해 리셋, 한 번에 정리하는 7단계",
+   "status": "완성",
+   "made": "2026-12-16 00:20",
+   "requested": "",
+   "scheduled": "2027-01-01 10:00",
+   "uploaded": "",
+   "open": "https://claude.ai/artifact/CD6NLSVyEVPiD3JQq1YrMR",
+   "open_label": "복붙 페이지 17번 탭",
+   "platforms": [
+    {
+     "name": "네이버 블로그",
+     "status": "완성",
+     "note": "추천 2027-01-01(금) 10:00 · 카테고리 크레 사육장 이야기"
+    }
+   ],
+   "note": "사진 11장(포스터·머리말 포함, 크레 사진은 Unsplash 출처 표기), 1,500자 이상 확인. 12/15 제작하기 묶음 17/20."
+  },
+  {
+   "id": "pt-blog-1215-17",
+   "kind": "블로그",
+   "account": "플랜테갤러리 블로그 (blog.naver.com/fmyu23)",
+   "title": "크레스티드게코사육장 앞에서 보는 몰프 입문, 이름만 알아도 쉬워져요",
+   "status": "완성",
+   "made": "2026-12-16 00:20",
+   "requested": "",
+   "scheduled": "2027-01-02 10:00",
+   "uploaded": "",
+   "open": "https://claude.ai/artifact/CD6NLSVyEVPiD3JQq1YrMR",
+   "open_label": "복붙 페이지 18번 탭",
+   "platforms": [
+    {
+     "name": "네이버 블로그",
+     "status": "완성",
+     "note": "추천 2027-01-02(토) 10:00 · 카테고리 크레 사육장 이야기"
+    }
+   ],
+   "note": "사진 11장(포스터·머리말 포함, 크레 사진은 Unsplash 출처 표기), 1,500자 이상 확인. 12/15 제작하기 묶음 18/20."
+  },
+  {
+   "id": "pt-blog-1215-19",
+   "kind": "블로그",
+   "account": "플랜테갤러리 블로그 (blog.naver.com/fmyu23)",
+   "title": "크레스티드게코사육장에서 들리는 찍찍 소리, 크레가 내는 이유",
+   "status": "완성",
+   "made": "2026-12-16 00:20",
+   "requested": "",
+   "scheduled": "2027-01-03 10:00",
+   "uploaded": "",
+   "open": "https://claude.ai/artifact/CD6NLSVyEVPiD3JQq1YrMR",
+   "open_label": "복붙 페이지 19번 탭",
+   "platforms": [
+    {
+     "name": "네이버 블로그",
+     "status": "완성",
+     "note": "추천 2027-01-03(일) 10:00 · 카테고리 크레 사육장 이야기"
+    }
+   ],
+   "note": "사진 11장(포스터·머리말 포함, 크레 사진은 Unsplash 출처 표기), 1,500자 이상 확인. 12/15 제작하기 묶음 19/20."
+  },
+  {
+   "id": "pt-blog-1215-18",
+   "kind": "블로그",
+   "account": "플랜테갤러리 블로그 (blog.naver.com/fmyu23)",
+   "title": "크레스티드게코사육장 수컷 두 마리, 같이 두면 안 되는 이유",
+   "status": "완성",
+   "made": "2026-12-16 00:20",
+   "requested": "",
+   "scheduled": "2027-01-04 10:00",
+   "uploaded": "",
+   "open": "https://claude.ai/artifact/CD6NLSVyEVPiD3JQq1YrMR",
+   "open_label": "복붙 페이지 20번 탭",
+   "platforms": [
+    {
+     "name": "네이버 블로그",
+     "status": "완성",
+     "note": "추천 2027-01-04(월) 10:00 · 카테고리 크레 사육장 이야기"
+    }
+   ],
+   "note": "사진 11장(포스터·머리말 포함, 크레 사진은 Unsplash 출처 표기), 1,500자 이상 확인. 12/15 제작하기 묶음 20/20."
+  },
+  {
+   "id": "pasamo-1215-01",
+   "kind": "카페",
+   "account": "파사모 카페 (게시판: 업체 브리더 알림)",
+   "title": "올인원 사육장 선물 받은 첫날, 이것부터 하세요 (5가지)",
+   "status": "완성",
+   "made": "2026-12-16 00:45",
+   "requested": "",
+   "scheduled": "2026-12-16 21:05",
+   "uploaded": "",
+   "open": "https://claude.ai/artifact/2dHV68nRCg4isuo7AjDpFc",
+   "open_label": "복붙 페이지 1번 탭",
+   "platforms": [
+    {
+     "name": "네이버 카페 파사모",
+     "status": "완성",
+     "note": "추천 2026-12-16(수) 21:05 · 게시판 업체 브리더 알림"
+    }
+   ],
+   "note": "★크리스마스×제품 · 사진 10장(드라이브 실사진·스토어 구매 후기·Unsplash 출처 표기), 태그 12개. 하루 1편(업로드 설정 §12). 12/15 제작하기 묶음 파사모 1/14."
+  },
+  {
+   "id": "pasamo-1215-02",
+   "kind": "카페",
+   "account": "파사모 카페 (게시판: 업체 브리더 알림)",
+   "title": "연말 사육장 리뉴얼, 백스크린 하나로 분위기 바꾸는 법 (사이즈별 가격까지)",
+   "status": "완성",
+   "made": "2026-12-16 00:45",
+   "requested": "",
+   "scheduled": "2026-12-17 20:55",
+   "uploaded": "",
+   "open": "https://claude.ai/artifact/2dHV68nRCg4isuo7AjDpFc",
+   "open_label": "복붙 페이지 2번 탭",
+   "platforms": [
+    {
+     "name": "네이버 카페 파사모",
+     "status": "완성",
+     "note": "추천 2026-12-17(목) 20:55 · 게시판 업체 브리더 알림"
+    }
+   ],
+   "note": "★크리스마스×제품 · 사진 10장(드라이브 실사진·스토어 구매 후기·Unsplash 출처 표기), 태그 12개. 하루 1편(업로드 설정 §12). 12/15 제작하기 묶음 파사모 2/14."
+  },
+  {
+   "id": "pasamo-1215-03",
+   "kind": "카페",
+   "account": "파사모 카페 (게시판: 업체 브리더 알림)",
+   "title": "올인원 구성 하나씩 뜯어보기, 94,000원에 뭐가 들어 있을까",
+   "status": "완성",
+   "made": "2026-12-16 00:45",
+   "requested": "",
+   "scheduled": "2026-12-18 21:00",
+   "uploaded": "",
+   "open": "https://claude.ai/artifact/2dHV68nRCg4isuo7AjDpFc",
+   "open_label": "복붙 페이지 3번 탭",
+   "platforms": [
+    {
+     "name": "네이버 카페 파사모",
+     "status": "완성",
+     "note": "추천 2026-12-18(금) 21:00 · 게시판 업체 브리더 알림"
+    }
+   ],
+   "note": "★크리스마스×제품 · 사진 10장(드라이브 실사진·스토어 구매 후기·Unsplash 출처 표기), 태그 12개. 하루 1편(업로드 설정 §12). 12/15 제작하기 묶음 파사모 3/14."
+  },
+  {
+   "id": "pasamo-1215-04",
+   "kind": "카페",
+   "account": "파사모 카페 (게시판: 업체 브리더 알림)",
+   "title": "백스크린 사이즈 고민 끝, 202020부터 303045까지 내 사육장엔 뭐가 맞을까",
+   "status": "완성",
+   "made": "2026-12-16 00:45",
+   "requested": "",
+   "scheduled": "2026-12-19 21:10",
+   "uploaded": "",
+   "open": "https://claude.ai/artifact/2dHV68nRCg4isuo7AjDpFc",
+   "open_label": "복붙 페이지 4번 탭",
+   "platforms": [
+    {
+     "name": "네이버 카페 파사모",
+     "status": "완성",
+     "note": "추천 2026-12-19(토) 21:10 · 게시판 업체 브리더 알림"
+    }
+   ],
+   "note": "★크리스마스×제품 · 사진 10장(드라이브 실사진·스토어 구매 후기·Unsplash 출처 표기), 태그 12개. 하루 1편(업로드 설정 §12). 12/15 제작하기 묶음 파사모 4/14."
+  },
+  {
+   "id": "pasamo-1215-05",
+   "kind": "카페",
+   "account": "파사모 카페 (게시판: 업체 브리더 알림)",
+   "title": "크리스마스에 새 집으로 이사! 레이아웃 바꿀 때 크레 스트레스 줄이는 법",
+   "status": "완성",
+   "made": "2026-12-16 00:45",
+   "requested": "",
+   "scheduled": "2026-12-20 21:05",
+   "uploaded": "",
+   "open": "https://claude.ai/artifact/2dHV68nRCg4isuo7AjDpFc",
+   "open_label": "복붙 페이지 5번 탭",
+   "platforms": [
+    {
+     "name": "네이버 카페 파사모",
+     "status": "완성",
+     "note": "추천 2026-12-20(일) 21:05 · 게시판 업체 브리더 알림"
+    }
+   ],
+   "note": "★크리스마스×제품 · 사진 10장(드라이브 실사진·스토어 구매 후기·Unsplash 출처 표기), 태그 12개. 하루 1편(업로드 설정 §12). 12/15 제작하기 묶음 파사모 5/14."
+  },
+  {
+   "id": "pasamo-1215-06",
+   "kind": "카페",
+   "account": "파사모 카페 (게시판: 업체 브리더 알림)",
+   "title": "말피리움 303030 두 개를 나란히, 조화로만 채운 세팅 공유해요",
+   "status": "완성",
+   "made": "2026-12-16 00:45",
+   "requested": "",
+   "scheduled": "2026-12-21 21:00",
+   "uploaded": "",
+   "open": "https://claude.ai/artifact/2dHV68nRCg4isuo7AjDpFc",
+   "open_label": "복붙 페이지 6번 탭",
+   "platforms": [
+    {
+     "name": "네이버 카페 파사모",
+     "status": "완성",
+     "note": "추천 2026-12-21(월) 21:00 · 게시판 업체 브리더 알림"
+    }
+   ],
+   "note": "★크리스마스×제품 · 사진 11장(드라이브 실사진·스토어 구매 후기·Unsplash 출처 표기), 태그 12개. 하루 1편(업로드 설정 §12). 12/15 제작하기 묶음 파사모 6/14."
+  },
+  {
+   "id": "pasamo-1215-07",
+   "kind": "카페",
+   "account": "파사모 카페 (게시판: 업체 브리더 알림)",
+   "title": "겨울에 크레 입양해도 될까? 온도·습도 질문 4개에 답해요",
+   "status": "완성",
+   "made": "2026-12-16 00:45",
+   "requested": "",
+   "scheduled": "2026-12-22 20:55",
+   "uploaded": "",
+   "open": "https://claude.ai/artifact/2dHV68nRCg4isuo7AjDpFc",
+   "open_label": "복붙 페이지 7번 탭",
+   "platforms": [
+    {
+     "name": "네이버 카페 파사모",
+     "status": "완성",
+     "note": "추천 2026-12-22(화) 20:55 · 게시판 업체 브리더 알림"
+    }
+   ],
+   "note": "사진 10장(드라이브 실사진·스토어 구매 후기·Unsplash 출처 표기), 태그 12개. 하루 1편(업로드 설정 §12). 12/15 제작하기 묶음 파사모 7/14."
+  },
+  {
+   "id": "pasamo-1215-08",
+   "kind": "카페",
+   "account": "파사모 카페 (게시판: 업체 브리더 알림)",
+   "title": "사육장 위치, 창가가 좋을까 방 안쪽이 좋을까? 오해와 사실",
+   "status": "완성",
+   "made": "2026-12-16 00:45",
+   "requested": "",
+   "scheduled": "2026-12-23 21:05",
+   "uploaded": "",
+   "open": "https://claude.ai/artifact/2dHV68nRCg4isuo7AjDpFc",
+   "open_label": "복붙 페이지 8번 탭",
+   "platforms": [
+    {
+     "name": "네이버 카페 파사모",
+     "status": "완성",
+     "note": "추천 2026-12-23(수) 21:05 · 게시판 업체 브리더 알림"
+    }
+   ],
+   "note": "사진 10장(드라이브 실사진·스토어 구매 후기·Unsplash 출처 표기), 태그 12개. 하루 1편(업로드 설정 §12). 12/15 제작하기 묶음 파사모 8/14."
+  },
+  {
+   "id": "pasamo-1215-09",
+   "kind": "카페",
+   "account": "파사모 카페 (게시판: 업체 브리더 알림)",
+   "title": "겨울 보온 어떻게 하세요? 회원님들이 많이 쓰는 방법 모음",
+   "status": "완성",
+   "made": "2026-12-16 00:45",
+   "requested": "",
+   "scheduled": "2026-12-24 21:00",
+   "uploaded": "",
+   "open": "https://claude.ai/artifact/2dHV68nRCg4isuo7AjDpFc",
+   "open_label": "복붙 페이지 9번 탭",
+   "platforms": [
+    {
+     "name": "네이버 카페 파사모",
+     "status": "완성",
+     "note": "추천 2026-12-24(목) 21:00 · 게시판 업체 브리더 알림"
+    }
+   ],
+   "note": "사진 10장(드라이브 실사진·스토어 구매 후기·Unsplash 출처 표기), 태그 12개. 하루 1편(업로드 설정 §12). 12/15 제작하기 묶음 파사모 9/14."
+  },
+  {
+   "id": "pasamo-1215-10",
+   "kind": "카페",
+   "account": "파사모 카페 (게시판: 업체 브리더 알림)",
+   "title": "비바리움 처음 만들 때 많이 하는 실수 3가지 (오해와 사실)",
+   "status": "완성",
+   "made": "2026-12-16 00:45",
+   "requested": "",
+   "scheduled": "2026-12-25 21:10",
+   "uploaded": "",
+   "open": "https://claude.ai/artifact/2dHV68nRCg4isuo7AjDpFc",
+   "open_label": "복붙 페이지 10번 탭",
+   "platforms": [
+    {
+     "name": "네이버 카페 파사모",
+     "status": "완성",
+     "note": "추천 2026-12-25(금) 21:10 · 게시판 업체 브리더 알림"
+    }
+   ],
+   "note": "사진 10장(드라이브 실사진·스토어 구매 후기·Unsplash 출처 표기), 태그 12개. 하루 1편(업로드 설정 §12). 12/15 제작하기 묶음 파사모 10/14."
+  },
+  {
+   "id": "pasamo-1215-11",
+   "kind": "카페",
+   "account": "파사모 카페 (게시판: 업체 브리더 알림)",
+   "title": "백스크린 청소, 물때와 곰팡이 이렇게 관리해요 (체크리스트)",
+   "status": "완성",
+   "made": "2026-12-16 00:45",
+   "requested": "",
+   "scheduled": "2026-12-26 21:05",
+   "uploaded": "",
+   "open": "https://claude.ai/artifact/2dHV68nRCg4isuo7AjDpFc",
+   "open_label": "복붙 페이지 11번 탭",
+   "platforms": [
+    {
+     "name": "네이버 카페 파사모",
+     "status": "완성",
+     "note": "추천 2026-12-26(토) 21:05 · 게시판 업체 브리더 알림"
+    }
+   ],
+   "note": "사진 9장(드라이브 실사진·스토어 구매 후기·Unsplash 출처 표기), 태그 12개. 하루 1편(업로드 설정 §12). 12/15 제작하기 묶음 파사모 11/14."
+  },
+  {
+   "id": "saju-1216-sj-01",
+   "kind": "블로그",
+   "account": "160+ 사주냥이 네이버 블로그",
+   "title": "도쿄 국립경기장 마이크까지, 장원영이 연말마다 진행석에 서는 이유",
+   "status": "완성",
+   "made": "2026-12-16 04:10",
+   "requested": "",
+   "scheduled": "2026-12-16(수) 12:00",
+   "uploaded": "",
+   "open": "https://claude.ai/artifact/BH1QgZVgbphME2YD2aTyRx",
+   "open_label": "복붙 페이지 1번 탭",
+   "platforms": [
+    {
+     "name": "네이버 블로그 160+",
+     "status": "완성",
+     "note": "2026-12-16(수) 12:00"
+    }
+   ],
+   "note": "뮤즈 위키미디어 공용 사진(CC BY/BY-SA, 사진마다 출처) 5~6장, 비슷한 사진 뺌. 썸네일=인물 사진+사주냥이."
+  },
+  {
+   "id": "saju-1216-sj-02",
+   "kind": "블로그",
+   "account": "160+ 사주냥이 네이버 블로그",
+   "title": "쿠알라룸푸르 스타디움을 채운 밤, 지민이 무대에서 더 빛나는 까닭",
+   "status": "완성",
+   "made": "2026-12-16 04:10",
+   "requested": "",
+   "scheduled": "2026-12-16(수) 19:00",
+   "uploaded": "",
+   "open": "https://claude.ai/artifact/BH1QgZVgbphME2YD2aTyRx",
+   "open_label": "복붙 페이지 2번 탭",
+   "platforms": [
+    {
+     "name": "네이버 블로그 160+",
+     "status": "완성",
+     "note": "2026-12-16(수) 19:00"
+    }
+   ],
+   "note": "뮤즈 위키미디어 공용 사진(CC BY/BY-SA, 사진마다 출처) 5~6장, 비슷한 사진 뺌. 썸네일=인물 사진+사주냥이."
+  },
+  {
+   "id": "saju-1216-sj-05",
+   "kind": "블로그",
+   "account": "160+ 사주냥이 네이버 블로그",
+   "title": "F인 줄 알았던 아이유의 반전 고백, 노래 속 감성과 다른 진짜 성격",
+   "status": "완성",
+   "made": "2026-12-16 04:10",
+   "requested": "",
+   "scheduled": "2026-12-18(금) 12:00",
+   "uploaded": "",
+   "open": "https://claude.ai/artifact/BH1QgZVgbphME2YD2aTyRx",
+   "open_label": "복붙 페이지 5번 탭",
+   "platforms": [
+    {
+     "name": "네이버 블로그 160+",
+     "status": "완성",
+     "note": "2026-12-18(금) 12:00"
+    }
+   ],
+   "note": "뮤즈 위키미디어 공용 사진(CC BY/BY-SA, 사진마다 출처) 5~6장, 비슷한 사진 뺌. 썸네일=인물 사진+사주냥이."
+  },
+  {
+   "id": "saju-1216-sj-06",
+   "kind": "블로그",
+   "account": "160+ 사주냥이 네이버 블로그",
+   "title": "'닥터X' 계수정으로 돌아온 김지원, 팬미팅에서 보여 준 진짜 얼굴",
+   "status": "완성",
+   "made": "2026-12-16 04:10",
+   "requested": "",
+   "scheduled": "2026-12-18(금) 19:00",
+   "uploaded": "",
+   "open": "https://claude.ai/artifact/BH1QgZVgbphME2YD2aTyRx",
+   "open_label": "복붙 페이지 6번 탭",
+   "platforms": [
+    {
+     "name": "네이버 블로그 160+",
+     "status": "완성",
+     "note": "2026-12-18(금) 19:00"
+    }
+   ],
+   "note": "뮤즈 위키미디어 공용 사진(CC BY/BY-SA, 사진마다 출처) 5~6장, 비슷한 사진 뺌. 썸네일=인물 사진+사주냥이."
+  },
+  {
+   "id": "saju-1216-sj-07",
+   "kind": "블로그",
+   "account": "160+ 사주냥이 네이버 블로그",
+   "title": "데뷔 30년 박은빈, '은니버스' 무대에서 보여 준 단단한 다정함",
+   "status": "완성",
+   "made": "2026-12-16 04:10",
+   "requested": "",
+   "scheduled": "2026-12-19(토) 12:00",
+   "uploaded": "",
+   "open": "https://claude.ai/artifact/BH1QgZVgbphME2YD2aTyRx",
+   "open_label": "복붙 페이지 7번 탭",
+   "platforms": [
+    {
+     "name": "네이버 블로그 160+",
+     "status": "완성",
+     "note": "2026-12-19(토) 12:00"
+    }
+   ],
+   "note": "뮤즈 위키미디어 공용 사진(CC BY/BY-SA, 사진마다 출처) 5~6장, 비슷한 사진 뺌. 썸네일=인물 사진+사주냥이."
+  },
+  {
+   "id": "saju-1216-sj-09",
+   "kind": "블로그",
+   "account": "160+ 사주냥이 네이버 블로그",
+   "title": "연말 시상식 MC 맡은 주우재, 무심한 듯 웃기는 말맛의 비밀",
+   "status": "완성",
+   "made": "2026-12-16 04:10",
+   "requested": "",
+   "scheduled": "2026-12-20(일) 12:00",
+   "uploaded": "",
+   "open": "https://claude.ai/artifact/BH1QgZVgbphME2YD2aTyRx",
+   "open_label": "복붙 페이지 8번 탭",
+   "platforms": [
+    {
+     "name": "네이버 블로그 160+",
+     "status": "완성",
+     "note": "2026-12-20(일) 12:00"
+    }
+   ],
+   "note": "뮤즈 위키미디어 공용 사진(CC BY/BY-SA, 사진마다 출처) 5~6장, 비슷한 사진 뺌. 썸네일=인물 사진+사주냥이."
+  },
+  {
+   "id": "saju-1216-sj-11",
+   "kind": "블로그",
+   "account": "160+ 사주냥이 네이버 블로그",
+   "title": "할리우드까지 닿은 황후 나비에, 신민아가 오래 사랑받는 진짜 이유",
+   "status": "완성",
+   "made": "2026-12-16 04:10",
+   "requested": "",
+   "scheduled": "2026-12-21(월) 12:00",
+   "uploaded": "",
+   "open": "https://claude.ai/artifact/BH1QgZVgbphME2YD2aTyRx",
+   "open_label": "복붙 페이지 9번 탭",
+   "platforms": [
+    {
+     "name": "네이버 블로그 160+",
+     "status": "완성",
+     "note": "2026-12-21(월) 12:00"
+    }
+   ],
+   "note": "뮤즈 위키미디어 공용 사진(CC BY/BY-SA, 사진마다 출처) 5~6장, 비슷한 사진 뺌. 썸네일=인물 사진+사주냥이."
+  },
+  {
+   "id": "saju-1216-sj-12",
+   "kind": "블로그",
+   "account": "160+ 사주냥이 네이버 블로그",
+   "title": "노희경 작가와 다시 만난 송혜교, '천천히 강렬하게' 속 민자의 얼굴",
+   "status": "완성",
+   "made": "2026-12-16 04:10",
+   "requested": "",
+   "scheduled": "2026-12-21(월) 19:00",
+   "uploaded": "",
+   "open": "https://claude.ai/artifact/BH1QgZVgbphME2YD2aTyRx",
+   "open_label": "복붙 페이지 10번 탭",
+   "platforms": [
+    {
+     "name": "네이버 블로그 160+",
+     "status": "완성",
+     "note": "2026-12-21(월) 19:00"
+    }
+   ],
+   "note": "뮤즈 위키미디어 공용 사진(CC BY/BY-SA, 사진마다 출처) 5~6장, 비슷한 사진 뺌. 썸네일=인물 사진+사주냥이."
+  },
+  {
+   "id": "saju-1216-sj-15",
+   "kind": "블로그",
+   "account": "160+ 사주냥이 네이버 블로그",
+   "title": "\"한 번도 꿈꿔보지 않은 날\" 훈장 받은 유재석이 고마워한 사람들",
+   "status": "완성",
+   "made": "2026-12-16 04:10",
+   "requested": "",
+   "scheduled": "2026-12-23(수) 12:00",
+   "uploaded": "",
+   "open": "https://claude.ai/artifact/BH1QgZVgbphME2YD2aTyRx",
+   "open_label": "복붙 페이지 12번 탭",
+   "platforms": [
+    {
+     "name": "네이버 블로그 160+",
+     "status": "완성",
+     "note": "2026-12-23(수) 12:00"
+    }
+   ],
+   "note": "뮤즈 위키미디어 공용 사진(CC BY/BY-SA, 사진마다 출처) 5~6장, 비슷한 사진 뺌. 썸네일=인물 사진+사주냥이."
+  },
+  {
+   "id": "saju-1216-sj-18",
+   "kind": "블로그",
+   "account": "160+ 사주냥이 네이버 블로그",
+   "title": "청룡 진행석에서 새 예능까지, 올겨울 한지민을 자꾸 찾게 되는 이유",
+   "status": "완성",
+   "made": "2026-12-16 04:10",
+   "requested": "",
+   "scheduled": "2026-12-24(목) 19:00",
+   "uploaded": "",
+   "open": "https://claude.ai/artifact/BH1QgZVgbphME2YD2aTyRx",
+   "open_label": "복붙 페이지 15번 탭",
+   "platforms": [
+    {
+     "name": "네이버 블로그 160+",
+     "status": "완성",
+     "note": "2026-12-24(목) 19:00"
+    }
+   ],
+   "note": "뮤즈 위키미디어 공용 사진(CC BY/BY-SA, 사진마다 출처) 5~6장, 비슷한 사진 뺌. 썸네일=인물 사진+사주냥이."
+  },
+  {
+   "id": "pl-gecko-dislike-top3",
+   "kind": "크레 영상",
+   "account": "",
+   "title": "크레가 싫어하는 것 TOP3",
+   "status": "완성",
+   "made": "2026-12-16 15:30",
+   "requested": "",
+   "scheduled": "",
+   "uploaded": "",
+   "open": "",
+   "open_label": "",
+   "platforms": "",
+   "note": "30.5초 · 힉스필드 51 · 일레븐 162 · ⚠ 끝 문구 '댓글 크레→체크리스트 DM' 체크리스트 아직 없음"
+  },
+  {
+   "id": "mp-live-ditto",
+   "kind": "포켓몬 실사화",
+   "account": "",
+   "title": "메타몽이 현실에 있다면 생기는 일 5가지",
+   "status": "완성",
+   "made": "2026-12-16 15:30",
+   "requested": "",
+   "scheduled": "",
+   "uploaded": "",
+   "open": "",
+   "open_label": "",
+   "platforms": "",
+   "note": "33.5초(광고컷 4.4초 포함) · 힉스필드 52.5 · 일레븐 242 · 변신 이목구비 유지·미형"
+  },
+  {
+   "id": "saju-cat-geumsappa-top5",
+   "kind": "사주냥이 영상",
+   "account": "",
+   "title": "금사빠인 사주냥이 TOP5",
+   "status": "완성",
+   "made": "2026-12-16 15:30",
+   "requested": "",
+   "scheduled": "",
+   "uploaded": "",
+   "open": "",
+   "open_label": "",
+   "platforms": "",
+   "note": "29.5초 · Seedance 2.5 480p 초안 · 힉스필드 60 · 노란 엔딩"
+  },
+  {
+   "id": "saju-1216-sj-03",
+   "kind": "블로그",
+   "account": "160+ 사주냥이 네이버 블로그",
+   "title": "시상식 대신 팬을 고른 긴 편지, 뷔의 말에서 읽히는 진짜 속마음",
+   "status": "완성",
+   "made": "2026-12-16 15:40",
+   "requested": "",
+   "scheduled": "2026-12-17(목) 12:00",
+   "uploaded": "",
+   "open": "https://claude.ai/artifact/BH1QgZVgbphME2YD2aTyRx",
+   "open_label": "복붙 페이지 3번 탭",
+   "platforms": [
+    {
+     "name": "네이버 블로그 160+",
+     "status": "완성",
+     "note": "2026-12-17(목) 12:00"
+    }
+   ],
+   "note": "뮤즈 지시서② 추가 사진 포함, 서로 다른 장면 5장 이상(위키미디어 공용, 사진마다 출처). 썸네일=인물 사진+사주냥이."
+  },
+  {
+   "id": "saju-1216-sj-04",
+   "kind": "블로그",
+   "account": "160+ 사주냥이 네이버 블로그",
+   "title": "앞치마 두른 천재 셰프로 돌아온 안효섭, 차가워 보여도 속은 다른 남자",
+   "status": "완성",
+   "made": "2026-12-16 15:40",
+   "requested": "",
+   "scheduled": "2026-12-17(목) 19:00",
+   "uploaded": "",
+   "open": "https://claude.ai/artifact/BH1QgZVgbphME2YD2aTyRx",
+   "open_label": "복붙 페이지 4번 탭",
+   "platforms": [
+    {
+     "name": "네이버 블로그 160+",
+     "status": "완성",
+     "note": "2026-12-17(목) 19:00"
+    }
+   ],
+   "note": "뮤즈 지시서② 추가 사진 포함, 서로 다른 장면 5장 이상(위키미디어 공용, 사진마다 출처). 썸네일=인물 사진+사주냥이."
+  },
+  {
+   "id": "saju-1216-sj-13",
+   "kind": "블로그",
+   "account": "160+ 사주냥이 네이버 블로그",
+   "title": "밤잠까지 설친다는 공유의 속마음, '천천히 강렬하게' 동구로 돌아오다",
+   "status": "완성",
+   "made": "2026-12-16 15:40",
+   "requested": "",
+   "scheduled": "2026-12-22(화) 12:00",
+   "uploaded": "",
+   "open": "https://claude.ai/artifact/BH1QgZVgbphME2YD2aTyRx",
+   "open_label": "복붙 페이지 11번 탭",
+   "platforms": [
+    {
+     "name": "네이버 블로그 160+",
+     "status": "완성",
+     "note": "2026-12-22(화) 12:00"
+    }
+   ],
+   "note": "뮤즈 지시서② 추가 사진 포함, 서로 다른 장면 5장 이상(위키미디어 공용, 사진마다 출처). 썸네일=인물 사진+사주냥이."
+  },
+  {
+   "id": "saju-1216-sj-17",
+   "kind": "블로그",
+   "account": "160+ 사주냥이 네이버 블로그",
+   "title": "'블루 로드' 공개 뒤 더 궁금해진 손석구, 다음 만남은 박보영",
+   "status": "완성",
+   "made": "2026-12-16 15:40",
+   "requested": "",
+   "scheduled": "2026-12-24(목) 12:00",
+   "uploaded": "",
+   "open": "https://claude.ai/artifact/BH1QgZVgbphME2YD2aTyRx",
+   "open_label": "복붙 페이지 14번 탭",
+   "platforms": [
+    {
+     "name": "네이버 블로그 160+",
+     "status": "완성",
+     "note": "2026-12-24(목) 12:00"
+    }
+   ],
+   "note": "뮤즈 지시서② 추가 사진 포함, 서로 다른 장면 5장 이상(위키미디어 공용, 사진마다 출처). 썸네일=인물 사진+사주냥이."
+  },
+  {
+   "id": "saju-1216-sj-16",
+   "kind": "블로그",
+   "account": "160+ 사주냥이 네이버 블로그",
+   "title": "올해의 배우 트로피까지, 박지훈의 2026년이 유난히 반짝인 이유",
+   "status": "완성",
+   "made": "2026-12-16 15:50",
+   "requested": "",
+   "scheduled": "2026-12-23(수) 19:00",
+   "uploaded": "",
+   "open": "https://claude.ai/artifact/BH1QgZVgbphME2YD2aTyRx",
+   "open_label": "복붙 페이지 13번 탭",
+   "platforms": [
+    {
+     "name": "네이버 블로그 160+",
+     "status": "완성",
+     "note": "2026-12-23(수) 19:00"
+    }
+   ],
+   "note": "대표 지시로 사진 4장(서로 다른 장면)으로 발행. 썸네일=인물 사진+사주냥이."
+  },
+  {
+   "id": "saju-1216-sj-19",
+   "kind": "블로그",
+   "account": "160+ 사주냥이 네이버 블로그",
+   "title": "김윤석과 '폭설'로 돌아온 구교환, 볼수록 빠져드는 그만의 결",
+   "status": "완성",
+   "made": "2026-12-16 15:50",
+   "requested": "",
+   "scheduled": "2026-12-25(금) 12:00",
+   "uploaded": "",
+   "open": "https://claude.ai/artifact/BH1QgZVgbphME2YD2aTyRx",
+   "open_label": "복붙 페이지 16번 탭",
+   "platforms": [
+    {
+     "name": "네이버 블로그 160+",
+     "status": "완성",
+     "note": "2026-12-25(금) 12:00"
+    }
+   ],
+   "note": "대표 지시로 사진 4장(서로 다른 장면)으로 발행. 썸네일=인물 사진+사주냥이."
+  }
+ ]
+}

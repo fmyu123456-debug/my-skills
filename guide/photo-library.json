@@ -1,0 +1,664 @@
+{
+ "_설명": "구글드라이브 사진창고 색인. 파일은 드라이브에서 제목으로 검색(search_files title contains). face=true면 글에 쓸 때 얼굴 블러 필수. 새 사진 받으면 같은 규칙(날짜_내용)으로 폴더에 넣고 여기 추가.",
+ "root": {
+  "name": "사진창고",
+  "id": "1Z2w0Zc2RXkkrsnHr1kyfxE9Q5ITwI7hC",
+  "url": "https://drive.google.com/drive/folders/1Z2w0Zc2RXkkrsnHr1kyfxE9Q5ITwI7hC"
+ },
+ "folders": {
+  "몬스터파크": "1K_mLe9gKFPyYGGH40ca6NPww1jEvqTGe",
+  "몬스터파크/크리스마스특집": "1mjqUcpFi5ZeESfb9Eu4MnQoFmPJlHj9m",
+  "몬스터파크/이끼만보": "1KHUTGX2Jm07UISlrwxFuIfwCOhqOPvyN",
+  "몬스터파크/포켓몬테라리움": "1w65VBICf__SAeOZokzrvqpPZO1YteiC7",
+  "몬스터파크/이상해씨화분": "1qL0LmnIeIDEVIbiPkVjLAGIHiCUaxiP8",
+  "몬스터파크/메타몽섬": "1hR0w4n24vF9FVJZLGUHKHyFzjAf2fQmt",
+  "몬스터파크/수업현장_단체(얼굴있음)": "1x1s88jVd2uCVwj2PbwpvRKGFz0EB9-8f",
+  "몬스터파크/포스터·홍보": "1Onyvf4-wl25KZBhkYUnP6lFEHfDNtA5c",
+  "플랜테갤러리": "1yX66ql4iGDaNAVAKWqhhs21QHV-0ifr3",
+  "플랜테갤러리/말피리움303030": "1oNaBWl2wgdRSe40AvUZ83ALNxWpMRI1n"
+ },
+ "notes": [
+  "영상은 드라이브 용량 제한(7.5MB) 때문에 1280/960px H.264로 압축본 저장 — 원본은 대표 폰에",
+  "스노우돔_피카츄피규어 사진은 어느 수업인지 확인 대기",
+  "중복 3장(51209~51211)은 제외"
+ ],
+ "files": [
+  {
+   "name": "1215_메타몽섬_만드는중_이끼뜯기1.jpg",
+   "folder": "몬스터파크/메타몽섬",
+   "type": "image",
+   "face": false,
+   "nukki": false
+  },
+  {
+   "name": "1215_메타몽섬_만드는중_이끼뜯기2.jpg",
+   "folder": "몬스터파크/메타몽섬",
+   "type": "image",
+   "face": false,
+   "nukki": false
+  },
+  {
+   "name": "1215_메타몽섬_만드는중_이끼붙이기1.jpg",
+   "folder": "몬스터파크/메타몽섬",
+   "type": "image",
+   "face": false,
+   "nukki": false
+  },
+  {
+   "name": "1215_메타몽섬_만드는중_이끼붙이기2.jpg",
+   "folder": "몬스터파크/메타몽섬",
+   "type": "image",
+   "face": false,
+   "nukki": false
+  },
+  {
+   "name": "1215_가족수업_테이블전경1_얼굴.jpg",
+   "folder": "몬스터파크/수업현장_단체(얼굴있음)",
+   "type": "image",
+   "face": true,
+   "nukki": false
+  },
+  {
+   "name": "1215_가족수업_테이블전경2_얼굴.jpg",
+   "folder": "몬스터파크/수업현장_단체(얼굴있음)",
+   "type": "image",
+   "face": true,
+   "nukki": false
+  },
+  {
+   "name": "1215_가족수업_테이블전경3_얼굴.jpg",
+   "folder": "몬스터파크/수업현장_단체(얼굴있음)",
+   "type": "image",
+   "face": true,
+   "nukki": false
+  },
+  {
+   "name": "1215_수업인증_아이2명_브이1_얼굴.jpg",
+   "folder": "몬스터파크/수업현장_단체(얼굴있음)",
+   "type": "image",
+   "face": true,
+   "nukki": false
+  },
+  {
+   "name": "1215_수업인증_아이2명_브이2_얼굴.jpg",
+   "folder": "몬스터파크/수업현장_단체(얼굴있음)",
+   "type": "image",
+   "face": true,
+   "nukki": false
+  },
+  {
+   "name": "1215_수업인증_아이2명_엄지_얼굴.jpg",
+   "folder": "몬스터파크/수업현장_단체(얼굴있음)",
+   "type": "image",
+   "face": true,
+   "nukki": false
+  },
+  {
+   "name": "1215_이끼만보_만드는중_수태감기_얼굴일부1.jpg",
+   "folder": "몬스터파크/이끼만보",
+   "type": "image",
+   "face": true,
+   "nukki": false
+  },
+  {
+   "name": "1215_이끼만보_만드는중_수태감기_얼굴일부2.jpg",
+   "folder": "몬스터파크/이끼만보",
+   "type": "image",
+   "face": true,
+   "nukki": false
+  },
+  {
+   "name": "1215_이끼만보_만드는중_수태감기_얼굴일부_영상.mp4",
+   "folder": "몬스터파크/이끼만보",
+   "type": "video",
+   "face": true,
+   "nukki": false
+  },
+  {
+   "name": "1215_이끼만보_만드는중_테이블.jpg",
+   "folder": "몬스터파크/이끼만보",
+   "type": "image",
+   "face": false,
+   "nukki": false
+  },
+  {
+   "name": "1215_이끼만보_완성_제품컷1.jpg",
+   "folder": "몬스터파크/이끼만보",
+   "type": "image",
+   "face": false,
+   "nukki": false
+  },
+  {
+   "name": "1215_이끼만보_완성_제품컷2.jpg",
+   "folder": "몬스터파크/이끼만보",
+   "type": "image",
+   "face": false,
+   "nukki": false
+  },
+  {
+   "name": "1215_이끼만보_완성_직원브이_장갑1.jpg",
+   "folder": "몬스터파크/이끼만보",
+   "type": "image",
+   "face": false,
+   "nukki": false
+  },
+  {
+   "name": "1215_이끼만보_완성_직원브이_장갑2.jpg",
+   "folder": "몬스터파크/이끼만보",
+   "type": "image",
+   "face": false,
+   "nukki": false
+  },
+  {
+   "name": "1215_이끼만보_완성_테이블.jpg",
+   "folder": "몬스터파크/이끼만보",
+   "type": "image",
+   "face": false,
+   "nukki": false
+  },
+  {
+   "name": "1215_이끼만보_완성인증_얼굴1.jpg",
+   "folder": "몬스터파크/이끼만보",
+   "type": "image",
+   "face": true,
+   "nukki": false
+  },
+  {
+   "name": "1215_이끼만보_완성인증_얼굴2.jpg",
+   "folder": "몬스터파크/이끼만보",
+   "type": "image",
+   "face": true,
+   "nukki": false
+  },
+  {
+   "name": "1215_이끼만보_완성인증_얼굴3.jpg",
+   "folder": "몬스터파크/이끼만보",
+   "type": "image",
+   "face": true,
+   "nukki": false
+  },
+  {
+   "name": "1215_이끼만보_완성인증_얼굴4.jpg",
+   "folder": "몬스터파크/이끼만보",
+   "type": "image",
+   "face": true,
+   "nukki": false
+  },
+  {
+   "name": "1215_이끼만보_완성인증_얼굴_영상.mp4",
+   "folder": "몬스터파크/이끼만보",
+   "type": "video",
+   "face": true,
+   "nukki": false
+  },
+  {
+   "name": "1215_이상해씨화분_만드는중_속화분_손.jpg",
+   "folder": "몬스터파크/이상해씨화분",
+   "type": "image",
+   "face": false,
+   "nukki": false
+  },
+  {
+   "name": "1215_이상해씨화분_만드는중_속화분_위에서.jpg",
+   "folder": "몬스터파크/이상해씨화분",
+   "type": "image",
+   "face": false,
+   "nukki": false
+  },
+  {
+   "name": "1215_이상해씨화분_만드는중_속화분식재.jpg",
+   "folder": "몬스터파크/이상해씨화분",
+   "type": "image",
+   "face": false,
+   "nukki": false
+  },
+  {
+   "name": "1215_이상해씨화분_만드는중_식물나누기_손.jpg",
+   "folder": "몬스터파크/이상해씨화분",
+   "type": "image",
+   "face": false,
+   "nukki": false
+  },
+  {
+   "name": "1215_이상해씨화분_만드는중_식물분갈이.jpg",
+   "folder": "몬스터파크/이상해씨화분",
+   "type": "image",
+   "face": false,
+   "nukki": false
+  },
+  {
+   "name": "1215_이상해씨화분_만드는중_식물심기_영상.mp4",
+   "folder": "몬스터파크/이상해씨화분",
+   "type": "video",
+   "face": false,
+   "nukki": false
+  },
+  {
+   "name": "1215_이상해씨화분_만드는중_줄기정리_흔들림.jpg",
+   "folder": "몬스터파크/이상해씨화분",
+   "type": "image",
+   "face": false,
+   "nukki": false
+  },
+  {
+   "name": "1215_이상해씨화분_만드는중_테이블전체.jpg",
+   "folder": "몬스터파크/이상해씨화분",
+   "type": "image",
+   "face": false,
+   "nukki": false
+  },
+  {
+   "name": "1215_이상해씨화분_만드는중_화분과식물.jpg",
+   "folder": "몬스터파크/이상해씨화분",
+   "type": "image",
+   "face": false,
+   "nukki": false
+  },
+  {
+   "name": "1215_이상해씨화분_만드는중_흙작업.jpg",
+   "folder": "몬스터파크/이상해씨화분",
+   "type": "image",
+   "face": false,
+   "nukki": false
+  },
+  {
+   "name": "1215_이상해씨화분_만드는중_흙작업_정사각.jpg",
+   "folder": "몬스터파크/이상해씨화분",
+   "type": "image",
+   "face": false,
+   "nukki": false
+  },
+  {
+   "name": "1215_이상해씨화분_만드는중_흙채우기_손.jpg",
+   "folder": "몬스터파크/이상해씨화분",
+   "type": "image",
+   "face": false,
+   "nukki": false
+  },
+  {
+   "name": "1215_이상해씨화분_빈화분_마사토.jpg",
+   "folder": "몬스터파크/이상해씨화분",
+   "type": "image",
+   "face": false,
+   "nukki": false
+  },
+  {
+   "name": "1215_이상해씨화분_완성_2개_가로1.jpg",
+   "folder": "몬스터파크/이상해씨화분",
+   "type": "image",
+   "face": false,
+   "nukki": false
+  },
+  {
+   "name": "1215_이상해씨화분_완성_2개_가로2.jpg",
+   "folder": "몬스터파크/이상해씨화분",
+   "type": "image",
+   "face": false,
+   "nukki": false
+  },
+  {
+   "name": "1215_이상해씨화분_완성_2개_세로1.jpg",
+   "folder": "몬스터파크/이상해씨화분",
+   "type": "image",
+   "face": false,
+   "nukki": false
+  },
+  {
+   "name": "1215_이상해씨화분_완성_2개_세로2.jpg",
+   "folder": "몬스터파크/이상해씨화분",
+   "type": "image",
+   "face": false,
+   "nukki": false
+  },
+  {
+   "name": "1215_이상해씨화분_완성_2개_세로3.jpg",
+   "folder": "몬스터파크/이상해씨화분",
+   "type": "image",
+   "face": false,
+   "nukki": false
+  },
+  {
+   "name": "1215_이상해씨화분_완성_2개_영상.mp4",
+   "folder": "몬스터파크/이상해씨화분",
+   "type": "video",
+   "face": false,
+   "nukki": false
+  },
+  {
+   "name": "1215_이상해씨화분_완성_테이블1.jpg",
+   "folder": "몬스터파크/이상해씨화분",
+   "type": "image",
+   "face": false,
+   "nukki": false
+  },
+  {
+   "name": "1215_이상해씨화분_완성_테이블2.jpg",
+   "folder": "몬스터파크/이상해씨화분",
+   "type": "image",
+   "face": false,
+   "nukki": false
+  },
+  {
+   "name": "1215_이상해씨화분_완성_테이블3.jpg",
+   "folder": "몬스터파크/이상해씨화분",
+   "type": "image",
+   "face": false,
+   "nukki": false
+  },
+  {
+   "name": "1215_이상해씨화분_완성_테이블4.jpg",
+   "folder": "몬스터파크/이상해씨화분",
+   "type": "image",
+   "face": false,
+   "nukki": false
+  },
+  {
+   "name": "1215_이상해씨화분_완성_테이블5.jpg",
+   "folder": "몬스터파크/이상해씨화분",
+   "type": "image",
+   "face": false,
+   "nukki": false
+  },
+  {
+   "name": "1215_스노우돔_만드는중_피카츄피규어_영상.mp4",
+   "folder": "몬스터파크/크리스마스특집",
+   "type": "video",
+   "face": false,
+   "nukki": false
+  },
+  {
+   "name": "1215_스노우돔_만드는중_피카츄피규어올리기.jpg",
+   "folder": "몬스터파크/크리스마스특집",
+   "type": "image",
+   "face": false,
+   "nukki": false
+  },
+  {
+   "name": "1215_스노우돔_만드는중_피카츄피규어올리기_흔들림.jpg",
+   "folder": "몬스터파크/크리스마스특집",
+   "type": "image",
+   "face": false,
+   "nukki": false
+  },
+  {
+   "name": "1215_스노우돔_만드는중_피카츄피규어포장뜯기1.jpg",
+   "folder": "몬스터파크/크리스마스특집",
+   "type": "image",
+   "face": false,
+   "nukki": false
+  },
+  {
+   "name": "1215_스노우돔_만드는중_피카츄피규어포장뜯기2.jpg",
+   "folder": "몬스터파크/크리스마스특집",
+   "type": "image",
+   "face": false,
+   "nukki": false
+  },
+  {
+   "name": "1215_이브이스노우돔_완성_누끼.png",
+   "folder": "몬스터파크/크리스마스특집",
+   "type": "image",
+   "face": false,
+   "nukki": true
+  },
+  {
+   "name": "1215_이브이스노우돔_완성_테이블.jpg",
+   "folder": "몬스터파크/크리스마스특집",
+   "type": "image",
+   "face": false,
+   "nukki": false
+  },
+  {
+   "name": "1215_이상해씨트리_완성_누끼.png",
+   "folder": "몬스터파크/크리스마스특집",
+   "type": "image",
+   "face": false,
+   "nukki": true
+  },
+  {
+   "name": "1215_이상해씨트리_완성_테이블.jpg",
+   "folder": "몬스터파크/크리스마스특집",
+   "type": "image",
+   "face": false,
+   "nukki": false
+  },
+  {
+   "name": "1215_팽도리스노우돔_완성_누끼.png",
+   "folder": "몬스터파크/크리스마스특집",
+   "type": "image",
+   "face": false,
+   "nukki": true
+  },
+  {
+   "name": "1215_팽도리스노우돔_완성_테이블.jpg",
+   "folder": "몬스터파크/크리스마스특집",
+   "type": "image",
+   "face": false,
+   "nukki": false
+  },
+  {
+   "name": "1215_포켓몬리스_완성_누끼1.png",
+   "folder": "몬스터파크/크리스마스특집",
+   "type": "image",
+   "face": false,
+   "nukki": true
+  },
+  {
+   "name": "1215_포켓몬리스_완성_누끼2.jpg",
+   "folder": "몬스터파크/크리스마스특집",
+   "type": "image",
+   "face": false,
+   "nukki": true
+  },
+  {
+   "name": "1215_포켓몬리스_완성_테이블1.jpg",
+   "folder": "몬스터파크/크리스마스특집",
+   "type": "image",
+   "face": false,
+   "nukki": false
+  },
+  {
+   "name": "1215_포켓몬리스_완성_테이블2.jpg",
+   "folder": "몬스터파크/크리스마스특집",
+   "type": "image",
+   "face": false,
+   "nukki": false
+  },
+  {
+   "name": "1215_몬스터파크_대표작4종_콜라주.jpg",
+   "folder": "몬스터파크/포스터·홍보",
+   "type": "image",
+   "face": false,
+   "nukki": false
+  },
+  {
+   "name": "1215_몬스터파크_전체수업11종_크리스마스특집_1215-0115.png",
+   "folder": "몬스터파크/포스터·홍보",
+   "type": "image",
+   "face": false,
+   "nukki": false
+  },
+  {
+   "name": "1215_테라리움_2개_완성_나란히.jpg",
+   "folder": "몬스터파크/포켓몬테라리움",
+   "type": "image",
+   "face": false,
+   "nukki": false
+  },
+  {
+   "name": "1215_테라리움_2개_완성_손브이1.jpg",
+   "folder": "몬스터파크/포켓몬테라리움",
+   "type": "image",
+   "face": false,
+   "nukki": false
+  },
+  {
+   "name": "1215_테라리움_2개_완성_손브이2.jpg",
+   "folder": "몬스터파크/포켓몬테라리움",
+   "type": "image",
+   "face": false,
+   "nukki": false
+  },
+  {
+   "name": "1215_테라리움_만드는중_돌·이끼_영상.mp4",
+   "folder": "몬스터파크/포켓몬테라리움",
+   "type": "video",
+   "face": false,
+   "nukki": false
+  },
+  {
+   "name": "1215_테라리움_만드는중_배양토넣기1.jpg",
+   "folder": "몬스터파크/포켓몬테라리움",
+   "type": "image",
+   "face": false,
+   "nukki": false
+  },
+  {
+   "name": "1215_테라리움_만드는중_배양토넣기2_얼굴일부.jpg",
+   "folder": "몬스터파크/포켓몬테라리움",
+   "type": "image",
+   "face": true,
+   "nukki": false
+  },
+  {
+   "name": "1215_테라리움_만드는중_배양토넣기3.jpg",
+   "folder": "몬스터파크/포켓몬테라리움",
+   "type": "image",
+   "face": false,
+   "nukki": false
+  },
+  {
+   "name": "1215_테라리움_만드는중_배양토넣기4_얼굴.jpg",
+   "folder": "몬스터파크/포켓몬테라리움",
+   "type": "image",
+   "face": true,
+   "nukki": false
+  },
+  {
+   "name": "1215_테라리움_만드는중_배양토넣기_영상.mp4",
+   "folder": "몬스터파크/포켓몬테라리움",
+   "type": "video",
+   "face": false,
+   "nukki": false
+  },
+  {
+   "name": "1215_테라리움_만드는중_이끼깔기_영상1.mp4",
+   "folder": "몬스터파크/포켓몬테라리움",
+   "type": "video",
+   "face": false,
+   "nukki": false
+  },
+  {
+   "name": "1215_테라리움_만드는중_이끼깔기_영상2.mp4",
+   "folder": "몬스터파크/포켓몬테라리움",
+   "type": "video",
+   "face": false,
+   "nukki": false
+  },
+  {
+   "name": "1215_테라리움_이브이_완성_뿌리장식.jpg",
+   "folder": "몬스터파크/포켓몬테라리움",
+   "type": "image",
+   "face": false,
+   "nukki": false
+  },
+  {
+   "name": "1215_테라리움_이브이_완성_어항형.jpg",
+   "folder": "몬스터파크/포켓몬테라리움",
+   "type": "image",
+   "face": false,
+   "nukki": false
+  },
+  {
+   "name": "1215_테라리움_이브이_완성_제품컷1.jpg",
+   "folder": "몬스터파크/포켓몬테라리움",
+   "type": "image",
+   "face": false,
+   "nukki": false
+  },
+  {
+   "name": "1215_테라리움_이브이_완성_제품컷2.jpg",
+   "folder": "몬스터파크/포켓몬테라리움",
+   "type": "image",
+   "face": false,
+   "nukki": false
+  },
+  {
+   "name": "1215_테라리움_재료_마사토·이끼·유목.jpg",
+   "folder": "몬스터파크/포켓몬테라리움",
+   "type": "image",
+   "face": false,
+   "nukki": false
+  },
+  {
+   "name": "1215_테라리움_팬텀_만드는중_이끼깔기.jpg",
+   "folder": "몬스터파크/포켓몬테라리움",
+   "type": "image",
+   "face": false,
+   "nukki": false
+  },
+  {
+   "name": "1215_테라리움_팬텀_완성_위에서.jpg",
+   "folder": "몬스터파크/포켓몬테라리움",
+   "type": "image",
+   "face": false,
+   "nukki": false
+  },
+  {
+   "name": "1215_테라리움_팬텀_완성인증_얼굴1.jpg",
+   "folder": "몬스터파크/포켓몬테라리움",
+   "type": "image",
+   "face": true,
+   "nukki": false
+  },
+  {
+   "name": "1215_테라리움_팬텀_완성인증_얼굴2.jpg",
+   "folder": "몬스터파크/포켓몬테라리움",
+   "type": "image",
+   "face": true,
+   "nukki": false
+  },
+  {
+   "name": "1215_테라리움_팬텀_완성인증_얼굴3.jpg",
+   "folder": "몬스터파크/포켓몬테라리움",
+   "type": "image",
+   "face": true,
+   "nukki": false
+  },
+  {
+   "name": "1215_말피리움303030_2개_조화세팅1.jpg",
+   "folder": "플랜테갤러리/말피리움303030",
+   "type": "image",
+   "face": false,
+   "nukki": false
+  },
+  {
+   "name": "1215_말피리움303030_2개_조화세팅2.jpg",
+   "folder": "플랜테갤러리/말피리움303030",
+   "type": "image",
+   "face": false,
+   "nukki": false
+  },
+  {
+   "name": "1215_말피리움303030_2개_조화세팅3_몬스터볼.jpg",
+   "folder": "플랜테갤러리/말피리움303030",
+   "type": "image",
+   "face": false,
+   "nukki": false
+  },
+  {
+   "name": "1215_말피리움303030_영상1.mp4",
+   "folder": "플랜테갤러리/말피리움303030",
+   "type": "video",
+   "face": false,
+   "nukki": false
+  },
+  {
+   "name": "1215_말피리움303030_영상2.mp4",
+   "folder": "플랜테갤러리/말피리움303030",
+   "type": "video",
+   "face": false,
+   "nukki": false
+  }
+ ]
+}
