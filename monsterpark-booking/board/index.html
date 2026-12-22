@@ -147,9 +147,12 @@ details{margin:2px 0}details+details{border-top:1px solid var(--line)}.slot.solo
 @media(max-width:680px){#gr button,#gk button{padding:0 9px;font-size:14px}.cell{min-height:58px}.chips button{min-height:38px;padding:0 7px;font-size:14px;gap:5px}#brand{gap:6px;grid-template-columns:.72fr 1.25fr 1.1fr}#brand button{font-size:14px;gap:4px;padding:0 3px;min-height:48px;white-space:nowrap}#brand img{width:24px;height:24px}#sales strong{font-size:24px}#sales>div{flex-basis:100%}#sales{margin-bottom:12px;padding-top:4px}#day{padding:18px 14px 10px}.slot{grid-template-columns:44px minmax(0,1fr)}}
 #sales{border:0;margin-bottom:0}#grpb{display:flex;flex-wrap:wrap;gap:8px;padding:0 0 14px;margin-bottom:18px;border-bottom:1px solid var(--line)}
 #grpb button,#gr button,#gk button,#gg button,#gx{min-height:44px;padding:0 14px;border:1.5px solid var(--line);border-radius:10px;font-size:15px;font-weight:600}#grpb [aria-expanded=true],#gr [aria-pressed=true],#gk [aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
-#grp{border:2px solid var(--ink);border-radius:16px;padding:14px;margin:-6px 0 20px;max-width:620px}.gh{display:flex;align-items:center;justify-content:space-between}.gh h3{margin:0;font-size:18px}.gr,.go2{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
+#grp{border:2px solid var(--ink);border-radius:16px;padding:14px;margin:-6px 0 20px;max-width:620px}.gh{display:flex;align-items:center;justify-content:space-between}.gh #tx{min-height:44px;padding:0 14px;border:1.5px solid var(--line);border-radius:10px;font-size:15px;font-weight:600}.gh h3{margin:0;font-size:18px}.gr,.go2{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
 #gl{max-height:260px;overflow-y:auto;border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin-bottom:10px}#gl label{display:flex;align-items:center;gap:10px;min-height:44px;border-bottom:1px solid var(--line)}#gl label:last-child{border:0}#gl input{flex:none;width:20px;height:20px;accent-color:var(--acc)}#gl b{font-weight:600}#gl small{font-size:14px;color:var(--sub);margin-left:auto;text-align:right}
 #gm{display:block;width:100%;margin-top:4px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:inherit;font:inherit}#gg a{display:inline-flex;align-items:center;min-height:48px;padding:0 18px;border-radius:10px;background:#d81f26;color:#fff;font-weight:700;text-decoration:none}#gg .sub{background:none;color:inherit;border:1.5px solid var(--line);font-weight:600;font-size:15px;padding:0 14px}.sns{display:flex;flex-wrap:wrap;gap:8px}.sns:empty{display:none}.sns a{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border:1.5px solid var(--line);border-radius:12px;color:inherit;font-weight:600;text-decoration:none;overflow-wrap:anywhere}#gn{margin:0;font-size:14px;color:var(--sub)}
+#td{border:2px solid var(--ink);border-radius:16px;padding:14px;margin:-6px 0 20px;max-width:620px}#tm{display:block;width:100%;margin-top:4px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:inherit;font:inherit}
+#tr button,#tg button,#gc button{min-height:44px;padding:0 14px;border:1.5px solid var(--line);border-radius:10px;font-size:15px;font-weight:600}#tr [aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}#tg #ts{min-height:48px;padding:0 18px;border:0;background:#d81f26;color:#fff;font-weight:700;font-size:16px}#tg button:disabled{opacity:.5}#gc div{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:0 0 8px}#gc b{min-width:5.2em}#tn,#gn{margin:8px 0 0}
+.todo{border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin:0 0 14px}.todo b{font-weight:700}.todo ul{margin:6px 0 0;padding-left:20px}
 #gate{position:fixed;inset:0;z-index:9;background:#0a0a0a;color:#fff;display:grid;place-content:center;justify-items:center;gap:14px;padding:24px;text-align:center}
 #gate img{width:170px;height:170px}#gate label{font-weight:700;font-size:18px}
 #key{width:min(300px,80vw);height:54px;border:0;border-radius:14px;padding:0 16px;font-size:18px;text-align:center;background:#fff;color:#17181c}
@@ -257,7 +260,9 @@ function cat(tag,title){
 function plain(s){
   if(!/<[a-z/]/i.test(s))return s;
   const d=new DOMParser().parseFromString(s.replace(/<br\s*\/?>|<\/(p|li|div)>/gi,"\n"),"text/html");return d.body.textContent}
+const TODO=/^\s*\[할일\]\s*(플랜테|몬스터파크)/;let todo=new Map(); // 직원 할 일은 "[할일] 브랜드" 종일 일정. 달력·매출·단체 문자에는 섞지 않는다
 function norm(e){
+  if(/^\s*\[할일\]/.test(e.summary||""))return null;
   const s=e.summary||"(제목 없음)",m=s.match(/^\s*\[([^\]]+)\]\s*(.*)$/),tag=m?m[1]:"",title=m&&m[2]||s;
   const ad=!!e.start?.date,a=ad?0:Date.parse(e.start?.dateTime),b=ad?0:Date.parse(e.end?.dateTime);
   if(!ad&&isNaN(a))return null;
@@ -266,6 +271,8 @@ function norm(e){
     desc:plain(e.description||"").trim(),loc:e.location||"",url:/^https:\/\//.test(e.htmlLink||"")?e.htmlLink:"",isNew:Date.now()-Date.parse(e.created)<DAY,made:e.created?kst(Date.parse(e.created)).slice(0,10):""}}
 function rebuild(){
   const m=new Map();for(const l of raw.values())for(const e of l){if(e.status==="cancelled")continue;const x=norm(e);if(x){if(x.cat==="pla")x.o=order(x);x.m=MONEY?x.o?x.o.m:fee(x):null;m.set(x.id+x.day,x)}}
+  todo=new Map();const td=new Set();for(const l of raw.values())for(const e of l){const t=(e.summary||"").match(TODO);if(!t||e.status==="cancelled"||!e.start?.date||td.has(e.id))continue;td.add(e.id);
+    const k=(t[1]==="플랜테"?"pla":"mon")+e.start.date,o=todo.get(k)||{ids:[],text:""};o.ids.push(e.id);o.text=[o.text,plain(e.description||"").trim()].filter(Boolean).join("\n");todo.set(k,o)}
   all=[...m.values()].sort((x,y)=>x.day<y.day?-1:x.day>y.day?1:(y.ad-x.ad)||x.a-y.a||x.s.localeCompare(y.s,"ko"));
   const s=new Set();cls8=[];for(const e of all){const n=seat(e),k=e.s+e.a;if(n&&!s.has(k)){s.add(k);cls8.push({a:e.a,b:e.b+GAP,n,day:e.day,time:e.time,s:e.s})}}
   // 매출은 같은 주문번호나 같은 제목·시간을 한 번만 센다. 실제 금액이 적힌 쪽을 남긴다
@@ -325,6 +332,7 @@ function drawDay(){
     h("span",{},h("small",{},`${+k.slice(0,4)}년 ${+k.slice(5,7)}월`),`${W[dow(k)]}요일, ${rel}`,ho&&h("small",{class:ho.off?"red":null},ho.name))),
     ...(raw.has(k.slice(0,7))?[l.length?h("p",{class:"sum"},`일정 ${l.length}개`+(n?`, 수업 인원 ${n}명`:"")+(mo.t?`, 예상 매출 ${won(mo.t)}`:"")):h("p",{class:"none"},S.q||off.size?"조건에 맞는 일정이 없습니다.":"일정이 없는 날입니다.")]:[h("p",{class:"none"},errs.size?"일정을 읽지 못했습니다.":"일정을 불러오는 중입니다.")]),
     ...(pk.n>CAP&&S.brand!=="pla"?[h("div",{class:"warn"},h("b",{},"정원 초과 "),`${pk.time}에 ${pk.n}명이 겹칩니다. 정원은 ${CAP}명입니다.`)]:[]),
+    ...["pla","mon"].filter(b=>(S.brand==="all"||S.brand===b)&&todo.has(b+k)).map(b=>h("div",{class:"todo"},h("b",{},`${b==="pla"?"플랜테갤러리":"몬스터파크"} 직원 할 일`),h("ul",{},todo.get(b+k).text.split("\n").filter(x=>x.trim()).map(x=>h("li",{},x))))),
     ...du.map(g=>h("div",{class:"warn"},h("b",{},"중복 확인 "),`${g[0].title} ${g[0].o?"주문":"예약"}이 ${g.length}건입니다: ${g.map(e=>mdw(e.day)+" "+e.time).join(", ")}`)),
     ...slots(l,k))}
 function pick(k,id){S.sel=k;if(id)open.add(id);need();draw()}

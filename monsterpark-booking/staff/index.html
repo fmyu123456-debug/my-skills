@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>오늘 할 일</title><meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer"><link rel="icon" href="/app/icon-192.png">
+<style>
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;background:#fff;color:#17181c;font:18px/1.55 "Apple SD Gothic Neo","Noto Sans KR",sans-serif;word-break:keep-all;overflow-wrap:anywhere}
+main{max-width:640px;margin:auto;padding:0 20px 48px}
+header{display:flex;align-items:center;gap:16px;background:#0a0a0a;color:#fff;padding:14px max(20px,calc((100vw - 600px)/2))}
+header img{width:72px;height:72px;object-fit:contain}header b{font-size:20px}header span{display:block;color:#c9ccd2;font-size:16px}
+h1{font-size:30px;line-height:1.2;margin:28px 0 4px}h2{font-size:20px;margin:36px 0 0}
+p{margin:0;color:#62656d}ol{list-style:none;margin:12px 0 0;padding:0;counter-reset:n}
+li{counter-increment:n;display:flex;gap:14px;padding:16px 0;border-top:1px solid #e6e6e3;font-size:20px;line-height:1.45}li::before{content:counter(n);flex:none;width:1.4em;font-weight:700;color:var(--c,#d81f26)}
+.next li{font-size:18px;padding:12px 0}.none{padding:20px 0}
+footer{margin-top:32px;font-size:15px;color:#62656d;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+button{min-height:48px;padding:0 18px;border:1.5px solid #cfd0d2;border-radius:12px;background:#fff;color:inherit;font:inherit;font-size:16px;cursor:pointer}
+#err{margin-top:20px;padding:14px 16px;border-radius:12px;background:#fff0f0;color:#a3181e}
+form{padding-top:32px;display:grid;gap:12px}input{height:54px;border:1.5px solid #8b8e95;border-radius:12px;padding:0 14px;font:inherit}form button{background:#17181c;color:#fff;font-weight:700}
+:focus-visible{outline:3px solid #2f8fe0;outline-offset:2px}
+</style></head><body>
+<header><img id="logo" src="logo.png" alt=""><div><b id="brand">직원 할 일</b><span id="date"></span></div></header>
+<main><div id="err" role="alert" hidden></div><div id="out" aria-live="polite"></div>
+<form id="gate" hidden><label for="key">직원용 비밀번호</label><input id="key" type="password" autocomplete="current-password" autocapitalize="off" maxlength="60"><button>열기</button></form>
+<footer id="foot" hidden><span id="at"></span><button type="button" id="re">새로고침</button></footer></main>
+<script>
+{
+const API='https://script.google.com/macros/s/AKfycbyj2DE2kf48CffjT97gWK3cAoluEfDzP5p9fOQ78wfxcVrNbgaozbidNa5sJyzbL6DA_w/exec',KEY='mp-staff-key',$=i=>document.getElementById(i);
+const h=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
+const day=k=>{const d=new Date(k+'T00:00:00Z');return (d.getUTCMonth()+1)+'월 '+d.getUTCDate()+'일 '+'일월화수목금토'[d.getUTCDay()]+'요일'};
+const link=()=>{try{return decodeURIComponent(location.hash.slice(1)).trim()}catch{return ''}};
+const TXT={key:'비밀번호가 맞지 않아요. 대표님께 직원용 링크를 다시 받아 주세요.',locked:'비밀번호를 여러 번 틀려 잠시 잠겼어요. 10분 뒤에 다시 해 주세요.'};
+let key='',busy=false,at=0;try{key=localStorage.getItem(KEY)||''}catch{}key=link()||key;
+const err=t=>{$('err').hidden=!t;$('err').textContent=t||''};
+const list=l=>{const o=h('ol');for(const x of l)o.append(h('li','',x));return o};
+function draw(r){
+  const p=r.brand==='플랜테갤러리',[a,b]=r.days;document.title=r.brand+' 오늘 할 일';$('logo').src=p?'plantae.svg':'logo.png';$('brand').textContent=r.brand;$('date').textContent=day(a.day);
+  document.body.style.setProperty('--c',p?'#2c6a48':'#d81f26');
+  const n=h('section','next');if(b.list.length)n.append(h('h2','','내일 할 일'),list(b.list));
+  $('out').replaceChildren(h('h1','','오늘 할 일'),a.list.length?h('p','',a.list.length+'가지'):h('p','none','아직 올라온 할 일이 없어요.'),...(a.list.length?[list(a.list)]:[]),n);
+  $('at').textContent=new Date(at).toLocaleTimeString('ko-KR',{hour:'numeric',minute:'2-digit',timeZone:'Asia/Seoul'})+' 확인';$('foot').hidden=false}
+async function load(){
+  if(busy)return;if(!key){$('gate').hidden=false;return}busy=true;$('re').disabled=true;let r=null;
+  try{r=await(await fetch(API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({staff:key})})).json()}catch{}
+  busy=false;$('re').disabled=false;
+  if(r&&TXT[r.code]){err(TXT[r.code]);$('out').replaceChildren();$('foot').hidden=true;$('gate').hidden=false;if(r.code==='key'){key='';try{localStorage.removeItem(KEY)}catch{}}return}
+  if(!r?.ok||!Array.isArray(r.days)){$('foot').hidden=false;return err(at?'새로 불러오지 못했어요. 아래는 조금 전 내용이에요.':'할 일을 불러오지 못했어요. 인터넷을 확인하고 새로고침을 눌러 주세요.')}
+  try{localStorage.setItem(KEY,key)}catch{}err('');$('gate').hidden=true;at=Date.now();draw(r)}
+$('gate').onsubmit=e=>{e.preventDefault();key=$('key').value.trim();$('key').value='';load()};$('re').onclick=load;
+addEventListener('hashchange',()=>{const k=link();if(k&&k!==key){key=k;load()}});
+setInterval(()=>{if(!document.hidden&&key)load()},60000);document.addEventListener('visibilitychange',()=>{if(!document.hidden&&key&&Date.now()-at>30000)load()});
+load();
+}
+</script></body></html>

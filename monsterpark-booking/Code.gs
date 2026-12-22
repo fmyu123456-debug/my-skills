@@ -23,8 +23,9 @@ const STOCK = [
 ];
 
 function doPost(e) {
-  let ask = null;
-  try { ask = JSON.parse(e.postData.contents).board; } catch (err) { /* 아래에서 예약으로 처리 */ }
+  let ask = null, who = null;
+  try { const q = JSON.parse(e.postData.contents); ask = q.board; who = q.staff; } catch (err) { /* 아래에서 예약으로 처리 */ }
+  if (who !== undefined && who !== null) return out(staff(String(who)));
   if (ask !== undefined && ask !== null) return out(board(String(ask)));
 
   const lock = LockService.getScriptLock();
@@ -196,6 +197,37 @@ function board(key) {
     });
     const res = { ok: true, from: from.getTime(), to: to.getTime(), at: Date.now(), list: list };
     try { cache.put('board', JSON.stringify(res), 60); } catch (err) { /* 너무 길면 저장하지 않음 */ }
+    return res;
+  } catch (err) { return { ok: false, code: 'error' }; }
+}
+
+// 직원용 할 일(사이트 /staff/). '공유' 탭 B3 = 플랜테갤러리 직원 열쇠, B4 = 몬스터파크 직원 열쇠. 비우면 꺼집니다.
+// 캘린더의 "[할일] 플랜테갤러리" / "[할일] 몬스터파크" 종일 일정에서 오늘과 내일 것만 읽습니다.
+function staff(key) {
+  const cache = CacheService.getScriptCache();
+  const miss = Number(cache.get('staff-miss')) || 0;
+  if (miss >= 30) return { ok: false, code: 'locked' };
+  try {
+    const sh = sheet().getParent().getSheetByName('공유');
+    const keys = [3, 4].map(function (n) { return sh ? String(sh.getRange(n, 2).getValue()).trim() : ''; });
+    const n = keys.findIndex(function (k) { return k.length >= 6 && k === key.trim(); });
+    if (n < 0) { cache.put('staff-miss', String(miss + 1), 600); return { ok: false, code: 'key' }; }
+    const brand = ['플랜테갤러리', '몬스터파크'][n];
+    const saved = cache.get('staff-' + n);
+    if (saved) return JSON.parse(saved);
+    const DAY = 86400000, name = function (t) { return Utilities.formatDate(new Date(t), 'Asia/Seoul', 'yyyy-MM-dd'); };
+    const from = new Date(name(Date.now()) + 'T00:00:00+09:00').getTime();
+    const evs = CalendarApp.getDefaultCalendar().getEvents(new Date(from), new Date(from + 2 * DAY)).filter(function (ev) {
+      return ev.isAllDayEvent() && ev.getTitle().replace(/\s/g, '').indexOf('[할일]' + brand.slice(0, 3)) === 0;
+    });
+    const days = [from, from + DAY].map(function (t) {
+      const text = evs.filter(function (ev) { return name(ev.getAllDayStartDate().getTime()) === name(t); }).map(function (ev) {
+        return (ev.getDescription() || '').replace(/<br\s*\/?>|<\/(p|li|div)>/gi, '\n').replace(/<[^>]+>/g, '').replace(/&nbsp;/g, ' ').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&amp;/g, '&');
+      }).join('\n');
+      return { day: name(t), list: text.split('\n').map(function (x) { return x.trim(); }).filter(Boolean) };
+    });
+    const res = { ok: true, brand: brand, days: days, at: Date.now() };
+    cache.put('staff-' + n, JSON.stringify(res), 30);
     return res;
   } catch (err) { return { ok: false, code: 'error' }; }
 }
