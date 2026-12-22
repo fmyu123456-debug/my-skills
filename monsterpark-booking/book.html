@@ -487,11 +487,12 @@ const BOOK_API='https://script.google.com/macros/s/AKfycbyj2DE2kf48CffjT97gWK3cA
 async function sendBooking(data){
  if(!BOOK_API)throw new Error('no api');
  const r=await fetch(BOOK_API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(data)});
- const j=await r.json();if(!j.ok){const e=new Error(j.error||'fail');e.code=j.code;e.left=j.left;throw e}return j}
+ const j=await r.json();if(!j.ok){const e=new Error(j.error||'fail');e.code=j.code;e.left=j.left;e.item=j.name;throw e}return j}
 window.sendBooking=sendBooking;
 // 같은 시간에 겹치는 인원 제한: 서버가 최종으로 막고, 화면은 미리 마감을 보여 준다
-window.seats={cap:8,gap:20,step:10,open:0,close:1440,busy:null,
- async load(){try{const r=await fetch(BOOK_API+'?slots=1');const j=await r.json();if(j.ok&&j.busy){this.cap=j.cap;this.gap=j.gap;this.step=j.step;this.open=j.open;this.close=j.close;this.busy=j.busy}}catch(_){}
+window.seats={cap:8,gap:20,step:10,open:0,close:1440,busy:null,stock:null,
+ pool(n){const p=(this.stock||[]).find(p=>p.names.some(x=>n.includes(x)));return p&&p.left!=null?p:null},
+ async load(){try{const r=await fetch(BOOK_API+'?slots=1');const j=await r.json();if(j.ok&&j.busy){this.cap=j.cap;this.gap=j.gap;this.step=j.step;this.open=j.open;this.close=j.close;this.stock=j.stock||null;this.busy=j.busy}}catch(_){}
   document.dispatchEvent(new Event('seats'))},
  left(date,m,len){const day=k=>{const x=new Date(date+'T00:00:00Z');x.setUTCDate(x.getUTCDate()+k);return this.busy&&this.busy[x.toISOString().slice(0,10)]||{}},d=[day(0),day(1)];let n=0;for(let t=m;t<m+len+this.gap;t+=this.step)n=Math.max(n,d[t/1440|0][t%1440]||0);return Math.max(0,this.cap-n)},
  // 시작 시간 전체. 낮·저녁을 먼저, 새벽·아침을 뒤에 둔다
@@ -516,14 +517,21 @@ window.seats.load();document.addEventListener('visibilitychange',()=>{if(!docume
  const sel=()=>[...$('bClass').querySelectorAll('input:checked')].map(i=>C.find(c=>c.k===i.value));
  const qty=k=>+$('bClass').querySelector(`.qty[data-k="${k}"] output`).textContent;
  const lab=c=>`${c.n} ${qty(c.k)}개`;
- $('bClass').addEventListener('click',e=>{const b=e.target.closest('[data-q]');if(!b)return;const o=b.parentElement.querySelector('output');o.textContent=Math.min(20,Math.max(1,+o.textContent+ +b.dataset.q))});
+ $('bClass').addEventListener('click',e=>{const b=e.target.closest('[data-q]');if(!b)return;const o=b.parentElement.querySelector('output');o.textContent=Math.min(20,Math.max(1,+o.textContent+ +b.dataset.q));stock()});
  const dur=()=>Math.max(60,...sel().map(c=>mins(c.t)));
  function slots(){const len=dur(),n=new Date(),today=$('bDate').value===dv(n);const cur=$('bTime').value;
   $('bTime').innerHTML=seats.list($('bDate').value,len,+$('bPpl').value||1,cur,today?n.getHours()*60+n.getMinutes():-1);
   if(cur&&!$('bTime').value)$('bErr').textContent=`${cur}은 자리가 부족해요. 다른 시간을 골라 주세요.`;else if($('bTime').value)$('bErr').textContent=''}
- function sum(){}
- document.addEventListener('seats',slots);
- ['bClass','bDate'].forEach(id=>$(id).addEventListener('change',()=>{slots();sum()}));const pick=k=>{const i=$('bClass').querySelector(`input[value="${k}"]`);if(i)i.checked=true};$('bPpl').addEventListener('change',slots);slots();
+ // 재고: 품절 수업은 못 고르고, 수량은 남은 재고까지만. 이상해씨 트리·화분은 재고를 같이 쓴다
+ function stock(){C.forEach(c=>{const p=seats.pool(c.n),q=$('bClass').querySelector(`.qty[data-k="${c.k}"]`),row=q.parentElement,i=row.querySelector('input'),o=q.querySelector('output');
+  let s=row.querySelector('.stk');if(!s){s=document.createElement('b');s.className='stk';s.style.cssText='display:block;font-size:13px;margin-top:2px';row.querySelector('.ck>span').append(s)}
+  s.textContent=!p?'':p.left?`재고 ${p.left}개 남음`:'품절';
+  const max=p?p.left-sel().filter(x=>x!==c&&seats.pool(x.n)===p).reduce((n,x)=>n+qty(x.k),0):20;
+  if(max<1)i.checked=false;i.disabled=max<1;row.style.opacity=max<1?.5:1;o.textContent=Math.max(1,Math.min(+o.textContent,max));
+  q.querySelector('[data-q="1"]').disabled=+o.textContent>=max})}
+ function sum(){stock()}
+ document.addEventListener('seats',()=>{stock();slots()});
+ ['bClass','bDate'].forEach(id=>$(id).addEventListener('change',()=>{slots();sum()}));const pick=k=>{const i=$('bClass').querySelector(`input[value="${k}"]`);if(i&&!i.disabled)i.checked=true};$('bPpl').addEventListener('change',slots);slots();
  document.addEventListener('click',e=>{const a=e.target.closest('[data-pick]');if(a){pick(a.dataset.pick);slots();sum()}});
  $('bookForm').addEventListener('submit',async e=>{e.preventDefault();
   const cs=sel();const v={name:$('bName').value.trim(),tel:$('bTel').value.trim(),people:$('bPpl').value,date:$('bDate').value,time:$('bTime').value,memo:$('bMemo').value.trim()};
@@ -538,7 +546,9 @@ window.seats.load();document.addEventListener('visibilitychange',()=>{if(!docume
   $('bBtn').disabled=true;$('bBtn').textContent='보내는 중…';
   try{await sendBooking({type:'손님',hp:$('bHp').value,cls:cs.map(lab).join(' + '),mins:dur(),price:cs.map(c=>c.p).join(' + '),...v});
    $('bText').textContent=txt;$('bookForm').hidden=true;$('bDone').hidden=false;$('bDone').scrollIntoView({behavior:'smooth',block:'start'})}
-  catch(x){if(x.code==='full'){$('bBtn').disabled=false;$('bBtn').textContent='예약 신청하기';$('bTime').value='';await seats.load();
+  catch(x){if(x.code==='stock'){$('bBtn').disabled=false;$('bBtn').textContent='예약 신청하기';await seats.load();
+    $('bErr').textContent=x.left?`${x.item} 재고가 ${x.left}개만 남았어요. 수량을 줄여 주세요.`:`${x.item}은(는) 방금 품절됐어요. 다른 수업을 골라 주세요.`;return}
+   if(x.code==='full'){$('bBtn').disabled=false;$('bBtn').textContent='예약 신청하기';$('bTime').value='';await seats.load();
     $('bErr').textContent=x.left?`방금 다른 예약이 들어와 ${v.time}에는 ${x.left}자리만 남았어요. 다른 시간을 골라 주세요.`:`${v.time}은 방금 마감됐어요. 다른 시간을 골라 주세요.`;return}
    $('bFailText').textContent=txt;try{await navigator.clipboard.writeText(txt)}catch(_){}
    $('bookForm').hidden=true;$('bFail').hidden=false;$('bFail').scrollIntoView({behavior:'smooth',block:'start'})}
@@ -640,7 +650,9 @@ $('fDate').innerHTML='<option value="">날짜</option>'+ds.map(d=>{const v=`${d.
 if(!ds.length)$('fDate').innerHTML='<option value="">신청 기간이 끝났어요</option>';
 function slots(){const c=$('fClass').value,len=c.includes('카드')?30:90,n=new Date(),d=$('fDate').value,today=d===`${n.getFullYear()}-${pad(n.getMonth()+1)}-${pad(n.getDate())}`,cur=$('fTime').value;
  $('fTime').innerHTML=seats.list(d,len,1,cur,today?n.getHours()*60+n.getMinutes():-1)}
-slots();['fClass','fDate'].forEach(i=>$(i).addEventListener('change',slots));document.addEventListener('seats',slots);
+slots();['fClass','fDate'].forEach(i=>$(i).addEventListener('change',slots));
+const fOpts=[...$('fClass').options].slice(1).map(o=>[o,o.value]);
+document.addEventListener('seats',()=>{fOpts.forEach(([o,v])=>{const p=seats.pool(v),no=!!p&&!p.left;o.value=v;o.textContent=v+(no?' - 품절':p?` - 재고 ${p.left}개 남음`:'');o.disabled=no;if(no&&o.selected)$('fClass').value=''});slots()});
 $('openApply').addEventListener('click',()=>{$('applyForm').hidden=false;$('openApply').hidden=true;$('fName').focus()});
 $('applyForm').addEventListener('submit',async e=>{e.preventDefault();
  const v={n:$('fName').value.trim(),s:$('fSns').value.trim(),c:$('fClass').value,t:$('fTel').value.trim(),d:$('fDate').value,h:$('fTime').value};
@@ -654,7 +666,7 @@ $('applyForm').addEventListener('submit',async e=>{e.preventDefault();
  const txt=`[몬스터파크 체험단 신청]\n이름: ${v.n}\n블로그/인스타: ${v.s}\n수업: ${v.c}\n전화번호: ${v.t}\n희망 일시: ${dd.getMonth()+1}월 ${dd.getDate()}일 (${DAY[dd.getDay()]}) ${v.h}\n※ 체험 기간(12/21~1/3) 안에 수업 듣고 홍보글 올릴게요!`;
  const btn=$('applyForm').querySelector('[type=submit]');btn.disabled=true;btn.textContent='보내는 중…';
  try{await navigator.clipboard.writeText(txt)}catch(_){}
- try{await sendBooking({type:'체험단',cls:v.c.replace(/^\[[^\]]*\]\s*/,'').replace(/\s*\([^)]*\)$/,''),mins:v.c.includes('카드')?30:90,name:v.n,sns:v.s,tel:v.t,people:'1',date:v.d,time:v.h,memo:''})}catch(x){if(x.code==='full'){btn.disabled=false;btn.textContent='신청서 보내기';$('fTime').value='';await seats.load();$('fErr').textContent=`${v.h}은 자리가 다 찼어요. 다른 시간을 골라 주세요.`;return}}
+ try{await sendBooking({type:'체험단',cls:v.c.replace(/^\[[^\]]*\]\s*/,'').replace(/\s*\([^)]*\)$/,''),mins:v.c.includes('카드')?30:90,name:v.n,sns:v.s,tel:v.t,people:'1',date:v.d,time:v.h,memo:''})}catch(x){if(x.code==='stock'){btn.disabled=false;btn.textContent='신청서 보내기';await seats.load();$('fErr').textContent='이 수업은 재고가 없어 지금은 신청할 수 없어요. 다른 수업을 골라 주세요.';return}if(x.code==='full'){btn.disabled=false;btn.textContent='신청서 보내기';$('fTime').value='';await seats.load();$('fErr').textContent=`${v.h}은 자리가 다 찼어요. 다른 시간을 골라 주세요.`;return}}
  $('applyText').textContent=txt;$('applyForm').hidden=true;$('applyDone').hidden=false;
  $('applyDone').scrollIntoView({behavior:'smooth',block:'start'})});
 }

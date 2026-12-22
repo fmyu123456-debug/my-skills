@@ -7,6 +7,21 @@ const GAP = 20;         // 수업 뒤 정리 시간(분). 1시간 수업이면 1
 const OPEN = 0, CLOSE = 1440; // 신청받는 시작 시간(분). 0~1440 = 하루 전체, 10시~20시로 줄이려면 600, 1200
 const STEP = 10;        // 자리 계산 칸(분)
 
+// 처음 '재고' 탭을 만들 때 넣는 숫자. 만든 뒤에는 '몬스터파크 예약 기록' 시트의 '재고' 탭에서 고칩니다.
+// names = 이 재고를 쓰는 수업, left = 남은 개수('' 이면 제한 없음)
+const STOCK = [
+  { row: '이상해씨 (트리·화분 공용)', names: ['이상해씨 크리스마스 트리', '이상해씨 화분'], left: 2 },
+  { row: '이브이 스노우돔', names: ['이브이 스노우돔'], left: 2 },
+  { row: '팽도리 스노우돔', names: ['팽도리 스노우돔'], left: 3 },
+  { row: '포켓몬 크리스마스 리스', names: ['포켓몬 크리스마스 리스'], left: 3 },
+  { row: '메타몽 섬', names: ['메타몽 섬'], left: 2 },
+  { row: '포켓몬 테라리움', names: ['포켓몬 테라리움'], left: 4 },
+  { row: '나만의 포켓몬 카드', names: ['나만의 포켓몬 카드'], left: 0 },
+  { row: '피카츄 무드등', names: ['피카츄 무드등'], left: 5 },
+  { row: '포켓몬카드 압화', names: ['포켓몬카드 압화'], left: '' },
+  { row: '이끼만보', names: ['이끼만보'], left: '' }
+];
+
 function doPost(e) {
   const lock = LockService.getScriptLock();
   if (!lock.tryLock(20000)) return out({ ok: false, error: '접수가 몰려 있어요' });
@@ -33,6 +48,9 @@ function doPost(e) {
     const until = new Date(end.getTime() + GAP * 60000); // 캘린더에는 수업 시간만 적고, 자리 계산에만 정리 시간을 더합니다
     const left = CAP - peak(guests(start, until), start.getTime(), until.getTime());
     if (count > left) return out({ ok: false, code: 'full', left: Math.max(0, left), cap: CAP });
+    const pools = stock(), need = order(String(d.cls), pools);
+    const short = need.filter(function (n) { return n.pool.left !== null && n.qty > n.pool.left; })[0];
+    if (short) return out({ ok: false, code: 'stock', name: short.pool.row, left: short.pool.left });
     const title = '[' + type + '] ' + name + ' ' + ppl + ' · ' + cls;
     const desc = [
       '수업: ' + cls,
@@ -48,15 +66,48 @@ function doPost(e) {
       description: desc,
       location: '몬스터파크 (부산 부산진구 양정)'
     });
+    need.forEach(function (n) { if (n.pool.left !== null) n.pool.cell.setValue(n.pool.left - n.qty); });
     ev.setColor(type === '체험단' ? CalendarApp.EventColor.YELLOW : CalendarApp.EventColor.GREEN);
 
     sheet().appendRow([new Date(), type, date, time, mins, cls, name, ppl, tel, sns, memo, ev.getId()].map(safe));
+    SpreadsheetApp.flush();
     return out({ ok: true });
   } catch (err) {
     return out({ ok: false, error: String(err) });
   } finally {
     lock.releaseLock();
   }
+}
+
+// '재고' 탭을 읽습니다. 없으면 만듭니다. (잠금을 잡은 상태에서 부릅니다)
+function stock() {
+  const ss = sheet().getParent();
+  let sh = ss.getSheetByName('재고');
+  if (!sh) {
+    sh = ss.insertSheet('재고', ss.getSheets().length);
+    sh.getRange(1, 1, STOCK.length + 1, 2).setValues([['수업 (이름은 바꾸지 마세요)', '남은 재고 (비우면 제한 없음)']]
+      .concat(STOCK.map(function (p) { return [p.row, p.left]; })));
+    sh.setFrozenRows(1);
+  }
+  const rows = sh.getDataRange().getValues();
+  return STOCK.map(function (p) {
+    const i = rows.findIndex(function (r) { return String(r[0]).trim() === p.row; });
+    const v = i < 0 ? '' : String(rows[i][1]).trim();
+    return { row: p.row, names: p.names, left: v === '' ? null : Math.max(0, Math.floor(Number(v)) || 0), cell: i < 0 ? null : sh.getRange(i + 1, 2) };
+  });
+}
+
+// "포켓몬 테라리움 2개 + 메타몽 섬 1개" → 재고별 필요한 개수
+function order(cls, pools) {
+  return pools.map(function (p) {
+    let qty = 0;
+    cls.split('+').forEach(function (part) {
+      if (!p.names.some(function (n) { return part.trim().indexOf(n) === 0; })) return;
+      const m = part.match(/(\d+)\s*개\s*$/);
+      qty += m ? Math.max(1, Number(m[1])) : 1;
+    });
+    return { pool: p, qty: qty };
+  }).filter(function (n) { return n.qty > 0; });
 }
 
 // 겹치는 시간 중 가장 붐비는 순간의 인원
@@ -111,8 +162,14 @@ function busy() {
 
 function doGet(e) {
   if (e && e.parameter && e.parameter.slots) {
-    try { return out({ ok: true, cap: CAP, gap: GAP, step: STEP, open: OPEN, close: CLOSE, busy: busy() }); }
-    catch (err) { return out({ ok: false, error: '자리 확인 실패' }); }
+    const lock = LockService.getScriptLock();
+    try {
+      if (!lock.tryLock(20000)) throw new Error('busy');
+      const left = stock().map(function (p) { return { names: p.names, left: p.left }; });
+      SpreadsheetApp.flush();
+      lock.releaseLock();
+      return out({ ok: true, stock: left, cap: CAP, gap: GAP, step: STEP, open: OPEN, close: CLOSE, busy: busy() });
+    } catch (err) { lock.releaseLock(); return out({ ok: false, error: '자리 확인 실패' }); }
   }
   return out({ ok: true, msg: '몬스터파크 예약 연결됨' });
 }
