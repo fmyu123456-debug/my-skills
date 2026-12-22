@@ -164,7 +164,7 @@ details{margin:2px 0}details+details{border-top:1px solid var(--line)}.slot.solo
 <button id="live" class="wait" title="누르면 바로 새로고침합니다"><i></i><span id="livet">일정 불러오는 중</span></button>
 </header>
 <div class="wrap">
-<nav id="tab" aria-label="화면 고르기"><a href="./">오늘 할 일</a><a href="cal.html" aria-current="page">일정표</a></nav>
+<nav id="tab" aria-label="화면 고르기"><a href="cal.html" aria-current="page">일정표</a><a id="todo" href="./?todo">오늘 할 일</a></nav>
 <div id="msg" role="status" hidden></div>
 <main>
 <section id="day" aria-label="선택한 날 일정"></section>
@@ -397,7 +397,7 @@ const fromLink=()=>{try{return decodeURIComponent(location.hash.slice(1)).trim()
 addEventListener("hashchange",()=>{const k=fromLink();if(k&&k!==key){key=k;load()}});
 const NAME={pla:"플랜테갤러리",mon:"몬스터파크"},BAD=/^(key|locked|off)$/;
 function look(b){S.brand=b==="플랜테갤러리"?"pla":"mon";const[m,p]=document.querySelectorAll(".logo img");m.hidden=S.brand==="pla";p.hidden=!m.hidden;$("h1").textContent=document.title=NAME[S.brand]+" 일정표";document.body.classList.toggle("pla",S.brand==="pla");$("q").placeholder=S.brand==="pla"?"이름, 작품":"이름, 수업";art()}
-const home=()=>location.replace("./"+(key?"#"+encodeURIComponent(key):""));
+const home=()=>location.replace("./?todo"+(key?"#"+encodeURIComponent(key):""));
 function say(){const M=$("msg");M.hidden=!errs.size;if(errs.size)M.replaceChildren("일정을 새로 불러오지 못했어요. 인터넷 연결을 확인해 주세요.",h("button",{onclick:load},"다시 시도"))}
 function need(){}
 function put(r){
@@ -435,7 +435,7 @@ if($("brand"))$("brand").onclick=e=>{const b=e.target.closest("button")?.dataset
 $("tabs").onclick=e=>{const v=e.target.dataset.v;if(v){S.view=v;S.q=$("q").value="";save();draw()}};
 $("q").oninput=e=>{S.q=e.target.value;draw()};
 addEventListener("keydown",e=>{if(e.target.matches("input,textarea")||e.metaKey||e.ctrlKey||e.altKey)return;if(e.key==="ArrowLeft")move(-1);if(e.key==="ArrowRight")move(1)});
-document.querySelector("#tab a").onclick=e=>{e.preventDefault();location.href="./"+(key?"#"+encodeURIComponent(key):"")};
+$("todo").onclick=e=>{e.preventDefault();location.href="./?todo"+(key?"#"+encodeURIComponent(key):"")};
 try{const b=localStorage.getItem("staff-brand-"+key);if(b)look(b)}catch{}
 draw();setInterval(tick,20000);
 // 할 일 화면에서 방금 읽은 것을 먼저 보여 주고 새로 읽는다

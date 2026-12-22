@@ -77,7 +77,7 @@ dst = here.parent / 'monsterpark-booking' / 'staff'
 r('<title>몬스터파크 일정표</title>\n<meta name="theme-color" content="#0a0a0a"><link rel="manifest" href="/app/board.webmanifest">', '<title>일정표</title>\n<meta name="theme-color" content="#0a0a0a">')
 r('<h1>몬스터파크 일정표</h1>', '<h1 id="h1">일정표</h1>')
 r('alt="몬스터파크 로고" width="172" height="172"></div>', 'alt="몬스터파크 로고" width="172" height="172" hidden><img src="plantae.svg" alt="플랜테갤러리 로고" width="172" height="172" hidden></div>')
-r('<div class="wrap">\n<div id="msg"', '<div class="wrap">\n<nav id="tab" aria-label="화면 고르기"><a href="./">오늘 할 일</a><a href="cal.html" aria-current="page">일정표</a></nav>\n<div id="msg"')
+r('<div class="wrap">\n<div id="msg"', '<div class="wrap">\n<nav id="tab" aria-label="화면 고르기"><a href="cal.html" aria-current="page">일정표</a><a id="todo" href="./?todo">오늘 할 일</a></nav>\n<div id="msg"')
 r('#gate{position:fixed', '#tab{display:grid;grid-template-columns:1fr 1fr;gap:8px;max-width:640px;margin:14px 0}#tab a{display:grid;place-items:center;min-height:56px;border:1.5px solid var(--line);border-radius:12px;font-size:19px;font-weight:700;color:inherit;text-decoration:none}#tab [aria-current]{background:var(--ink);border-color:var(--ink);color:var(--bg)}\n#gate{position:fixed')
 cut('#gate{position:fixed', '</style>')
 cut('<form id="gate" hidden>', '<script>')
@@ -87,7 +87,7 @@ r('row("전화번호",o.tel?phone(o.tel):"적혀 있지 않음"),', '')
 s = s.replace('"mp-board-pref"', '"mp-staff-pref"'); r('KEY="mp-board-key"', 'KEY="mp-staff-key"'); r('const POLL=300000', 'const POLL=60000')
 cut('const TXT={', 'function say(){', '''const NAME={pla:"플랜테갤러리",mon:"몬스터파크"},BAD=/^(key|locked|off)$/;
 function look(b){S.brand=b==="플랜테갤러리"?"pla":"mon";const[m,p]=document.querySelectorAll(".logo img");m.hidden=S.brand==="pla";p.hidden=!m.hidden;$("h1").textContent=document.title=NAME[S.brand]+" 일정표";document.body.classList.toggle("pla",S.brand==="pla");$("q").placeholder=S.brand==="pla"?"이름, 작품":"이름, 수업";art()}
-const home=()=>location.replace("./"+(key?"#"+encodeURIComponent(key):""));
+const home=()=>location.replace("./?todo"+(key?"#"+encodeURIComponent(key):""));
 ''')
 cut('async function load(){', 'setInterval(()=>{if(!document.hidden)load()}', '''function put(r){
   look(r.brand);const from=Date.parse(r.days[0].day+"T00:00:00+09:00"),to=from+90*DAY;
@@ -106,7 +106,7 @@ async function load(){
   try{localStorage.setItem(KEY,key);localStorage.setItem("staff-brand-"+key,r.brand);sessionStorage.setItem("staff-last",JSON.stringify({key,r}))}catch{}
   put(r)}
 ''')
-r('draw();setInterval(tick,20000);key?load():gate();', '''document.querySelector("#tab a").onclick=e=>{e.preventDefault();location.href="./"+(key?"#"+encodeURIComponent(key):"")};
+r('draw();setInterval(tick,20000);key?load():gate();', '''$("todo").onclick=e=>{e.preventDefault();location.href="./?todo"+(key?"#"+encodeURIComponent(key):"")};
 try{const b=localStorage.getItem("staff-brand-"+key);if(b)look(b)}catch{}
 draw();setInterval(tick,20000);
 // 할 일 화면에서 방금 읽은 것을 먼저 보여 주고 새로 읽는다

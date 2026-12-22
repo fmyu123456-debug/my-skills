@@ -1,6 +1,10 @@
 <!DOCTYPE html>
 <html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>오늘 할 일</title><meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer"><link rel="icon" href="/app/icon-192.png">
+<script>
+// 직원 링크를 열면 일정표가 먼저 뜬다. 할 일 버튼(?todo)으로 왔을 때와 열쇠가 없을 때만 이 화면에 머문다
+{let k=location.hash.slice(1);try{k=k||encodeURIComponent(localStorage.getItem('mp-staff-key')||'')}catch{}if(k&&!location.search.includes('todo'))location.replace('cal.html#'+k)}
+</script>
 <style>
 *{box-sizing:border-box}[hidden]{display:none!important}
 body{margin:0;background:#fff;color:#17181c;font:18px/1.55 "Apple SD Gothic Neo","Noto Sans KR",sans-serif;word-break:keep-all;overflow-wrap:anywhere}
@@ -19,7 +23,7 @@ form{padding-top:32px;display:grid;gap:12px}input{height:54px;border:1.5px solid
 :focus-visible{outline:3px solid #2f8fe0;outline-offset:2px}
 </style></head><body>
 <header><img id="logo" alt="" hidden><div><b id="brand">직원 할 일</b><span id="date"></span></div></header>
-<main><nav id="tab" aria-label="화면 고르기" hidden><a href="./" aria-current="page">오늘 할 일</a><a id="go" href="cal.html">일정표</a></nav><div id="err" role="alert" hidden></div><div id="out" aria-live="polite"></div>
+<main><nav id="tab" aria-label="화면 고르기" hidden><a id="go" href="cal.html">일정표</a><a href="./?todo" aria-current="page">오늘 할 일</a></nav><div id="err" role="alert" hidden></div><div id="out" aria-live="polite"></div>
 <form id="gate" hidden><label for="key">직원용 비밀번호</label><input id="key" type="password" autocomplete="current-password" autocapitalize="off" maxlength="60"><button>열기</button></form>
 <footer id="foot" hidden><span id="at"></span><button type="button" id="re">새로고침</button></footer></main>
 <script>
