@@ -196,7 +196,11 @@ a.cl .go{font-size:14px;font-weight:700;color:var(--g);margin-top:6px}
    </div>
    <small>같은 시간에 최대 8명까지 받아요. 9명 이상 단체는 <a href="https://ig.me/m/monster.park_" target="_blank" rel="noopener">인스타 DM</a>으로 문의해 주세요.</small>
    <label>전화번호<input id="bTel" type="tel" inputmode="numeric" autocomplete="tel" placeholder="010-0000-0000" required></label>
-   <label>요청사항 <small>(선택)</small><textarea id="bMemo" maxlength="300" placeholder="예: 아이 7살이에요 / 네이버로 예약했어요"></textarea></label>
+   <label>요청사항 <small>(선택)</small><textarea id="bMemo" maxlength="280" placeholder="예: 아이 7살이에요 / 네이버로 예약했어요"></textarea></label>
+   <div class="picks">
+    <p style="margin:0 0 6px;font-weight:700;font-size:15px">🎁 후기 작성 시 포켓몬 카드 팩을 하나 나눠 드리고 있어요 <small>(선택)</small></p>
+    <label class="ck"><input type="checkbox" id="bReview"><span style="color:inherit"><b>동의합니다</b><span>후기를 쓰고 카드 팩을 받을게요</span></span></label>
+   </div>
    <input class="hp" id="bHp" tabindex="-1" autocomplete="off" aria-hidden="true">
    <p class="ferr" id="bErr" role="alert"></p>
    <button class="dlb big" type="submit" id="bBtn">예약 신청하기</button>
@@ -534,7 +538,7 @@ window.seats.load();document.addEventListener('visibilitychange',()=>{if(!docume
  ['bClass','bDate'].forEach(id=>$(id).addEventListener('change',()=>{slots();sum()}));const pick=k=>{const i=$('bClass').querySelector(`input[value="${k}"]`);if(i&&!i.disabled)i.checked=true};$('bPpl').addEventListener('change',slots);slots();
  document.addEventListener('click',e=>{const a=e.target.closest('[data-pick]');if(a){pick(a.dataset.pick);slots();sum()}});
  $('bookForm').addEventListener('submit',async e=>{e.preventDefault();
-  const cs=sel();const v={name:$('bName').value.trim(),tel:$('bTel').value.trim(),people:$('bPpl').value,date:$('bDate').value,time:$('bTime').value,memo:$('bMemo').value.trim()};
+  const cs=sel();const v={name:$('bName').value.trim(),tel:$('bTel').value.trim(),people:$('bPpl').value,date:$('bDate').value,time:$('bTime').value,memo:[$('bReview').checked?'[후기 카드팩 동의]':'',$('bMemo').value.trim()].filter(Boolean).join(' ')};
   let err='';
   if(!cs.length)err='수업을 하나 이상 골라 주세요.';else if(!v.date)err='날짜를 골라 주세요.';else if(!v.time)err='시간을 골라 주세요.';
   else if(cs.some(c=>!c.r)&&v.date>XMAS_END)err='크리스마스 특집 수업은 1월 15일까지예요. 다른 날짜나 수업을 골라 주세요.';
