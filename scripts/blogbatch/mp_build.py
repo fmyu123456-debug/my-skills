@@ -129,6 +129,6 @@ if __name__ == '__main__':
         for p in parse(fn):
             print('…', p['id'], flush=True)
             posts.append(make(p))
-    spec = {'brand': '몬스터파크 블로그', 'theme': '#e53935', 'posts': posts}
+    spec = {'brand': '몬스터파크 블로그', 'page_title': os.environ.get('PAGE_TITLE', ''), 'theme': '#e53935', 'posts': posts}
     json.dump(spec, open(out + '.spec.json', 'w'), ensure_ascii=False, indent=0)
     subprocess.run(['python3', kit.R + '/scripts/batch_page.py', out + '.spec.json', out], check=True)

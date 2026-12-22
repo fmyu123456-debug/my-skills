@@ -62,5 +62,5 @@ if __name__ == '__main__':
                 p = os.path.join(r, f)
                 if f.lower().endswith(('.jpg', '.jpeg', '.png')) and all(dist(p, q) > th for q in used + free):
                     free.append(p)
-        json.dump(free, open('/tmp/claude-0/s/841643315385/scratchpad/free_photos.json', 'w'), ensure_ascii=False)
+        json.dump(free, open(mb.kit.S + '/free_photos.json', 'w'), ensure_ascii=False)
         print('안 쓴 사진', len(free)); [print(' ', x.replace(lib, 'L/')) for x in free]

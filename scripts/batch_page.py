@@ -67,13 +67,24 @@ def main(spec_path, out):
             elif 'todo' in pc:
                 pcs.append({'t': 'todo', 'v': pc['todo']})
         txt.append(p.get('tags', ''))
+        if p.get('tags'):  # 2026-12-22 대표 지시: 태그도 글 복사 맨 마지막에
+            pcs.append({'t': 'text', 'v': p['tags']})
         open(os.path.join(out, 'txt', p['id'] + '.txt'), 'w', encoding='utf-8').write(p['title'] + '\n\n' + '\n\n'.join(txt) + '\n')
         posts.append({'id': p['id'], 'title': p['title'], 'when': p.get('when', ''), 'cat': p.get('cat', ''), 'tags': p.get('tags', ''), 'pcs': pcs})
+    # 2026-12-22: 사진을 글마다 pack/<id>.js 하나로 묶는다 → 올릴 파일이 (글 수+1)개로 준다. img/는 zip·검사용
+    import base64
+    os.makedirs(os.path.join(out, 'pack'), exist_ok=True)
+    for q in posts:
+        d = {}
+        for c in q['pcs']:
+            if c['t'] == 'img':
+                d[c['v']] = 'data:image/jpeg;base64,' + base64.b64encode(open(os.path.join(out, c['v']), 'rb').read()).decode()
+        open(os.path.join(out, 'pack', q['id'] + '.js'), 'w').write(f"window.PACK=window.PACK||{{}};PACK[{json.dumps(q['id'])}]=" + json.dumps(d) + ';')
     rc = open(os.path.join(ROOT, 'scripts', 'richcopy.js'), encoding='utf-8').read()
     data = json.dumps(posts, ensure_ascii=False).replace('</', '<\\/')
     theme = S.get('theme', '#2e7d32')
     page = f'''<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>{html.escape(S.get('brand',''))} 복붙</title><style>
+<title>{html.escape(S.get('page_title') or S.get('brand','') + ' 복붙')}</title><meta name="claude:search" content="{html.escape(S.get('brand',''))} 글을 네이버에 옮겨 붙이는 복붙 페이지. 글마다 제목, 본문 조각, 사진, 태그를 차례로 복사하고 추천 업로드 시간을 본다."><style>
 body{{margin:0;font-family:system-ui,-apple-system,'Apple SD Gothic Neo',sans-serif;background:#f6f3ee;color:#211C17}}
 header{{position:sticky;top:0;background:#fff;border-bottom:1px solid #e2dcd2;padding:10px 14px;z-index:2}}
 h1{{font-size:17px;margin:0 0 6px}}.tabs{{display:flex;flex-wrap:wrap;gap:5px}}
@@ -93,7 +104,8 @@ main{{max-width:760px;margin:0 auto;padding:14px}}.meta{{color:#6d645a;font-size
 const DONE=new Set(JSON.parse(localStorage.getItem('bp_done_'+location.pathname)||'[]'));
 function toast(t){{const e=$('#toast');e.textContent=t;e.classList.add('on');setTimeout(()=>e.classList.remove('on'),1200)}}
 function tabs(){{$('#tabs').innerHTML=P.map((p,i)=>`<button class="${{i===C?'on':''}} ${{DONE.has(p.id)?'done':''}}" data-i="${{i}}">${{i+1}}. ${{p.title.replace(/^\\[[^\\]]*\\]\\s*/,'').slice(0,15)}}</button>`).join('')}}
-function show(i){{C=i;K=-1;const p=P[i];tabs();$('#m').innerHTML=`<div class="when">📅 추천 업로드: ${{p.when}}</div> <span class="meta">카테고리: ${{p.cat}}</span>
+function load(p){{return new Promise((ok,no)=>{{if(window.PACK&&PACK[p.id])return ok();const s=document.createElement('script');s.src='pack/'+p.id+'.js';s.onload=ok;s.onerror=no;document.head.append(s)}})}}
+async function show(i){{C=i;K=-1;const p=P[i];tabs();$('#m').textContent='사진 불러오는 중…';try{{await load(p)}}catch(e){{$('#m').textContent='사진을 불러오지 못했어요. 새로고침해 주세요.';return}}if(C!==i)return;for(const c of p.pcs)if(c.t==='img'&&!c.v.startsWith('data:'))c.v=PACK[p.id][c.v];$('#m').innerHTML=`<div class="when">📅 추천 업로드: ${{p.when}}</div> <span class="meta">카테고리: ${{p.cat}}</span>
 <h2 style="font-size:19px">${{p.title}}</h2><div class="bar"><button id="bt">t 제목 복사</button><button id="bv">V 다음 조각</button><button id="bg">g 태그 복사</button><button id="br">r 처음부터</button></div>`+
 p.pcs.map((c,k)=>c.t==='img'?`<div class="pc" data-k="${{k}}"><img src="${{c.v}}" loading="lazy">${{c.cap?`<div class="cap">${{c.cap}}</div>`:''}}</div>`:c.t==='todo'?`<div class="pc todo">(할 일) ${{c.v}}</div>`:`<div class="pc" data-k="${{k}}">${{c.v.replace(/&/g,'&amp;').replace(/</g,'&lt;')}}</div>`).join('')+
 `<div class="pc todo">태그(g): ${{p.tags}}</div>`;window.scrollTo(0,0)}}

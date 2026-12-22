@@ -3,7 +3,7 @@
 import json, os, re, subprocess, sys, textwrap
 from PIL import Image, ImageDraw, ImageFont, ImageFilter
 
-S = '/tmp/claude-0/s/841643315385/scratchpad'
+S = os.environ.get('MP_S', '/tmp/claude-0/s/240744173653/scratchpad')
 R = '/home/user/my-skills'
 FD = R + '/guide/fonts/'
 OUT = S + '/mpk/gen'
@@ -64,8 +64,14 @@ def art(i):
     return f'{S}/mp/art{i}.png' if os.path.exists(f'{S}/mp/art{i}.png') else f'{S}/mpk/art/art{i}.png'
 
 
+def safe(t):  # 2026-12-22: 카드 글꼴에 없는 글자(→ ①②③)는 네모로 깨져서 바꾼다
+    for a, b in (('→', '>'), ('①', '1) '), ('②', '2) '), ('③', '3) ')): t = t.replace(a, b)
+    return t.replace(')  ', ') ')
+
+
 def scene(name, pid, chip, text, series='괴담', art2=None):
     """공식 아트워크 + 위 칩 + 아래 글 상자 (1080x1080)."""
+    chip, text = safe(chip), safe(text)
     p = f'{OUT}/{name}.jpg'
     bg, acc, fg = TH[series]
     im = Image.new('RGB', (1080, 1080), bg); d = ImageDraw.Draw(im)
@@ -103,6 +109,7 @@ def scene(name, pid, chip, text, series='괴담', art2=None):
 
 def info(name, title, rows, series='클래스', note=''):
     """정보 카드: 제목 + '이름표 | 값' 줄들."""
+    title, note = safe(title), safe(note); rows = [(safe(k), safe(v)) for k, v in rows]
     p = f'{OUT}/{name}.jpg'
     bg, acc, fg = TH[series]
     im = Image.new('RGB', (1080, 1080), bg); d = ImageDraw.Draw(im)
@@ -118,7 +125,9 @@ def info(name, title, rows, series='클래스', note=''):
     for k, v in rows:
         d.rounded_rectangle((100, y, 970, y + step - 16), 22, fill=(246, 241, 231))
         d.text((130, y + (step - 16) / 2), k, font=fk, fill=INK, anchor='lm')
-        d.text((950, y + (step - 16) / 2), v, font=fv, fill=(70, 62, 55), anchor='rm')
+        fv2 = fv; z = 44
+        while d.textlength(v, font=fv2) > 800 - d.textlength(k, font=fk) and z > 26: z -= 2; fv2 = F('Jua.ttf', z)
+        d.text((950, y + (step - 16) / 2), v, font=fv2, fill=(70, 62, 55), anchor='rm')
         y += step
     if note:
         d.text((535, 950), note.replace('·', '/'), font=F('Jua.ttf', 32), fill=(120, 110, 100), anchor='mm')
