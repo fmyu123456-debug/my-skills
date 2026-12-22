@@ -300,6 +300,9 @@ function tick(){
 /* ---------- 예약 서버에서 읽기 (보기 전용) ---------- */
 const API="https://script.google.com/macros/s/AKfycbyj2DE2kf48CffjT97gWK3cAoluEfDzP5p9fOQ78wfxcVrNbgaozbidNa5sJyzbL6DA_w/exec",KEY="mp-board-key";let key="",lo="",hi="",busy=false;
 try{key=localStorage.getItem(KEY)||""}catch{}
+// 공유 링크 뒤의 #열쇠 로 비밀번호를 치지 않고 바로 연다 (# 뒤는 사이트 서버로 보내지지 않는다)
+const fromLink=()=>{try{return decodeURIComponent(location.hash.slice(1)).trim()}catch{return""}};key=fromLink()||key;
+addEventListener("hashchange",()=>{const k=fromLink();if(k&&k!==key){key=k;load()}});
 const TXT={key:"비밀번호가 맞지 않아요.",locked:"비밀번호를 여러 번 틀려 잠시 잠겼어요. 10분 뒤에 다시 해 주세요.",off:"지금은 일정표 공유가 꺼져 있어요."};
 function gate(t){$("gate").hidden=false;$("gerr").textContent=t||"";$("key").focus()}
 function say(){const M=$("msg");M.hidden=!errs.size;if(errs.size)M.replaceChildren("일정을 새로 불러오지 못했어요. 인터넷 연결을 확인해 주세요.",h("button",{onclick:load},"다시 시도"))}
