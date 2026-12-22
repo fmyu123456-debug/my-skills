@@ -148,7 +148,7 @@ details{margin:2px 0}details+details{border-top:1px solid var(--line)}.slot.solo
 #grpb button,#gr button,#gk button,#gg button,#gx{min-height:44px;padding:0 14px;border:1.5px solid var(--line);border-radius:10px;font-size:15px;font-weight:600}#grpb [aria-expanded=true],#gr [aria-pressed=true],#gk [aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 #grp{border:2px solid var(--ink);border-radius:16px;padding:14px;margin:-6px 0 20px;max-width:620px}.gh{display:flex;align-items:center;justify-content:space-between}.gh h3{margin:0;font-size:18px}.gr,.go2{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
 #gl{max-height:260px;overflow-y:auto;border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin-bottom:10px}#gl label{display:flex;align-items:center;gap:10px;min-height:44px;border-bottom:1px solid var(--line)}#gl label:last-child{border:0}#gl input{flex:none;width:20px;height:20px;accent-color:var(--acc)}#gl b{font-weight:600}#gl small{font-size:14px;color:var(--sub);margin-left:auto;text-align:right}
-#gm{display:block;width:100%;margin-top:4px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:inherit;font:inherit}#gg a{display:inline-flex;align-items:center;min-height:48px;padding:0 18px;border-radius:10px;background:#d81f26;color:#fff;font-weight:700;text-decoration:none}#gg .sub{background:none;color:inherit;border:1.5px solid var(--line);font-weight:600;font-size:15px;padding:0 14px}#gn{margin:0;font-size:14px;color:var(--sub)}
+#gm{display:block;width:100%;margin-top:4px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:inherit;font:inherit}#gg a{display:inline-flex;align-items:center;min-height:48px;padding:0 18px;border-radius:10px;background:#d81f26;color:#fff;font-weight:700;text-decoration:none}#gg .sub{background:none;color:inherit;border:1.5px solid var(--line);font-weight:600;font-size:15px;padding:0 14px}.sns{display:flex;flex-wrap:wrap;gap:8px}.sns:empty{display:none}.sns a{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border:1.5px solid var(--line);border-radius:12px;color:inherit;font-weight:600;text-decoration:none;overflow-wrap:anywhere}#gn{margin:0;font-size:14px;color:var(--sub)}
 #gate{position:fixed;inset:0;z-index:9;background:#0a0a0a;color:#fff;display:grid;place-content:center;justify-items:center;gap:14px;padding:24px;text-align:center}
 #gate img{width:170px;height:170px}#gate label{font-weight:700;font-size:18px}
 #key{width:min(300px,80vw);height:54px;border:0;border-radius:14px;padding:0 16px;font-size:18px;text-align:center;background:#fff;color:#17181c}
@@ -200,7 +200,7 @@ const img=n=>h("img",{class:"pic",src:`t/${n}.webp`,alt:"",width:52,height:52});
 
 /* ---------- 매출과 플랜테 주문 ----------
    일정에 적힌 금액이 먼저이고, 없을 때만 가격표로 어림한다(est). 가격이 바뀌면 여기 숫자를 고친다. */
-const MONEY=false,won=n=>n.toLocaleString("ko-KR")+"원";
+const BOARD=true,MONEY=false,won=n=>n.toLocaleString("ko-KR")+"원";
 const FEE={lamp:5e4,eevee:3e4,piplup:4e4,ditto:5e4,tree:6e4,wreath:4e4,pot:6e4,terra:4e4,pressed:7e4,manbo:45e3,card:3e4};
 const LAY=[["가암코그암가","gacc",1e4],["코그암그","cgg",1e4],["참암맹그","cmg",1e4],["맹암맹","mam",5e3],["가암가","gag",5e3],["가암맹","gam",5e3],["맹가","mg",1e4],...[1,2,3,4].map(n=>[`우승작 ${n}회`,"w"+n,1e4,`우승작\\s*(?:제\\s*)?${n}\\s*회?|${n}\\s*회\\s*우승작`]),["코코넛 그루터기","coco",5e3,"코코넛\\s*그루터기"],["맹그로브","mang",0],["암석","rock",0],["그루터기","stump",0],["대나무","bamboo",0],["참나무","oak",0],["가지","branch",0,"(?<!\\d\\s?|여러\\s?)가지"]].map(x=>[...x.slice(0,3),new RegExp(x[3]||x[0],"g")]);
 const TREE=[["가지","t_branch",1e4],["참나무","t_oak",18e3],["대나무","t_bamboo",18e3],["암석","t_rock",18e3],["그루터기","t_stump",18e3],["코코넛","t_coco",2e4]],TREES=/(가지|참나무|대나무|암석|그루터기|코코넛)\s*(?:미니\s*)?(?:크레\s*)?트리/g,EXTRA=/(?:가지|참나무|대나무|암석|그루터기|코코넛)?\s*(?:미니\s*)?(?:크레\s*트리|트리|크레\s*행거|행거|사다리)|펠트지?/g;
@@ -301,7 +301,7 @@ function item(e){
     h("summary",{"data-k":"e"+e.id},P||null,h("span",{},
       h("span",{class:"r1"},h("b",{},o?o.name||e.title:g?g[1]:e.title,e.isNew&&h("span",{class:"new"},"새 일정")),h("u")),
       o?[(o.work&&h("span",{class:"r2"},o.work)),(lay&&(!o.plain||!o.work)||!o.plain)&&h("span",{class:"r2"},"레이아웃 ",h("em",{},lay||"적혀 있지 않음")),(ex||!o.plain)&&h("span",{class:"r3"},"추가상품 ",ex?h("em",{},ex):o.none?"없음":"적혀 있지 않음")]:g&&h("span",{class:"r2"},g[2]),
-      !(o&&e.ad)&&h("span",{class:"r3"},h("i",{class:"d"})," ",e.ad?nm:o?`${e.time}~${e.end}`:`${nm}, ${e.end}까지`))),
+      !(o&&e.ad)&&h("span",{class:"r3"},h("i",{class:"d"})," ",e.ad?nm:o?`${e.time}~${e.end}`:`${nm}, ${e.end}까지`),null)),
     h("div",{class:"info"},o?orderInfo(e):[e.desc&&h("p",{},linked(e.desc)),e.m&&h("p",{},"예상 매출 ",h("b",{},won(e.m.g)),e.m.est?" 수업료로 어림":"")],e.loc&&h("p",{},"장소: "+e.loc),e.url&&h("a",{class:"go",href:e.url,target:"_blank",rel:"noopener"},"열기")));
   d.addEventListener("toggle",()=>d.open?open.add(e.id):open.delete(e.id));return d}
 function slots(list,k){

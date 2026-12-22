@@ -22,7 +22,8 @@ cut('<section id="chat"', '<script>', '''<form id="gate" hidden><img src="logo.p
 r('placeholder="이름, 작품, 수업, 전화번호"', 'placeholder="이름, 수업"')
 r(',["pla","플랜테"],["etc","기타"]', '')
 # 공유용은 몬스터파크만, 매출 없이
-cut('<nav id="brand"', '<div id="msg"'); r('brand:"all",view', 'brand:"mon",view'); r('const MONEY=true', 'const MONEY=false')
+cut('<nav id="brand"', '<div id="msg"'); r('brand:"all",view', 'brand:"mon",view'); r('const BOARD=false,MONEY=true', 'const BOARD=true,MONEY=false')
+cut('// 체험단 블로그·인스타 바로 열기', 'function item(e){'); r('!BOARD&&e.cat==="rev"&&h("span",{class:"sns"},snsLinks(e).map(([n,u])=>h("a",{href:u,target:"_blank",rel:"noopener noreferrer"},n))),', '')
 cut('/* ---------- 단체 문자', '// 위 선택 단추' if s.index('// 위 선택 단추') > s.index('/* ---------- 단체 문자') else 'function draw(){'); r('head(m);group();', 'head(m);')
 cut('if($("grp")){', 'if($("brand"))$("brand").onclick')
 r('<img src="plantae.svg" alt="플랜테갤러리 로고" width="172" height="172" hidden>', '')

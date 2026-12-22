@@ -147,7 +147,7 @@ details{margin:2px 0}details+details{border-top:1px solid var(--line)}.slot.solo
 #grpb button,#gr button,#gk button,#gg button,#gx{min-height:44px;padding:0 14px;border:1.5px solid var(--line);border-radius:10px;font-size:15px;font-weight:600}#grpb [aria-expanded=true],#gr [aria-pressed=true],#gk [aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 #grp{border:2px solid var(--ink);border-radius:16px;padding:14px;margin:-6px 0 20px;max-width:620px}.gh{display:flex;align-items:center;justify-content:space-between}.gh h3{margin:0;font-size:18px}.gr,.go2{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
 #gl{max-height:260px;overflow-y:auto;border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin-bottom:10px}#gl label{display:flex;align-items:center;gap:10px;min-height:44px;border-bottom:1px solid var(--line)}#gl label:last-child{border:0}#gl input{flex:none;width:20px;height:20px;accent-color:var(--acc)}#gl b{font-weight:600}#gl small{font-size:14px;color:var(--sub);margin-left:auto;text-align:right}
-#gm{display:block;width:100%;margin-top:4px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:inherit;font:inherit}#gg a{display:inline-flex;align-items:center;min-height:48px;padding:0 18px;border-radius:10px;background:#d81f26;color:#fff;font-weight:700;text-decoration:none}#gg .sub{background:none;color:inherit;border:1.5px solid var(--line);font-weight:600;font-size:15px;padding:0 14px}#gn{margin:0;font-size:14px;color:var(--sub)}
+#gm{display:block;width:100%;margin-top:4px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:inherit;font:inherit}#gg a{display:inline-flex;align-items:center;min-height:48px;padding:0 18px;border-radius:10px;background:#d81f26;color:#fff;font-weight:700;text-decoration:none}#gg .sub{background:none;color:inherit;border:1.5px solid var(--line);font-weight:600;font-size:15px;padding:0 14px}.sns{display:flex;flex-wrap:wrap;gap:8px}.sns:empty{display:none}.sns a{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border:1.5px solid var(--line);border-radius:12px;color:inherit;font-weight:600;text-decoration:none;overflow-wrap:anywhere}#gn{margin:0;font-size:14px;color:var(--sub)}
 .wrap{padding-bottom:120px}
 #chat{position:fixed;z-index:5;left:0;right:0;bottom:0;background:#0a0a0a;color:#fff;border-top:4px solid #d81f26;padding:10px max(12px,calc((100vw - 860px)/2)) 12px}
 #log{max-height:min(46vh,420px);overflow-y:auto;display:flex;flex-direction:column;gap:8px;padding:4px 0 12px}
@@ -215,7 +215,7 @@ const img=n=>h("img",{class:"pic",src:`t/${n}.webp`,alt:"",width:52,height:52});
 
 /* ---------- 매출과 플랜테 주문 ----------
    일정에 적힌 금액이 먼저이고, 없을 때만 가격표로 어림한다(est). 가격이 바뀌면 여기 숫자를 고친다. */
-const MONEY=true,won=n=>n.toLocaleString("ko-KR")+"원";
+const BOARD=false,MONEY=true,won=n=>n.toLocaleString("ko-KR")+"원";
 const FEE={lamp:5e4,eevee:3e4,piplup:4e4,ditto:5e4,tree:6e4,wreath:4e4,pot:6e4,terra:4e4,pressed:7e4,manbo:45e3,card:3e4};
 const LAY=[["가암코그암가","gacc",1e4],["코그암그","cgg",1e4],["참암맹그","cmg",1e4],["맹암맹","mam",5e3],["가암가","gag",5e3],["가암맹","gam",5e3],["맹가","mg",1e4],...[1,2,3,4].map(n=>[`우승작 ${n}회`,"w"+n,1e4,`우승작\\s*(?:제\\s*)?${n}\\s*회?|${n}\\s*회\\s*우승작`]),["코코넛 그루터기","coco",5e3,"코코넛\\s*그루터기"],["맹그로브","mang",0],["암석","rock",0],["그루터기","stump",0],["대나무","bamboo",0],["참나무","oak",0],["가지","branch",0,"(?<!\\d\\s?|여러\\s?)가지"]].map(x=>[...x.slice(0,3),new RegExp(x[3]||x[0],"g")]);
 const TREE=[["가지","t_branch",1e4],["참나무","t_oak",18e3],["대나무","t_bamboo",18e3],["암석","t_rock",18e3],["그루터기","t_stump",18e3],["코코넛","t_coco",2e4]],TREES=/(가지|참나무|대나무|암석|그루터기|코코넛)\s*(?:미니\s*)?(?:크레\s*)?트리/g,EXTRA=/(?:가지|참나무|대나무|암석|그루터기|코코넛)?\s*(?:미니\s*)?(?:크레\s*트리|트리|크레\s*행거|행거|사다리)|펠트지?/g;
@@ -309,6 +309,18 @@ function orderInfo(e){
   const o=e.o,rest=e.desc.split("\n").filter(l=>!/^\s*[-•·]?\s*(이름|성함|전화번호|연락처|휴대폰|작품|사이즈|레이아웃|추가상품|상품금액|배송비|합계)\s*[::]/.test(l)||(/연락처|전화번호|휴대폰/.test(l)&&!o.tel)).join("\n").trim();
   return[(o.ls.length||o.as.length)&&h("div",{class:"pic2"},o.ls.map(x=>h("figure",{class:"lay"},psq(x[1],""),x[0])),o.as.map(x=>h("figure",{},psq(x[1],""),x[0]))),
     h("dl",{},row("이름",o.name||"적혀 있지 않음"),row("전화번호",o.tel?phone(o.tel):"적혀 있지 않음"),!o.ship&&MONEY&&row("금액",cost(e.m)||"적혀 있지 않음")),rest&&h("p",{},linked(rest))]}
+// 체험단 블로그·인스타 바로 열기. 어디 아이디인지 안 적혀 있으면 둘 다, 이름만 있으면 네이버 블로그 검색으로 연다
+function snsLinks(e){
+  const d=e.desc,o=[],put=(n,u)=>{if(!o.some(x=>x[1]===u))o.push([n,u])},ID=/^[\w.-]{3,30}$/;
+  const blog=v=>ID.test(v)?put("블로그 "+v,"https://blog.naver.com/"+v):v&&put(`블로그 찾기: ${v}`,"https://search.naver.com/search.naver?ssc=tab.blog.all&query="+encodeURIComponent(v)),insta=v=>put("인스타 "+v,`https://www.instagram.com/${v}/`);
+  for(const m of d.matchAll(/https?:\/\/[^\s<>"']+/g)){let u;try{u=new URL(m[0].replace(/[),.]+$/,""))}catch{continue}const n=u.hostname;if(/(^|\.)instagram\.com$/.test(n))put("인스타 열기",u.href);else if(/(^|\.)blog\.naver\.com$|(^|\.)tistory\.com$/.test(n))put("블로그 열기",u.href)}
+  const t=d.replace(/https?:\/\/\S+/g,""),f=field(t,"블로그 ?/ ?인스타");
+  const bits=f?f.split(/\s*[,/]\s*/):[...t.matchAll(/(?:블로그|인스타(?:그램)?)(?:[ ]*[::][ ]*|[ ]+)(?!체험|클립|DM|\/)[^,/\n]+/g)].map(m=>m[0]);
+  for(const x of bits){const i=/^인스타/.test(x),b=/^(네이버\s*)?블로그/.test(x),v=x.replace(/^(?:네이버\s*)?(?:블로그|인스타(?:그램)?)\s*[::]?\s*/,"").trim(),a=v.replace(/^@/,"");if(!a)continue;
+    if(i||v[0]==="@"){if(ID.test(a))insta(a)}else if(b)blog(a);else if(ID.test(a)){blog(a);insta(a)}else blog(a)}
+  // 인스타 DM으로 받은 신청은 설명 맨 앞에 인스타 아이디가 적혀 있다
+  const m=t.match(/^([a-z0-9_.]{4,30})(?=[ ,])/i);if(m&&/[a-z_]/i.test(m[1]))insta(m[1]);
+  return o}
 function item(e){
   const nm=CATS.find(c=>c[0]===e.cat)[1],o=e.o,g=!o&&e.title.match(/^(.+?\s+\d+\s*명)\s*·\s*(.+)$/),P=o?o.img&&psq(o.img):pics(e).slice(0,1).map(img);
   const lay=o&&(o.ls.map(x=>x[0]).join(", ")||o.L),ex=o&&(o.F||o.as.map(x=>x[0]).join(", "));
@@ -316,7 +328,7 @@ function item(e){
     h("summary",{"data-k":"e"+e.id},P||null,h("span",{},
       h("span",{class:"r1"},h("b",{},o?o.name||e.title:g?g[1]:e.title,e.isNew&&h("span",{class:"new"},"새 일정")),h("u")),
       o?[(o.work&&h("span",{class:"r2"},o.work)),(lay&&(!o.plain||!o.work)||!o.plain)&&h("span",{class:"r2"},"레이아웃 ",h("em",{},lay||"적혀 있지 않음")),(ex||!o.plain)&&h("span",{class:"r3"},"추가상품 ",ex?h("em",{},ex):o.none?"없음":"적혀 있지 않음")]:g&&h("span",{class:"r2"},g[2]),
-      !(o&&e.ad)&&h("span",{class:"r3"},h("i",{class:"d"})," ",e.ad?nm:o?`${e.time}~${e.end}`:`${nm}, ${e.end}까지`))),
+      !(o&&e.ad)&&h("span",{class:"r3"},h("i",{class:"d"})," ",e.ad?nm:o?`${e.time}~${e.end}`:`${nm}, ${e.end}까지`),!BOARD&&e.cat==="rev"&&h("span",{class:"sns"},snsLinks(e).map(([n,u])=>h("a",{href:u,target:"_blank",rel:"noopener noreferrer"},n))),null)),
     h("div",{class:"info"},o?orderInfo(e):[e.desc&&h("p",{},linked(e.desc)),e.m&&h("p",{},"예상 매출 ",h("b",{},won(e.m.g)),e.m.est?" 수업료로 어림":"")],e.loc&&h("p",{},"장소: "+e.loc),e.url&&h("a",{class:"go",href:e.url,target:"_blank",rel:"noopener"},"구글 캘린더에서 열기")));
   d.addEventListener("toggle",()=>d.open?open.add(e.id):open.delete(e.id));return d}
 function slots(list,k){
