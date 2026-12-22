@@ -1,0 +1,29 @@
+{
+ "name": "몬스터파크 일정표",
+ "short_name": "일정표",
+ "id": "/board/",
+ "start_url": "/board/",
+ "scope": "/board/",
+ "display": "standalone",
+ "lang": "ko",
+ "background_color": "#0a0a0a",
+ "theme_color": "#0a0a0a",
+ "icons": [
+  {
+   "src": "/app/icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png"
+  },
+  {
+   "src": "/app/icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png"
+  },
+  {
+   "src": "/app/mask-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ]
+}

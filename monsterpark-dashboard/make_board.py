@@ -10,7 +10,7 @@ def cut(a, b, new=''):
     global s
     assert s.count(a) == 1 and s.count(b) >= 1, (a, b); i = s.index(a); j = s.index(b, i); s = s[:i] + new + s[j:]
 s = re.sub(r'<meta name="claude:search"[^>]*>', '<meta name="robots" content="noindex,nofollow">\n<meta name="referrer" content="no-referrer">', s)
-r('몬스터파크 일정 도감</title>', '몬스터파크 일정표</title>'); r('<h1 id="h1">몬스터파크 일정 도감</h1>', '<h1>몬스터파크 일정표</h1>')
+r('몬스터파크 일정 도감</title>', '몬스터파크 일정표</title>\n<meta name="theme-color" content="#0a0a0a"><link rel="manifest" href="/app/board.webmanifest"><link rel="icon" href="/app/icon-192.png"><link rel="apple-touch-icon" href="/app/apple.png">'); r('<h1 id="h1">몬스터파크 일정 도감</h1>', '<h1>몬스터파크 일정표</h1>')
 cut('.wrap{padding-bottom:120px}', '</style>', '''#gate{position:fixed;inset:0;z-index:9;background:#0a0a0a;color:#fff;display:grid;place-content:center;justify-items:center;gap:14px;padding:24px;text-align:center}
 #gate img{width:170px;height:170px}#gate label{font-weight:700;font-size:18px}
 #key{width:min(300px,80vw);height:54px;border:0;border-radius:14px;padding:0 16px;font-size:18px;text-align:center;background:#fff;color:#17181c}
