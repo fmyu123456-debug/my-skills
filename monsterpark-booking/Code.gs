@@ -202,7 +202,8 @@ function board(key) {
 }
 
 // 직원용 할 일(사이트 /staff/). '공유' 탭 B3 = 플랜테갤러리 직원 열쇠, B4 = 몬스터파크 직원 열쇠. 비우면 꺼집니다.
-// 캘린더의 "[할일] 플랜테갤러리" / "[할일] 몬스터파크" 종일 일정에서 오늘과 내일 것만 읽습니다.
+// 캘린더의 "[할일] 플랜테갤러리" / "[할일] 몬스터파크" 종일 일정에서 오늘과 내일 것을 읽고,
+// 그 브랜드의 오늘부터 90일 일정을 같이 돌려줍니다. 전화번호·주소·금액은 내보내지 않습니다.
 function staff(key) {
   const cache = CacheService.getScriptCache();
   const miss = Number(cache.get('staff-miss')) || 0;
@@ -226,8 +227,19 @@ function staff(key) {
       }).join('\n');
       return { day: name(t), list: text.split('\n').map(function (x) { return x.trim(); }).filter(Boolean) };
     });
-    const res = { ok: true, brand: brand, days: days, at: Date.now() };
-    cache.put('staff-' + n, JSON.stringify(res), 30);
+    const hide = function (t) {
+      return String(t).replace(/<br\s*\/?>/gi, ' ').replace(/<[^>]+>/g, ' ').replace(/(\+?82[-.\s]?)?0?1\d[-.\s]*\d{3,4}[-.\s]*\d{4}/g, '(번호 숨김)').replace(/\d[\d,.]*\s*만?\s*원(?!데이)/g, '').trim();
+    };
+    const list = CalendarApp.getDefaultCalendar().getEvents(new Date(from), new Date(from + 90 * DAY)).filter(function (ev) {
+      return (n ? /^\s*\[(손님|체험단|몬스터파크)\]/ : /^\s*\[플랜테/).test(ev.getTitle());
+    }).map(function (ev) {
+      const text = (ev.getDescription() || '').replace(/<br\s*\/?>|<\/(p|li|div)>/gi, '\n'), day = ev.isAllDayEvent();
+      const memo = (text.match(/(?:^|\n)요청사항: ([\s\S]*?)(?=\n(?:신청|발송기한|메모): |$)/) || [])[1], more = n ? '' : (text.match(/(?:^|\n)추가상품: ([^\n]*)/) || [])[1];
+      return { t: hide(ev.getTitle()), a: (day ? ev.getAllDayStartDate() : ev.getStartTime()).getTime(), b: (day ? ev.getAllDayEndDate() : ev.getEndTime()).getTime(), d: day,
+        m: [more && more.trim() !== '없음' ? '추가상품: ' + hide(more) : '', memo ? '요청사항: ' + hide(memo) : ''].filter(Boolean).join('\n') };
+    });
+    const res = { ok: true, brand: brand, days: days, list: list, at: Date.now() };
+    try { cache.put('staff-' + n, JSON.stringify(res), 30); } catch (err) { /* 너무 길면 저장하지 않음 */ }
     return res;
   } catch (err) { return { ok: false, code: 'error' }; }
 }
