@@ -1,0 +1,29 @@
+# 작업 규칙 한 장 (2026-12-22)
+
+답은 한국어로 짧게. 스킬 문서끼리 말이 다르면 이 파일이 이긴다.
+
+**규칙이 부딪힐 때 순서:** 대표가 지금 한 말 > 대시보드 메시지의 추가사항 > 이 파일 > guide/production-order.md > 스킬 안 '대표 지시'(새 날짜가 이김) > 스킬 본문. 이 순서로 정하고 묻지 않는다.
+
+**같은 말에 스킬이 여러 개일 때 — 이것 하나만 읽는다**
+| 말 | 스킬 |
+|---|---|
+| 크레 영상 | crested-gecko-info-video (귀여운데 하찮게 · TOP3) |
+| 포켓몬 영상 | pokemon-new-format-short |
+| 포켓몬 실사화 | pokemon-live-action |
+| 사주냥이 영상 | saju-cat-anime (TOP5) |
+| 연애 영상 | romance-top5 |
+| 패션·예원 영상 | fashion-video |
+| 몬스터파크 블로그 | monsterpark-blog-daily |
+| 플랜테 블로그 | plantae-blog-daily |
+| 파사모 | pasamo-cafe-daily |
+| 160 블로그 | saju160-naver-blog |
+
+**토큰 아끼기**
+- 스킬은 한 번만 읽고, 긴 파일은 grep으로 필요한 줄만 본다. 본문을 채팅에 다시 붙이지 않는다.
+- 여러 편은 계획표 → 한꺼번에 제작 → 검사·커밋은 끝에 한 번. 서브에이전트는 쓰지 않는다.
+
+**스킬 대시보드** (slug는 guide/dashboard-artifact.txt)
+- 원본은 아티팩트 안의 data 파일이다. index.html을 통째로 읽거나 scripts/build_dashboard.py로 다시 만들어 올리지 않는다(새 주제가 옛것으로 덮인다).
+- 주제·자료 = data/plan.js · 새 작업 = data/work.js · 끝난 작업 = data/work-done.js · 실사화 장면 = data/picks.js · 버튼·기록·잔액 = data/etc.js
+- 고칠 때는 edit_version에 path를 넣어 그 줄만 바꾼다. 스킬에 있는 'work-log.json에 추가 → build_dashboard.py'는 'data/work.js에 한 줄 추가'로 읽는다.
+- 대시보드에서 온 명령은 'Kling 4.5 제작 폴더' 세션만 처리한다.

@@ -133,4 +133,7 @@ def main():
     print(f'guide/skill-dashboard.html  스킬 {len(cards)}개  ({now})')
 
 if __name__ == '__main__':
+    import sys
+    if '--old' not in sys.argv:
+        sys.exit('사용 중지(2026-12-22): 대시보드 원본은 아티팩트의 data/*.js. CLAUDE.md 스킬 대시보드 절 참고. 옛 한 파일 방식은 --old')
     main()

@@ -14,8 +14,8 @@ description: "대표가 '업그레이드해', '스킬 업그레이드해', '대�
    - 금지 사항(가격 지어내기, 협력사, 출고 사진 등)과 대표가 이미 정한 결정은 바꾸지 않는다.
 2. **버전 올리기**: 저장소 루트에서 `python3 scripts/bump_versions.py` (바뀐 플러그인만 가운데 숫자 +1).
 3. **기록**: `guide/CHANGELOG.md` 맨 위(제목 바로 아래)에 `## 날짜 (차수) 한 줄 제목` + 바꾼 것 `- ...` 목록을 추가한다.
-4. **대시보드 다시 만들기**: `python3 scripts/build_dashboard.py` → `guide/skill-dashboard.html`.
-5. **대시보드 Artifact 갱신**: `guide/dashboard-artifact.txt`에 적힌 slug로 claude-artifacts `publish_files`(files: index.html ← guide/skill-dashboard.html, 먼저 get_artifact로 base_version 확인)로 다시 올린다. 파일이 없으면 새로 만들고 slug를 그 파일에 적는다. Artifact 도구가 없으면 이 단계는 건너뛰고 알린다.
+4. **대시보드 고치기**: 아티팩트(`guide/dashboard-artifact.txt`의 slug)의 `data/etc.js`에서 바뀐 스킬 줄과 기록만 edit_version(path)으로 바꾼다. 통째로 다시 만들지 않는다(2026-12-22, CLAUDE.md).
+5. 주제·작업이 바뀌었으면 `data/plan.js`·`data/work.js`도 그 줄만 고친다. Artifact 도구가 없으면 건너뛰고 알린다.
 6. **커밋·푸시**: 작업 브랜치(세션이 정해 준 브랜치, 없으면 현재 브랜치)에 `git add -A plugins .claude-plugin guide scripts` → 커밋 메시지 "스킬 업그레이드: (한 줄 요약)" → push. 실패하면 숨기지 말고 알린다.
 7. **보고**: 바꾼 스킬과 내용 표, 올린 버전, 대시보드 링크, 커밋 결과. 마지막 줄 "대시보드 갱신 완료".
 
