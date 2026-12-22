@@ -194,7 +194,7 @@ a.cl .go{font-size:14px;font-weight:700;color:var(--g);margin-top:6px}
     <label>예약자 성함<input id="bName" autocomplete="name" required></label>
     <label>인원<select id="bPpl" required></select></label>
    </div>
-   <small>한 시간에 최대 8명까지 받아요. 9명 이상 단체는 <a href="https://ig.me/m/monster.park_" target="_blank" rel="noopener">인스타 DM</a>으로 문의해 주세요.</small>
+   <small>같은 시간에 최대 8명까지 받아요. 9명 이상 단체는 <a href="https://ig.me/m/monster.park_" target="_blank" rel="noopener">인스타 DM</a>으로 문의해 주세요.</small>
    <label>전화번호<input id="bTel" type="tel" inputmode="numeric" autocomplete="tel" placeholder="010-0000-0000" required></label>
    <label>요청사항 <small>(선택)</small><textarea id="bMemo" maxlength="300" placeholder="예: 아이 7살이에요 / 네이버로 예약했어요"></textarea></label>
    <input class="hp" id="bHp" tabindex="-1" autocomplete="off" aria-hidden="true">
@@ -490,10 +490,10 @@ async function sendBooking(data){
  const j=await r.json();if(!j.ok){const e=new Error(j.error||'fail');e.code=j.code;e.left=j.left;throw e}return j}
 window.sendBooking=sendBooking;
 // 같은 시간에 겹치는 인원 제한: 서버가 최종으로 막고, 화면은 미리 마감을 보여 준다
-window.seats={cap:8,busy:null,
- async load(){try{const r=await fetch(BOOK_API+'?slots=1');const j=await r.json();if(j.ok&&j.busy){this.cap=j.cap;this.busy=j.busy}}catch(_){}
+window.seats={cap:8,gap:20,step:10,busy:null,
+ async load(){try{const r=await fetch(BOOK_API+'?slots=1');const j=await r.json();if(j.ok&&j.busy){this.cap=j.cap;this.gap=j.gap;this.step=j.step;this.busy=j.busy}}catch(_){}
   document.dispatchEvent(new Event('seats'))},
- left(date,m,len){const d=this.busy&&this.busy[date]||{};let n=0;for(let t=Math.floor(m/30)*30;t<m+len;t+=30)n=Math.max(n,d[t]||0);return Math.max(0,this.cap-n)},
+ left(date,m,len){const d=this.busy&&this.busy[date]||{};let n=0;for(let t=m;t<m+len+this.gap;t+=this.step)n=Math.max(n,d[t]||0);return Math.max(0,this.cap-n)},
  opt(date,m,len,people,cur){const v=String(m/60|0).padStart(2,'0')+':'+String(m%60).padStart(2,'0');
   if(!date||!this.busy)return `<option value="${v}"${v===cur?' selected':''}>${v}</option>`;
   const l=this.left(date,m,len),no=l<people;

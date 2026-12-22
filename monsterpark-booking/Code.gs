@@ -3,7 +3,8 @@
 // 같은 시간에 겹치는 인원이 CAP명을 넘으면 접수하지 않습니다.
 
 const CAP = 8;          // 같은 시간 최대 인원 (바꾸려면 이 숫자만 고치고 새 버전으로 배포)
-const OPEN = 600, CLOSE = 1200, STEP = 30; // 10:00 ~ 20:00, 30분 칸
+const GAP = 20;         // 수업 뒤 정리 시간(분). 1시간 수업이면 1시간 20분 동안 자리를 차지합니다.
+const OPEN = 600, CLOSE = 1200, STEP = 10; // 10:00 ~ 20:00, 10분 칸
 
 function doPost(e) {
   const lock = LockService.getScriptLock();
@@ -26,7 +27,8 @@ function doPost(e) {
 
     const start = new Date(date + 'T' + time + ':00+09:00');
     const end = new Date(start.getTime() + mins * 60000);
-    const left = CAP - peak(guests(start, end), start.getTime(), end.getTime());
+    const until = new Date(end.getTime() + GAP * 60000); // 캘린더에는 수업 시간만 적고, 자리 계산에만 정리 시간을 더합니다
+    const left = CAP - peak(guests(start, until), start.getTime(), until.getTime());
     if (count > left) return out({ ok: false, code: 'full', left: Math.max(0, left), cap: CAP });
     const title = '[' + type + '] ' + name + ' ' + ppl + ' · ' + cls;
     const desc = [
@@ -65,12 +67,12 @@ function peak(list, from, to) {
 // 캘린더에서 수업 일정만 골라 인원을 셉니다. 제목과 시간이 똑같은 중복 일정은 한 번만 셉니다.
 function guests(from, to) {
   const seen = {};
-  return CalendarApp.getDefaultCalendar().getEvents(from, to).map(function (ev) {
+  return CalendarApp.getDefaultCalendar().getEvents(new Date(from.getTime() - GAP * 60000), to).map(function (ev) {
     const title = ev.getTitle(), s = ev.getStartTime().getTime();
     const key = title + '|' + s;
     if (ev.isAllDayEvent() || seen[key]) return null;
     seen[key] = true;
-    return { s: s, e: ev.getEndTime().getTime(), n: headcount(title) };
+    return { s: s, e: ev.getEndTime().getTime() + GAP * 60000, n: headcount(title) };
   }).filter(function (g) { return g && g.n > 0; });
 }
 
@@ -83,7 +85,7 @@ function headcount(title) {
   return m[1] !== '몬스터파크' || /체험단|손님|예약/.test(title) ? 1 : 0;
 }
 
-// 앞으로 61일의 칸별 인원 숫자만 돌려줍니다. 이름·전화번호는 내보내지 않습니다.
+// 앞으로 61일의 10분 칸별(정리 시간 포함) 인원 숫자만 돌려줍니다. 이름·전화번호는 내보내지 않습니다.
 function busy() {
   const DAY = 86400000, MIN = 60000;
   const today = Utilities.formatDate(new Date(), 'Asia/Seoul', 'yyyy-MM-dd');
@@ -106,7 +108,7 @@ function busy() {
 
 function doGet(e) {
   if (e && e.parameter && e.parameter.slots) {
-    try { return out({ ok: true, cap: CAP, busy: busy() }); }
+    try { return out({ ok: true, cap: CAP, gap: GAP, step: STEP, busy: busy() }); }
     catch (err) { return out({ ok: false, error: '자리 확인 실패' }); }
   }
   return out({ ok: true, msg: '몬스터파크 예약 연결됨' });
