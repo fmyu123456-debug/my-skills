@@ -1,0 +1,139 @@
+// 몬스터파크 예약 → 구글 캘린더 자동 저장 + 예약 기록 시트
+// 손님 페이지(book)와 체험단 페이지에서 신청하면 대표님 기본 캘린더에 일정이 생겨요.
+// 같은 시간에 겹치는 인원이 CAP명을 넘으면 접수하지 않습니다.
+
+const CAP = 8;          // 같은 시간 최대 인원 (바꾸려면 이 숫자만 고치고 새 버전으로 배포)
+const OPEN = 600, CLOSE = 1200, STEP = 30; // 10:00 ~ 20:00, 30분 칸
+
+function doPost(e) {
+  const lock = LockService.getScriptLock();
+  if (!lock.tryLock(20000)) return out({ ok: false, error: '접수가 몰려 있어요' });
+  try {
+    const d = JSON.parse(e.postData.contents);
+    if (d.hp) return out({ ok: true }); // 스팸 막기
+
+    const type = d.type === '체험단' ? '체험단' : '손님';
+    const name = cut(d.name, 40), tel = cut(d.tel, 20), cls = cut(d.cls, 200);
+    const date = String(d.date || ''), time = String(d.time || '');
+    if (!name || !tel || !cls || !/^\d{4}-\d{2}-\d{2}$/.test(date) || !/^\d{2}:\d{2}$/.test(time)) {
+      return out({ ok: false, error: '빠진 칸이 있어요' });
+    }
+    const mins = Math.min(Math.max(Number(d.mins) || 60, 10), 240);
+    const count = Number(d.people);
+    if (!Number.isInteger(count) || count < 1) return out({ ok: false, error: '인원을 확인해 주세요' });
+    const ppl = count + '명';
+    const sns = cut(d.sns, 60), memo = cut(d.memo, 300);
+
+    const start = new Date(date + 'T' + time + ':00+09:00');
+    const end = new Date(start.getTime() + mins * 60000);
+    const left = CAP - peak(guests(start, end), start.getTime(), end.getTime());
+    if (count > left) return out({ ok: false, code: 'full', left: Math.max(0, left), cap: CAP });
+    const title = '[' + type + '] ' + name + ' ' + ppl + ' · ' + cls;
+    const desc = [
+      '수업: ' + cls,
+      '성함: ' + name,
+      '인원: ' + ppl,
+      '전화번호: ' + tel,
+      sns ? '블로그/인스타: ' + sns : '',
+      memo ? '요청사항: ' + memo : '',
+      '신청: 몬스터파크 ' + type + ' 페이지'
+    ].filter(String).join('\n');
+
+    const ev = CalendarApp.getDefaultCalendar().createEvent(title, start, end, {
+      description: desc,
+      location: '몬스터파크 (부산 부산진구 양정)'
+    });
+    ev.setColor(type === '체험단' ? CalendarApp.EventColor.YELLOW : CalendarApp.EventColor.GREEN);
+
+    sheet().appendRow([new Date(), type, date, time, mins, cls, name, ppl, tel, sns, memo, ev.getId()].map(safe));
+    return out({ ok: true });
+  } catch (err) {
+    return out({ ok: false, error: String(err) });
+  } finally {
+    lock.releaseLock();
+  }
+}
+
+// 겹치는 시간 중 가장 붐비는 순간의 인원
+function peak(list, from, to) {
+  const points = [from].concat(list.map(function (g) { return g.s; }).filter(function (t) { return t > from && t < to; }));
+  return Math.max.apply(null, points.map(function (t) {
+    return list.reduce(function (n, g) { return g.s <= t && t < g.e ? n + g.n : n; }, 0);
+  }));
+}
+
+// 캘린더에서 수업 일정만 골라 인원을 셉니다. 제목과 시간이 똑같은 중복 일정은 한 번만 셉니다.
+function guests(from, to) {
+  const seen = {};
+  return CalendarApp.getDefaultCalendar().getEvents(from, to).map(function (ev) {
+    const title = ev.getTitle(), s = ev.getStartTime().getTime();
+    const key = title + '|' + s;
+    if (ev.isAllDayEvent() || seen[key]) return null;
+    seen[key] = true;
+    return { s: s, e: ev.getEndTime().getTime(), n: headcount(title) };
+  }).filter(function (g) { return g && g.n > 0; });
+}
+
+function headcount(title) {
+  const m = title.match(/^\s*\[(손님|체험단|몬스터파크)\]/);
+  if (!m) return 0;
+  const n = title.match(/(\d+)\s*명/);
+  if (n) return Number(n[1]);
+  // 직접 적은 [몬스터파크] 일정은 체험단·손님·예약이라고 적힌 것만 1명으로 봅니다.
+  return m[1] !== '몬스터파크' || /체험단|손님|예약/.test(title) ? 1 : 0;
+}
+
+// 앞으로 61일의 칸별 인원 숫자만 돌려줍니다. 이름·전화번호는 내보내지 않습니다.
+function busy() {
+  const DAY = 86400000, MIN = 60000;
+  const today = Utilities.formatDate(new Date(), 'Asia/Seoul', 'yyyy-MM-dd');
+  const from = new Date(today + 'T00:00:00+09:00').getTime();
+  const list = guests(new Date(from), new Date(from + 61 * DAY));
+  const res = {};
+  for (let i = 0; i < 61; i++) {
+    const day = from + i * DAY;
+    const todays = list.filter(function (g) { return g.s < day + DAY && g.e > day; });
+    if (!todays.length) continue;
+    const row = {};
+    for (let m = OPEN; m < CLOSE; m += STEP) {
+      const n = peak(todays, day + m * MIN, day + (m + STEP) * MIN);
+      if (n) row[m] = n;
+    }
+    res[Utilities.formatDate(new Date(day), 'Asia/Seoul', 'yyyy-MM-dd')] = row;
+  }
+  return res;
+}
+
+function doGet(e) {
+  if (e && e.parameter && e.parameter.slots) {
+    try { return out({ ok: true, cap: CAP, busy: busy() }); }
+    catch (err) { return out({ ok: false, error: '자리 확인 실패' }); }
+  }
+  return out({ ok: true, msg: '몬스터파크 예약 연결됨' });
+}
+
+// 처음 한 번 실행해서 권한 허용 + 예약 기록 시트 만들기
+function 처음실행() {
+  CalendarApp.getDefaultCalendar();
+  const ss = SpreadsheetApp.openById(sheet().getParent().getId());
+  Logger.log('예약 기록 시트: ' + ss.getUrl());
+}
+
+function sheet() {
+  const p = PropertiesService.getScriptProperties();
+  let ss = null;
+  const id = p.getProperty('SHEET_ID');
+  if (id) { try { ss = SpreadsheetApp.openById(id); } catch (e) { ss = null; } }
+  if (!ss) {
+    ss = SpreadsheetApp.create('몬스터파크 예약 기록');
+    p.setProperty('SHEET_ID', ss.getId());
+    const sh = ss.getSheets()[0];
+    sh.appendRow(['신청 시각', '구분', '날짜', '시간', '분', '수업', '성함', '인원', '전화번호', '블로그/인스타', '요청사항', '캘린더 일정 ID']);
+    sh.setFrozenRows(1);
+  }
+  return ss.getSheets()[0];
+}
+
+function cut(v, n) { return String(v == null ? '' : v).trim().slice(0, n); }
+function safe(v) { return typeof v === 'string' && /^[=+\-@]/.test(v) ? "'" + v : v; }
+function out(o) { return ContentService.createTextOutput(JSON.stringify(o)).setMimeType(ContentService.MimeType.JSON); }
