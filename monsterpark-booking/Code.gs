@@ -23,6 +23,10 @@ const STOCK = [
 ];
 
 function doPost(e) {
+  let ask = null;
+  try { ask = JSON.parse(e.postData.contents).board; } catch (err) { /* 아래에서 예약으로 처리 */ }
+  if (ask !== undefined && ask !== null) return out(board(String(ask)));
+
   const lock = LockService.getScriptLock();
   if (!lock.tryLock(20000)) return out({ ok: false, error: '접수가 몰려 있어요' });
   try {
@@ -158,6 +162,42 @@ function busy() {
     res[Utilities.formatDate(new Date(day), 'Asia/Seoul', 'yyyy-MM-dd')] = row;
   }
   return res;
+}
+
+// 공유용 일정표(사이트 /board). '공유' 탭 B1에 적힌 비밀번호가 맞을 때만 몬스터파크 일정을 돌려줍니다.
+// B1을 비우면 공유가 꺼집니다. 전화번호·블로그 주소·개인 일정은 내보내지 않습니다.
+function board(key) {
+  const cache = CacheService.getScriptCache();
+  const miss = Number(cache.get('board-miss')) || 0;
+  if (miss >= 30) return { ok: false, code: 'locked' }; // 비밀번호 마구 넣어 보기 막기 (10분)
+  try {
+    const sh = sheet().getParent().getSheetByName('공유');
+    const pass = sh ? String(sh.getRange(1, 2).getValue()).trim() : '';
+    if (pass.length < 6) return { ok: false, code: 'off' };
+    if (key.trim() !== pass) {
+      cache.put('board-miss', String(miss + 1), 600);
+      return { ok: false, code: 'key' };
+    }
+    const saved = cache.get('board');
+    if (saved) return JSON.parse(saved);
+
+    // 지난달 1일부터 석 달 뒤 말일까지
+    const ym = Utilities.formatDate(new Date(), 'Asia/Seoul', 'yyyy-MM').split('-').map(Number);
+    const first = function (n) { return new Date(Date.UTC(ym[0], ym[1] - 1 + n, 1) - 9 * 3600000); };
+    const from = first(-1), to = first(4);
+    const hide = function (t) { return String(t).replace(/(\+?82[-.\s]?)?0?1\d[-.\s]*\d{3,4}[-.\s]*\d{4}/g, '(번호 숨김)'); };
+    const list = CalendarApp.getDefaultCalendar().getEvents(from, to).filter(function (ev) {
+      return /^\s*\[(손님|체험단|몬스터파크)\]/.test(ev.getTitle());
+    }).map(function (ev) {
+      const memo = (ev.getDescription() || '').match(/요청사항: ([\s\S]*?)(?=\n신청: |$)/);
+      const day = ev.isAllDayEvent();
+      return { t: hide(ev.getTitle()), a: (day ? ev.getAllDayStartDate() : ev.getStartTime()).getTime(), b: (day ? ev.getAllDayEndDate() : ev.getEndTime()).getTime(),
+        d: day, c: ev.getDateCreated().getTime(), m: memo ? hide(memo[1].replace(/<[^>]+>/g, ' ')).trim() : '' };
+    });
+    const res = { ok: true, from: from.getTime(), to: to.getTime(), at: Date.now(), list: list };
+    try { cache.put('board', JSON.stringify(res), 60); } catch (err) { /* 너무 길면 저장하지 않음 */ }
+    return res;
+  } catch (err) { return { ok: false, code: 'error' }; }
 }
 
 function doGet(e) {
