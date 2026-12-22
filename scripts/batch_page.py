@@ -92,7 +92,7 @@ h1{{font-size:17px;margin:0 0 6px}}.tabs{{display:flex;flex-wrap:wrap;gap:5px}}
 .tabs button.on{{background:{theme};color:#fff;border-color:{theme}}}.tabs button.done{{opacity:.45}}
 main{{max-width:760px;margin:0 auto;padding:14px}}.meta{{color:#6d645a;font-size:13px}}
 .bar{{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}}.bar button{{font:inherit;font-size:14px;font-weight:700;padding:8px 12px;border-radius:9px;border:0;background:#211C17;color:#fff;cursor:pointer}}
-.pc{{background:#fff;border:1.5px solid #e2dcd2;border-radius:10px;padding:10px 12px;margin:8px 0;white-space:pre-wrap;line-height:1.7;font-size:15px;cursor:pointer}}
+.pc{{overflow-wrap:anywhere;background:#fff;border:1.5px solid #e2dcd2;border-radius:10px;padding:10px 12px;margin:8px 0;white-space:pre-wrap;line-height:1.7;font-size:15px;cursor:pointer}}
 .pc.cur{{outline:3px solid {theme}}}.pc.did{{opacity:.55}}.pc img{{max-width:100%;border-radius:8px;display:block}}
 .pc.todo{{background:#fff7c2;border-color:#e3c840;cursor:default}}.cap{{font-size:13px;color:#6d645a;margin-top:4px}}
 .when{{display:inline-block;background:#fff0e6;border:1px solid #f0c9a8;border-radius:8px;padding:3px 8px;font-weight:700}}
