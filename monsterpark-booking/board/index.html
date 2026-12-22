@@ -262,7 +262,7 @@ function norm(e){
   if(!ad&&isNaN(a))return null;
   const day=ad?e.start.date:kst(a).slice(0,10);let last=ad?add(e.end?.date||day,-1):kst(Math.max(a,b-1)).slice(0,10);if(last<day)last=day;
   return{id:e.id,s,tag,title,ad,a,b,day,last,time:ad?"종일":kst(a).slice(11,16),end:ad?"":kst(b).slice(11,16),cat:cat(tag,title),n:+(title.match(/(\d+)\s*명/)||[])[1]||0,
-    desc:plain(e.description||"").trim(),loc:e.location||"",url:/^https:\/\//.test(e.htmlLink||"")?e.htmlLink:"",isNew:Date.now()-Date.parse(e.created)<DAY}}
+    desc:plain(e.description||"").trim(),loc:e.location||"",url:/^https:\/\//.test(e.htmlLink||"")?e.htmlLink:"",isNew:Date.now()-Date.parse(e.created)<DAY,made:e.created?kst(Date.parse(e.created)).slice(0,10):""}}
 function rebuild(){
   const m=new Map();for(const l of raw.values())for(const e of l){if(e.status==="cancelled")continue;const x=norm(e);if(x){if(x.cat==="pla")x.o=order(x);x.m=MONEY?x.o?x.o.m:fee(x):null;m.set(x.id+x.day,x)}}
   all=[...m.values()].sort((x,y)=>x.day<y.day?-1:x.day>y.day?1:(y.ad-x.ad)||x.a-y.a||x.s.localeCompare(y.s,"ko"));

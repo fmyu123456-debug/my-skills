@@ -277,7 +277,7 @@ function norm(e){
   if(!ad&&isNaN(a))return null;
   const day=ad?e.start.date:kst(a).slice(0,10);let last=ad?add(e.end?.date||day,-1):kst(Math.max(a,b-1)).slice(0,10);if(last<day)last=day;
   return{id:e.id,s,tag,title,ad,a,b,day,last,time:ad?"종일":kst(a).slice(11,16),end:ad?"":kst(b).slice(11,16),cat:cat(tag,title),n:+(title.match(/(\d+)\s*명/)||[])[1]||0,
-    desc:plain(e.description||"").trim(),loc:e.location||"",url:/^https:\/\//.test(e.htmlLink||"")?e.htmlLink:"",isNew:Date.now()-Date.parse(e.created)<DAY}}
+    desc:plain(e.description||"").trim(),loc:e.location||"",url:/^https:\/\//.test(e.htmlLink||"")?e.htmlLink:"",isNew:Date.now()-Date.parse(e.created)<DAY,made:e.created?kst(Date.parse(e.created)).slice(0,10):""}}
 function rebuild(){
   const m=new Map();for(const l of raw.values())for(const e of l){if(e.status==="cancelled")continue;const x=norm(e);if(x){if(x.cat==="pla")x.o=order(x);x.m=MONEY?x.o?x.o.m:fee(x):null;m.set(x.id+x.day,x)}}
   all=[...m.values()].sort((x,y)=>x.day<y.day?-1:x.day>y.day?1:(y.ad-x.ad)||x.a-y.a||x.s.localeCompare(y.s,"ko"));
@@ -387,8 +387,14 @@ async function loadPast(){
     if(tok)throw{};past=l.filter(e=>e.status!=="cancelled").map(norm).filter(e=>e&&e.cat==="pla");for(const e of past)e.o=order(e)}
   catch{pastErr="지난 주문을 읽지 못했어요. 다시 눌러 주세요."}
   pastBusy=false;group()}
-// 휴대폰 연락처 이름 (대표 지시): 몬스터파크.이름.예약한프로그램.방문날짜, 플랜테도 같은 순서로 플랜테.이름.작품.발송날짜
-const saveAs=x=>[BN[G.b],x.name.replace(/\s*\d+\s*명$/,""),(x.e.o?x.e.o.work||x.e.title:x.e.title.replace(/^[^·]*·\s*/,"")).replace(/\s*\d+\s*개/g,"").replace(/\s*\+\s*/g,"+"),`${+x.e.day.slice(5,7)}월${+x.e.day.slice(8)}일`].map(t=>t.replace(/\./g," ").trim()).filter(Boolean).join(".");
+// 휴대폰 연락처 이름 (대표 지시): 몬스터파크.이름.예약한프로그램.방문날짜 / 플랜테.이름.간추린 물건.주문날짜
+const kday=k=>`${+k.slice(5,7)}월${+k.slice(8)}일`;
+const SHORT=[[/올인원/,"올인원"],[/포레스트/,"포레스트"],[/풀\s*세트/,"풀세트"],[/사이드\s*스크린/,"사이드스크린"],[/백\s*스크린/,"백스크린"],[/레오파드/,"레오파드"],[/사육장/,"사육장"],[/스튜디오/,"스튜디오"],[/행거/,"행거"],[/사다리/,"사다리"],[/트리/,"크레트리"],[/펠트/,"펠트지"],[/말피/,"말피리움"]];
+function brief(t){const l=parts(t).filter(x=>x.trim()),a=l.find(x=>SHORT.slice(0,8).some(([re])=>re.test(x)))||l[0]||"",n=SHORT.find(([re])=>re.test(a))?.[1];return(n?n+sizeOf(a):a.replace(/\s*\d+\s*개/g,"").trim().slice(0,10))+(l.length>1?" 외"+(l.length-1):"")}
+// 주문날짜: 적힌 주문일 → 주문번호 앞 8자리 → 일정을 넣은 날
+function odate(e){const d=(field(e.desc,"주문일|주문날짜|주문 날짜|주문일자").match(/(20\d\d)\D{0,3}(\d{1,2})\D{0,3}(\d{1,2})/)||[]).slice(1),n=(e.o.no.match(/^(20\d\d)(\d\d)(\d\d)/)||[]).slice(1);
+  for(const x of[d,n]){const k=x.length&&[x[0],x[1].padStart(2,"0"),x[2].padStart(2,"0")].join("-");if(k&&okDay(k))return k}return e.made||e.day}
+const saveAs=x=>[BN[G.b],x.name.replace(/\s*\d+\s*명$/,""),x.e.o?brief(x.e.o.work||x.e.title):x.e.title.replace(/^[^·]*·\s*/,"").replace(/\s*\d+\s*개/g,"").replace(/\s*\+\s*/g,"+"),kday(x.e.o?odate(x.e):x.e.day)].map(t=>t.replace(/\./g," ").trim()).filter(Boolean).join(".");
 const telOf=e=>((e.desc.match(/(?<!\d)01\d[- ]?\d{3,4}[- ]?\d{4}(?!\d)/)||[])[0]||"").replace(/\D/g,""),has=(e,n)=>KIND.find(k=>k[0]===n)[1].test(e.o.work||e.title);
 const G={b:"",r:"day",k:"",no:new Set()},BN={pla:"플랜테",mon:"몬스터파크"};
 function people(){
@@ -500,7 +506,7 @@ actions에 넣을 수 있는 것:
 {"do":"update","n":번호,"date":"YYYY-MM-DD","time":"HH:MM","mins":분,"title":"새 제목 전체"}  (바꾸는 것만 넣는다)
 {"do":"memo","n":번호,"text":"일정 설명에 덧붙일 말"}
 {"do":"add","date":"YYYY-MM-DD","time":"HH:MM","mins":분,"title":"제목","tel":"전화번호 또는 빈칸","memo":"메모 또는 빈칸"}
-{"do":"order","date":"발송기한 YYYY-MM-DD","name":"이름","tel":"전화번호","no":"주문번호","work":"작품과 사이즈와 수량, 여러 개면 + 로 나눔","layout":"레이아웃","extra":"추가상품","goods":상품금액 숫자,"ship":배송비 숫자(무료는 0),"addr":"주소","ask":"요청사항"}  (플랜테갤러리 제작 주문 추가. 모르는 칸은 뺀다)
+{"do":"order","date":"발송기한 YYYY-MM-DD","name":"이름","tel":"전화번호","no":"주문번호","ordered":"주문한 날 YYYY-MM-DD","work":"작품과 사이즈와 수량, 여러 개면 + 로 나눔","layout":"레이아웃","extra":"추가상품","goods":상품금액 숫자,"ship":배송비 숫자(무료는 0),"addr":"주소","ask":"요청사항"}  (플랜테갤러리 제작 주문 추가. 모르는 칸은 뺀다)
 규칙:
 - 플랜테갤러리 주문은 add가 아니라 order로 넣는다. 주문 하나에 order 하나다. 금액과 레이아웃은 대표가 준 것만 쓰고 지어내지 않는다. 발송기한이 없으면 날짜를 묻는다. 목록에 같은 주문번호나 같은 이름과 작품이 있으면 넣지 말고 이미 있다고 말한다.
 - 제목 형식은 "[손님] 이름 2명 · 수업 이름 1개" 또는 "[체험단] 이름 1명 · 수업 이름". 수정할 때도 형식을 지키고 부탁받지 않은 부분은 그대로 둔다.
@@ -523,7 +529,7 @@ function check(a,refs){
     const old=all.find(e=>e.o&&(no&&e.o.no?e.o.no===no:!e.o.ship&&e.o.name===name&&bare(e.o.work)===bare(work)));if(old)throw`이미 있는 주문이라 넣지 않았어요: ${mdw(old.day)} ${old.title}`;
     const g=num("goods"),s=num("ship"),lay=v("layout"),title=["[플랜테갤러리] "+name,work,lay||"레이아웃 미정"].join(" · ");
     return{do:"order",key:no||name+bare(work),title,a:at(a.date,"00:00"),b:at(a.date,"00:00")+DAY,text:`주문 추가: ${mdw(a.date)} ${title}${g!=null?", "+won(g+(s||0)):""}`,
-      desc:[["이름",name],["전화번호",v("tel")],["주문번호",no],["작품",work],["레이아웃",lay],["추가상품",v("extra")||"없음"],["상품금액",g!=null?won(g):""],["배송비",s==null?"":s?won(s):"무료"],["주소",v("addr")],["요청사항",v("ask")],["발송기한",a.date]].filter(x=>x[1]).map(x=>x.join(": ")).join("\n")}}
+      desc:[["이름",name],["전화번호",v("tel")],["주문번호",no],["주문일",okDay(v("ordered"))?v("ordered"):""],["작품",work],["레이아웃",lay],["추가상품",v("extra")||"없음"],["상품금액",g!=null?won(g):""],["배송비",s==null?"":s?won(s):"무료"],["주소",v("addr")],["요청사항",v("ask")],["발송기한",a.date]].filter(x=>x[1]).map(x=>x.join(": ")).join("\n")}}
   if(a?.do==="add"){
     const title=String(a.title||"").trim().slice(0,200),mins=Math.round(+a.mins||60);
     if(!title||!okDay(a.date)||!okTime(a.time)||mins<10||mins>720)throw"추가할 날짜나 시간을 알아듣지 못했어요. 다시 말씀해 주세요.";
