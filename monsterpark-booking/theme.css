@@ -98,3 +98,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
 @media(max-width:379px){.picks .ck{gap:8px;padding:12px 10px}.picks .ck .th{width:68px;height:68px}.picks .ck>span>b{font-size:15px}.picks .ck>span>span.r2{font-size:12px}.picks .ck>span>span.r2 .lv{margin-right:5px;padding-right:6px;gap:4px}}
 .cl .a span{flex-basis:100%}.tp b{min-height:2.7em}
 #bClass .grp:not(:first-child){margin-top:22px}#bClass .rows{margin-top:8px}
+#call{position:fixed;z-index:20;left:0;right:0;bottom:0;display:grid;grid-template-columns:1fr 1.25fr;gap:8px;padding:9px 14px calc(9px + env(safe-area-inset-bottom));background:#0a0a0a;border-top:4px solid #d81f26}#call[hidden]{display:none}
+#call a{display:grid;place-items:center;min-height:50px;border-radius:13px;font-weight:800;font-size:17px;text-decoration:none}#call .c1{background:#fff;color:#111}#call .c2{background:#ffc81f;color:#111}
+body.hascall .foot{padding-bottom:calc(120px + env(safe-area-inset-bottom))}body.hascall .toast{bottom:96px}
+@media(max-width:345px){.picks .ck{gap:7px;padding:11px 8px}.picks .ck .th{width:54px;height:54px}.picks .ck>span>span.r2{font-size:11px}.picks .ck>span>span.r2 .lv{font-size:11px;margin-right:4px}.picks .ck>span>b{font-size:14.5px}}
