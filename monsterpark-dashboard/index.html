@@ -151,6 +151,20 @@ details{margin:2px 0}details+details{border-top:1px solid var(--line)}.slot.solo
 #td{border:2px solid var(--ink);border-radius:16px;padding:14px;margin:-6px 0 20px;max-width:620px}#tm{display:block;width:100%;margin-top:4px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:inherit;font:inherit}
 #tr button,#tg button,#gc button{min-height:44px;padding:0 14px;border:1.5px solid var(--line);border-radius:10px;font-size:15px;font-weight:600}#tr [aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}#tg #ts{min-height:48px;padding:0 18px;border:0;background:#d81f26;color:#fff;font-weight:700;font-size:16px}#tg button:disabled{opacity:.5}#gc div{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:0 0 8px}#gc b{min-width:5.2em}#tn,#gn{margin:8px 0 0}
 .todo{border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin:0 0 14px}.todo b{font-weight:700}.todo ul{margin:6px 0 0;padding-left:20px}
+/* 예약 페이지와 같은 카드: 이름, 수업, 등급 순서에 사진은 오른쪽 */
+.slot{padding:12px 0;gap:10px}.slot>time{padding-top:14px;font:400 17px/1.2 "Black Han Sans","Pretendard Variable",sans-serif}.slot .seats{margin:0 0 8px}
+#day details,.ld details{background:var(--bg);border:1.5px solid var(--line);border-left:5px solid var(--c);border-radius:14px;margin:0 0 8px;padding:0 12px}details+details{border-top:1.5px solid var(--line)}#day details[open],.ld details[open]{border-color:var(--ink);border-left-color:var(--c)}
+summary{gap:12px;padding:12px 0;align-items:center}summary .tx{flex:1;min-width:0}
+.r1 b{font-size:17px;line-height:1.35}.r2{margin-top:3px;font-size:15px;line-height:1.4}
+.lvr{display:flex;flex-wrap:wrap;align-items:center;gap:4px 7px;margin-top:6px;font-size:13px;font-weight:500;color:var(--sub)}
+.lv{display:inline-flex;flex:none;align-items:center;gap:5px;font-style:normal;font-weight:800;font-size:12px;line-height:1;padding:3px 8px 3px 3px;border-radius:99px;white-space:nowrap;color:#111;background:#fff;border:1.5px solid #111}
+.lv u{display:grid;place-items:center;flex:none;width:18px;height:18px;border-radius:50%;text-decoration:none;font-size:11px;color:#fff;background:#d81f26}
+.lv.l2 u{background:#1f6fd1}.lv.l3 u{background:#ffc81f;color:#111}.lv.l4 u{background:#0a0a0a;color:#ffc81f}.lv.l5 u{background:#6a3fc4}
+.wh{display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px;margin-top:7px}.wh:empty{display:none}.r3 .tg{padding:2px 8px;border-radius:6px;font-size:13px;font-weight:700;color:var(--ink);border:1.5px solid var(--line)}.r3 .tg.guest{background:#d81f26;border-color:#d81f26;color:#fff}.r3 .tg.rev{background:#ffc81f;border-color:#ffc81f;color:#17181c}
+.mo{display:inline-block;margin-top:7px;font-size:14px;font-weight:600;color:var(--sub);text-underline-offset:3px}.mo::after{content:"자세히 보기"}details[open]>summary .mo::after{content:"접기"}
+.ph{flex:none;display:grid;gap:6px}summary .ph .pic,summary .ph .pic.sq{width:84px;height:84px;border-radius:12px;border:1.5px solid var(--line)}summary .ph.two .pic{width:62px;height:62px}
+.info{border-top:1px solid var(--line);padding:10px 0 12px}#next .pic{border-radius:22px}.todo{border:2px solid var(--ink);border-radius:14px}
+@media(max-width:680px){.slot{gap:8px}.slot>time{font-size:15px}#day details,.ld details{padding:0 10px}summary{gap:8px}summary .ph .pic,summary .ph .pic.sq{width:68px;height:68px}summary .ph.two .pic{width:54px;height:54px}}
 .wrap{padding-bottom:120px}
 #pic{flex:none;width:48px;height:48px;border-radius:14px;background:#26282d;display:grid;place-items:center}#tray{display:flex;gap:8px;overflow-x:auto;padding:2px 0 10px}#tray button{flex:none;position:relative;height:60px;min-width:60px;max-width:150px;border-radius:10px;background:#26282d;font-size:14px;padding:0 26px 0 10px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}#tray img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}#tray i{position:absolute;right:3px;top:3px;width:22px;height:22px;border-radius:50%;background:#000c;font-style:normal;line-height:21px;text-align:center}.m dl{margin:4px 0 0;font-size:15px;color:#c9ccd2}.m dl div{display:flex;gap:8px}.m dt{flex:none;width:5em}.m dd{margin:0}
 #chat{position:fixed;z-index:5;left:0;right:0;bottom:0;background:#0a0a0a;color:#fff;border-top:4px solid #d81f26;padding:10px max(12px,calc((100vw - 860px)/2)) 12px}
@@ -218,14 +232,19 @@ try{const p=JSON.parse(localStorage.getItem("mp-cal-pref")||"{}");if(["month","w
 const save=()=>{try{localStorage.setItem("mp-cal-pref",JSON.stringify({brand:S.brand,view:S.view,off:[...off]}))}catch{}};
 const raw=new Map(),stamp=new Map(),watches=new Map(),seq=new Map(),open=new Set();
 // 수업 이름이 들어 있으면 그 수업 사진을 붙인다
-const PICS=[[/무드등/,"lamp"],[/이브이/,"eevee"],[/팽도리/,"piplup"],[/메타몽/,"ditto"],[/(이상해씨 ?)?(크리스마스 ?)?트리/,"tree"],[/리스/,"wreath"],[/이상해씨/,"pot"],[/테라리움/,"terra"],[/압화/,"pressed"],[/만보/,"manbo"],[/포켓몬 ?카드/,"card"]];
+const PICS=[[/스테인드/,"glass"],[/무드등/,"lamp"],[/이브이/,"eevee"],[/팽도리/,"piplup"],[/메타몽/,"ditto"],[/(이상해씨 ?)?(크리스마스 ?)?트리/,"tree"],[/리스/,"wreath"],[/이상해씨/,"pot"],[/테라리움/,"terra"],[/압화/,"pressed"],[/만보/,"manbo"],[/포켓몬 ?카드/,"card"]];
 const parts=t=>t.split(/\s*[+,/]\s*/),pics=e=>e.cat==="pla"?[]:[...new Set(parts(e.title).map(t=>PICS.find(([r])=>r.test(t))?.[1]).filter(Boolean))];
 const img=n=>h("img",{class:"pic",src:`t/${n}.webp`,alt:"",width:52,height:52});
+
+// 난이도 등급: 예약 페이지(book.html)의 lv와 같은 숫자. 바꾸면 둘 다 바꾼다
+const LV={eevee:1,piplup:1,wreath:1,ditto:1,terra:1,card:1,glass:1,tree:2,pot:2,pressed:3,manbo:3,lamp:4},LVN=["","몬스터볼","수퍼볼","하이퍼볼","럭셔리볼","마스터볼"],LVA=["","5~8세도 가능","초등학생부터","중학생부터","성인부터","전문가 코스"];
+const lvl=(n,age)=>h("span",{class:"lvr"},h("i",{class:"lv l"+n},h("u",{},n),LVN[n]),age&&h("span",{},LVA[n]));
+function classes(e,t){const l=parts(t).filter(x=>x.trim()).map(x=>[x.trim(),LV[PICS.find(([r])=>r.test(x))?.[1]]]);return l.length>1?l.map(([x,n])=>[h("span",{class:"r2"},x),n&&lvl(n)]):l.map(([x,n])=>[h("span",{class:"r2"},x),n&&lvl(n,true)])}
 
 /* ---------- 매출과 플랜테 주문 ----------
    일정에 적힌 금액이 먼저이고, 없을 때만 가격표로 어림한다(est). 가격이 바뀌면 여기 숫자를 고친다. */
 const BOARD=false,MONEY=true,won=n=>n.toLocaleString("ko-KR")+"원";
-const FEE={lamp:5e4,eevee:3e4,piplup:4e4,ditto:5e4,tree:6e4,wreath:4e4,pot:6e4,terra:4e4,pressed:7e4,manbo:45e3,card:3e4};
+const FEE={lamp:5e4,eevee:3e4,piplup:4e4,ditto:5e4,tree:6e4,wreath:4e4,pot:6e4,terra:4e4,pressed:7e4,manbo:45e3,card:3e4,glass:4e4};
 const LAY=[["가암코그암가","gacc",1e4],["코그암그","cgg",1e4],["참암맹그","cmg",1e4],["맹암맹","mam",5e3],["가암가","gag",5e3],["가암맹","gam",5e3],["맹가","mg",1e4],...[1,2,3,4].map(n=>[`우승작 ${n}회`,"w"+n,1e4,`우승작\\s*(?:제\\s*)?${n}\\s*회?|${n}\\s*회\\s*우승작`]),["코코넛 그루터기","coco",5e3,"코코넛\\s*그루터기"],["맹그로브","mang",0],["암석","rock",0],["그루터기","stump",0],["대나무","bamboo",0],["참나무","oak",0],["가지","branch",0,"(?<!\\d\\s?|여러\\s?)가지"]].map(x=>[...x.slice(0,3),new RegExp(x[3]||x[0],"g")]);
 const TREE=[["가지","t_branch",1e4],["참나무","t_oak",18e3],["대나무","t_bamboo",18e3],["암석","t_rock",18e3],["그루터기","t_stump",18e3],["코코넛","t_coco",2e4]],TREES=/(가지|참나무|대나무|암석|그루터기|코코넛)\s*(?:미니\s*)?(?:크레\s*)?트리/g,EXTRA=/(?:가지|참나무|대나무|암석|그루터기|코코넛)?\s*(?:미니\s*)?(?:크레\s*트리|트리|크레\s*행거|행거|사다리)|펠트지?/g;
 // [이름, 사진, 배송비, 크기별 가격 또는 한 가격, 레이아웃 추가금 여부]
@@ -335,13 +354,13 @@ function snsLinks(e){
   const m=t.match(/^([a-z0-9_.]{4,30})(?=[ ,])/i);if(m&&/[a-z_]/i.test(m[1]))insta(m[1]);
   return o}
 function item(e){
-  const nm=CATS.find(c=>c[0]===e.cat)[1],o=e.o,g=!o&&e.title.match(/^(.+?\s+\d+\s*명)\s*·\s*(.+)$/),P=o?o.img&&psq(o.img):pics(e).slice(0,1).map(img);
+  const nm=CATS.find(c=>c[0]===e.cat)[1],o=e.o,g=!o&&e.title.match(/^(.+?\s+\d+\s*명)\s*·\s*(.+)$/),P=o?o.img&&psq(o.img):pics(e).slice(0,2).map(img);
   const lay=o&&(o.ls.map(x=>x[0]).join(", ")||o.L),ex=o&&(o.F||o.as.map(x=>x[0]).join(", "));
   const d=h("details",{c:e.cat,open:open.has(e.id)},
-    h("summary",{"data-k":"e"+e.id},P||null,h("span",{},
-      h("span",{class:"r1"},h("b",{},o?o.name||e.title:g?g[1]:e.title,e.isNew&&h("span",{class:"new"},"새 일정")),h("u")),
-      o?[(o.work&&h("span",{class:"r2"},o.work)),(lay&&(!o.plain||!o.work)||!o.plain)&&h("span",{class:"r2"},"레이아웃 ",h("em",{},lay||"적혀 있지 않음")),(ex||!o.plain)&&h("span",{class:"r3"},"추가상품 ",ex?h("em",{},ex):o.none?"없음":"적혀 있지 않음")]:g&&h("span",{class:"r2"},g[2]),
-      !(o&&e.ad)&&h("span",{class:"r3"},h("i",{class:"d"})," ",e.ad?nm:o?`${e.time}~${e.end}`:`${nm}, ${e.end}까지`),!BOARD&&e.cat==="rev"&&h("span",{class:"sns"},snsLinks(e).map(([n,u])=>h("a",{href:u,target:"_blank",rel:"noopener noreferrer"},n))),null)),
+    h("summary",{"data-k":"e"+e.id},h("span",{class:"tx"},
+      h("span",{class:"r1"},h("b",{},o?o.name||e.title:g?g[1]:e.title,e.isNew&&h("span",{class:"new"},"새 일정"))),
+      o?[(o.work&&h("span",{class:"r2"},o.work)),(lay&&(!o.plain||!o.work)||!o.plain)&&h("span",{class:"r2"},"레이아웃 ",h("em",{},lay||"적혀 있지 않음")),(ex||!o.plain)&&h("span",{class:"r3"},"추가상품 ",ex?h("em",{},ex):o.none?"없음":"적혀 있지 않음")]:g?classes(e,g[2]):pics(e).length>0&&LV[pics(e)[0]]&&lvl(LV[pics(e)[0]],true),
+      !(o&&e.ad)&&h("span",{class:"r3 wh"},!o&&h("em",{class:"tg "+e.cat},nm),e.ad?null:`${e.time}~${e.end}`),!BOARD&&e.cat==="rev"&&h("span",{class:"sns"},snsLinks(e).map(([n,u])=>h("a",{href:u,target:"_blank",rel:"noopener noreferrer"},n))),h("u",{class:"mo"})),P&&(!Array.isArray(P)||P.length)?h("span",{class:"ph"+(P.length>1?" two":"")},P):null),
     h("div",{class:"info"},o?orderInfo(e):[e.desc&&h("p",{},linked(e.desc)),e.m&&h("p",{},"예상 매출 ",h("b",{},won(e.m.g)),e.m.est?" 수업료로 어림":"")],e.loc&&h("p",{},"장소: "+e.loc),e.url&&h("a",{class:"go",href:e.url,target:"_blank",rel:"noopener"},"구글 캘린더에서 열기")));
   d.addEventListener("toggle",()=>d.open?open.add(e.id):open.delete(e.id));return d}
 function slots(list,k){
