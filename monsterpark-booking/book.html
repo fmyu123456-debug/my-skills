@@ -504,15 +504,15 @@ async function sendBooking(data){
  const j=await r.json();if(!j.ok){const e=new Error(j.error||'fail');e.code=j.code;e.left=j.left;e.item=j.name;throw e}return j}
 window.sendBooking=sendBooking;
 // 같은 시간에 겹치는 인원 제한: 서버가 최종으로 막고, 화면은 미리 마감을 보여 준다
-window.seats={cap:8,gap:10,step:10,open:0,close:1440,busy:null,stock:null,
+window.seats={cap:8,gap:10,step:10,open:600,close:1201,busy:null,stock:null,
  pool(n){const p=(this.stock||[]).find(p=>p.names.some(x=>n.includes(x)));return p&&p.left!=null?p:null},
- async load(){try{const r=await fetch(BOOK_API+'?slots=1');const j=await r.json();if(j.ok&&j.busy){this.cap=j.cap;this.gap=j.gap;this.step=j.step;this.open=j.open;this.close=j.close;this.stock=j.stock||null;this.busy=j.busy}}catch(_){}
+ async load(){try{const r=await fetch(BOOK_API+'?slots=1');const j=await r.json();if(j.ok&&j.busy){this.cap=j.cap;this.gap=j.gap;this.step=j.step;this.open=Math.max(600,j.open);this.close=Math.min(1201,j.close);this.stock=j.stock||null;this.busy=j.busy}}catch(_){}
   document.dispatchEvent(new Event('seats'))},
  left(date,m,len){const day=k=>{const x=new Date(date+'T00:00:00Z');x.setUTCDate(x.getUTCDate()+k);return this.busy&&this.busy[x.toISOString().slice(0,10)]||{}},d=[day(0),day(1)];let n=0;for(let t=m;t<m+len+this.gap;t+=this.step)n=Math.max(n,d[t/1440|0][t%1440]||0);return Math.max(0,this.cap-n)},
- // 시작 시간 전체. 낮·저녁을 먼저, 새벽·아침을 뒤에 둔다
+ // 시작 시간은 10:00~20:00, 10분 단위
  list(date,len,people,cur,after=-1){const a=[];for(let m=this.open;m<this.close;m+=this.step)if(m>after)a.push(m);
   const g=(t,f)=>{const x=a.filter(f);return x.length?`<optgroup label="${t}">${x.map(m=>this.opt(date,m,len,people,cur)).join('')}</optgroup>`:''};
-  return a.length?'<option value="">시간</option>'+g('오전',m=>m>=600&&m<720)+g('오후',m=>m>=720&&m<1080)+g('저녁',m=>m>=1080)+g('새벽·이른 아침',m=>m<600):'<option value="">가능한 시간이 없어요</option>'},
+  return a.length?'<option value="">시간</option>'+g('오전',m=>m>=600&&m<720)+g('오후',m=>m>=720&&m<1080)+g('저녁',m=>m>=1080):'<option value="">가능한 시간이 없어요</option>'},
  opt(date,m,len,people,cur){const v=String(m/60|0).padStart(2,'0')+':'+String(m%60).padStart(2,'0');
   if(!date||!this.busy)return `<option value="${v}"${v===cur?' selected':''}>${v}</option>`;
   const l=this.left(date,m,len),no=l<people;
