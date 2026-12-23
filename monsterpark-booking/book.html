@@ -510,9 +510,9 @@ window.seats={cap:8,gap:10,step:10,open:0,close:1440,busy:null,stock:null,
   document.dispatchEvent(new Event('seats'))},
  left(date,m,len){const day=k=>{const x=new Date(date+'T00:00:00Z');x.setUTCDate(x.getUTCDate()+k);return this.busy&&this.busy[x.toISOString().slice(0,10)]||{}},d=[day(0),day(1)];let n=0;for(let t=m;t<m+len+this.gap;t+=this.step)n=Math.max(n,d[t/1440|0][t%1440]||0);return Math.max(0,this.cap-n)},
  // 시작 시간 전체. 낮·저녁을 먼저, 새벽·아침을 뒤에 둔다
- list(date,len,people,cur,after=-1){const a=[];for(let m=this.open;m<this.close;m+=30)if(m>after)a.push(m);
+ list(date,len,people,cur,after=-1){const a=[];for(let m=this.open;m<this.close;m+=this.step)if(m>after)a.push(m);
   const g=(t,f)=>{const x=a.filter(f);return x.length?`<optgroup label="${t}">${x.map(m=>this.opt(date,m,len,people,cur)).join('')}</optgroup>`:''};
-  return a.length?'<option value="">시간</option>'+g('오전 10시 이후',m=>m>=600)+g('새벽·이른 아침',m=>m<600):'<option value="">가능한 시간이 없어요</option>'},
+  return a.length?'<option value="">시간</option>'+g('오전',m=>m>=600&&m<720)+g('오후',m=>m>=720&&m<1080)+g('저녁',m=>m>=1080)+g('새벽·이른 아침',m=>m<600):'<option value="">가능한 시간이 없어요</option>'},
  opt(date,m,len,people,cur){const v=String(m/60|0).padStart(2,'0')+':'+String(m%60).padStart(2,'0');
   if(!date||!this.busy)return `<option value="${v}"${v===cur?' selected':''}>${v}</option>`;
   const l=this.left(date,m,len),no=l<people;
