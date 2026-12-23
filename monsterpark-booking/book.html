@@ -504,7 +504,7 @@ async function sendBooking(data){
  const j=await r.json();if(!j.ok){const e=new Error(j.error||'fail');e.code=j.code;e.left=j.left;e.item=j.name;throw e}return j}
 window.sendBooking=sendBooking;
 // 같은 시간에 겹치는 인원 제한: 서버가 최종으로 막고, 화면은 미리 마감을 보여 준다
-window.seats={cap:8,gap:20,step:10,open:0,close:1440,busy:null,stock:null,
+window.seats={cap:8,gap:10,step:10,open:0,close:1440,busy:null,stock:null,
  pool(n){const p=(this.stock||[]).find(p=>p.names.some(x=>n.includes(x)));return p&&p.left!=null?p:null},
  async load(){try{const r=await fetch(BOOK_API+'?slots=1');const j=await r.json();if(j.ok&&j.busy){this.cap=j.cap;this.gap=j.gap;this.step=j.step;this.open=j.open;this.close=j.close;this.stock=j.stock||null;this.busy=j.busy}}catch(_){}
   document.dispatchEvent(new Event('seats'))},
