@@ -23,9 +23,9 @@ const STOCK = [
 ];
 
 function doPost(e) {
-  let ask = null, who = null, my = null;
-  try { const q = JSON.parse(e.postData.contents); ask = q.board; who = q.staff; my = q.mine; } catch (err) { /* 아래에서 예약으로 처리 */ }
-  if (who !== undefined && who !== null) return out(staff(String(who)));
+  let ask = null, who = null, my = null, mark = null;
+  try { const q = JSON.parse(e.postData.contents); ask = q.board; who = q.staff; my = q.mine; mark = q.mark; } catch (err) { /* 아래에서 예약으로 처리 */ }
+  if (who !== undefined && who !== null) return out(mark ? visit(String(who), mark) : staff(String(who)));
   if (ask !== undefined && ask !== null) return out(board(String(ask)));
 
   if (my !== undefined && my !== null) return out(mine(my));
@@ -192,7 +192,7 @@ function board(key) {
     const list = CalendarApp.getDefaultCalendar().getEvents(from, to).filter(function (ev) {
       return /^\s*\[(손님|체험단|몬스터파크)\]/.test(ev.getTitle());
     }).map(function (ev) {
-      const memo = (ev.getDescription() || '').match(/요청사항: ([\s\S]*?)(?=\n신청: |$)/);
+      const memo = (ev.getDescription() || '').match(/요청사항: ([\s\S]*?)(?=\n(?:신청|방문확인): |$)/);
       const day = ev.isAllDayEvent();
       return { t: hide(ev.getTitle()), a: (day ? ev.getAllDayStartDate() : ev.getStartTime()).getTime(), b: (day ? ev.getAllDayEndDate() : ev.getEndTime()).getTime(),
         d: day, c: ev.getDateCreated().getTime(), m: memo ? hide(memo[1].replace(/<[^>]+>/g, ' ')).trim() : '' };
@@ -263,14 +263,43 @@ function staff(key) {
       return (n ? /^\s*\[(손님|체험단|몬스터파크)\]/ : /^\s*\[플랜테/).test(ev.getTitle());
     }).map(function (ev) {
       const text = (ev.getDescription() || '').replace(/<br\s*\/?>|<\/(p|li|div)>/gi, '\n'), day = ev.isAllDayEvent();
-      const memo = (text.match(/(?:^|\n)요청사항: ([\s\S]*?)(?=\n(?:신청|발송기한|메모): |$)/) || [])[1], more = n ? '' : (text.match(/(?:^|\n)추가상품: ([^\n]*)/) || [])[1];
+      const memo = (text.match(/(?:^|\n)요청사항: ([\s\S]*?)(?=\n(?:신청|발송기한|메모|방문확인): |$)/) || [])[1], more = n ? '' : (text.match(/(?:^|\n)추가상품: ([^\n]*)/) || [])[1];
+      const seen = text.match(/(?:^|\n)[ \t]*방문확인:[ \t]*(안 )?왔어요/);
       return { t: hide(ev.getTitle()), a: (day ? ev.getAllDayStartDate() : ev.getStartTime()).getTime(), b: (day ? ev.getAllDayEndDate() : ev.getEndTime()).getTime(), d: day,
+        id: n && !day ? ev.getId() : '', v: seen ? (seen[1] ? 2 : 1) : 0,
         m: [more && more.trim() !== '없음' ? '추가상품: ' + hide(more) : '', memo ? '요청사항: ' + hide(memo) : ''].filter(Boolean).join('\n') };
     });
     const res = { ok: true, brand: brand, days: days, list: list, at: Date.now() };
     try { cache.put('staff-' + n, JSON.stringify(res), 30); } catch (err) { /* 너무 길면 저장하지 않음 */ }
     return res;
   } catch (err) { return { ok: false, code: 'error' }; }
+}
+
+// 몬스터파크 직원이 누른 '왔어요 / 안 왔어요'를 캘린더 일정 설명에 한 줄로 적습니다. v: 1 왔어요, 2 안 왔어요, 0 지우기
+// 몬스터파크 직원 열쇠로, 지난 7일부터 오늘까지의 수업 일정에만 적을 수 있습니다.
+function visit(key, mark) {
+  const cache = CacheService.getScriptCache(), v = Number(mark.v);
+  const miss = Number(cache.get('staff-miss')) || 0;
+  if (miss >= 30) return { ok: false, code: 'locked' };
+  if ([0, 1, 2].indexOf(v) < 0) return { ok: false, code: 'input' };
+  const lock = LockService.getScriptLock();
+  if (!lock.tryLock(20000)) return { ok: false, code: 'busy' };
+  try {
+    const sh = sheet().getParent().getSheetByName('공유');
+    const pass = sh ? String(sh.getRange(4, 2).getValue()).trim() : '';
+    if (pass.length < 6 || pass !== key.trim()) { cache.put('staff-miss', String(miss + 1), 600); return { ok: false, code: 'key' }; }
+    const ev = CalendarApp.getDefaultCalendar().getEventById(String(mark.id || ''));
+    const today = new Date(Utilities.formatDate(new Date(), 'Asia/Seoul', 'yyyy-MM-dd') + 'T00:00:00+09:00').getTime(), DAY = 86400000;
+    if (!ev || ev.isAllDayEvent() || !/^\s*\[(손님|체험단|몬스터파크)\]/.test(ev.getTitle())) return { ok: false, code: 'none' };
+    const at = ev.getStartTime().getTime();
+    if (at < today - 7 * DAY || at >= today + DAY) return { ok: false, code: 'day' };
+    const old = (ev.getDescription() || '').replace(/(?:\r?\n|<br\s*\/?>)?[ \t]*방문확인:[ \t]*(안 )?왔어요/g, '');
+    const line = ['', '방문확인: 왔어요', '방문확인: 안 왔어요'][v];
+    ev.setDescription(line ? old + (old ? (/<[a-z]/i.test(old) ? '<br>' : '\n') : '') + line : old);
+    cache.remove('staff-1');
+    cache.remove('board');
+    return { ok: true, v: v };
+  } catch (err) { return { ok: false, code: 'error' }; } finally { lock.releaseLock(); }
 }
 
 function doGet(e) {

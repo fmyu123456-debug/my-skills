@@ -159,6 +159,7 @@ details{margin:2px 0}details+details{border-top:1px solid var(--line)}.slot.solo
 #day details,.ld details{background:var(--bg);border:1.5px solid var(--line);border-left:5px solid var(--c);border-radius:14px;margin:0 0 8px;padding:0 12px}details+details{border-top:1.5px solid var(--line)}#day details[open],.ld details[open]{border-color:var(--ink);border-left-color:var(--c)}
 summary{gap:12px;padding:12px 0;align-items:center}summary .tx{flex:1;min-width:0}
 .r1 b{font-size:17px;line-height:1.35}.r2{margin-top:3px;font-size:15px;line-height:1.4}
+summary:has(.vis){flex-wrap:wrap}.vis{flex:1 1 100%;display:grid;grid-template-columns:1fr 1fr;gap:8px}.vis button{min-height:48px;padding:0 6px;text-align:center;border:1.5px solid var(--line);border-radius:10px;background:var(--bg);color:inherit;font:inherit;font-size:15px;font-weight:700;white-space:nowrap;cursor:pointer}.vis .v1[aria-pressed=true]{background:#1e7a46;border-color:#1e7a46;color:#fff}.vis .v2[aria-pressed=true]{background:#d81f26;border-color:#d81f26;color:#fff}.vis i{grid-column:1/-1;font-style:normal;font-size:14px;font-weight:600;color:var(--red,#d81f26)}.vsum{margin:0 0 12px;font-weight:700}.ev.seen2 span{text-decoration:line-through;opacity:.65}.ev.seen1 span{opacity:.75}
 .lvr{display:flex;flex-wrap:wrap;align-items:center;gap:4px 7px;margin-top:6px;font-size:13px;font-weight:500;color:var(--sub)}
 .lv{display:inline-flex;flex:none;align-items:center;gap:5px;font-style:normal;font-weight:800;font-size:12px;line-height:1;padding:3px 8px 3px 3px;border-radius:99px;white-space:nowrap;color:#111;background:#fff;border:1.5px solid #111}
 .lv u{display:grid;place-items:center;flex:none;width:18px;height:18px;border-radius:50%;text-decoration:none;font-size:11px;color:#fff;background:#d81f26}
@@ -280,6 +281,9 @@ function cat(tag,title){
 function plain(s){
   if(!/<[a-z/]/i.test(s))return s;
   const d=new DOMParser().parseFromString(s.replace(/<br\s*\/?>|<\/(p|li|div)>/gi,"\n"),"text/html");return d.body.textContent}
+// 방문 확인: 설명의 "방문확인: 왔어요 / 안 왔어요" 한 줄로 적어 대표와 직원 화면이 같은 것을 본다
+const VIS=["","왔어요","안 왔어요"],VRE=/(?:\r?\n|<br\s*\/?>)?[ \t]*방문확인:[ \t]*(안 )?왔어요/g,vp=new Map(),vbad=new Set();
+const visOf=t=>{const m=[...String(t).matchAll(VRE)].at(-1);return m?m[1]?2:1:0},withVis=(t,v)=>{t=String(t||"").replace(VRE,"");return v?t+(t?/<[a-z]/i.test(t)?"<br>":"\n":"")+"방문확인: "+VIS[v]:t};
 const TODO=/^\s*\[할일\]\s*(플랜테|몬스터파크)/;let todo=new Map(); // 직원 할 일은 "[할일] 브랜드" 종일 일정. 달력·매출·단체 문자에는 섞지 않는다
 function norm(e){
   if(/^\s*\[할일\]/.test(e.summary||""))return null;
@@ -288,9 +292,9 @@ function norm(e){
   if(!ad&&isNaN(a))return null;
   const day=ad?e.start.date:kst(a).slice(0,10);let last=ad?add(e.end?.date||day,-1):kst(Math.max(a,b-1)).slice(0,10);if(last<day)last=day;
   return{id:e.id,s,tag,title,ad,a,b,day,last,time:ad?"종일":kst(a).slice(11,16),end:ad?"":kst(b).slice(11,16),cat:cat(tag,title),n:+(title.match(/(\d+)\s*명/)||[])[1]||0,
-    desc:plain(e.description||"").trim(),loc:e.location||"",url:/^https:\/\//.test(e.htmlLink||"")?e.htmlLink:"",isNew:Date.now()-Date.parse(e.created)<DAY,made:e.created?kst(Date.parse(e.created)).slice(0,10):""}}
+    eid:e.eid,v:visOf(e.description||""),desc:plain(e.description||"").replace(VRE,"").trim(),loc:e.location||"",url:/^https:\/\//.test(e.htmlLink||"")?e.htmlLink:"",isNew:Date.now()-Date.parse(e.created)<DAY,made:e.created?kst(Date.parse(e.created)).slice(0,10):""}}
 function rebuild(){
-  const m=new Map();for(const l of raw.values())for(const e of l){if(e.status==="cancelled")continue;const x=norm(e);if(x){if(x.cat==="pla")x.o=order(x);x.m=MONEY?x.o?x.o.m:fee(x):null;m.set(x.id+x.day,x)}}
+  const m=new Map();for(const l of raw.values())for(const e of l){if(e.status==="cancelled")continue;const x=norm(e);if(x){if(x.cat==="pla")x.o=order(x);x.m=MONEY?x.o?x.o.m:fee(x):null;{const p=vp.get(x.id);if(p){if(p.v===x.v||Date.now()-p.t>12e4)vp.delete(x.id);else x.v=p.v}}m.set(x.id+x.day,x)}}
   todo=new Map();const td=new Set();for(const l of raw.values())for(const e of l){const t=(e.summary||"").match(TODO);if(!t||e.status==="cancelled"||!e.start?.date||td.has(e.id))continue;td.add(e.id);
     const k=(t[1]==="플랜테"?"pla":"mon")+e.start.date,o=todo.get(k)||{ids:[],text:""};o.ids.push(e.id);o.text=[o.text,plain(e.description||"").trim()].filter(Boolean).join("\n");todo.set(k,o)}
   all=[...m.values()].sort((x,y)=>x.day<y.day?-1:x.day>y.day?1:(y.ad-x.ad)||x.a-y.a||x.s.localeCompare(y.s,"ko"));
@@ -322,14 +326,25 @@ function orderInfo(e){
   const o=e.o,rest=e.desc.split("\n").filter(l=>!/^\s*[-•·]?\s*(이름|성함|전화번호|연락처|휴대폰|작품|사이즈|레이아웃|추가상품|상품금액|배송비|합계)\s*[::]/.test(l)||(/연락처|전화번호|휴대폰/.test(l)&&!o.tel)).join("\n").trim();
   return[(o.ls.length||o.as.length)>0&&h("div",{class:"pic2"},o.ls.map(x=>h("figure",{class:"lay"},psq(x[1],""),x[0])),o.as.map(x=>h("figure",{},psq(x[1],""),x[0]))),
     h("dl",{},row("이름",o.name||"적혀 있지 않음"),row("전화번호",o.tel?phone(o.tel):"적혀 있지 않음"),!o.ship&&MONEY&&row("금액",cost(e.m)||"적혀 있지 않음")),rest&&h("p",{},linked(rest))]}
+const canVis=e=>!e.ad&&e.day<=today()&&brandOf(e.cat)==="mon"&&seat(e)>0&&(!BOARD||!!e.eid);
+function visRow(e){return h("span",{class:"vis",role:"group","aria-label":"왔는지 확인"},[1,2].map(v=>h("button",{type:"button",class:"v"+v,"data-k":"v"+v+e.id,"aria-pressed":String(e.v===v),onclick:ev=>{ev.preventDefault();ev.stopPropagation();setVis(e,e.v===v?0:v)}},e.v===v?v===1?"✓ 수업완료":"✕ 안 왔어요":VIS[v])),vbad.has(e.id)&&h("i",{role:"alert"},"저장하지 못했어요. 다시 눌러 주세요."))}
+// 누르면 바로 보이고, 저장이 안 되면 되돌린다
+async function setVis(e,v){
+  const was=e.v;vbad.delete(e.id);vp.set(e.id,{v,t:Date.now()});rebuild();draw();
+  try{await putVis(e,v)}catch{vp.delete(e.id);for(const l of raw.values())for(const x of l)if(x.id===e.id)x.description=withVis(x.description,was);vbad.add(e.id);rebuild();draw()}}
+/* 방문 저장 */
+async function putVis(e,v){
+  const r=await(await fetch(API,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify({staff:key,mark:{id:e.eid,v}})})).json();
+  if(!r||!r.ok||r.v!==v)throw 0;for(const l of raw.values())for(const x of l)if(x.id===e.id)x.description=withVis(x.description,v);rebuild();draw()}
+/* 방문 저장 끝 */
 function item(e){
   const nm=CATS.find(c=>c[0]===e.cat)[1],o=e.o,g=!o&&e.title.match(/^(.+?\s+\d+\s*명)\s*·\s*(.+)$/),P=o?o.img&&psq(o.img):pics(e).slice(0,2).map(img);
   const lay=o&&(o.ls.map(x=>x[0]).join(", ")||o.L),ex=o&&(o.F||o.as.map(x=>x[0]).join(", "));
-  const d=h("details",{c:e.cat,open:open.has(e.id)},
+  const d=h("details",{c:e.cat,open:open.has(e.id),class:e.v?"seen"+e.v:null},
     h("summary",{"data-k":"e"+e.id},h("span",{class:"tx"},
       h("span",{class:"r1"},h("b",{},o?o.name||e.title:g?g[1]:e.title,e.isNew&&h("span",{class:"new"},"새 일정"))),
       o?[(o.work&&h("span",{class:"r2"},o.work)),(lay&&(!o.plain||!o.work)||!o.plain)&&h("span",{class:"r2"},"레이아웃 ",h("em",{},lay||"적혀 있지 않음")),(ex||!o.plain)&&h("span",{class:"r3"},"추가상품 ",ex?h("em",{},ex):o.none?"없음":"적혀 있지 않음")]:g?classes(e,g[2]):pics(e).length>0&&LV[pics(e)[0]]&&lvl(LV[pics(e)[0]],true),
-      !(o&&e.ad)&&h("span",{class:"r3 wh"},!o&&h("em",{class:"tg "+e.cat},nm),e.ad?null:`${e.time}~${e.end}`),h("u",{class:"mo"})),P&&(!Array.isArray(P)||P.length)?h("span",{class:"ph"+(P.length>1?" two":"")},P):null),
+      !(o&&e.ad)&&h("span",{class:"r3 wh"},!o&&h("em",{class:"tg "+e.cat},nm),e.ad?null:`${e.time}~${e.end}`),h("u",{class:"mo"})),P&&(!Array.isArray(P)||P.length)?h("span",{class:"ph"+(P.length>1?" two":"")},P):null,canVis(e)&&visRow(e)),
     h("div",{class:"info"},o?orderInfo(e):[e.desc&&h("p",{},linked(e.desc)),e.m&&h("p",{},"예상 매출 ",h("b",{},won(e.m.g)),e.m.est?" 수업료로 어림":"")],e.loc&&h("p",{},"장소: "+e.loc),e.url&&h("a",{class:"go",href:e.url,target:"_blank",rel:"noopener"},"열기")));
   d.addEventListener("toggle",()=>d.open?open.add(e.id):open.delete(e.id));return d}
 function slots(list,k){
@@ -351,6 +366,7 @@ function drawDay(){
   $("day").replaceChildren(h("div",{class:"big"},h("strong",{class:ho?.off||!dow(k)?"red":null},String(+k.slice(8))),
     h("span",{},h("small",{},`${+k.slice(0,4)}년 ${+k.slice(5,7)}월`),`${W[dow(k)]}요일, ${rel}`,ho&&h("small",{class:ho.off?"red":null},ho.name))),
     ...(raw.has(k.slice(0,7))?[l.length?h("p",{class:"sum"},`일정 ${l.length}개`+(n?`, 수업 인원 ${n}명`:"")+(mo.t?`, 예상 매출 ${won(mo.t)}`:"")):h("p",{class:"none"},S.q||off.size?"조건에 맞는 일정이 없습니다.":"일정이 없는 날입니다.")]:[h("p",{class:"none"},errs.size?"일정을 읽지 못했습니다.":"일정을 불러오는 중입니다.")]),
+    ...(vl=>vl.length?[h("p",{class:"vsum"},`수업완료 ${vl.filter(e=>e.v===1).length}, 안 왔어요 ${vl.filter(e=>e.v===2).length}, 확인 전 ${vl.filter(e=>!e.v).length}`)]:[])(l.filter(canVis)),
     ...(pk.n>CAP&&S.brand!=="pla"?[h("div",{class:"warn"},h("b",{},"정원 초과 "),`${pk.time}에 ${pk.n}명이 겹칩니다. 정원은 ${CAP}명입니다.`)]:[]),
     ...["pla","mon"].filter(b=>(S.brand==="all"||S.brand===b)&&todo.has(b+k)).map(b=>h("div",{class:"todo"},h("b",{},`${b==="pla"?"플랜테갤러리":"몬스터파크"} 직원 할 일`),h("ul",{},todo.get(b+k).text.split("\n").filter(x=>x.trim()).map(x=>h("li",{},x))))),
     ...du.map(g=>h("div",{class:"warn"},h("b",{},"중복 확인 "),`${g[0].title} ${g[0].o?"주문":"예약"}이 ${g.length}건입니다: ${g.map(e=>mdw(e.day)+" "+e.time).join(", ")}`)),
@@ -365,7 +381,7 @@ function month(){
     return h("button",{class:"cell"+cls(k)+(k.slice(0,7)!==m?" out":""),"data-k":k,"aria-label":`${mdw(k)}, 일정 ${l.length}개${peak(k).n&&S.brand!=="pla"?`, 가장 붐비는 시간 ${peak(k).n}명`:""}${ho?", "+ho.name:""}`,"aria-current":k===today()?"date":null,
       onclick:ev=>pick(k,ev.target.closest(".ev")?.dataset.id)},
       h("div",{class:"top"},h("b",{class:ho?.off||!dow(k)?"red":null},String(+k.slice(8))),ho&&h("em",{class:ho.off?"red":null},ho.name)),
-      h("div",{class:"evs"},l.slice(0,cut).map(e=>h("div",{class:"ev",c:e.cat,"data-id":e.id},h("i",{class:"d"}),!e.ad&&h("time",{},e.time),h("span",{},e.title))),l.length>cut&&h("div",{class:"more"},`+${l.length-cut}`)),bar(k))})),S.brand!=="pla"&&h("p",{class:"key"},"날짜 아래 막대는 그날 가장 붐비는 시간의 인원이에요. 꽉 차면 8명이고, 수업 뒤 정리 시간 10분까지 함께 셉니다.")].filter(Boolean)}
+      h("div",{class:"evs"},l.slice(0,cut).map(e=>h("div",{class:"ev"+(e.v?" seen"+e.v:""),c:e.cat,"data-id":e.id},h("i",{class:"d"}),!e.ad&&h("time",{},e.time),h("span",{},(e.v?e.v===1?"✓ ":"✕ ":"")+e.title))),l.length>cut&&h("div",{class:"more"},`+${l.length-cut}`)),bar(k))})),S.brand!=="pla"&&h("p",{class:"key"},"날짜 아래 막대는 그날 가장 붐비는 시간의 인원이에요. 꽉 차면 8명이고, 수업 뒤 정리 시간 10분까지 함께 셉니다.")].filter(Boolean)}
 function bar(k){const{n}=peak(k);if(!n||S.brand==="pla")return null;const u=h("u");u.style.cssText=`width:${Math.min(100,n/CAP*100)}%;background:var(--${n>=CAP?"full":n>4?"mid":"ok"})`;return h("span",{class:"bar8",title:`가장 붐비는 시간 ${n}명`},u)}
 function week(){
   const st=add(S.sel,-dow(S.sel));

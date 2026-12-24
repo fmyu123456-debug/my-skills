@@ -30,6 +30,11 @@ r('<img src="plantae.svg" alt="플랜테갤러리 로고" width="172" height="17
 r('const SRV="Google Calendar",TOOL="list_events",HOL="ko.south_korea#holiday@group.v.calendar.google.com",POLL=60000', 'const POLL=300000')
 r('off=new Set(),mcp=null,', 'off=new Set(),'); r('"mp-cal-pref",', '"mp-board-pref",'); r('"mp-cal-pref")', '"mp-board-pref")')
 r('"구글 캘린더에서 열기"', '"열기"'); r('캘린더 연결 중</span>', '일정 불러오는 중</span>'); r('textContent="캘린더 연결 중"', 'textContent="일정 불러오는 중"')
+cut('/* 방문 저장 */', '/* 방문 저장 끝 */', '''/* 방문 저장 */
+async function putVis(e,v){
+  const r=await(await fetch(API,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify({staff:key,mark:{id:e.eid,v}})})).json();
+  if(!r||!r.ok||r.v!==v)throw 0;for(const l of raw.values())for(const x of l)if(x.id===e.id)x.description=withVis(x.description,v);rebuild();draw()}
+''')
 cut('/* ---------- 구글 캘린더 연결', '/* ---------- 머리 그림', '''/* ---------- 예약 서버에서 읽기 (보기 전용) ---------- */
 const API="%s",KEY="mp-board-key";let key="",lo="",hi="",busy=false;
 try{key=localStorage.getItem(KEY)||""}catch{}
@@ -95,7 +100,7 @@ cut('async function load(){', 'setInterval(()=>{if(!document.hidden)load()}', ''
   for(let m=lo;m<=hi;m=addM(m,1)){raw.set(m,[]);stamp.set(m,r.at||Date.now())}
   const seen=new Map();
   for(const x of r.list){const id=x.t+x.a,n=(seen.get(id)||0)+1;seen.set(id,n);const k=t=>x.d?{date:kst(t).slice(0,10)}:{dateTime:new Date(t).toISOString()};
-    raw.get(kst(Math.max(x.a,from)).slice(0,7))?.push({id:id+"#"+n,summary:x.t,start:k(x.a),end:k(x.b),description:x.m||""})}
+    raw.get(kst(Math.max(x.a,from)).slice(0,7))?.push({id:id+"#"+n,summary:x.t,start:k(x.a),end:k(x.b),eid:x.id,description:withVis(x.m,x.v)})}
   for(const d of r.days)if(d.list.length)raw.get(d.day.slice(0,7))?.push({id:"todo"+d.day,summary:"[할일] "+NAME[S.brand],start:{date:d.day},end:{date:add(d.day,1)},description:d.list.join("\\n")});
   say();rebuild();draw()}
 async function load(){
