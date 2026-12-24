@@ -102,3 +102,5 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
 #call a{display:grid;place-items:center;min-height:50px;border-radius:13px;font-weight:800;font-size:17px;text-decoration:none}#call .c1{background:#fff;color:#111}#call .c2{background:#ffc81f;color:#111}
 body.hascall .foot{padding-bottom:calc(120px + env(safe-area-inset-bottom))}body.hascall .toast{bottom:96px}
 @media(max-width:345px){.picks .ck{gap:7px;padding:11px 8px}.picks .ck .th{width:54px;height:54px}.picks .ck>span>span.r2{font-size:11px}.picks .ck>span>span.r2 .lv{font-size:11px;margin-right:4px}.picks .ck>span>b{font-size:14.5px}}
+#mine{scroll-margin-top:10px}.mh{font-weight:800;font-size:18px;margin:18px 0 10px}.mn{font-size:15px;margin:10px 0 0}
+.mc{display:grid;gap:3px;border:2.5px solid #111;border-radius:16px;padding:14px 16px;margin:0 0 10px;background:#fff;color:#111}.mc b{font-size:18px}.mc strong{font:400 32px/1.2 "Black Han Sans","Pretendard Variable",sans-serif;color:#d81f26}.mc span{font-size:16px}

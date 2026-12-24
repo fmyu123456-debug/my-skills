@@ -23,10 +23,12 @@ const STOCK = [
 ];
 
 function doPost(e) {
-  let ask = null, who = null;
-  try { const q = JSON.parse(e.postData.contents); ask = q.board; who = q.staff; } catch (err) { /* 아래에서 예약으로 처리 */ }
+  let ask = null, who = null, my = null;
+  try { const q = JSON.parse(e.postData.contents); ask = q.board; who = q.staff; my = q.mine; } catch (err) { /* 아래에서 예약으로 처리 */ }
   if (who !== undefined && who !== null) return out(staff(String(who)));
   if (ask !== undefined && ask !== null) return out(board(String(ask)));
+
+  if (my !== undefined && my !== null) return out(mine(my));
 
   const lock = LockService.getScriptLock();
   if (!lock.tryLock(20000)) return out({ ok: false, error: '접수가 몰려 있어요' });
@@ -198,6 +200,33 @@ function board(key) {
     const res = { ok: true, from: from.getTime(), to: to.getTime(), at: Date.now(), list: list };
     try { cache.put('board', JSON.stringify(res), 60); } catch (err) { /* 너무 길면 저장하지 않음 */ }
     return res;
+  } catch (err) { return { ok: false, code: 'error' }; }
+}
+
+// 손님이 직접 보는 '내 예약 확인'. 성함과 전화번호가 둘 다 맞는 앞으로의 예약만, 날짜·시간·수업·인원만 돌려줍니다.
+function mine(q) {
+  const flat = function (t) { return String(t == null ? '' : t).replace(/\s/g, '').toLowerCase(); };
+  const name = flat(q.name).slice(0, 40), tel = String(q.tel || '').replace(/\D/g, '');
+  if (!name || !/^0\d{8,10}$/.test(tel)) return { ok: false, code: 'input' };
+  const cache = CacheService.getScriptCache(), slot = 'mine-' + tel;
+  const miss = Number(cache.get(slot)) || 0;
+  if (miss >= 8) return { ok: false, code: 'locked' }; // 남의 번호에 이름을 마구 넣어 보기 막기 (10분)
+  try {
+    const day = function (t, f) { return Utilities.formatDate(t, 'Asia/Seoul', f); };
+    const from = new Date(day(new Date(), 'yyyy-MM-dd') + 'T00:00:00+09:00'), seen = {};
+    const list = CalendarApp.getDefaultCalendar().getEvents(from, new Date(from.getTime() + 120 * 86400000)).map(function (ev) {
+      const title = ev.getTitle(), kind = title.match(/^\s*\[(손님|체험단|몬스터파크)\]/);
+      if (!kind || ev.isAllDayEvent()) return null;
+      const text = (ev.getDescription() || '').replace(/<br\s*\/?>|<\/(p|li|div)>/gi, '\n').replace(/<[^>]+>/g, '').replace(/&nbsp;/g, ' ');
+      const line = function (k) { const m = text.match(new RegExp('(?:^|\\n)[ \\t]*' + k + '[ \\t]*:[ \\t]*([^\\n]*)')); return m ? m[1].trim() : ''; };
+      if (line('전화번호').replace(/\D/g, '') !== tel || flat(line('성함')) !== name) return null;
+      const s = ev.getStartTime(), key = s.getTime() + '|' + title;
+      if (seen[key]) return null;
+      seen[key] = true;
+      return { a: s.getTime(), date: day(s, 'yyyy-MM-dd'), time: day(s, 'HH:mm'), end: day(ev.getEndTime(), 'HH:mm'), cls: line('수업'), people: line('인원') };
+    }).filter(Boolean).sort(function (x, y) { return x.a - y.a; });
+    if (!list.length) { cache.put(slot, String(miss + 1), 600); return { ok: false, code: 'none' }; }
+    return { ok: true, list: list };
   } catch (err) { return { ok: false, code: 'error' }; }
 }
 

@@ -176,8 +176,8 @@ a.cl .go{font-size:14px;font-weight:700;color:var(--g);margin-top:6px}
    <h1 class="rv">몬스터파크에 와 주셔서<br>감사해요</h1>
    <p class="rv">지금은 “부산 크리스마스에 뭐 하지?” 찾아보는 분들이 제일 많은 때예요. 그분들이 찾기 쉬운 말과 사진, 포스터를 한곳에 모아 두었어요. 쓰고 싶은 것만 골라서 복사해 가시면 돼요. 형식은 정해진 게 없으니 편하신 대로 담아 주세요.</p>
    <nav class="jump" aria-label="바로가기">
-    <a class="gs" href="#book" style="background:var(--gold);color:var(--g);font-weight:700">📅 방문 예약하기</a><a class="gs" href="#arrive">오시는 길·주차</a><a class="gs" href="#classes">수업 보기</a>
-    <a class="rv" href="#apply" style="background:var(--gold);color:var(--g);font-weight:700">🎁 체험단 신청</a><a class="rv" href="#arrive">오시는 길·주차</a><a class="rv" href="#classes">수업별 사진·자료</a><a class="rv" href="#download">⬇️ 사진·포스터 받기</a><a class="rv" href="video.html">🎬 영상 자동 만들기</a><a class="rv" href="#copy">복사해서 쓰기</a><a class="rv" href="#tags">해시태그</a>
+    <a class="gs" href="#book" style="background:var(--gold);color:var(--g);font-weight:700">📅 방문 예약하기</a><a class="gs" href="#mine">🔎 내 예약 확인</a><a class="gs" href="#arrive">오시는 길·주차</a><a class="gs" href="#classes">수업 보기</a>
+    <a class="rv" href="#apply" style="background:var(--gold);color:var(--g);font-weight:700">🎁 체험단 신청</a><a class="rv" href="#mine">🔎 내 예약 확인</a><a class="rv" href="#arrive">오시는 길·주차</a><a class="rv" href="#classes">수업별 사진·자료</a><a class="rv" href="#download">⬇️ 사진·포스터 받기</a><a class="rv" href="video.html">🎬 영상 자동 만들기</a><a class="rv" href="#copy">복사해서 쓰기</a><a class="rv" href="#tags">해시태그</a>
    </nav>
   </div>
   <figure><img src="posters/s_eevee.webp" width="540" height="670" alt="이브이 스노우돔 포스터"><img src="posters/s_lamp.webp" width="540" height="670" alt="피카츄 무드등 포스터"><img src="posters/s_pot.webp" width="540" height="670" alt="이상해씨 화분 포스터"></figure>
@@ -212,7 +212,8 @@ a.cl .go{font-size:14px;font-weight:700;color:var(--g);margin-top:6px}
   </form>
   <div id="bDone" hidden>
    <div class="ok"><p style="margin:0 0 8px;font-weight:700;font-size:18px">✅ 예약 신청이 접수됐어요!</p><p class="done" id="bText" style="margin:0"></p></div>
-   <p style="margin:12px 0 0">바꾸실 내용이 있으면 인스타 DM으로 알려 주세요.</p>
+   <p style="margin:12px 0 0">예약 시간은 <a href="#mine"><b>내 예약 확인</b></a>에서 언제든 다시 볼 수 있어요.</p>
+   <p style="margin:6px 0 0">바꾸실 내용이 있으면 문자나 인스타 DM으로 알려 주세요.</p>
    <div class="dl"><a href="https://ig.me/m/monster.park_" target="_blank" rel="noopener">인스타 DM 열기</a><a class="sub" href="#arrive">오시는 길 보기</a></div>
   </div>
   <div id="bFail" hidden>
@@ -253,6 +254,21 @@ a.cl .go{font-size:14px;font-weight:700;color:var(--g);margin-top:6px}
   </div>
  </div>
 </section>
+
+<section class="band" id="mine">
+ <div class="wrap book">
+  <h2>🔎 내 예약 확인</h2>
+  <p style="margin:0">예약할 때 적은 성함과 전화번호를 넣으면 예약 시간이 나와요.</p>
+  <form class="form" id="mineForm" novalidate>
+   <label>예약자 성함<input id="mName" autocomplete="name" maxlength="40" required></label>
+   <label>전화번호<input id="mTel" type="tel" inputmode="numeric" autocomplete="tel" placeholder="010-0000-0000" maxlength="20" required></label>
+   <p class="ferr" id="mErr" role="alert"></p>
+   <button class="dlb big" type="submit" id="mBtn">내 예약 보기</button>
+  </form>
+  <div id="mList" role="status"></div>
+ </div>
+</section>
+
 
 <section class="band" id="arrive">
  <div class="wrap arrive">
@@ -502,7 +518,7 @@ async function sendBooking(data){
  if(!BOOK_API)throw new Error('no api');
  const r=await fetch(BOOK_API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(data)});
  const j=await r.json();if(!j.ok){const e=new Error(j.error||'fail');e.code=j.code;e.left=j.left;e.item=j.name;throw e}return j}
-window.sendBooking=sendBooking;
+window.sendBooking=sendBooking;window.BOOK_URL=BOOK_API;
 // 같은 시간에 겹치는 인원 제한: 서버가 최종으로 막고, 화면은 미리 마감을 보여 준다
 window.seats={cap:8,gap:10,step:10,open:600,close:1201,busy:null,stock:null,
  pool(n){const p=(this.stock||[]).find(p=>p.names.some(x=>n.includes(x)));return p&&p.left!=null?p:null},
@@ -685,6 +701,7 @@ $('applyForm').addEventListener('submit',async e=>{e.preventDefault();
  $('applyDone').scrollIntoView({behavior:'smooth',block:'start'})});
 }
 </script>
+<script src="mine.js"></script>
 <script src="contact.js"></script>
 </body>
 </html>
