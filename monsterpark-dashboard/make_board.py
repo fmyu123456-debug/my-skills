@@ -26,6 +26,7 @@ cut('<nav id="brand"', '<div id="msg"'); r('brand:"all",view', 'brand:"mon",view
 cut('// 체험단 블로그·인스타 바로 열기', 'function item(e){'); r('!BOARD&&e.cat==="rev"&&h("span",{class:"sns"},snsLinks(e).map(([n,u])=>h("a",{href:u,target:"_blank",rel:"noopener noreferrer"},n))),', '')
 cut('/* ---------- 단체 문자', '// 위 선택 단추' if s.index('// 위 선택 단추') > s.index('/* ---------- 단체 문자') else 'function draw(){'); r('head(m);group();', 'head(m);')
 cut('if($("grp")){', 'if($("brand"))$("brand").onclick')
+cut('/* 버드에 송장 전달 */', 'function drawDay(){'); r('    ...birdBox(k),\n', ''); s = re.sub(r'\n\.bird\{.*', '', s, count=1)
 r('<img src="plantae.svg" alt="플랜테갤러리 로고" width="172" height="172" hidden>', '')
 r('const SRV="Google Calendar",TOOL="list_events",HOL="ko.south_korea#holiday@group.v.calendar.google.com",POLL=60000', 'const POLL=300000')
 r('off=new Set(),mcp=null,', 'off=new Set(),'); r('"mp-cal-pref",', '"mp-board-pref",'); r('"mp-cal-pref")', '"mp-board-pref")')

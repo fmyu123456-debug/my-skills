@@ -166,6 +166,7 @@ summary:has(.vis){flex-wrap:wrap}.vis{flex:1 1 100%;display:grid;grid-template-c
 .mo{display:inline-block;margin-top:7px;font-size:14px;font-weight:600;color:var(--sub);text-underline-offset:3px}.mo::after{content:"자세히 보기"}details[open]>summary .mo::after{content:"접기"}
 .ph{flex:none;display:grid;gap:6px}summary .ph .pic,summary .ph .pic.sq{width:84px;height:84px;border-radius:12px;border:1.5px solid var(--line)}summary .ph.two .pic{width:62px;height:62px}
 .info{border-top:1px solid var(--line);padding:10px 0 12px}#next .pic{border-radius:22px}.todo{border:2px solid var(--ink);border-radius:14px}
+.bird{max-width:620px;margin:0 0 14px}.bird>button{display:block;width:100%;min-height:56px;padding:8px 14px;border:0;border-radius:12px;background:#087a45;color:#fff;font:inherit;font-weight:800;font-size:17px;text-align:center;cursor:pointer}.bird p{margin:8px 0 0;font-weight:700}.bird .bad{color:var(--red,#d81f26)}.bird textarea{display:block;width:100%;margin-top:8px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:inherit;font:inherit;font-size:15px}
 @media(max-width:680px){.slot{gap:8px}.slot>time{font-size:15px}#day details,.ld details{padding:0 10px}summary{gap:8px}summary .ph .pic,summary .ph .pic.sq{width:68px;height:68px}summary .ph.two .pic{width:54px;height:54px}}
 .wrap{padding-bottom:120px}
 #pic{flex:none;width:48px;height:48px;border-radius:14px;background:#26282d;display:grid;place-items:center}#tray{display:flex;gap:8px;overflow-x:auto;padding:2px 0 10px}#tray button{flex:none;position:relative;height:60px;min-width:60px;max-width:150px;border-radius:10px;background:#26282d;font-size:14px;padding:0 26px 0 10px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}#tray img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}#tray i{position:absolute;right:3px;top:3px;width:22px;height:22px;border-radius:50%;background:#000c;font-style:normal;line-height:21px;text-align:center}.m dl{margin:4px 0 0;font-size:15px;color:#c9ccd2}.m dl div{display:flex;gap:8px}.m dt{flex:none;width:5em}.m dd{margin:0}
@@ -393,6 +394,24 @@ function dups(){
   const g=new Map(),t=today();for(const e of all)if(e.day>=t&&(e.tag==="손님"||e.tag==="체험단"))g.has(e.s)?g.get(e.s).push(e):g.set(e.s,[e]);
   for(const e of all)if(e.o&&!e.o.ship&&(e.o.no||(e.o.name&&!e.o.plain))){const k=e.o.no?"#"+e.o.no:e.s;g.has(k)?g.get(k).push(e):g.set(k,[e])}
   return[...g.values()].filter(l=>l.length>1)}
+/* 버드에 송장 전달 */
+// 그날 송장이 적힌 플랜테 주문을 한 번에 복사한다. 같은 이름의 송장이 여러 개면 맨 아래(마지막) 번호 하나만 쓴다 (대표 지시)
+const bill=e=>(((e.desc.match(/^\s*송장\s*번호[^::\n]*[::](.*)$/m)||[])[1]||"").match(/\d[\d-]{8,}\d/g)||[]).at(-1)||"";
+const bills=k=>all.filter(e=>e.day===k&&e.cat==="pla"&&e.o&&!e.o.ship);
+let bird={k:"",t:"",ok:null};
+function birdText(k,l){
+  const v=(e,n)=>field(e.desc,n)||"없음";
+  return[`[플랜테갤러리 ${mdw(k)} 송장 ${l.length}건 등록]`,"아래 송장을 네이버 스마트스토어에 등록하고 발송 처리해 줘. 받으면 바로 답하고 시작해.","",
+    "1. 발주(주문)확인/발송관리에서 성함, 전화번호, 주소가 모두 맞는 주문을 찾아 송장번호를 넣어 줘. 택배사는 CJ대한통운이야.","2. 한 사람의 상품이 여러 줄이면 모두 같은 송장번호를 넣어 줘.","3. 이미 송장이 있거나 내용이 다른 주문은 건드리지 말고 나한테 알려 줘.","4. 끝나면 등록한 건수와 못 한 주문을 알려 줘.","5. 손님 정보는 이 일에만 쓰고, 따로 기억하거나 다른 곳에 적지 마.",
+    ...l.map((e,i)=>`\n${i+1}) 성함: ${e.o.name||"없음"}\n전화번호: ${v(e,"전화번호|연락처|휴대폰")}\n주소: ${v(e,"주소")}\n배송메시지: ${v(e,"요청사항|배송 ?메시지|배송 ?메모")}\n송장번호: ${bill(e)}`)].join("\n")}
+function birdBox(k){
+  const l=bills(k),g=l.filter(bill),no=l.filter(e=>!bill(e)),on=bird.k===k;if(S.brand==="mon"||!g.length)return[];
+  const go=()=>{const t=birdText(k,g),end=ok=>{bird={k,t,ok};draw()};try{navigator.clipboard.writeText(t).then(()=>end(true),()=>end(false))}catch{end(false)}};
+  return[h("div",{class:"bird"},h("button",{type:"button","data-k":"bird",onclick:go},`${k===today()?"오늘":mdw(k)} 송장 ${g.length}건 버드에 전달`),
+    on&&h("p",{role:"status",class:bird.ok?null:"bad"},bird.ok?"복사했어요. 버드 대화창에 붙여 넣으세요.":"자동 복사가 안 됐어요. 아래 글을 길게 눌러 전체 복사해 주세요."),
+    no.length>0&&h("p",{class:"bad"},`송장번호가 없어 빠진 주문 ${no.length}건: ${no.map(e=>e.o.name||e.title).join(", ")}`),
+    on&&h("textarea",{rows:"8",readonly:true,"aria-label":"버드에 전달할 글",onfocus:e=>e.target.select()},bird.t))]}
+/* 버드에 송장 전달 끝 */
 function drawDay(){
   const k=S.sel,l=on(k),ho=hol.get(k),n=heads(l),dd=Math.round((U(k)-U(today()))/DAY);
   const rel=dd===0?"오늘":dd===1?"내일":dd===-1?"어제":dd>0?`${dd}일 뒤`:`${-dd}일 전`;
@@ -401,6 +420,7 @@ function drawDay(){
     h("span",{},h("small",{},`${+k.slice(0,4)}년 ${+k.slice(5,7)}월`),`${W[dow(k)]}요일, ${rel}`,ho&&h("small",{class:ho.off?"red":null},ho.name))),
     ...(raw.has(k.slice(0,7))?[l.length?h("p",{class:"sum"},`일정 ${l.length}개`+(n?`, 수업 인원 ${n}명`:"")+(mo.t?`, 예상 매출 ${won(mo.t)}`:"")):h("p",{class:"none"},S.q||off.size?"조건에 맞는 일정이 없습니다.":"일정이 없는 날입니다.")]:[h("p",{class:"none"},errs.size?"일정을 읽지 못했습니다.":"일정을 불러오는 중입니다.")]),
     ...(vl=>vl.length?[h("p",{class:"vsum"},`수업완료 ${vl.filter(e=>e.v===1).length}, 안 왔어요 ${vl.filter(e=>e.v===2).length}, 확인 전 ${vl.filter(e=>!e.v).length}`)]:[])(l.filter(canVis)),
+    ...birdBox(k),
     ...(pk.n>CAP&&S.brand!=="pla"?[h("div",{class:"warn"},h("b",{},"정원 초과 "),`${pk.time}에 ${pk.n}명이 겹칩니다. 정원은 ${CAP}명입니다.`)]:[]),
     ...["pla","mon"].filter(b=>(S.brand==="all"||S.brand===b)&&todo.has(b+k)).map(b=>h("div",{class:"todo"},h("b",{},`${b==="pla"?"플랜테갤러리":"몬스터파크"} 직원 할 일`),h("ul",{},todo.get(b+k).text.split("\n").filter(x=>x.trim()).map(x=>h("li",{},x))))),
     ...du.map(g=>h("div",{class:"warn"},h("b",{},"중복 확인 "),`${g[0].title} ${g[0].o?"주문":"예약"}이 ${g.length}건입니다: ${g.map(e=>mdw(e.day)+" "+e.time).join(", ")}`)),
