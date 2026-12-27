@@ -24,12 +24,14 @@ r(',["pla","플랜테"],["etc","기타"]', '')
 # 공유용은 몬스터파크만, 매출 없이
 cut('<nav id="brand"', '<div id="msg"'); r('brand:"all",view', 'brand:"mon",view'); r('const BOARD=false,MONEY=true', 'const BOARD=true,MONEY=false')
 cut('// 체험단 블로그·인스타 바로 열기', 'function item(e){'); r('!BOARD&&e.cat==="rev"&&h("span",{class:"sns"},snsLinks(e).map(([n,u])=>h("a",{href:u,target:"_blank",rel:"noopener noreferrer"},n))),', '')
-cut('/* ---------- 단체 문자', '// 위 선택 단추' if s.index('// 위 선택 단추') > s.index('/* ---------- 단체 문자') else 'function draw(){'); r('head(m);group();', 'head(m);')
+cut('/* ---------- 단체 문자', '// 위 선택 단추' if s.index('// 위 선택 단추') > s.index('/* ---------- 단체 문자') else 'function draw(){'); r('head(m);group();drawAsk();', 'head(m);')
 cut('if($("grp")){', 'if($("brand"))$("brand").onclick')
 r('<img src="plantae.svg" alt="플랜테갤러리 로고" width="172" height="172" hidden>', '')
 r('const SRV="Google Calendar",TOOL="list_events",HOL="ko.south_korea#holiday@group.v.calendar.google.com",POLL=60000', 'const POLL=300000')
 r('off=new Set(),mcp=null,', 'off=new Set(),'); r('"mp-cal-pref",', '"mp-board-pref",'); r('"mp-cal-pref")', '"mp-board-pref")')
 r('"구글 캘린더에서 열기"', '"열기"'); r('캘린더 연결 중</span>', '일정 불러오는 중</span>'); r('textContent="캘린더 연결 중"', 'textContent="일정 불러오는 중"')
+# 여쭤보기 칸(손님 문자)은 대표 화면에만 있다. 주문의 보류 표시는 직원도 본다
+cut('/* 여쭤보기 */', '/* 버드에 송장 전달 */'); r('<section id="qa" aria-label="여쭤보기"></section>\n', '')
 cut('/* 방문 저장 */', '/* 방문 저장 끝 */', '''/* 방문 저장 */
 async function putVis(e,v){
   const r=await(await fetch(API,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify({staff:key,mark:{id:e.eid,v}})})).json();
