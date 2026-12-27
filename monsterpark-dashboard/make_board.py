@@ -26,7 +26,6 @@ cut('<nav id="brand"', '<div id="msg"'); r('brand:"all",view', 'brand:"mon",view
 cut('// 체험단 블로그·인스타 바로 열기', 'function item(e){'); r('!BOARD&&e.cat==="rev"&&h("span",{class:"sns"},snsLinks(e).map(([n,u])=>h("a",{href:u,target:"_blank",rel:"noopener noreferrer"},n))),', '')
 cut('/* ---------- 단체 문자', '// 위 선택 단추' if s.index('// 위 선택 단추') > s.index('/* ---------- 단체 문자') else 'function draw(){'); r('head(m);group();', 'head(m);')
 cut('if($("grp")){', 'if($("brand"))$("brand").onclick')
-cut('/* 버드에 송장 전달 */', 'function drawDay(){'); r('    ...birdBox(k),\n', ''); s = re.sub(r'\n\.bird\{.*', '', s, count=1)
 r('<img src="plantae.svg" alt="플랜테갤러리 로고" width="172" height="172" hidden>', '')
 r('const SRV="Google Calendar",TOOL="list_events",HOL="ko.south_korea#holiday@group.v.calendar.google.com",POLL=60000', 'const POLL=300000')
 r('off=new Set(),mcp=null,', 'off=new Set(),'); r('"mp-cal-pref",', '"mp-board-pref",'); r('"mp-cal-pref")', '"mp-board-pref")')
@@ -35,6 +34,12 @@ cut('/* 방문 저장 */', '/* 방문 저장 끝 */', '''/* 방문 저장 */
 async function putVis(e,v){
   const r=await(await fetch(API,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify({staff:key,mark:{id:e.eid,v}})})).json();
   if(!r||!r.ok||r.v!==v)throw 0;for(const l of raw.values())for(const x of l)if(x.id===e.id)x.description=withVis(x.description,v);rebuild();draw()}
+''')
+# 제작 상태·컴플레인은 플랜테 직원 열쇠로만 저장된다. 재발송 일정은 서버가 원래 주문에서 직접 옮겨 만든다
+cut('// 재발송 일정: 받는 분', '/* 주문 저장 끝 */', '''/* 주문 저장 */
+async function send(o){const r=await(await fetch(API,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify({staff:key,order:o})})).json();if(!r||!r.ok)throw 0}
+async function putMark(e,k,v){await send({id:e.eid,k,v});for(const l of raw.values())for(const x of l)if(x.id===e.id)x.description=withLine(x.description,k,v);rebuild();draw()}
+async function putRedo(e,day,why){await send({id:e.eid,k:"재발송",v:why,day});await load()}
 ''')
 cut('/* ---------- 구글 캘린더 연결', '/* ---------- 머리 그림', '''/* ---------- 예약 서버에서 읽기 (보기 전용) ---------- */
 const API="%s",KEY="mp-board-key";let key="",lo="",hi="",busy=false;
@@ -89,7 +94,6 @@ cut('#gate{position:fixed', '</style>')
 cut('<form id="gate" hidden>', '<script>')
 r('["mon","몬스터파크"]];', '["mon","몬스터파크"],["pla","플랜테"]];')
 r('src:`t/${n}.webp`', 'src:`../board/t/${n}.webp`')
-r('row("전화번호",o.tel?phone(o.tel):"적혀 있지 않음"),', '')
 s = s.replace('"mp-board-pref"', '"mp-staff-pref"'); r('KEY="mp-board-key"', 'KEY="mp-staff-key"'); r('const POLL=300000', 'const POLL=60000')
 cut('const TXT={', 'function say(){', '''const NAME={pla:"플랜테갤러리",mon:"몬스터파크"},BAD=/^(key|locked|off)$/;
 function look(b){S.brand=b==="플랜테갤러리"?"pla":"mon";const[m,p]=document.querySelectorAll(".logo img");m.hidden=S.brand==="pla";p.hidden=!m.hidden;$("h1").textContent=document.title=NAME[S.brand]+" 일정표";document.body.classList.toggle("pla",S.brand==="pla");$("q").placeholder=S.brand==="pla"?"이름, 작품":"이름, 수업";art()}

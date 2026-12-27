@@ -23,8 +23,9 @@ const STOCK = [
 ];
 
 function doPost(e) {
-  let ask = null, who = null, my = null, mark = null;
-  try { const q = JSON.parse(e.postData.contents); ask = q.board; who = q.staff; my = q.mine; mark = q.mark; } catch (err) { /* 아래에서 예약으로 처리 */ }
+  let ask = null, who = null, my = null, mark = null, order = null;
+  try { const q = JSON.parse(e.postData.contents); ask = q.board; who = q.staff; my = q.mine; mark = q.mark; order = q.order; } catch (err) { /* 아래에서 예약으로 처리 */ }
+  if (who !== undefined && who !== null && order) return out(orderMark(String(who), order));
   if (who !== undefined && who !== null) return out(mark ? visit(String(who), mark) : staff(String(who)));
   if (ask !== undefined && ask !== null) return out(board(String(ask)));
 
@@ -232,7 +233,8 @@ function mine(q) {
 
 // 직원용 할 일(사이트 /staff/). '공유' 탭 B3 = 플랜테갤러리 직원 열쇠, B4 = 몬스터파크 직원 열쇠. 비우면 꺼집니다.
 // 캘린더의 "[할일] 플랜테갤러리" / "[할일] 몬스터파크" 종일 일정에서 오늘과 내일 것을 읽고,
-// 그 브랜드의 오늘부터 90일 일정을 같이 돌려줍니다. 전화번호·주소·금액은 내보내지 않습니다.
+// 그 브랜드의 오늘부터 90일 일정을 같이 돌려줍니다. 금액은 내보내지 않습니다.
+// 플랜테 주문은 직원이 발송과 재발송을 할 수 있게 성함·전화번호·주소·송장번호까지 돌려줍니다 (대표 지시 2026-12-28). 몬스터파크는 번호를 숨깁니다.
 function staff(key) {
   const cache = CacheService.getScriptCache();
   const miss = Number(cache.get('staff-miss')) || 0;
@@ -264,15 +266,62 @@ function staff(key) {
     }).map(function (ev) {
       const text = (ev.getDescription() || '').replace(/<br\s*\/?>|<\/(p|li|div)>/gi, '\n'), day = ev.isAllDayEvent();
       const memo = (text.match(/(?:^|\n)요청사항: ([\s\S]*?)(?=\n(?:신청|발송기한|메모|방문확인): |$)/) || [])[1], more = n ? '' : (text.match(/(?:^|\n)추가상품: ([^\n]*)/) || [])[1];
+      const full = function () { // 플랜테 주문 설명 전체에서 금액 줄만 뺀다
+        return untag(text).split('\n').filter(function (x) { return !/^\s*[-•·]?\s*(상품 ?금액|상품가|배송 ?비|택배비|합계|총액|총 ?금액|결제 ?금액)\s*[::]/.test(x); }).join('\n').trim();
+      };
       const seen = text.match(/(?:^|\n)[ \t]*방문확인:[ \t]*(안 )?왔어요/);
       return { t: hide(ev.getTitle()), a: (day ? ev.getAllDayStartDate() : ev.getStartTime()).getTime(), b: (day ? ev.getAllDayEndDate() : ev.getEndTime()).getTime(), d: day,
-        id: n && !day ? ev.getId() : '', v: seen ? (seen[1] ? 2 : 1) : 0,
-        m: [more && more.trim() !== '없음' ? '추가상품: ' + hide(more) : '', memo ? '요청사항: ' + hide(memo) : ''].filter(Boolean).join('\n') };
+        id: !n || !day ? ev.getId() : '', v: seen ? (seen[1] ? 2 : 1) : 0,
+        m: !n ? full() : [more && more.trim() !== '없음' ? '추가상품: ' + hide(more) : '', memo ? '요청사항: ' + hide(memo) : ''].filter(Boolean).join('\n') };
     });
     const res = { ok: true, brand: brand, days: days, list: list, at: Date.now() };
     try { cache.put('staff-' + n, JSON.stringify(res), 30); } catch (err) { /* 너무 길면 저장하지 않음 */ }
     return res;
   } catch (err) { return { ok: false, code: 'error' }; }
+}
+
+function untag(t) {
+  return String(t).replace(/<br\s*\/?>|<\/(p|li|div)>/gi, '\n').replace(/<[^>]+>/g, '').replace(/&nbsp;/g, ' ').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&amp;/g, '&');
+}
+
+// 플랜테 직원이 누른 제작중/제작완료, 컴플레인, 재발송. 플랜테 직원 열쇠로, 지난 30일부터 앞으로 90일까지의 플랜테 주문에만 적습니다.
+// k: 제작상태(제작중·제작완료·빈칸), 컴플레인(내용, 빈칸이면 지우기), 재발송(day 날짜에 0원짜리 일정을 새로 만듦)
+function orderMark(key, o) {
+  const cache = CacheService.getScriptCache(), k = String(o.k || ''), DAY = 86400000;
+  const v = String(o.v == null ? '' : o.v).replace(/[\s<>]+/g, ' ').trim().slice(0, 400), day = String(o.day || '');
+  const miss = Number(cache.get('staff-miss')) || 0;
+  if (miss >= 30) return { ok: false, code: 'locked' };
+  if (['제작상태', '컴플레인', '재발송'].indexOf(k) < 0 || (k === '제작상태' && ['', '제작중', '제작완료'].indexOf(v) < 0)) return { ok: false, code: 'input' };
+  const lock = LockService.getScriptLock();
+  if (!lock.tryLock(20000)) return { ok: false, code: 'busy' };
+  try {
+    const sh = sheet().getParent().getSheetByName('공유');
+    const pass = sh ? String(sh.getRange(3, 2).getValue()).trim() : '';
+    if (pass.length < 6 || pass !== key.trim()) { cache.put('staff-miss', String(miss + 1), 600); return { ok: false, code: 'key' }; }
+    const cal = CalendarApp.getDefaultCalendar(), ev = cal.getEventById(String(o.id || ''));
+    if (!ev || !/^\s*\[플랜테/.test(ev.getTitle())) return { ok: false, code: 'none' };
+    const ymd = function (t) { return Utilities.formatDate(t, 'Asia/Seoul', 'yyyy-MM-dd'); };
+    const today = new Date(ymd(new Date()) + 'T00:00:00+09:00').getTime(), at = (ev.isAllDayEvent() ? ev.getAllDayStartDate() : ev.getStartTime()).getTime();
+    if (at < today - 30 * DAY || at >= today + 90 * DAY) return { ok: false, code: 'day' };
+    const old = ev.getDescription() || '';
+    if (k === '재발송') {
+      const t = /^\d{4}-\d\d-\d\d$/.test(day) ? new Date(day + 'T00:00:00+09:00') : null;
+      if (!t || isNaN(t) || t.getTime() < today || t.getTime() >= today + 90 * DAY) return { ok: false, code: 'input' };
+      const text = untag(old), title = ev.getTitle().replace(/^\s*\[[^\]]*\]\s*/, '').replace(/^재발송\s*·\s*/, '');
+      const line = function (n) { const m = text.match(new RegExp('(?:^|\\n)[ \\t]*(?:' + n + ')[ \\t]*[::][ \\t]*([^\\n]*)')); return m ? m[1].trim() : ''; };
+      const no = (text.match(/주문\s*(?:번호)?\s*[::]?\s*(\d{8,20})/) || [])[1];
+      const desc = [['이름', line('이름|성함')], ['전화번호', line('전화번호|연락처|휴대폰')], ['작품', line('작품') || title], ['레이아웃', line('레이아웃')], ['추가상품', line('추가상품') || '없음'], ['상품금액', '0원'], ['배송비', '0원'],
+        ['주소', line('주소')], ['요청사항', line('요청사항|배송 ?메시지|배송 ?메모')], ['처음 주문', (no ? 'No. ' + no + ', ' : '') + ymd(new Date(at)) + ' 발송'], ['재발송 이유', v]]
+        .filter(function (x) { return x[1]; }).map(function (x) { return x.join(': '); }).join('\n');
+      const made = cal.createAllDayEvent('[플랜테갤러리] 재발송 · ' + title, t, { description: desc });
+      made.setColor(CalendarApp.EventColor.RED);
+    } else {
+      const rest = old.replace(new RegExp('(?:\\r?\\n|<br\\s*\\/?>)?[ \\t]*' + k + ':[^\\n<]*', 'g'), '');
+      ev.setDescription(v ? rest + (rest ? (/<[a-z]/i.test(rest) ? '<br>' : '\n') : '') + k + ': ' + v : rest);
+    }
+    cache.remove('staff-0');
+    return { ok: true };
+  } catch (err) { return { ok: false, code: 'error' }; } finally { lock.releaseLock(); }
 }
 
 // 몬스터파크 직원이 누른 '왔어요 / 안 왔어요'를 캘린더 일정 설명에 한 줄로 적습니다. v: 1 왔어요, 2 안 왔어요, 0 지우기
