@@ -65,6 +65,7 @@ def art(i):
 
 
 def safe(t):  # 2026-12-22: 카드 글꼴에 없는 글자(→ ①②③)는 네모로 깨져서 바꾼다
+    t = t.replace(' · ', ' / ')
     for a, b in (('→', '>'), ('①', '1) '), ('②', '2) '), ('③', '3) '), ('℃', '도'), ('·', ', ')): t = t.replace(a, b)
     return t.replace(')  ', ') ')
 
@@ -217,3 +218,19 @@ def adcard():
         y += 14
     d.text((535, 1240), '예약 naver.me/G4wvUDGW / 인스타 monster.park_', font=F('Jua.ttf', 36), fill=(110, 100, 90), anchor='mm')
     im.save(p, quality=90); return p
+
+
+def adcard7():
+    """1월 15일 뒤에도 쓰는 정규 7종 마무리 카드 (2026-12-28)."""
+    p = f'{OUT}/ad_7.jpg'
+    im = Image.new('RGB', (1080, 1080), (255, 215, 207)); d = ImageDraw.Draw(im)
+    card_box(d, (50, 50, 1020, 1020), (255, 253, 248))
+    d.text((535, 140), '몬스터파크 정규 수업 7종', font=F('BlackHanSans.ttf', 78), fill=(229, 57, 53), anchor='mm')
+    d.text((535, 215), '부산 부산진구 양정 / 양정역 9번 출구 도보 4분', font=F('Jua.ttf', 36), fill=(110, 100, 90), anchor='mm')
+    y = 285
+    for k, v in [('나만의 포켓몬 카드', '30,000원'), ('포켓몬 테라리움', '40,000원'), ('이끼만보 (성인/청소년)', '45,000원'), ('메타몽 섬', '50,000원'),
+                 ('피카츄 무드등 (성인/청소년)', '50,000원'), ('이상해씨 화분', '60,000원'), ('포켓몬카드 압화', '70,000원')]:
+        d.rounded_rectangle((100, y, 970, y + 76), 24, fill=(255, 240, 234))
+        d.text((130, y + 38), k, font=F('Jua.ttf', 42), fill=INK, anchor='lm'); d.text((940, y + 38), v, font=F('BlackHanSans.ttf', 42), fill=(229, 57, 53), anchor='rm'); y += 90
+    d.text((535, 965), '예약 naver.me/G4wvUDGW / 인스타 monster.park_', font=F('Jua.ttf', 36), fill=(110, 100, 90), anchor='mm')
+    im.save(p, quality=92); return p

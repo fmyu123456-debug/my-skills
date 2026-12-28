@@ -110,6 +110,9 @@ def make(p):
                 pcs.append({'todo': rest.strip()})
             elif cmd == 'map':
                 pcs.append({'todo': MAP})
+            elif cmd == 'ad7':
+                pcs.append({'img': kit.adcard7(), 'cap': '몬스터파크 정규 수업 7종 한눈에'})
+                pcs.append(LINKS); pcs.append({'todo': MAP}); pcs.append(AI)
             elif cmd == 'ad':
                 pcs.append({'img': AD_IMG, 'cap': '몬스터파크 수업 11종 한눈에 (크리스마스 특집은 1월 15일까지)'})
                 pcs.append(LINKS)

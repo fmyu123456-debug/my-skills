@@ -13,8 +13,9 @@ kit.TH['사주'] = ((233, 221, 243), (106, 27, 154), kit.INK)
 CRED = {}
 for l in open(SJ + 'ph/credit.tsv', encoding='utf-8'):
     if l.strip():
-        f, art, lic, _ = l.rstrip('\n').split('\t')
-        CRED[f.rsplit('.', 1)[0]] = (art, lic)
+        f, art, lic, src = l.rstrip('\n').split('\t')
+        # 네 번째 칸이 'YouTube:영상번호 | File:…'면 그 CC BY 영상의 장면(라이선스는 위키미디어 공용 파일에서 확인)
+        CRED[f.rsplit('.', 1)[0]] = (art, lic, '유튜브 영상 장면' if src.startswith('YouTube:') else '위키미디어 공용')
 POSTER = os.path.join(os.path.dirname(os.path.abspath(__file__)), '../../plugins/saju160-blog/skills/saju160-naver-blog/assets/test-poster.jpg')  # 0-0절 ⑧: 모든 글 끝
 AI = '이 글은 AI 도움을 받아 정리했습니다.'
 
@@ -27,8 +28,8 @@ def P(x):
 
 
 def credit(k):
-    art, lic = CRED[k]
-    return f'사진: {art} / 위키미디어 공용 / {lic}'
+    art, lic, where = CRED[k]
+    return f'사진: {art} / {where} / {lic}'
 
 
 GAN = {'갑': 0, '을': 1, '병': 2, '정': 3, '무': 4, '기': 5, '경': 6, '신': 7, '임': 8, '계': 9}

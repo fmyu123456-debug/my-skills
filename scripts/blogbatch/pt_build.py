@@ -8,10 +8,16 @@ from PIL import Image, ImageDraw
 from mp_build import parse, kv
 
 PT = kit.S + '/pt/'
-AL = {'L/': kit.S + '/lib/', 'P/': PT + 'ph/', 'K/': PT + 'gk/', 'G/': kit.OUT + '/'}
+AL = {'R/': PT + 'r/', 'B/': PT + 'b/', 'L/': kit.S + '/lib/', 'P/': PT + 'ph/', 'K/': PT + 'gk/', 'G/': kit.OUT + '/'}
 kit.TH['플랜테'] = ((207, 227, 184), (46, 125, 50), kit.INK)
 FIX = '#크레스티드게코사육장 #도마뱀사육장 #플랜테사육장 #크레사육장 #게코사육장 #아크릴사육장 #플랜테갤러리 #크레스티드게코'
 CRED = {l.split('\t')[0]: l.split('\t')[2].strip() for l in open(PT + 'gk/credit.tsv', encoding='utf-8') if l.strip()}
+def _cr(d):
+    f = PT + d + '/credit.tsv'
+    return {l.split('\t')[0]: l.split('\t')[1].strip() for l in open(f, encoding='utf-8') if l.strip()} if os.path.exists(f) else {}
+
+
+XC = {c: (d, _cr(d)) for c, d in (('n', 'n'), ('w', 'w'), ('b', 'bug'))}
 AI = '이 글은 AI 도움을 받아 정리했습니다.'
 
 
@@ -93,6 +99,9 @@ def make(p):
             elif cmd == 'g':
                 g = 'g' + a[0].zfill(2)
                 pcs.append({'img': PT + 'gk/' + g + '.jpg', 'cap': (a[1] + ' ' if len(a) > 1 and a[1] else '') + f'(사진: {CRED[g]} / Unsplash)'})
+            elif cmd in XC:  # @n 아이내추럴리스트 / @b 곤충 / @w 위키미디어: 출처 자동 (2026-12-28)
+                d, cr = XC[cmd]; k = a[0]
+                pcs.append({'img': f'{PT}{d}/{k}.jpg', 'cap': a[1] + f' (사진: {cr[k]})'})
             elif cmd == 'info':
                 rows = [tuple(x.split('=', 1)) for x in a[2].split(';') if '=' in x]
                 pcs.append({'img': kit.info(f'{sid}_{a[0]}', a[1], rows, '플랜테', a[3] if len(a) > 3 else '')})
