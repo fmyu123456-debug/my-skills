@@ -266,7 +266,7 @@ function fee(e){
   const l=parts(e.title.replace(/^[^·]*·/,"")).filter(x=>x.trim());let a=0;for(const x of l){const p=FEE[PICS.find(([r])=>r.test(x))?.[1]],c=x.match(/(\d+)\s*개/);if(!p)return null;a+=p*(c?+c[1]:l.length<2?e.n||1:1)}
   return a?{g:a,s:0,est:true}:null}
 const brandOf=c=>c==="pla"?"pla":c==="etc"?"":"mon";
-function sums(l){const r={pla:0,ship:0,mon:0,t:0,est:0,miss:0,n:0};if(MONEY)for(const e of l){if(e.skip)continue;const b=brandOf(e.cat);if(!e.m){if(e.cat==="guest"||(b==="pla"&&!e.o.ship))r.miss++;continue}
+function sums(l){const r={pla:0,ship:0,mon:0,t:0,est:0,miss:0,n:0};if(MONEY)for(const e of l){if(e.skip||e.hold===NOGO)continue;const b=brandOf(e.cat);if(!e.m){if(e.cat==="guest"||(b==="pla"&&!e.o.ship))r.miss++;continue}
   if(b==="pla"){r.pla+=e.m.g;r.ship+=e.m.s;r.n++}else r.mon+=e.m.g;r.t+=e.m.g+e.m.s;if(e.m.est)r.est++}return r}
 // 자리 계산은 예약 서버(monsterpark-booking/Code.gs)와 같은 기준: 겹치는 인원, 수업 뒤 10분 포함, 같은 제목·시간은 한 번
 const CAP=8,GAP=10*6e4;let cls8=[];
