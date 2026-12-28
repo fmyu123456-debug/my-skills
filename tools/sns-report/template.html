@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8">
+<title>SNS 통계자</title>
+<meta name="claude:search" content="몬스터파크, 플랜테갤러리, 160 사주냥이의 블로그 하루 방문자, 유튜브 조회수, 최근 14일 글 올린 날을 한눈에 보는 SNS 성적표. 인스타그램 릴스 조회수도 함께 보여 준다. 채널 통계, 조회수 보고서, 소셜 미디어 현황판.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#131417);--side:light-dark(#f5f5f3,#1b1d21);--ink:light-dark(#17181c,#f0f0ee);--sub:light-dark(#5f626a,#a7abb4);--line:light-dark(#e3e3e0,#30333a);--red:light-dark(#c81e25,#ff7a7e);--disp:"Black Han Sans","Pretendard Variable",sans-serif}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Pretendard Variable",Pretendard,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;word-break:keep-all;overflow-wrap:anywhere;overflow-x:clip}
+.hero{position:relative;overflow:hidden;background:#0a0a0a;color:#fff}
+.hero>svg{position:absolute;top:0;right:0;height:100%;aspect-ratio:400/212}
+.hin{position:relative;max-width:1080px;margin:auto;min-height:212px;padding:26px 20px;display:flex;flex-direction:column;justify-content:center}
+h1{margin:0 0 8px;font-size:16px;font-weight:600}
+#big{max-width:58%;font:400 clamp(29px,4.6vw,46px)/1.14 var(--disp)}#upd{margin-top:10px;font-size:15px;color:#c4c6cb}
+main{max-width:1080px;margin:auto;padding:28px 20px 72px}
+h2{margin:46px 0 14px;font:400 30px/1.15 var(--disp)}h2:first-child{margin-top:0}
+.sub,time{color:var(--sub);font-size:15px}p{margin:6px 0}
+.new{border:2px solid var(--ink);border-radius:18px;padding:20px 22px;margin-bottom:14px}
+.new h3{font-size:23px;line-height:1.35;margin:2px 0 8px}.new ul{margin:0;padding-left:20px}
+.btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.btn,.btns button{display:inline-flex;align-items:center;min-height:50px;padding:0 20px;border:0;border-radius:13px;background:#d81f26;color:#fff;font:700 16px/1 inherit;font-family:inherit;text-decoration:none;cursor:pointer}
+.btns button{background:#ffc81f;color:#17181c}
+pre{white-space:pre-wrap;background:var(--side);border-radius:12px;padding:16px;font:inherit}
+.ask{background:var(--side);border-radius:18px;padding:4px 20px}
+.row{display:flex;justify-content:space-between;align-items:center;gap:14px;min-height:72px;padding:12px 0;border-bottom:1px solid var(--line);color:inherit;text-decoration:none}.row:last-child{border:0}
+.row b{display:block;font-size:18px;line-height:1.4}.row i{flex:none;font-style:normal;font-weight:700;color:var(--red)}
+#tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px}#tabs button{min-height:48px;padding:0 16px;border:2px solid var(--line);border-radius:14px;background:none;color:inherit;font:inherit;font-size:16px;font-weight:700;cursor:pointer}
+#tabs [aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+input{width:100%;height:50px;font:inherit;font-size:16px;padding:0 14px;border:1.5px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink)}::placeholder{color:var(--sub);opacity:1}
+.g{display:flex;align-items:center;gap:10px;margin:28px 0 12px;font-size:20px}
+.g i{width:14px;height:14px;border-radius:50%;background:var(--c)}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:12px}
+.card{display:grid;grid-template-columns:48px minmax(0,1fr);gap:14px;align-items:center;min-height:84px;padding:14px 16px;border:1.5px solid var(--line);border-radius:16px;color:inherit;text-decoration:none}
+.card:hover{border-color:var(--ink)}.card>i{display:grid;place-items:center;width:48px;height:48px;border-radius:13px;background:var(--c);color:#fff;font:400 23px/1 var(--disp)}.card b{display:block;line-height:1.4}
+:focus-visible{outline:3px solid #2f8fe0;outline-offset:2px}
+@media(max-width:640px){.hin{min-height:190px;padding-bottom:52px}.hero>svg{top:auto;bottom:0;width:100%;height:30px;aspect-ratio:auto}.hero .ph{display:none}#big{max-width:none}main{padding-inline:16px}.new{padding:18px}h2{font-size:27px}}
+
+.hero .bars rect{fill:#0a0a0a}
+#hist:not(:empty){margin-top:46px}#big{max-width:54%}#big em{font-style:normal;color:#ffc81f}
+.tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.tile{border:1.5px solid var(--line);border-radius:18px;padding:18px 20px;color:inherit;text-decoration:none;display:block}.tile:hover{border-color:var(--ink)}
+.nm{display:flex;align-items:center;gap:9px;font-weight:700}.nm i{width:13px;height:13px;border-radius:50%;background:var(--c);flex:none}
+.num{font-size:52px;font-weight:800;line-height:1.15;margin-top:8px}.num small{font-size:20px;font-weight:700;margin-left:3px}
+.meta{color:var(--sub);font-size:15px}
+.warn{border-left:6px solid #ffc81f;background:var(--side);border-radius:12px;padding:16px 18px;margin-top:14px}.warn b{font-size:18px}
+.days{border-top:1px solid var(--line);padding:16px 0}
+.cols{display:grid;grid-template-columns:repeat(14,1fr);gap:3px;margin-top:10px}
+.cols span{display:grid;grid-template-rows:20px 64px 22px;justify-items:center;align-items:end;font-size:13px;color:var(--sub);font-variant-numeric:tabular-nums}
+.cols u{display:block;width:min(24px,100%);border-radius:4px 4px 0 0;background:var(--c);height:calc(var(--n)*16px)}
+.cols .z u{height:2px;border-radius:0;background:var(--line)}.cols em{font-style:normal;color:var(--ink);font-weight:700}
+.yt{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:16px}.yt div{background:var(--side);border-radius:14px;padding:14px 16px}.yt b{display:block;font-size:27px;line-height:1.3}
+.v{display:block;padding:12px 0;border-bottom:1px solid var(--line);color:inherit;text-decoration:none}.v:hover b{text-decoration:underline}
+.v b{font-weight:600;line-height:1.4}.track{display:grid;grid-template-columns:minmax(0,1fr) 62px;gap:10px;align-items:center;margin-top:6px}
+.track i{display:block;height:14px;border-radius:0 4px 4px 0;background:var(--c);width:calc(var(--p)*1%);min-width:3px}.track span{text-align:right;font-weight:700;font-variant-numeric:tabular-nums}
+.st{display:flex;gap:14px;justify-content:space-between;padding:14px 0;border-bottom:1px solid var(--line)}.st>span:last-child{flex:none;font-weight:700;text-align:right}.ok{color:light-dark(#1d6b40,#7fd3a2)}.no{color:var(--red)}
+details{margin-top:12px}summary{cursor:pointer;min-height:48px;display:flex;align-items:center;font-weight:700}
+@media(max-width:640px){#big{max-width:none}.tiles{grid-template-columns:1fr}.tile{padding:16px 18px}.yt{gap:8px}.yt div{padding:12px}.yt b{font-size:21px}.cols{gap:2px}.cols span{font-size:11px}}
+</style></head><body>
+<header class="hero"><svg viewBox="0 0 400 212" preserveAspectRatio="xMaxYMid slice" aria-hidden="true"><path d="M132 0h268v50L0 212z" fill="#d81f26"/><path d="M400 74v138H60z" fill="#f4f1ea"/><g class="ph bars"><rect x="232" y="150" width="24" height="62"/><rect x="266" y="128" width="24" height="84"/><rect x="300" y="138" width="24" height="74"/><rect x="334" y="98" width="24" height="114"/><rect x="368" y="62" width="24" height="150" style="fill:#ffc81f"/></g></svg>
+<div class="hin"><h1>SNS 통계자</h1><div id="big"></div><div id="upd"></div></div></header>
+<main>
+<h2 id="bh"></h2><div class="tiles" id="blog"></div>
+<div id="warn"></div>
+<div id="hist"></div>
+<h2>최근 14일 동안 올린 글</h2><p class="meta">막대 위 숫자는 그날 올린 글 수입니다.</p><div id="days"></div>
+<h2>인스타그램 릴스</h2><p class="meta" id="igat"></p><div class="tiles" id="ig"></div><p style="margin-top:22px"><b>많이 본 릴스</b></p><div id="igt"></div>
+<h2>몬스터파크 유튜브</h2><div class="yt"><div><span class="meta">전체 조회수</span><b id="yv"></b></div><div><span class="meta">구독자</span><b id="ys"></b></div><div><span class="meta">영상</span><b id="yc"></b></div></div>
+<div class="days" style="--c:#d81f26;border:0"><b>날짜별 조회수</b> <span class="meta">유튜브 집계는 2~3일 늦게 나옵니다</span><div class="cols" id="ytd"></div></div><p><b>영상마다 하루 평균 조회수</b></p><p class="meta">조회수를 올린 뒤 지난 날수로 나눈 값입니다. 어제 하루 조회수와는 다릅니다.</p><div id="yt" style="--c:#d81f26"></div>
+<details><summary>영상 15개 모두 보기</summary><div id="yt2" style="--c:#d81f26"></div></details>
+<h2>채널 연결 상태</h2><div id="st"></div>
+</main><script>{
+const D=/*DATA*/;
+const B=[['dolmoa_','몬스터파크','#d81f26'],['fmyu23','플랜테갤러리','#2c8a57'],['160malp','160 사주냥이','#b8720f']];
+const $=i=>document.getElementById(i),e=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';'),n=x=>x.toLocaleString('ko-KR'),md=s=>s.split('-').map(Number).join('/');
+const Y=D.yday,val=id=>Y?Y.v[id]:D.blog[id].day,sum=B.reduce((a,b)=>a+val(b[0]),0),dd=s=>Number(s.slice(5,7))+'월 '+Number(s.slice(8,10))+'일',lab=Y?dd(Y.date):'오늘';
+$('big').innerHTML=lab+' 블로그에<br><em>'+n(sum)+'명</em>이 왔습니다';$('bh').textContent=lab+' 블로그 방문자';
+$('upd').textContent=dd(D.at)+' '+D.at.slice(11)+' 확인. 매일 밤 12시에 새로 고칩니다';
+$('warn').innerHTML=B.filter(b=>D.blog[b[0]].gap>=3).map(b=>`<div class="warn"><b>${b[1]} 블로그에 새 글이 끊겼습니다</b><p>마지막 글이 ${dd(D.blog[b[0]].lastday)}입니다. 예약해 둔 글이 올라갔는지 확인이 필요합니다.</p></div>`).join('');
+if(D.hist.length)$('hist').innerHTML='<h2>날마다 방문자</h2>'+B.map(([id,nm,c])=>{const m=Math.max(1,...D.hist.map(h=>h.v[id]));return `<div class="days" style="--c:${c}"><span class="nm"><i></i>${nm}</span><div class="cols">${D.hist.map(h=>`<span title="${dd(h.date)} ${n(h.v[id])}명" style="--n:${h.v[id]/m*4}"><em>${n(h.v[id])}</em><u></u>${Number(h.date.slice(8,10))}</span>`).join('')}</div></div>`}).join('');
+$('yv').textContent=n(D.ch.views);$('ys').textContent=n(D.ch.subs)+'명';$('yc').textContent=n(D.ch.videos)+'개';
+const G=D.ig,mu=h=>{const m=(G.muse||{})[h];return m?`<div class="meta"><b>${e(m)}</b><br>${dd(G.muse.date)} 뮤즈 보고</div>`:''},man=x=>x>=10000?(x/10000).toFixed(1)+'만':n(x);
+$('igat').textContent=dd(G.date)+'에 읽은 숫자이고, 최근 릴스 조회수를 모두 더한 값입니다.';
+$('ig').innerHTML=[['monster.park_',...B[0].slice(1)],['plantae.gallery',...B[1].slice(1)]].map(([h,nm,c])=>{const v=G.reels[h],g=G.gain[h];return `<a class="tile" style="--c:${c}" target="_blank" rel="noopener" href="https://www.instagram.com/${h}/"><span class="nm"><i></i>${nm}</span><div class="num">${man(v.reduce((a,b)=>a+b[1],0))}<small>회</small></div><div class="meta">${g!=null?'전날 확인 때보다 '+n(g)+'회 늘었습니다<br>':''}최근 릴스 ${v.length}개</div>${mu(h)}</a>`}).join('')+`<a class="tile" style="--c:${B[2][2]}" target="_blank" rel="noopener" href="https://www.instagram.com/160plus.saju/"><span class="nm"><i></i>${B[2][1]}</span><div class="num">${n(G.saju.views)}<small>회</small></div><div class="meta">최근 ${G.saju.days}일 계정 전체 조회수<br>팔로워 ${n(G.saju.followers)}명, 게시물 ${n(G.saju.posts)}개</div>${mu('160plus.saju')}</a>`;
+const RL=Object.entries(G.reels).flatMap(([h,v])=>v.slice().sort((a,b)=>b[1]-a[1]).slice(0,h==='monster.park_'?5:3).map(x=>[h,...x])),rm=Math.max(...RL.map(x=>x[2]));
+$('igt').innerHTML=RL.map(x=>`<a class="v" style="--c:${x[0]==='monster.park_'?B[0][2]:B[1][2]}" target="_blank" rel="noopener" href="https://www.instagram.com/reel/${e(x[1])}/"><b>${e(x[4])}</b><div class="track"><i style="--p:${x[2]/rm*100}"></i><span>${man(x[2])}</span></div><span class="meta">${x[0]==='monster.park_'?'몬스터파크':'플랜테갤러리'}, ${md(x[3].slice(5))} 올림</span></a>`).join('');
+{const q=G.ytdays.slice(-14),m=Math.max(1,...q.map(x=>x[1]));$('ytd').innerHTML=q.map(x=>`<span title="${dd(x[0])} ${n(x[1])}회" style="--n:${Math.max(0,x[1])/m*4}"><em>${x[1]>=1000?(x[1]/1000).toFixed(1)+"천":x[1]}</em><u></u>${Number(x[0].slice(8))}</span>`).join('')}
+$('blog').innerHTML=B.map(([id,nm,c])=>{const b=D.blog[id];return `<a class="tile" style="--c:${c}" target="_blank" rel="noopener" href="https://blog.naver.com/${id}"><span class="nm"><i></i>${nm}</span><div class="num">${n(val(id))}<small>명</small></div><div class="meta">${Y&&Y.prev?(x=>x?`전날보다 ${n(Math.abs(x))}명 ${x>0?"늘었습니다":"줄었습니다"}<br>`:"전날과 같습니다<br>")(val(id)-Y.prev[id]):""}지금까지 ${n(b.total)}명<br>이웃 ${n(b.sub)}명, 글 ${n(b.posts)}개</div></a>`}).join('');
+$('days').innerHTML=B.map(([id,nm,c])=>{const p=D.blog[id].per;return `<div class="days" style="--c:${c}"><span class="nm"><i></i>${nm}<span class="meta">14일 동안 ${p.reduce((a,b)=>a+b)}개</span></span><div class="cols">${p.map((x,i)=>`<span class="${x?'':'z'}" style="--n:${x}" title="${md(D.days[i])} ${x}개"><em>${x||''}</em><u></u>${i%2?md(D.days[i]).split('/')[1]:''}</span>`).join('')}</div></div>`}).join('');
+const mx=Math.max(...D.yt.map(v=>v[2])),V=[...D.yt].sort((a,b)=>b[2]-a[2]),vr=v=>`<a class="v" target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=${e(v[3])}"><b>${e(v[4])}</b><div class="track"><i style="--p:${v[2]/mx*100}"></i><span>${n(v[2])}회</span></div><span class="meta">${md(v[0])} 올림, 모두 ${n(v[1])}회</span></a>`;
+$('yt').innerHTML=V.slice(0,5).map(vr).join('');$('yt2').innerHTML=V.slice(5).map(vr).join('');
+$('st').innerHTML=[
+['네이버 블로그 3곳','하루 방문자와 전체 방문자를 읽습니다.','보임',1],
+['몬스터파크 유튜브','전체 조회수와 날짜별 조회수를 읽습니다.','보임',1],
+['인스타그램 @160plus.saju','계정에 직접 연결돼 조회수와 팔로워를 읽습니다.','보임',1],
+['인스타그램 @monster.park_, @plantae.gallery','누구나 보는 릴스 조회수를 읽습니다. 계정 전체 하루 조회수는 뮤즈가 보고하면 여기에 넣습니다.','일부 보임',1],
+['플랜테갤러리 틱톡','뮤즈가 밤 11시 50분에 보고하면 밤 12시 보고에 넣습니다.','아직 안 봄',0]
+].map(s=>`<div class="st"><span><b>${s[0]}</b><br><span class="meta">${s[1]}</span></span><span class="${s[3]?'ok':'no'}">${s[2]}</span></div>`).join('');
+}</script></body></html>
