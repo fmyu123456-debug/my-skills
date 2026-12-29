@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AI 쉽게 쓰는 법</title>
+<meta name="claude:search" content="AI를 처음 쓰는 일반인을 위한 한 장짜리 안내서. AI를 똑똑한 신입 직원에 비유해 잘 시키는 법 3가지, 나쁜 예와 좋은 예, 조심할 점, 오늘 바로 해볼 것을 보여 준다. 버튼을 눌러 부탁 문장을 직접 조립하고 복사할 수 있다. 챗GPT 사용법, 생성형 AI 입문서.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#e7e4df,#171513);--ink:light-dark(#141210,#eeeae4);--pan:light-dark(#fff,#24211e);--sub:light-dark(#5e5853,#aaa39b);--ac:#c8371e;--ln:light-dark(#d4cfc8,#3a3631)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 "Noto Sans KR",system-ui,sans-serif;overflow-x:clip}
+main{max-width:1000px;margin:0 auto;padding:28px 18px 60px}
+h1{font-size:clamp(32px,6vw,50px);line-height:1.12;font-weight:900;margin:0 0 10px}
+h2{font-size:clamp(24px,4vw,32px);line-height:1.2;margin:56px 0 14px;font-weight:900}
+p{margin:0 0 12px}
+.lead{font-size:19px;color:var(--sub);max-width:640px}
+.lead b{color:var(--ink)}
+.card{background:var(--pan);border:1px solid var(--ln);border-radius:16px;padding:22px}
+.maker{margin-top:26px;display:grid;gap:18px}
+.step{display:grid;gap:8px}
+.step h3{margin:0;font-size:18px}
+.step h3 span{color:var(--ac)}
+.opts{display:flex;flex-wrap:wrap;gap:8px}
+.opts button{font:inherit;font-size:16px;min-height:44px;padding:8px 16px;border-radius:999px;border:1.5px solid var(--ln);background:transparent;color:var(--ink);cursor:pointer}
+.opts button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+button:focus-visible{outline:3px solid var(--ac);outline-offset:2px}
+.out{background:var(--ink);color:var(--bg);border-radius:14px;padding:18px 20px;font-size:19px;font-weight:700;line-height:1.5}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.btn{font:inherit;font-weight:700;min-height:44px;padding:8px 20px;border-radius:10px;border:0;background:var(--ac);color:#fff;cursor:pointer}
+.msg{color:var(--sub);font-size:15px}
+.vs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:14px}
+.vs .card b{display:block;font-size:15px;margin-bottom:6px}
+.bad b{color:var(--sub)}.good{border:2px solid var(--ac)}.good b{color:var(--ac)}
+.q{font-size:19px;font-weight:700}
+.list{display:grid;gap:12px;padding:0;margin:0;list-style:none}
+.list li{background:var(--pan);border:1px solid var(--ln);border-radius:14px;padding:16px 18px;display:grid;gap:8px}
+.list .t{font-weight:900;font-size:18px}
+.list code{font:inherit;background:var(--bg);border-radius:8px;padding:10px 12px;display:block}
+.warn li{border-left:5px solid var(--ac)}
+.small{font-size:14px;color:var(--sub);margin-top:40px}
+@media(prefers-reduced-motion:no-preference){.out{transition:background .2s}}
+</style>
+</head>
+<body>
+<main>
+<h1>AI는 말 잘 알아듣는<br>신입 직원이에요</h1>
+<p class="lead">아주 똑똑하지만 <b>우리 사정은 하나도 모르는 신입</b>이라고 생각하면 돼요. 그래서 <b>자세히 말해 줄수록</b> 일을 잘해요. 아래에서 버튼만 눌러 부탁 문장을 직접 만들어 보세요.</p>
+
+<section class="card maker" aria-label="부탁 문장 만들기">
+  <div class="step"><h3><span>①</span> 누구처럼?</h3><div class="opts" data-k="who"></div></div>
+  <div class="step"><h3><span>②</span> 무엇을?</h3><div class="opts" data-k="what"></div></div>
+  <div class="step"><h3><span>③</span> 어떤 모양으로?</h3><div class="opts" data-k="how"></div></div>
+  <div class="out" id="out"></div>
+  <div class="row"><button class="btn" id="copy">이 문장 복사하기</button><span class="msg" id="msg">복사해서 챗GPT 같은 AI 앱에 붙여넣으면 돼요.</span></div>
+</section>
+
+<h2>대충 말하면 대충, 자세히 말하면 제대로</h2>
+<div class="vs">
+  <div class="card bad"><b>❌ 이렇게 말하면</b><p class="q">"생일 축하 문자 써줘"</p><p>누구한테, 어떤 말투로 써야 할지 몰라서 뻔한 문장이 나와요.</p></div>
+  <div class="card good"><b>⭕ 이렇게 말하면</b><p class="q">"20년 지기 친구한테 보낼 생일 축하 문자를, 장난스럽고 짧게 3줄로 써줘"</p><p>딱 보내도 될 만한 문장이 나와요.</p></div>
+</div>
+<p style="margin-top:16px">마음에 안 들면 처음부터 다시 쓰지 말고, 신입한테 말하듯 <b>고칠 점만</b> 말하세요. "더 짧게", "좀 더 다정하게", "존댓말로"처럼요.</p>
+
+<h2>오늘 바로 해볼 것 3가지</h2>
+<ul class="list" id="try"></ul>
+
+<h2>꼭 조심할 것 2가지</h2>
+<ul class="list warn">
+  <li><span class="t">숫자·날짜·가격은 한 번 더 확인하기</span>AI는 모르는 것도 아는 척 그럴듯하게 말할 때가 있어요. 중요한 정보는 꼭 직접 찾아보세요.</li>
+  <li><span class="t">개인정보는 넣지 않기</span>주민번호, 계좌번호, 비밀번호, 다른 사람의 연락처는 AI에 입력하지 마세요.</li>
+</ul>
+
+<h2>어디서 써요?</h2>
+<p>휴대폰 앱스토어에서 <b>ChatGPT</b>, <b>Claude</b>, <b>Gemini</b> 중 하나를 설치하고 가입하면 무료로 바로 쓸 수 있어요. 카톡에 말 걸듯 그냥 입력하면 돼요. 휴대폰 마이크 버튼을 누르면 말로 해도 돼요.</p>
+
+<p class="small">한 줄 요약 — AI한테는 "누구처럼, 무엇을, 어떤 모양으로"를 말해 주고, 결과는 한 번 더 확인하기.</p>
+</main>
+<script>
+{
+const D={
+ who:["다정한 친구처럼","친절한 선생님처럼","꼼꼼한 비서처럼","공손한 가게 사장님처럼"],
+ what:["단골손님께 보낼 연말 인사 문자를","오늘 저녁 메뉴 추천을","부모님께 보낼 안부 메시지를","이번 주말 가족 나들이 계획을"],
+ how:["3줄로 짧게 써줘","보기 쉽게 목록으로 정리해줘","존댓말로 정중하게 써줘","선택지 5개로 알려줘"]
+};
+const T=[
+ {t:"답장 다듬기",d:"대충 쓴 문장을 붙여넣고 이렇게 말해 보세요.",c:"아래 문장을 공손하고 깔끔하게 다듬어줘: (내 문장)"},
+ {t:"긴 글 요약하기",d:"뉴스·공지·안내문 같은 긴 글을 붙여넣고요.",c:"이 글을 초등학생도 알 수 있게 3줄로 요약해줘: (긴 글)"},
+ {t:"아이디어 받기",d:"고민될 때 선택지를 많이 받아 보세요.",c:"부모님 생신 선물 아이디어 10개 줘. 예산은 10만 원 이하야."}
+];
+const s={who:0,what:0,how:0};
+const out=document.getElementById('out'),msg=document.getElementById('msg');
+const esc=x=>x.replace(/[&<>"']/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m]));
+function draw(){
+ document.querySelectorAll('.opts').forEach(o=>{const k=o.dataset.k;o.innerHTML=D[k].map((v,i)=>`<button type="button" data-i="${i}" aria-pressed="${i===s[k]}">${esc(v)}</button>`).join('')});
+ out.textContent=`${D.who[s.who]}, ${D.what[s.what]} ${D.how[s.how]}`;
+}
+document.querySelectorAll('.opts').forEach(o=>o.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;s[o.dataset.k]=+b.dataset.i;draw()}));
+document.getElementById('copy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(out.textContent);msg.textContent='복사됐어요! AI 앱에 붙여넣어 보세요.'}catch(e){msg.textContent='복사가 안 되면 위 문장을 길게 눌러 직접 복사해 주세요.'}});
+document.getElementById('try').innerHTML=T.map(x=>`<li><span class="t">${esc(x.t)}</span>${esc(x.d)}<code>${esc(x.c)}</code></li>`).join('');
+draw();
+}
+</script>
+</body>
+</html>
