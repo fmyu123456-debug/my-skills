@@ -20,7 +20,7 @@ def banner():
     im.save(p); return p
 
 
-def ending(prod, ask, mode=''):
+def ending(prod, ask, mode='post'):
     """mode '' = 12/24까지, 'late' = 12/25 (크리스마스 전 주문 줄 뺌), 'post' = 12/26부터 (클래스 카드·한 줄도 뺌)."""
     prod = prod.replace('\\n', '\n')
     ship = '🚚 오후 2시 전 주문 시 당일 출고돼요.' + ('' if mode else ' 크리스마스 전에 받아 보시려면 조금 서둘러 주세요. (택배사 사정으로 도착일은 달라질 수 있어요.)')
@@ -31,7 +31,7 @@ def ending(prod, ask, mode=''):
 🏠 스토어: https://smartstore.naver.com/plantaegallery
 
 💬 {ask}''']
-    if mode != 'post':
+    if mode not in ('post', 'jan'):  # 'jan' = pt_build 기본값 (2026-12-29 크리스마스 언급 중단)
         out += [{'img': pb.classcard('21de996f'), 'cap': '🎄 12월 한정 크리스마스 원데이클래스'},
                 '🎄 12월 한정 크리스마스 원데이클래스도 열려요. 수강료·일정은 예약 페이지에서 확인해 주세요.\n📅 예약: https://naver.me/G4wvUDGW']
     return out + [pb.AI]

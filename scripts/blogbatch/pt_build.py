@@ -51,8 +51,8 @@ def classcard(var='7a59d489'):
     return out
 
 
-def ending(prod, nxt, mode=''):
-    # mode: ''=크리스마스 전 / dec=크리스마스 임박·12월 말(배송 문구 없음, 클래스 홍보는 유지) / jan=1월(둘 다 없음)
+def ending(prod, nxt, mode='jan'):
+    # mode: ''=크리스마스 전 / dec=크리스마스 임박·12월 말(배송 문구 없음, 클래스 홍보는 유지) / jan=1월(둘 다 없음, 2026-12-29부터 기본값)
     xm = '' if mode else '\n🎁 크리스마스 선물이라면 크리스마스 전에 받아 보실 수 있게 조금 서둘러 주문해 주세요. (택배사 사정으로 도착일은 달라질 수 있어요.)'
     out = [f'''🛒 이 글에 나온 상품
 {prod}
@@ -110,7 +110,7 @@ def make(p):
             elif cmd == 'todo':
                 pcs.append({'todo': rest.strip()})
             elif cmd == 'end':
-                pcs.extend(ending(a[0], a[1], a[2] if len(a) > 2 else ''))
+                pcs.extend(ending(a[0], a[1], (a[2] if len(a) > 2 else '') or 'jan'))
         else:
             buf.append(ln)
     flush()
