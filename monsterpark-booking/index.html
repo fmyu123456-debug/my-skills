@@ -244,7 +244,9 @@ a.cl .go{font-size:14px;font-weight:700;color:var(--g);margin-top:6px}
   <button class="dlb big" type="button" id="openApply">신청하기</button>
   <form class="form" id="applyForm" hidden novalidate>
    <label>이름<input id="fName" autocomplete="name" required></label>
-   <label>블로그 또는 인스타 이름<input id="fSns" placeholder="예: 블로그 몬스터일기 / 인스타 @monster" required></label>
+   <label>블로그 또는 인스타 링크<input id="fSns" inputmode="url" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="예: blog.naver.com/내아이디" aria-describedby="fSnsHelp" required></label>
+   <small id="fSnsHelp">이름 말고 <b>링크</b>를 붙여넣어 주세요. 블로그가 있으면 블로그 링크가 좋아요.<br>블로그 예: blog.naver.com/monster · 인스타 예: instagram.com/monster</small>
+   <small id="fSnsOk" role="status" hidden></small>
    <label>듣고 싶은 수업<select id="fClass" required><option value="">골라 주세요</option><option>[5~8세도 가능·난이도 1 몬스터볼] 포켓몬 테라리움 만들기 (1시간 30분)</option><option>[어린이 전용·난이도 1 몬스터볼] 나만의 포켓몬 카드 만들기 (30분)</option></select></label>
    <label>전화번호<input id="fTel" type="tel" inputmode="numeric" autocomplete="tel" placeholder="010-0000-0000" required></label>
    <div class="two">
@@ -686,20 +688,34 @@ function slots(){const c=$('fClass').value,len=c.includes('카드')?30:90,n=new 
 slots();['fClass','fDate'].forEach(i=>$(i).addEventListener('change',slots));
 const fOpts=[...$('fClass').options].slice(1).map(o=>[o,o.value]);
 document.addEventListener('seats',()=>{fOpts.forEach(([o,v])=>{const p=seats.pool(v),no=!!p&&!p.left;o.value=v;o.textContent=v+(no?' - 품절':p?` - 재고 ${p.left}개 남음`:'');o.disabled=no;if(no&&o.selected)$('fClass').value=''});slots()});
+// 붙여넣은 글에서 블로그·인스타 주소를 찾아 짧은 링크로 바꿉니다. 못 찾으면 이유(err)를 돌려줍니다.
+function snsLink(raw){const s=String(raw).trim(),bad=new Set(['p','reel','reels','stories','explore','accounts','tv','share','direct','about']);let m;
+ if(/blog\.naver\.com/i.test(s)){
+  m=s.match(/[?&]blogId=([\w-]+)/i)||s.match(/blog\.naver\.com\/([\w-]+)(?![\w.-])/i);
+  if(m)return{url:'https://blog.naver.com/'+m[1],name:'네이버 블로그 '+m[1]};
+  return{err:'블로그 링크 끝에 아이디가 빠졌어요. blog.naver.com/ 뒤에 내 아이디까지 넣어 주세요.'}}
+ if((m=s.match(/([a-z0-9][a-z0-9-]*)\.tistory\.com/i))&&m[1].toLowerCase()!=='www')return{url:'https://'+m[1].toLowerCase()+'.tistory.com',name:'티스토리 '+m[1]};
+ if(/instagram\.com/i.test(s)){
+  m=s.match(/instagram\.com\/([\w.]{1,30})(?![\w.])/i);
+  if(m&&!bad.has(m[1].toLowerCase()))return{url:'https://www.instagram.com/'+m[1],name:'인스타 @'+m[1]};
+  return{err:'게시물 말고 인스타 프로필 링크를 넣어 주세요. (예: instagram.com/내아이디)'}}
+ return{err:'블로그나 인스타 링크를 넣어 주세요. (예: blog.naver.com/내아이디)'}}
+const snsShow=()=>{const o=$('fSnsOk'),k=snsLink($('fSns').value);o.hidden=!k.url;o.textContent=k.url?'✅ '+k.name+' 링크를 확인했어요.':''};
+$('fSns').addEventListener('input',snsShow);
 $('openApply').addEventListener('click',()=>{$('applyForm').hidden=false;$('openApply').hidden=true;$('fName').focus()});
 $('applyForm').addEventListener('submit',async e=>{e.preventDefault();
- const v={n:$('fName').value.trim(),s:$('fSns').value.trim(),c:$('fClass').value,t:$('fTel').value.trim(),d:$('fDate').value,h:$('fTime').value};
+ const v={n:$('fName').value.trim(),s:$('fSns').value.trim()&&snsLink($('fSns').value),c:$('fClass').value,t:$('fTel').value.trim(),d:$('fDate').value,h:$('fTime').value};
  let err='';
- if(!v.n)err='이름을 적어 주세요.';else if(!v.s)err='블로그 또는 인스타 이름을 적어 주세요.';else if(!v.c)err='듣고 싶은 수업을 골라 주세요.';
+ if(!v.n)err='이름을 적어 주세요.';else if(!v.s)err='블로그나 인스타 링크를 넣어 주세요.';else if(v.s.err)err=v.s.err;else if(!v.c)err='듣고 싶은 수업을 골라 주세요.';
  else if(!/^0\d{1,2}-?\d{3,4}-?\d{4}$/.test(v.t.replace(/\s/g,'')))err='전화번호를 확인해 주세요. (예: 010-1234-5678)';
  else if(!v.d)err='수업 날짜를 골라 주세요. (12/28 ~ 1/17)';else if(!v.h)err='수업 시간을 골라 주세요.';
  else{const dd=new Date(v.d+'T00:00');if(dd>=DUE)err='1월 17일까지의 날짜로 골라 주세요.'}
  $('fErr').textContent=err;if(err)return;
  const dd=new Date(v.d+'T00:00');
- const txt=`[몬스터파크 체험단 신청]\n이름: ${v.n}\n블로그/인스타: ${v.s}\n수업: ${v.c}\n전화번호: ${v.t}\n희망 일시: ${dd.getMonth()+1}월 ${dd.getDate()}일 (${DAY[dd.getDay()]}) ${v.h}\n※ 체험 기간(12/28~1/17) 안에 수업 듣고 홍보글 올릴게요!`;
+ const txt=`[몬스터파크 체험단 신청]\n이름: ${v.n}\n블로그/인스타: ${v.s.url}\n수업: ${v.c}\n전화번호: ${v.t}\n희망 일시: ${dd.getMonth()+1}월 ${dd.getDate()}일 (${DAY[dd.getDay()]}) ${v.h}\n※ 체험 기간(12/28~1/17) 안에 수업 듣고 홍보글 올릴게요!`;
  const btn=$('applyForm').querySelector('[type=submit]');btn.disabled=true;btn.textContent='보내는 중…';
  try{await navigator.clipboard.writeText(txt)}catch(_){}
- try{await sendBooking({type:'체험단',cls:v.c.replace(/^\[[^\]]*\]\s*/,'').replace(/\s*\([^)]*\)$/,''),mins:v.c.includes('카드')?30:90,name:v.n,sns:v.s,tel:v.t,people:'1',date:v.d,time:v.h,memo:''})}catch(x){if(x.code==='stock'){btn.disabled=false;btn.textContent='신청서 보내기';await seats.load();$('fErr').textContent='이 수업은 재고가 없어 지금은 신청할 수 없어요. 다른 수업을 골라 주세요.';return}if(x.code==='full'){btn.disabled=false;btn.textContent='신청서 보내기';$('fTime').value='';await seats.load();$('fErr').textContent=`${v.h}은 자리가 다 찼어요. 다른 시간을 골라 주세요.`;return}}
+ try{await sendBooking({type:'체험단',cls:v.c.replace(/^\[[^\]]*\]\s*/,'').replace(/\s*\([^)]*\)$/,''),mins:v.c.includes('카드')?30:90,name:v.n,sns:v.s.url,tel:v.t,people:'1',date:v.d,time:v.h,memo:''})}catch(x){if(x.code==='stock'){btn.disabled=false;btn.textContent='신청서 보내기';await seats.load();$('fErr').textContent='이 수업은 재고가 없어 지금은 신청할 수 없어요. 다른 수업을 골라 주세요.';return}if(x.code==='full'){btn.disabled=false;btn.textContent='신청서 보내기';$('fTime').value='';await seats.load();$('fErr').textContent=`${v.h}은 자리가 다 찼어요. 다른 시간을 골라 주세요.`;return}}
  $('applyText').textContent=txt;$('applyForm').hidden=true;$('applyDone').hidden=false;
  $('applyDone').scrollIntoView({behavior:'smooth',block:'start'})});
 }
