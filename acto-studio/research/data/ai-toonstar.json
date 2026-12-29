@@ -1,0 +1,72 @@
+{
+  "url": "https://www.toonstar.com",
+  "slug": "ai-toonstar",
+  "ok": true,
+  "title": "Toonstar | The Future of Animation",
+  "bodyBg": "rgb(16, 14, 27)",
+  "bodyColor": "rgb(255, 255, 255)",
+  "body": {
+    "sel": "p",
+    "text": "Toonstar is a tech-driven animation studio‍building entertainment franchiseswith",
+    "family": "Inter, sans-serif",
+    "size": "44px",
+    "weight": "300",
+    "lineHeight": "72px",
+    "letterSpacing": "-1px",
+    "transform": "none",
+    "color": "rgb(255, 255, 255)"
+  },
+  "h1": {
+    "sel": "h1",
+    "text": "The future of animation",
+    "family": "Inter, sans-serif",
+    "size": "76px",
+    "weight": "200",
+    "lineHeight": "96px",
+    "letterSpacing": "-4px",
+    "transform": "none",
+    "color": "rgb(255, 255, 255)"
+  },
+  "h2": {
+    "sel": "h2",
+    "text": "About us",
+    "family": "Inter, sans-serif",
+    "size": "64px",
+    "weight": "500",
+    "lineHeight": "80px",
+    "letterSpacing": "-2px",
+    "transform": "none",
+    "color": "rgb(255, 255, 255)"
+  },
+  "nav": null,
+  "faces": [],
+  "loadedFonts": [
+    "webflow-icons normal normal",
+    "Inter 100 normal",
+    "Inter 200 normal",
+    "Inter 300 normal",
+    "Inter 400 normal",
+    "Inter 500 normal",
+    "Inter 600 normal",
+    "Inter 700 normal",
+    "Pacifico 400 normal"
+  ],
+  "videoCount": 0,
+  "autoplayVideos": 0,
+  "firstScreenVideo": false,
+  "imgCount": 63,
+  "navLinks": [],
+  "firstText": [
+    "The future of animation",
+    "\"... groundbreaking way for fans to participate, enjoy and actually be in the show...\"",
+    "“Toonstar’s an anecdote to Hollywood’s IP-driven wave of superhero content and high-profile adaptations that can leave little room for new voices.”",
+    "\"...connecting with people in a new way is really exciting … and it is industry-changing.\" - TJ Miller",
+    "“Traditional television is old, slow, and corporate. Things don't happen quickly …versus Web3 with Toonstar”",
+    "“Upcoming TV Show Will Let NFT Holders Choose the Plot\"",
+    "“Toonstar is absolutely showing the broader entertainment industry how Web3 can open doors for new creators and uncover great new IP” - Jon Heder",
+    "“Space Junk is more than traditional animation.”",
+    "“The Gimmicks allows us to experiment with what it looks like to create in and around a community, taking the tech seriously but keeping the content fun.” - Mila Kunis",
+    "“[Toonstar’s] tech and the emergence of AI for production purposes will open the industry up to new storytellers and unlock new IP.”"
+  ],
+  "pageHeight": 4530
+}

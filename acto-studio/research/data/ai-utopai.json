@@ -1,0 +1,129 @@
+{
+  "url": "https://www.utopai.studio",
+  "slug": "ai-utopai",
+  "ok": true,
+  "title": "Utopai Studios(유토파이 스튜디오) | 영화·TV 스튜디오. 인간 연출, AI 네이티브.",
+  "bodyBg": "rgb(20, 20, 20)",
+  "bodyColor": "rgb(255, 255, 255)",
+  "body": {
+    "sel": "p",
+    "text": "Utopai Studios가 PAI로 제작한 오리지널 영화와 시리즈",
+    "family": "\"Funnelsans Variablefont Wght\", Arial, sans-serif",
+    "size": "18px",
+    "weight": "300",
+    "lineHeight": "23.4px",
+    "letterSpacing": "-0.198px",
+    "transform": "none",
+    "color": "rgba(255, 255, 255, 0.72)"
+  },
+  "h1": {
+    "sel": "h1",
+    "text": "차세대 스튜디오.인간이 연출하고AI가 구현합니다.",
+    "family": "\"Hostgrotesk Variablefont Wght\", Arial, sans-serif",
+    "size": "69px",
+    "weight": "700",
+    "lineHeight": "69px",
+    "letterSpacing": "-0.69px",
+    "transform": "none",
+    "color": "rgb(255, 255, 255)"
+  },
+  "h2": {
+    "sel": "h2",
+    "text": "우리는 이야기 우선 스튜디오입니다.",
+    "family": "\"Hostgrotesk Variablefont Wght\", Arial, sans-serif",
+    "size": "56px",
+    "weight": "700",
+    "lineHeight": "67.2px",
+    "letterSpacing": "-1px",
+    "transform": "none",
+    "color": "rgb(255, 255, 255)"
+  },
+  "nav": {
+    "sel": "header a, nav a",
+    "text": "홈",
+    "family": "\"Hostgrotesk Variablefont Wght\", Arial, sans-serif",
+    "size": "72px",
+    "weight": "700",
+    "lineHeight": "72px",
+    "letterSpacing": "-1.44px",
+    "transform": "none",
+    "color": "rgb(255, 255, 255)"
+  },
+  "faces": [
+    {
+      "family": "webflow-icons",
+      "src": "url(\"data:application/x-font-ttf;charset=utf-8;base64,AAEAAAALAIAAAwAwT1MvMg8SBiUAAAC8AAAAYGNtYXDpP+a4AAABHAAAAFxnYXNwAAAAEAAAAXgAAAAIZ2x5ZmhS2XEAAAGAAAADHGhlYWQTFw3HAAAEnAAAADZoaGVhCXYFgQAABNQAAAAkaG",
+      "weight": "400"
+    },
+    {
+      "family": "\"Calendas Plus Webfont\"",
+      "src": "url(\"https://cdn.prod.website-files.com/68a3683abb74228f4d39b11d/6a0ca8aace6f69c367642f99_calendas_plus_italic-webfont.woff\") format(\"woff\")",
+      "weight": "400"
+    },
+    {
+      "family": "\"Calendas Plus Webfont\"",
+      "src": "url(\"https://cdn.prod.website-files.com/68a3683abb74228f4d39b11d/6a0ca8d50a10e700d27136bf_calendas_plus-webfont.woff\") format(\"woff\")",
+      "weight": "400"
+    },
+    {
+      "family": "\"Dmsans Variablefont Opsz Wght\"",
+      "src": "url(\"https://cdn.prod.website-files.com/68a3683abb74228f4d39b11d/69a236753bea8edc47e7a96d_DMSans-VariableFont_opsz%2Cwght.ttf\") format(\"truetype\")",
+      "weight": "100 1000"
+    },
+    {
+      "family": "\"Hostgrotesk Variablefont Wght\"",
+      "src": "url(\"https://cdn.prod.website-files.com/68a3683abb74228f4d39b11d/6ab6a45d305e4ebffcbccd99_HostGrotesk-VariableFont_wght.ttf\") format(\"truetype\")",
+      "weight": "300 800"
+    },
+    {
+      "family": "\"Hostgrotesk Variablefont Wght\"",
+      "src": "url(\"https://cdn.prod.website-files.com/68a3683abb74228f4d39b11d/6ab6a45d305e4ebffcbccd99_HostGrotesk-VariableFont_wght.ttf\") format(\"truetype\")",
+      "weight": "300 800"
+    },
+    {
+      "family": "\"Hostgrotesk Variablefont Wght\"",
+      "src": "url(\"https://cdn.prod.website-files.com/68a3683abb74228f4d39b11d/6ab6a45d305e4ebffcbccd99_HostGrotesk-VariableFont_wght.ttf\") format(\"truetype\")",
+      "weight": "300 800"
+    },
+    {
+      "family": "\"Funnelsans Variablefont Wght\"",
+      "src": "url(\"https://cdn.prod.website-files.com/68a3683abb74228f4d39b11d/6ab6a5bd9d6677d99982a5f5_FunnelSans-VariableFont_wght.ttf\") format(\"truetype\")",
+      "weight": "300 800"
+    },
+    {
+      "family": "\"Funnelsans Variablefont Wght\"",
+      "src": "url(\"https://cdn.prod.website-files.com/68a3683abb74228f4d39b11d/6ab6a5bd9d6677d99982a5f5_FunnelSans-VariableFont_wght.ttf\") format(\"truetype\")",
+      "weight": "300 800"
+    },
+    {
+      "family": "Monumentextended",
+      "src": "url(\"https://cdn.prod.website-files.com/68a3683abb74228f4d39b11d/6a83567f416ac84dc330a458_monumentextended-regular.otf\") format(\"opentype\")",
+      "weight": "400"
+    }
+  ],
+  "loadedFonts": [
+    "Hostgrotesk Variablefont Wght 300 800 normal",
+    "Funnelsans Variablefont Wght 300 800 normal"
+  ],
+  "videoCount": 0,
+  "autoplayVideos": 0,
+  "firstScreenVideo": false,
+  "imgCount": 31,
+  "navLinks": [
+    "홈",
+    "프로덕션",
+    "APAC",
+    "PAI",
+    "Enterprise",
+    "Utopai 소개",
+    "FAQ",
+    "채용",
+    "브랜드 키트",
+    "뉴스",
+    "블로그"
+  ],
+  "firstText": [
+    "Utopai Studios가 PAI로 제작한 오리지널 영화와 시리즈"
+  ],
+  "pageHeight": 8744
+}

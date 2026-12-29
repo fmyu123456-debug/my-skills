@@ -1,0 +1,209 @@
+{
+  "brand": {
+    "name": "Acto Studio"
+  },
+  "meta": {
+    "title": "Acto Studio"
+  },
+  "nav": {
+    "menu": "Menu",
+    "work": "Work",
+    "kids": "Acto Kids",
+    "studio": "Studio",
+    "contact": "Contact",
+    "lang": "KO"
+  },
+  "hero": {
+    "alt": "A bride with her veil lifted by sea wind beside the groom on a Jeju beach",
+    "title": "Jeju, a Windy Day",
+    "line": "Wedding film draft, 2026"
+  },
+  "studio": {
+    "label": "Acto Studio",
+    "body": "We make short films out of one person's story. Send a few photos and the story; a director breaks it into scenes, chooses the light and lens, and an editor cuts it together."
+  },
+  "works": {
+    "stag": {
+      "title": "The Forest Guest",
+      "line": "Acto Kids sample, 2026"
+    },
+    "awe": {
+      "title": "Child Before the Fire",
+      "line": "Acto Kids sample"
+    },
+    "wedding": {
+      "title": "Jeju, the Two of Us",
+      "line": "Wedding film draft"
+    },
+    "family": {
+      "title": "The Sixtieth",
+      "line": "Family film draft"
+    },
+    "brand": {
+      "title": "Hands",
+      "line": "Brand film draft"
+    },
+    "note": "Every frame on this page is a sample or draft Acto Studio made with generative models, and the people in them are fictional. In client films, how closely a face matches depends on the photos, so we show you a draft before anything is final."
+  },
+  "kids": {
+    "label": "Acto Kids",
+    "body": "Our first line is a fantasy short starring your child. We keep their face clearly in frame, and revise until you love it.",
+    "nameLabel": "Starring",
+    "namePh": "Child's name",
+    "starring": "Starring {name}",
+    "apply": "Cast your child",
+    "more": "See Acto Kids"
+  },
+  "footer": {
+    "ig": "Instagram"
+  },
+  "refs": {
+    "H01": "The night the storm wolf came down",
+    "H02": "Turtle giant of the misty forest",
+    "H03": "Golem of the ash quarry",
+    "P01": "Snowfall in the birch forest",
+    "P02": "Petal gown in the sunset garden",
+    "P03": "Starlight castle balcony"
+  },
+  "order": {
+    "title": "Reviewer application — Acto Studio",
+    "h1": "Acto Kids reviewer application",
+    "lead": "No payment now. We send the draft over KakaoTalk first.",
+    "s1": "Pick a scene",
+    "s2": "Star and photos",
+    "s3": "Story",
+    "s4": "About you",
+    "childName": "Child's name",
+    "photos": "3 to 5 photos",
+    "photosHint": "Include at least one bright, close photo facing the camera. Please avoid sunglasses and hats.",
+    "addPhotos": "Choose photos",
+    "removePhoto": "Remove photo",
+    "story": "Their story",
+    "storyPh": "Favorite animals or colors, a superpower they want, family or pets to include, things they often say.",
+    "ipNote": "We cannot use other companies' characters. We will make an original scene with a similar feel.",
+    "parentName": "Your name",
+    "phone": "Mobile number (we send the draft on KakaoTalk)",
+    "instagram": "Instagram handle (optional)",
+    "consentRequired": "(Required) I agree that the photos and story are used only to make this film, that photos showing my child's face are used for AI video synthesis, and that processing is entrusted to an overseas AI video service (named, with its country, in our privacy policy). Photos are deleted there right after delivery and by Acto after 30 days.",
+    "consentPromo": "(Optional) I agree that the finished film may be used to promote the Acto Studio reviewer program.",
+    "submit": "Apply",
+    "sending": "Sending…",
+    "retry": "Send again",
+    "doneH": "Application received",
+    "doneId": "Application number",
+    "doneNext": "We will make drafts in order and send yours on KakaoTalk. Please mention your application number if you contact us.",
+    "back": "Home",
+    "soon": "The application page is coming soon",
+    "consentGuardian": "(Required) I am the parent or legal guardian of the child in the photos.",
+    "consentReview": "(Required) When I post a review, I will state that Acto Studio gave me the film for free.",
+    "consentAlimtalk": "(Optional) Send me draft and delivery updates and birthday greetings on KakaoTalk.",
+    "birthday": "Child's birthday (optional, used only for a birthday message)",
+    "privacy": "Details are in our privacy policy."
+  },
+  "contact": {
+    "label": "Contact",
+    "body": "Wedding, milestone, family and brand films are made to order. A line or two about the story is enough to start.",
+    "cta": "Message us on Instagram"
+  },
+  "kidsPage": {
+    "title": "Acto Kids — Acto Studio",
+    "h1": "Acto Kids",
+    "lead": "A fantasy short starring your child. From a few photos and a story, we make a 15-second to 1-minute film with their face clearly on screen.",
+    "scenes": "Pick a scene",
+    "hero": "Hero",
+    "heroSub": "Your child faces an original creature one on one.",
+    "princess": "Princess",
+    "princessSub": "An original princess story with ice, flower and starlight gowns.",
+    "pick": "Use this scene",
+    "flowH": "How it works",
+    "f1": "Pick a scene",
+    "f1d": "Choose a sample above and we shoot in its mood and camera movement.",
+    "f2": "Send photos and a story",
+    "f2d": "3 to 5 photos including one facing the camera, plus a few lines: favorite animals or colors, a superpower they want.",
+    "f3": "Check the draft",
+    "f3d": "We send a light draft first. If it is not right, tell us why.",
+    "f4": "Get the final film",
+    "f4d": "Once you like the draft, we render it again in 1080p and send it over.",
+    "priceH": "Pricing",
+    "priceNote": "Planned launch prices in KRW. Right now we only take reviewer applications.",
+    "promiseH": "The Acto promise",
+    "p1": "Every price is on this page. Nothing is added after you pay.",
+    "p2": "We never sell the 1080p file separately. It comes with every plan.",
+    "p3": "Full refund until you approve the draft. After that we refund the work not yet done, as set out in our terms.",
+    "p4": "Your child's photos are never used for training. We delete them from the production tool right after delivery, and our own copy after 30 days.",
+    "faqH": "Questions",
+    "cast": "Who stars next?",
+    "castNamed": "Next, starring {name}",
+    "cta": "Apply as a reviewer",
+    "p5": "No characters or costumes from other companies. Every creature and princess world is an Acto Studio original.",
+    "p6": "Every finished film is marked as made with AI."
+  },
+  "price": {
+    "taste": "Taster",
+    "tasteD": "15-second vertical film, 1 to 2 scenes. For a first try",
+    "main": "Feature",
+    "mainD": "30 to 60 seconds, 4 to 8 scenes, music and captions, 2 revisions",
+    "family": "Feature + family cut",
+    "familyD": "Adds scenes with parents and siblings",
+    "dol": "First-birthday opening film",
+    "dolD": "1-minute horizontal film plus a 15-second vertical invitation",
+    "sibling": "Add a sibling",
+    "siblingD": "One more child in the same film",
+    "open": "Launch price, Taster, first 30 orders",
+    "file": "The 1080p final file is included with every plan at no extra cost."
+  },
+  "faq": {
+    "q1": "Which photos work best?",
+    "a1": "One bright, close photo facing the camera matters most. The rest can be side or full-body shots. Please avoid sunglasses and hats.",
+    "q2": "How long does it take?",
+    "a2": "During the reviewer program we work in order and send the draft first. If it gets busy, we will tell you your place in line.",
+    "q3": "Can you add my child's favorite cartoon character?",
+    "a3": "We cannot use other companies' characters. Tell us their favorite colors, animals or powers and we will build an original scene around them.",
+    "q4": "What do reviewers do?",
+    "a4": "Reviewers get the film for free and post about it on Instagram. Every post must say the film was provided for free. Using your film in our promotion needs a separate consent at sign-up.",
+    "q5": "How do refunds work?",
+    "a5": "Full refund until you approve the draft. After approval we refund the work not yet done, and if we cannot get your child's face right you get everything back. We explain this before you pay.",
+    "q6": "What happens to the photos I send?",
+    "a6": "They are used only to make the film, never for AI training. We delete them from the video tool on delivery day, delete our own copy after 30 days, and let you know when it is done."
+  },
+  "err": {
+    "name": "Enter your child's name in 1 to 20 characters.",
+    "photosMin": "Add at least 3 photos.",
+    "photosMax": "You can add up to 5 photos.",
+    "photoType": "Only JPG or PNG photos.",
+    "photoDecode": "One photo could not be read. Please choose it again as JPG or PNG.",
+    "reference": "Pick a scene.",
+    "storyLong": "The story can be up to 1,000 characters.",
+    "consent": "Please check the required consent.",
+    "parentName": "Enter your name.",
+    "phone": "Check your mobile number.",
+    "notReady": "We are not taking applications yet. Please message us on Instagram.",
+    "network": "It did not go through. Your answers are kept; press Send again.",
+    "guardian": "Please confirm you are the parent or legal guardian.",
+    "review": "Please agree to the review disclosure.",
+    "birthday": "Please check the birthday date."
+  },
+  "looks": {
+    "awe": "35mm feature",
+    "wedding": "Cinema documentary",
+    "family": "1990s family album",
+    "brand": "Documentary",
+    "storm": "Fantasy feature"
+  },
+  "people": {
+    "director": "Director",
+    "editor": "Editor"
+  },
+  "biz": {
+    "name": "Company",
+    "owner": "Owner",
+    "regNo": "Business reg. no.",
+    "mailOrderNo": "Mail-order reg.",
+    "address": "Address",
+    "phone": "Phone",
+    "email": "Email"
+  },
+  "strip": {
+    "count": "{n} / {total}"
+  }
+}

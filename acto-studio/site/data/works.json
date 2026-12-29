@@ -1,0 +1,6 @@
+[
+  { "id": "W1", "image": "media/W1.jpg", "lineKey": "works.kids", "open": true, "href": "#kids" },
+  { "id": "W2", "image": "media/W2.jpg", "lineKey": "works.wedding", "open": false },
+  { "id": "W3", "image": "media/W3.jpg", "lineKey": "works.family", "open": false },
+  { "id": "W4", "image": "media/W4.jpg", "lineKey": "works.brand", "open": false }
+]

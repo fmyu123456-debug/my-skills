@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>액토 스튜디오 — 초안 C</title>
+<link rel="stylesheet" href="../fonts/fonts.css">
+<style>
+:root{--bg:#121211;--fg:#ecebe7;--dim:#85837d;--rule:rgba(236,235,231,.14);--lamp:#d9a04c;--pad:clamp(16px,2.6vw,40px);
+--sans:"Inter Tight","Pretendard",-apple-system,"Apple SD Gothic Neo",sans-serif}
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:var(--bg);color:var(--fg);font:400 15px/1.55 var(--sans);-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+img{display:block;width:100%;height:100%;object-fit:cover}
+.bar{position:absolute;inset:0 0 auto;display:flex;justify-content:flex-end;gap:26px;padding:20px var(--pad);font-size:14px;z-index:3}
+.hero{position:relative;height:100svh;min-height:560px;overflow:hidden}
+.hero img{position:absolute;inset:0;filter:brightness(.82)}
+.hero h1{position:absolute;left:var(--pad);right:var(--pad);bottom:calc(var(--pad) + 30px);font-weight:800;font-size:clamp(64px,17vw,260px);line-height:.8;letter-spacing:-.065em;color:#f2f0ea}
+.hero .credit{position:absolute;left:var(--pad);bottom:var(--pad);font-size:13px;color:rgba(255,255,255,.75)}
+.hero .credit i{font-style:normal;color:var(--lamp)}
+.strip{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(240px,26vw);gap:12px;overflow-x:auto;padding:var(--pad);scroll-snap-type:x mandatory;scrollbar-width:none}
+.strip figure{scroll-snap-align:start}
+.strip .frame{aspect-ratio:4/5;overflow:hidden;background:#1d1d1b}
+.strip figcaption{display:flex;justify-content:space-between;font-size:13px;margin-top:10px;gap:10px}
+.strip figcaption span{color:var(--dim)}
+.about{padding:clamp(80px,11vw,170px) var(--pad);display:grid;grid-template-columns:1fr 2fr;gap:var(--pad);border-top:1px solid var(--rule)}
+.about h2{font-size:13px;font-weight:500;color:var(--dim)}
+.about p{font-size:clamp(22px,2.8vw,40px);font-weight:600;letter-spacing:-.03em;line-height:1.25;max-width:20em;word-break:keep-all}
+.about ol{list-style:none;margin-top:44px;display:grid;grid-template-columns:repeat(3,1fr);gap:20px;font-size:14px;color:var(--dim);max-width:46em}
+.about ol b{display:block;color:var(--fg);font-weight:500;margin-bottom:4px}
+.kids{display:grid;grid-template-columns:1.2fr 1fr;border-top:1px solid var(--rule)}
+.kids .frame{aspect-ratio:16/10;overflow:hidden}
+.kids div{padding:var(--pad);align-self:end}
+.kids h2{font-size:clamp(28px,3.2vw,46px);font-weight:700;letter-spacing:-.04em;line-height:1.05}
+.kids p{margin-top:14px;max-width:26em;color:var(--dim);word-break:keep-all}
+.kids a{display:inline-block;margin-top:22px;color:var(--lamp)}
+footer{padding:24px var(--pad) 36px;border-top:1px solid var(--rule);display:flex;justify-content:space-between;font-size:13px;color:var(--dim)}
+@media (max-width:760px){.bar a:not(.keep){display:none}.about,.kids{grid-template-columns:1fr}.about ol{grid-template-columns:1fr}.strip{grid-auto-columns:72vw}}
+</style>
+</head>
+<body>
+<nav class="bar"><a href="#work">Work</a><a href="#kids">Acto Kids</a><a href="#studio">Studio</a><a class="keep" href="#contact">Contact</a><a class="keep" href="#">EN</a></nav>
+<main>
+  <section class="hero">
+    <img src="../media/hero-stag.jpg" alt="랜턴을 든 아이와 거대한 사슴">
+    <h1>Acto</h1>
+    <p class="credit"><i>●</i> 숲의 손님, Acto Kids 샘플, 2026</p>
+  </section>
+  <section class="strip" id="work" aria-label="작업">
+    <figure><div class="frame"><img src="../media/still-awe.jpg" alt="" loading="lazy" style="object-position:58% 50%"></div><figcaption><b>불 앞의 아이</b><span>Kids 샘플</span></figcaption></figure>
+    <figure><div class="frame"><img src="../media/W2.jpg" alt="" loading="lazy"></div><figcaption><b>제주, 두 사람</b><span>웨딩 시안</span></figcaption></figure>
+    <figure><div class="frame"><img src="../media/W3.jpg" alt="" loading="lazy"></div><figcaption><b>일흔의 저녁</b><span>가족 시안</span></figcaption></figure>
+    <figure><div class="frame"><img src="../media/W4.jpg" alt="" loading="lazy"></div><figcaption><b>손</b><span>브랜드 시안</span></figcaption></figure>
+    <figure><div class="frame"><img src="../media/H01.jpg" alt="" loading="lazy"></div><figcaption><b>폭풍의 늑대</b><span>Kids 샘플</span></figcaption></figure>
+  </section>
+  <section class="about" id="studio">
+    <h2>Studio</h2>
+    <div>
+      <p>사진 몇 장과 이야기 하나로, 한 사람이 주연인 짧은 영화를 만듭니다.</p>
+      <ol>
+        <li><b>연출</b>이야기를 장면으로 나누고 컷마다 렌즈와 빛을 정합니다.</li>
+        <li><b>제작</b>생성 모델을 카메라처럼 써서 컷을 찍고 고릅니다.</li>
+        <li><b>편집</b>사람이 한 컷씩 보고 다듬어 한 편으로 묶습니다.</li>
+      </ol>
+    </div>
+  </section>
+  <section class="kids" id="kids">
+    <div class="frame"><img src="../media/hero-wide.jpg" alt="" loading="lazy"></div>
+    <div><h2>Acto Kids</h2><p>첫 번째 라인. 아이 얼굴이 또렷이 보이는 판타지 단편을 만들어 드리고, 마음에 들 때까지 고쳐 드립니다.</p><a href="../order.html">주연 신청하기</a></div>
+  </section>
+</main>
+<footer id="contact"><span>액토 스튜디오</span><a href="#">Instagram</a><span>© 2026</span></footer>
+</body>
+</html>

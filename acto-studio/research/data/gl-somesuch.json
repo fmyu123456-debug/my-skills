@@ -1,0 +1,112 @@
+{
+  "url": "https://somesuch.co",
+  "slug": "gl-somesuch",
+  "ok": true,
+  "title": "Latest — Somesuch",
+  "bodyBg": "rgb(255, 255, 255)",
+  "bodyColor": "rgb(0, 0, 0)",
+  "body": {
+    "sel": "p",
+    "text": "Our ninth issue, ‘UNREAL’, explores destabilising experiences long present in hu",
+    "family": "\"Lateral Extended Medium\", sans-serif",
+    "size": "20px",
+    "weight": "400",
+    "lineHeight": "21.6px",
+    "letterSpacing": "normal",
+    "transform": "none",
+    "color": "rgb(0, 0, 0)"
+  },
+  "h1": {
+    "sel": "h1",
+    "text": "Latest",
+    "family": "\"Lateral Standard Regular\", sans-serif",
+    "size": "16px",
+    "weight": "400",
+    "lineHeight": "normal",
+    "letterSpacing": "normal",
+    "transform": "none",
+    "color": "rgb(0, 0, 0)"
+  },
+  "h2": {
+    "sel": "h2",
+    "text": "Lou Escobar for BBC, Traitors Series 5",
+    "family": "\"Lateral Expanded Heavy\", sans-serif",
+    "size": "64px",
+    "weight": "400",
+    "lineHeight": "61.44px",
+    "letterSpacing": "normal",
+    "transform": "none",
+    "color": "rgb(0, 0, 0)"
+  },
+  "nav": {
+    "sel": "header a, nav a",
+    "text": "Directors",
+    "family": "\"Lateral Expanded Heavy\", sans-serif",
+    "size": "56px",
+    "weight": "400",
+    "lineHeight": "53.76px",
+    "letterSpacing": "normal",
+    "transform": "none",
+    "color": "rgb(0, 0, 0)"
+  },
+  "faces": [
+    {
+      "family": "\"Lateral Standard Regular\"",
+      "src": "url(\"./DsX2HCpv.woff2\") format(\"woff2\")",
+      "weight": "400"
+    },
+    {
+      "family": "\"Lateral Standard Regular Italic\"",
+      "src": "url(\"./DNka2MVF.woff2\") format(\"woff2\")",
+      "weight": "400"
+    },
+    {
+      "family": "\"Lateral Expanded Heavy\"",
+      "src": "url(\"./EG9XWbVT.woff2\") format(\"woff2\")",
+      "weight": "1000"
+    },
+    {
+      "family": "\"Lateral Extended Medium\"",
+      "src": "url(\"./DZHjXnQo.woff2\") format(\"woff2\")",
+      "weight": "500"
+    }
+  ],
+  "loadedFonts": [
+    "Lateral Standard Regular 400 normal",
+    "Lateral Expanded Heavy 1000 normal",
+    "Lateral Extended Medium 500 normal"
+  ],
+  "videoCount": 2,
+  "autoplayVideos": 1,
+  "firstScreenVideo": true,
+  "imgCount": 8,
+  "navLinks": [
+    "Latest",
+    "Directors",
+    "Archive",
+    "Editions",
+    "Film",
+    "About",
+    "Contact",
+    "Shop",
+    "Directors",
+    "Archive",
+    "Editions",
+    "Film"
+  ],
+  "firstText": [
+    "0",
+    "0",
+    "Latest",
+    "Directors",
+    "Archive",
+    "Editions",
+    "Film",
+    "About",
+    "Contact",
+    "Shop",
+    "Latest",
+    "Lou Escobar for BBC, Traitors Series 5"
+  ],
+  "pageHeight": 21265
+}

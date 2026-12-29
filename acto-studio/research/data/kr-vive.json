@@ -1,0 +1,19 @@
+{
+ "url": "https://www.vivestudios.com/ (redirects to vivestudios-en.imweb.me, now branded VIV Technologies)",
+ "slug": "kr-vive",
+ "source": "firecrawl-branding (browser got access-restricted page)",
+ "branding": {
+  "colorScheme": "dark",
+  "fonts": [
+   "Questrial",
+   "Pretendard"
+  ],
+  "colors": {
+   "background": "#191919",
+   "text": "#F1F1F1",
+   "accent": "#4DB2FF"
+  },
+  "buttons": "ghost, 30px radius pill",
+  "platform": "imweb site builder"
+ }
+}

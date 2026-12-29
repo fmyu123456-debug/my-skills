@@ -1,0 +1,182 @@
+[
+  {
+    "id": "M01",
+    "kind": "monster",
+    "name": {
+      "ko": "잉걸",
+      "en": "Ingeol"
+    },
+    "element": "fire",
+    "prompt": "Character turnaround sheet for a live-action fantasy film: front view, side view and one action pose of the same character, on a plain mid-grey studio background, photoreal textures, natural film lighting, no text, no logos, no captions. A fox-sized salamander-fox creature whose scales look like cooling lava, cracks glowing orange, ember-tipped bushy tail, big curious amber eyes; 60 percent cute, 40 percent fierce.",
+    "imageUrl": "https://d8j0ntlcm91z4.cloudfront.net/user_3LwBiASBZQjnmhZwOXU5Gztf1jK/hf_20261219_150607_b07aab0e-b666-42ff-89e7-2a2bb8074092.d82995d060625b9363b95bf1766c6f9e9889e44f94e3dad4dbca34b9cfdc69fe.png",
+    "approved": false
+  },
+  {
+    "id": "M02",
+    "kind": "monster",
+    "name": {
+      "ko": "너울",
+      "en": "Neoul"
+    },
+    "element": "water",
+    "prompt": "Character turnaround sheet for a live-action fantasy film: front view, side view and one action pose of the same character, on a plain mid-grey studio background, photoreal textures, natural film lighting, no text, no logos, no captions. A river spirit shaped like a small whale crossed with an axolotl, translucent blue fins, water rippling over its skin, gentle round face with wide dark eyes; 60 percent cute, 40 percent fierce.",
+    "imageUrl": "https://d8j0ntlcm91z4.cloudfront.net/user_3LwBiASBZQjnmhZwOXU5Gztf1jK/hf_20261219_150601_003ef80b-c7eb-4a18-8f94-7ce2daf1cbef.6b622342dfe2c911c8a7e3a054c40b366913f18d0a0802ac1c415485ac1f3667.png",
+    "approved": false
+  },
+  {
+    "id": "M03",
+    "kind": "monster",
+    "name": {
+      "ko": "우레",
+      "en": "Ure"
+    },
+    "element": "lightning",
+    "prompt": "Character turnaround sheet for a live-action fantasy film: front view, side view and one action pose of the same character, on a plain mid-grey studio background, photoreal textures, natural film lighting, no text, no logos, no captions. A huge wolf made of dark storm clouds, lightning crackling inside its body, glowing pale eyes, mane like rolling thunderheads; 60 percent cute, 40 percent fierce.",
+    "imageUrl": "https://d8j0ntlcm91z4.cloudfront.net/user_3LwBiASBZQjnmhZwOXU5Gztf1jK/hf_20261219_150610_c83236d8-8fda-49e2-bcad-5182a439fd50.7963b0f91aebf867ced7fbab62a7fa5d6c76175f728b11fb12575354f13b9e48.png",
+    "approved": false
+  },
+  {
+    "id": "M04",
+    "kind": "monster",
+    "name": {
+      "ko": "바위등",
+      "en": "Bawideung"
+    },
+    "element": "rock",
+    "prompt": "Character turnaround sheet for a live-action fantasy film: front view, side view and one action pose of the same character, on a plain mid-grey studio background, photoreal textures, natural film lighting, no text, no logos, no captions. A giant tortoise whose shell is a mossy boulder with small ferns and stones on it, ancient wrinkled face, slow heavy legs like tree trunks; 60 percent cute, 40 percent fierce.",
+    "imageUrl": "https://d8j0ntlcm91z4.cloudfront.net/user_3LwBiASBZQjnmhZwOXU5Gztf1jK/hf_20261219_150608_590e8278-ba93-4626-9116-37c8abb14522.93e5a9e122e9dd909fe2181030edbdbf05efc95d95e0765753dfb776f90433d4.png",
+    "approved": false
+  },
+  {
+    "id": "M05",
+    "kind": "monster",
+    "name": {
+      "ko": "어스름",
+      "en": "Eoseureum"
+    },
+    "element": "shadow",
+    "prompt": "Character turnaround sheet for a live-action fantasy film: front view, side view and one action pose of the same character, on a plain mid-grey studio background, photoreal textures, natural film lighting, no text, no logos, no captions. A panther made of drifting black smoke, solid only at the paws and face, two warm lantern-like eyes, smoke trailing off its tail; 60 percent cute, 40 percent fierce.",
+    "imageUrl": "https://d8j0ntlcm91z4.cloudfront.net/user_3LwBiASBZQjnmhZwOXU5Gztf1jK/hf_20261219_150602_257f8155-3c15-428a-9ca4-309c8bfb78d0.dd0064f0811fca319bcc500edfa3d5aa23bd228cff2737b3cbadea89557faa5c.png",
+    "approved": false
+  },
+  {
+    "id": "M06",
+    "kind": "monster",
+    "name": {
+      "ko": "서리발",
+      "en": "Seoribal"
+    },
+    "element": "ice",
+    "prompt": "Character turnaround sheet for a live-action fantasy film: front view, side view and one action pose of the same character, on a plain mid-grey studio background, photoreal textures, natural film lighting, no text, no logos, no captions. A shaggy white mountain ram with clear ice horns curling like glass, frost forming on its fur, breath freezing in the air; 60 percent cute, 40 percent fierce.",
+    "imageUrl": "https://d8j0ntlcm91z4.cloudfront.net/user_3LwBiASBZQjnmhZwOXU5Gztf1jK/hf_20261219_150604_1d6e96d8-5be9-4133-b329-3c44bb6df0d9.840a5aac273fd63c3baf48f649d8985cfad439a6c4e4b7c5cbdfeb9dd25f8cfb.png",
+    "approved": false
+  },
+  {
+    "id": "D01",
+    "kind": "princess",
+    "name": {
+      "ko": "서리꽃 드레스",
+      "en": "Frostbloom gown"
+    },
+    "element": "ice",
+    "prompt": "Character turnaround sheet for a live-action fantasy film: front view, side view and one action pose of the same character, on a plain mid-grey studio background, photoreal textures, natural film lighting, no text, no logos, no captions. A Korean girl about 6 wearing a pale silver-blue gown embroidered with frost patterns, a short cape of white wool, small ice-crystal hair pins; original design, not based on any film.",
+    "imageUrl": "https://d8j0ntlcm91z4.cloudfront.net/user_3LwBiASBZQjnmhZwOXU5Gztf1jK/hf_20261219_150607_38cfe5c1-b51e-4e8c-945a-6d18036c9284.9f5ff8de9dc6d65a9f0ea490e273dc08efa6ec0be22eabb5206c0d4ee932f998.png",
+    "approved": false
+  },
+  {
+    "id": "D02",
+    "kind": "princess",
+    "name": {
+      "ko": "노을 꽃잎 드레스",
+      "en": "Sunset petal gown"
+    },
+    "element": "flower",
+    "prompt": "Character turnaround sheet for a live-action fantasy film: front view, side view and one action pose of the same character, on a plain mid-grey studio background, photoreal textures, natural film lighting, no text, no logos, no captions. A Korean girl about 6 wearing a layered coral and peach gown made of soft petal-shaped tulle, a wreath of real small flowers in her hair; original design, not based on any film.",
+    "imageUrl": "https://d8j0ntlcm91z4.cloudfront.net/user_3LwBiASBZQjnmhZwOXU5Gztf1jK/hf_20261219_150601_dff3c8c3-e065-46a1-be56-f34f58e31c72.fd5eb2b76c97382d2140402b0bde25a322a8095e9a9c0c6368bf36d042c4c3a8.png",
+    "approved": false
+  },
+  {
+    "id": "D03",
+    "kind": "princess",
+    "name": {
+      "ko": "별빛 벨벳 드레스",
+      "en": "Starlight velvet gown"
+    },
+    "element": "star",
+    "prompt": "Character turnaround sheet for a live-action fantasy film: front view, side view and one action pose of the same character, on a plain mid-grey studio background, photoreal textures, natural film lighting, no text, no logos, no captions. A Korean girl about 6 wearing a deep violet velvet gown sewn with tiny star-like beads, a small silver star wand; original design, not based on any film.",
+    "imageUrl": "https://d8j0ntlcm91z4.cloudfront.net/user_3LwBiASBZQjnmhZwOXU5Gztf1jK/hf_20261219_150606_a3b5ff92-1017-4207-b504-2b92e783eeea.16a8f6b5985bbffb721387740ea7c25a2ba1ad8df516c24aef9d99c1a77923de.png",
+    "approved": false
+  },
+  {
+    "id": "F01",
+    "kind": "friend",
+    "name": {
+      "ko": "눈송이",
+      "en": "Snowflake"
+    },
+    "element": "ice",
+    "prompt": "Character turnaround sheet for a live-action fantasy film: front view, side view and one action pose of the same character, on a plain mid-grey studio background, photoreal textures, natural film lighting, no text, no logos, no captions. A small white arctic fox with very fluffy fur and frost on its whiskers, companion of the frost princess.",
+    "imageUrl": "https://d8j0ntlcm91z4.cloudfront.net/user_3LwBiASBZQjnmhZwOXU5Gztf1jK/hf_20261219_150609_96bac7ff-9190-4496-b493-cb387c232684.71b8e4102a537ff3fe71086fc4f099d7d293da6a86a316af50588d141cb6836d.png",
+    "approved": false
+  },
+  {
+    "id": "F02",
+    "kind": "friend",
+    "name": {
+      "ko": "꽃잎",
+      "en": "Petal"
+    },
+    "element": "flower",
+    "prompt": "Character turnaround sheet for a live-action fantasy film: front view, side view and one action pose of the same character, on a plain mid-grey studio background, photoreal textures, natural film lighting, no text, no logos, no captions. A small brown wild rabbit with a few real flower petals caught in its fur, companion of the petal princess.",
+    "imageUrl": "https://d8j0ntlcm91z4.cloudfront.net/user_3LwBiASBZQjnmhZwOXU5Gztf1jK/hf_20261219_150609_3801ae8c-bc0d-4796-bab5-c4a357a37f94.807a222336bfe24ca80f6d50325e5dd0f3b01185d64b903574dadd300a827768.png",
+    "approved": false
+  },
+  {
+    "id": "F03",
+    "kind": "friend",
+    "name": {
+      "ko": "별지기",
+      "en": "Starkeeper"
+    },
+    "element": "star",
+    "prompt": "Character turnaround sheet for a live-action fantasy film: front view, side view and one action pose of the same character, on a plain mid-grey studio background, photoreal textures, natural film lighting, no text, no logos, no captions. A small grey long-eared owl with silver-tipped feathers that catch the light, companion of the starlight princess.",
+    "imageUrl": "https://d8j0ntlcm91z4.cloudfront.net/user_3LwBiASBZQjnmhZwOXU5Gztf1jK/hf_20261219_150607_6d0357db-0e0f-4885-af49-18b95c1e29da.7dd6d4c31ea683e6d29c624a98138b297efb270270804e3635760897b0bccb1b.png",
+    "approved": false
+  },
+  {
+    "id": "O01",
+    "kind": "outfit",
+    "name": {
+      "ko": "갑옷형",
+      "en": "Armor"
+    },
+    "element": "hero",
+    "prompt": "Character turnaround sheet for a live-action fantasy film: front view, side view and one action pose of the same character, on a plain mid-grey studio background, photoreal textures, natural film lighting, no text, no logos, no captions. A Korean boy about 7 in light hero armor of worn brown leather plates and brass buckles over a dark tunic, practical and handmade-looking; original design.",
+    "imageUrl": "https://d8j0ntlcm91z4.cloudfront.net/user_3LwBiASBZQjnmhZwOXU5Gztf1jK/hf_20261219_150614_353013f8-41b1-4948-a567-1a4b71d58813.f139d2340b254ed6e321f40d07eacef0c4bbb6f8831e439f711a495ced177692.png",
+    "approved": false
+  },
+  {
+    "id": "O02",
+    "kind": "outfit",
+    "name": {
+      "ko": "망토형",
+      "en": "Cape"
+    },
+    "element": "hero",
+    "prompt": "Character turnaround sheet for a live-action fantasy film: front view, side view and one action pose of the same character, on a plain mid-grey studio background, photoreal textures, natural film lighting, no text, no logos, no captions. A Korean boy about 7 in a heavy weathered charcoal cape with a hood, simple dark clothes and boots underneath, wind-worn hem; original design.",
+    "imageUrl": "https://d8j0ntlcm91z4.cloudfront.net/user_3LwBiASBZQjnmhZwOXU5Gztf1jK/hf_20261219_150614_cdeb4d46-48f7-4526-90fc-9ce8802500bb.92eb3359090ac0c483f76eabc498a8dcc82a5debddd01c2bd2300605e989b293.png",
+    "approved": false
+  },
+  {
+    "id": "O03",
+    "kind": "outfit",
+    "name": {
+      "ko": "슈트형",
+      "en": "Flight suit"
+    },
+    "element": "hero",
+    "prompt": "Character turnaround sheet for a live-action fantasy film: front view, side view and one action pose of the same character, on a plain mid-grey studio background, photoreal textures, natural film lighting, no text, no logos, no captions. A Korean boy about 7 in a dark navy padded flight suit with worn patches, a scarf and small goggles on his forehead; original design.",
+    "imageUrl": "https://d8j0ntlcm91z4.cloudfront.net/user_3LwBiASBZQjnmhZwOXU5Gztf1jK/hf_20261219_150613_6fe00113-c7a2-4065-95e1-1e394949be30.9624de0c0191a380cec4e75ba220e7e24eed5fb259e6967ccc6fa9b6123467df.png",
+    "approved": false
+  }
+]

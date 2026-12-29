@@ -1,0 +1,97 @@
+{
+  "url": "https://www.stinkfilms.com",
+  "slug": "gl-stink",
+  "ok": true,
+  "title": "United Kingdom | Stink Films",
+  "bodyBg": "rgb(0, 0, 0)",
+  "bodyColor": "rgb(6, 3, 9)",
+  "body": null,
+  "h1": null,
+  "h2": null,
+  "nav": {
+    "sel": "header a, nav a",
+    "text": "About us",
+    "family": "Whyte, sans-serif",
+    "size": "11px",
+    "weight": "300",
+    "lineHeight": "normal",
+    "letterSpacing": "normal",
+    "transform": "none",
+    "color": "rgb(255, 255, 255)"
+  },
+  "faces": [
+    {
+      "family": "Whyte",
+      "src": "url(\"/_nuxt/fonts/ABCWhyte-Light.cda83be.woff2\") format(\"woff2\"), url(\"/_nuxt/fonts/ABCWhyte-Light.1077d2d.woff\") format(\"woff\")",
+      "weight": "300"
+    },
+    {
+      "family": "Whyte",
+      "src": "url(\"/_nuxt/fonts/ABCWhyteInktrap-Bold.301a3ed.woff2\") format(\"woff2\"), url(\"/_nuxt/fonts/ABCWhyteInktrap-Bold.c8b1fe7.woff\") format(\"woff\")",
+      "weight": "700"
+    },
+    {
+      "family": "WhyteInktrap",
+      "src": "url(\"/_nuxt/fonts/ABCWhyteInktrap-Bold.301a3ed.woff2\") format(\"woff2\"), url(\"/_nuxt/fonts/ABCWhyteInktrap-Bold.c8b1fe7.woff\") format(\"woff\")",
+      "weight": "700"
+    },
+    {
+      "family": "WhyteInktrap",
+      "src": "url(\"/_nuxt/fonts/ABCWhyteInktrap-Medium.1d43828.woff2\") format(\"woff2\"), url(\"/_nuxt/fonts/ABCWhyteInktrap-Medium.b593794.woff\") format(\"woff\")",
+      "weight": "500"
+    },
+    {
+      "family": "WhyteInktrap",
+      "src": "url(\"/_nuxt/fonts/ABCWhyteInktrap-MediumItalic.f1194c3.woff2\") format(\"woff2\"), url(\"/_nuxt/fonts/ABCWhyteInktrap-MediumItalic.0048b3e.woff\") format(\"woff\")",
+      "weight": "500"
+    },
+    {
+      "family": "Bohemy",
+      "src": "url(\"/_nuxt/fonts/Bohemy.af24b49.woff2\") format(\"woff2\"), url(\"/_nuxt/fonts/Bohemy.a1747fa.woff\") format(\"woff\")",
+      "weight": "400"
+    },
+    {
+      "family": "swiper-icons",
+      "src": "url(\"data:application/font-woff;charset=utf-8;base64, d09GRgABAAAAAAZgABAAAAAADAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABGRlRNAAAGRAAAABoAAAAci6qHkUdERUYAAAWgAAAAIwAAACQAYABXR1BPUwAABhQAAAAuAAAANuAY7+xHU1VCAA",
+      "weight": "400"
+    }
+  ],
+  "loadedFonts": [
+    "Whyte 300 normal",
+    "WhyteInktrap 500 normal"
+  ],
+  "videoCount": 90,
+  "autoplayVideos": 5,
+  "firstScreenVideo": true,
+  "imgCount": 136,
+  "navLinks": [
+    "About us",
+    "Scroll to top"
+  ],
+  "firstText": [
+    "Samsung",
+    "India Harris",
+    "Big Power, Zero Drama",
+    "Eoin Glaister",
+    "Synthesia",
+    "BLOK",
+    "Playstation",
+    "Felix Brady",
+    "Manors x Reebok",
+    "Dan French",
+    "br",
+    "cn",
+    "cz",
+    "fr",
+    "de",
+    "jp",
+    "mx",
+    "us",
+    "it",
+    "uk",
+    "Latest",
+    "Directors",
+    "About"
+  ],
+  "pageHeight": 24696
+}

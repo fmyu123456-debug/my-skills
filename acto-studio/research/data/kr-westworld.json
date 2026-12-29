@@ -1,0 +1,24 @@
+{
+ "url": "https://www.westworld.co.kr/",
+ "slug": "kr-westworld",
+ "source": "firecrawl-branding (browser got 403)",
+ "branding": {
+  "colorScheme": "dark",
+  "fonts": [
+   "Pretendard",
+   "Open Sans"
+  ],
+  "colors": {
+   "primary": "#C2AC85",
+   "secondary": "#85D0CB",
+   "background": "#151515",
+   "text": "#FFFFFF"
+  },
+  "fontSizes": {
+   "h2": "62px",
+   "h3": "22px",
+   "body": "16px"
+  },
+  "platform": "WordPress (Salient theme, WPBakery, Slider Revolution)"
+ }
+}

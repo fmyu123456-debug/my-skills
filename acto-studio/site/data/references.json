@@ -1,0 +1,86 @@
+[
+  {
+    "id": "H01",
+    "line": "hero",
+    "titleKey": "refs.H01",
+    "video": "media/clips/H01.mp4",
+    "poster": "media/H01.jpg",
+    "prompt": "",
+    "settings": {
+      "model": "kling_4_5_preview",
+      "aspect": "9:16",
+      "seconds": 30
+    },
+    "draft": true
+  },
+  {
+    "id": "H02",
+    "line": "hero",
+    "titleKey": "refs.H02",
+    "video": "media/clips/H02.mp4",
+    "poster": "media/H02.jpg",
+    "prompt": "",
+    "settings": {
+      "model": "kling_4_5_preview",
+      "aspect": "9:16",
+      "seconds": 30
+    },
+    "draft": true
+  },
+  {
+    "id": "H03",
+    "line": "hero",
+    "titleKey": "refs.H03",
+    "video": "media/clips/H03.mp4",
+    "poster": "media/H03.jpg",
+    "prompt": "",
+    "settings": {
+      "model": "kling_4_5_preview",
+      "aspect": "9:16",
+      "seconds": 30
+    },
+    "draft": true
+  },
+  {
+    "id": "P01",
+    "line": "princess",
+    "titleKey": "refs.P01",
+    "video": "media/clips/P01.mp4",
+    "poster": "media/P01.jpg",
+    "prompt": "",
+    "settings": {
+      "model": "kling_4_5_preview",
+      "aspect": "9:16",
+      "seconds": 30
+    },
+    "draft": true
+  },
+  {
+    "id": "P02",
+    "line": "princess",
+    "titleKey": "refs.P02",
+    "video": "media/clips/P02.mp4",
+    "poster": "media/P02.jpg",
+    "prompt": "",
+    "settings": {
+      "model": "kling_4_5_preview",
+      "aspect": "9:16",
+      "seconds": 30
+    },
+    "draft": true
+  },
+  {
+    "id": "P03",
+    "line": "princess",
+    "titleKey": "refs.P03",
+    "video": "media/clips/P03.mp4",
+    "poster": "media/P03.jpg",
+    "prompt": "",
+    "settings": {
+      "model": "kling_4_5_preview",
+      "aspect": "9:16",
+      "seconds": 30
+    },
+    "draft": true
+  }
+]

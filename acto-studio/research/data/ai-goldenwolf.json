@@ -1,0 +1,118 @@
+{
+  "url": "https://goldenwolf.tv",
+  "slug": "ai-goldenwolf",
+  "ok": true,
+  "title": "Golden Wolf",
+  "bodyBg": "rgb(0, 0, 0)",
+  "bodyColor": "rgb(255, 255, 255)",
+  "body": {
+    "sel": "p",
+    "text": "Copyright © 2026 Golden Wolf.",
+    "family": "fontGrotesk, \"fontGrotesk Fallback\"",
+    "size": "14px",
+    "weight": "400",
+    "lineHeight": "20px",
+    "letterSpacing": "normal",
+    "transform": "uppercase",
+    "color": "rgb(255, 255, 255)"
+  },
+  "h1": null,
+  "h2": {
+    "sel": "h2",
+    "text": "Featured Projects",
+    "family": "fontGrotesk, \"fontGrotesk Fallback\"",
+    "size": "72px",
+    "weight": "700",
+    "lineHeight": "72px",
+    "letterSpacing": "normal",
+    "transform": "uppercase",
+    "color": "rgb(255, 255, 255)"
+  },
+  "nav": {
+    "sel": "header a, nav a",
+    "text": "Terms",
+    "family": "fontGrotesk, \"fontGrotesk Fallback\"",
+    "size": "14px",
+    "weight": "400",
+    "lineHeight": "20px",
+    "letterSpacing": "normal",
+    "transform": "uppercase",
+    "color": "rgb(255, 255, 255)"
+  },
+  "faces": [
+    {
+      "family": "fontGrotesk",
+      "src": "url(\"/_next/static/media/61c3db61a64999a3-s.p.woff2\") format(\"woff2\")",
+      "weight": "400"
+    },
+    {
+      "family": "fontGrotesk",
+      "src": "url(\"/_next/static/media/20a8032f2663550c-s.p.woff2\") format(\"woff2\")",
+      "weight": "500"
+    },
+    {
+      "family": "fontGrotesk",
+      "src": "url(\"/_next/static/media/be692adb354e8df9-s.p.woff2\") format(\"woff2\")",
+      "weight": "700"
+    },
+    {
+      "family": "\"fontGrotesk Fallback\"",
+      "src": "local(\"Arial\")",
+      "weight": ""
+    }
+  ],
+  "loadedFonts": [
+    "fontGrotesk 400 normal",
+    "fontGrotesk 500 normal",
+    "fontGrotesk 700 normal"
+  ],
+  "videoCount": 2,
+  "autoplayVideos": 2,
+  "firstScreenVideo": true,
+  "imgCount": 114,
+  "navLinks": [
+    "Work",
+    "Culture",
+    "Careers",
+    "About",
+    "Contact",
+    "Terms",
+    "Privacy Policy",
+    "Cookie Policy",
+    "Terms",
+    "Privacy Policy",
+    "Cookie Policy",
+    "Work",
+    "Culture",
+    "Careers",
+    "About"
+  ],
+  "firstText": [
+    "Work",
+    "Culture",
+    "Careers",
+    "About",
+    "Contact",
+    "Featured Projects",
+    "LOOP EARPLUGS",
+    "Loop Switch",
+    "JIF",
+    "That Jif'ing Good",
+    "Instacart",
+    "Stock Up for Super Bowl",
+    "Behaviour Interactive",
+    "Dead By Daylight - Sinister Grace",
+    "McDonald's",
+    "Teenage Mutant Ninja Turtles x Hello Kitty & Friends",
+    "Chevrolet",
+    "America's Favourites",
+    "Google Messaging",
+    "Text It Like You Talk It",
+    "Adidas",
+    "Ultraboost 19",
+    "ITV",
+    "Rugby World Cup",
+    "BBC RADIO 6"
+  ],
+  "pageHeight": 5625
+}

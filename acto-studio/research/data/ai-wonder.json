@@ -1,0 +1,135 @@
+{
+  "url": "https://www.wonderproject.ai",
+  "slug": "ai-wonder",
+  "ok": true,
+  "title": "Wonder Project | Stories Worth Sharing - Originals and hand-picked series, films, and specials",
+  "bodyBg": "rgb(6, 6, 33)",
+  "bodyColor": "rgb(255, 255, 255)",
+  "body": {
+    "sel": "p",
+    "text": "$8.99",
+    "family": "gotham, \"gotham Fallback\", sans-serif",
+    "size": "48px",
+    "weight": "400",
+    "lineHeight": "48px",
+    "letterSpacing": "normal",
+    "transform": "none",
+    "color": "rgb(255, 255, 255)"
+  },
+  "h1": {
+    "sel": "h1",
+    "text": "Wonder Project is a subscription streaming service on Prime Video and your new e",
+    "family": "gotham, \"gotham Fallback\", sans-serif",
+    "size": "24px",
+    "weight": "400",
+    "lineHeight": "28px",
+    "letterSpacing": "0.24px",
+    "transform": "none",
+    "color": "rgb(255, 255, 255)"
+  },
+  "h2": {
+    "sel": "h2",
+    "text": "STREAM TODAY FOR FREE",
+    "family": "gotham, \"gotham Fallback\", sans-serif",
+    "size": "48px",
+    "weight": "300",
+    "lineHeight": "48px",
+    "letterSpacing": "4.8px",
+    "transform": "uppercase",
+    "color": "rgb(255, 255, 255)"
+  },
+  "nav": {
+    "sel": "header a, nav a",
+    "text": "Home",
+    "family": "gotham, \"gotham Fallback\", sans-serif",
+    "size": "14px",
+    "weight": "700",
+    "lineHeight": "20px",
+    "letterSpacing": "1.68px",
+    "transform": "uppercase",
+    "color": "rgb(255, 255, 255)"
+  },
+  "faces": [
+    {
+      "family": "gotham",
+      "src": "url(\"../media/Gotham_Light-s.24pqvlll6_6ec.woff2\") format(\"woff2\")",
+      "weight": "300"
+    },
+    {
+      "family": "gotham",
+      "src": "url(\"../media/Gotham_Book-s.3x59xb5ta-yfa.woff2\") format(\"woff2\")",
+      "weight": "325"
+    },
+    {
+      "family": "gotham",
+      "src": "url(\"../media/Gotham_Medium-s.1b2joqm82nkje.woff2\") format(\"woff2\")",
+      "weight": "350"
+    },
+    {
+      "family": "gotham",
+      "src": "url(\"../media/Gotham_Book-s.3x59xb5ta-yfa.woff2\") format(\"woff2\")",
+      "weight": "400"
+    },
+    {
+      "family": "gotham",
+      "src": "url(\"../media/Gotham_Medium-s.1b2joqm82nkje.woff2\") format(\"woff2\")",
+      "weight": "500"
+    },
+    {
+      "family": "gotham",
+      "src": "url(\"../media/Gotham_Bold-s.0hry3df5hp6m7.woff2\") format(\"woff2\")",
+      "weight": "700"
+    },
+    {
+      "family": "\"gotham Fallback\"",
+      "src": "local(\"Arial\")",
+      "weight": ""
+    }
+  ],
+  "loadedFonts": [
+    "gotham 300 normal",
+    "gotham 325 normal",
+    "gotham 400 normal",
+    "gotham 500 normal",
+    "gotham 700 normal"
+  ],
+  "videoCount": 0,
+  "autoplayVideos": 0,
+  "firstScreenVideo": false,
+  "imgCount": 45,
+  "navLinks": [
+    "Home",
+    "Browse",
+    "Studio",
+    "About",
+    "shop",
+    "Try it Free",
+    "Home",
+    "About",
+    "Studio",
+    "Shop",
+    "Careers",
+    "Ministry Hub",
+    "Browse",
+    "House of David",
+    "It's Not Like That"
+  ],
+  "firstText": [
+    "Cookie Policy",
+    "Privacy Policy",
+    "Preferences",
+    "Home",
+    "Browse",
+    "Studio",
+    "About",
+    "shop",
+    "Try it Free",
+    "Menu",
+    "Wonder Project is a subscription streaming service on Prime Video and your new entertainment home dedicated to high-quality, values-driven storytelling.",
+    "TRY IT FREE",
+    "Explore",
+    "Watch",
+    "Help & Legal"
+  ],
+  "pageHeight": 8217
+}

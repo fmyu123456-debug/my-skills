@@ -1,0 +1,81 @@
+{
+  "url": "https://www.staircasestudios.ai",
+  "slug": "ai-staircase",
+  "ok": true,
+  "title": "Staircase Studios AI",
+  "bodyBg": "rgb(5, 5, 5)",
+  "bodyColor": "rgb(245, 245, 243)",
+  "body": {
+    "sel": "p",
+    "text": "OUR MISSION",
+    "family": "Inter, \"Helvetica Neue\", Helvetica, Arial, sans-serif",
+    "size": "13px",
+    "weight": "400",
+    "lineHeight": "19.5px",
+    "letterSpacing": "4.55px",
+    "transform": "uppercase",
+    "color": "rgb(184, 184, 179)"
+  },
+  "h1": {
+    "sel": "h1",
+    "text": "Story First. Human Always.",
+    "family": "Inter, \"Helvetica Neue\", Helvetica, Arial, sans-serif",
+    "size": "60px",
+    "weight": "600",
+    "lineHeight": "60px",
+    "letterSpacing": "-1.5px",
+    "transform": "none",
+    "color": "rgb(245, 245, 243)"
+  },
+  "h2": {
+    "sel": "h2",
+    "text": "CURRENT & UPCOMING",
+    "family": "Inter, \"Helvetica Neue\", Helvetica, Arial, sans-serif",
+    "size": "14px",
+    "weight": "400",
+    "lineHeight": "21px",
+    "letterSpacing": "4.9px",
+    "transform": "uppercase",
+    "color": "rgb(184, 184, 179)"
+  },
+  "nav": {
+    "sel": "header a, nav a",
+    "text": "WORK",
+    "family": "Inter, \"Helvetica Neue\", Helvetica, Arial, sans-serif",
+    "size": "13px",
+    "weight": "500",
+    "lineHeight": "19.5px",
+    "letterSpacing": "2.6px",
+    "transform": "none",
+    "color": "rgb(184, 184, 179)"
+  },
+  "faces": [],
+  "loadedFonts": [
+    "Inter 400 normal",
+    "Inter 500 normal",
+    "Inter 600 normal",
+    "Inter 700 normal"
+  ],
+  "videoCount": 2,
+  "autoplayVideos": 2,
+  "firstScreenVideo": true,
+  "imgCount": 5,
+  "navLinks": [
+    "WORK",
+    "ABOUT",
+    "NEWS",
+    "CAREERS",
+    "STUDIOMNI"
+  ],
+  "firstText": [
+    "WORK",
+    "ABOUT",
+    "NEWS",
+    "CAREERS",
+    "STUDIOMNI",
+    "OUR MISSION",
+    "Story First. Human Always.",
+    "We believe great tools should serve great storytelling, not overshadow it. Staircase Studios AI blends human vision with new technology to create work that feels cinematic, intentional, and alive."
+  ],
+  "pageHeight": 3429
+}

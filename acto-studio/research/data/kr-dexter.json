@@ -1,0 +1,153 @@
+{
+  "url": "https://www.dexterstudios.com",
+  "slug": "kr-dexter",
+  "ok": true,
+  "title": "'기획부터 제작·촬영·후반작업까지' 국내 유일 올인원 종합 콘텐츠 스튜디오, 덱스터스튜디오",
+  "bodyBg": "rgb(255, 255, 255)",
+  "bodyColor": "rgb(103, 103, 103)",
+  "body": {
+    "sel": "p",
+    "text": "WHAT WE DO",
+    "family": "\"Open Sans\", \"Malgun Gothic\", malgungothic, 맑은고딕, \"맑은 고딕\", sans-serif",
+    "size": "30px",
+    "weight": "600",
+    "lineHeight": "36px",
+    "letterSpacing": "normal",
+    "transform": "none",
+    "color": "rgb(255, 255, 255)"
+  },
+  "h1": null,
+  "h2": {
+    "sel": "h2",
+    "text": "CONTENTS",
+    "family": "\"Open Sans\", \"Malgun Gothic\", malgungothic, 맑은고딕, \"맑은 고딕\", sans-serif",
+    "size": "22px",
+    "weight": "400",
+    "lineHeight": "30px",
+    "letterSpacing": "0.5px",
+    "transform": "none",
+    "color": "rgb(255, 255, 255)"
+  },
+  "nav": {
+    "sel": "header a, nav a",
+    "text": "ABOUT",
+    "family": "\"Open Sans\", \"Malgun Gothic\", malgungothic, 맑은고딕, \"맑은 고딕\", sans-serif",
+    "size": "17px",
+    "weight": "600",
+    "lineHeight": "20px",
+    "letterSpacing": "normal",
+    "transform": "none",
+    "color": "rgb(255, 255, 255)"
+  },
+  "faces": [
+    {
+      "family": "\"Material Icons\"",
+      "src": "local(\"Material Icons\"), local(\"MaterialIcons-Regular\"), url(\"../lib/material-icons/MaterialIcons-Regular.woff\") format(\"woff\"), url(\"../lib/material-icons/MaterialIcons-Regular.ttf\") format(\"truetype",
+      "weight": "400"
+    },
+    {
+      "family": "FontAwesome",
+      "src": "url(\"../fonts/fontawesome-webfont.woff?v=4.1.0\") format(\"woff\"), url(\"../fonts/fontawesome-webfont.ttf?v=4.1.0\") format(\"truetype\")",
+      "weight": "normal"
+    },
+    {
+      "family": "revicons",
+      "src": "url(\"../fonts/revicons/revicons.woff?5510888\") format(\"woff\"), url(\"../fonts/revicons/revicons.ttf?5510888\") format(\"truetype\")",
+      "weight": "normal"
+    },
+    {
+      "family": "FontAwesome",
+      "src": "url(\"fonts/fontawesome-webfont.woff?v=4.2\") format(\"woff\"), url(\"fonts/fontawesome-webfont.ttf?v=4.2\") format(\"truetype\")",
+      "weight": "normal"
+    },
+    {
+      "family": "icomoon",
+      "src": "url(\"fonts/icomoon.woff\") format(\"woff\"), url(\"fonts/icomoon.ttf\") format(\"truetype\")",
+      "weight": "normal"
+    },
+    {
+      "family": "linecons",
+      "src": "url(\"fonts/linecons.ttf\") format(\"truetype\"), url(\"fonts/linecons.woff\") format(\"woff\")",
+      "weight": "400"
+    },
+    {
+      "family": "steadysets",
+      "src": "url(\"fonts/steadysets.ttf\") format(\"truetype\"), url(\"fonts/steadysets.woff\") format(\"woff\")",
+      "weight": "400"
+    },
+    {
+      "family": "vcpb-plugin-icons",
+      "src": "url(\"../fonts/vc_icons_v2/fonts/vcpb-plugin-icons.ttf?f6ud62\") format(\"truetype\"), url(\"../fonts/vc_icons_v2/fonts/vcpb-plugin-icons.woff?f6ud62\") format(\"woff\")",
+      "weight": "400"
+    },
+    {
+      "family": "vc_grid_v1",
+      "src": "url(\"../fonts/vc_grid/vc_grid_v1.woff?-9hbgac\") format(\"woff\"), url(\"../fonts/vc_grid/vc_grid_v1.ttf?-9hbgac\") format(\"truetype\")",
+      "weight": "400"
+    },
+    {
+      "family": "iconsmind",
+      "src": "url(\"fonts/iconsmind.ttf?qnd6ae\") format(\"truetype\"), url(\"fonts/iconsmind.woff?qnd6ae\") format(\"woff\")",
+      "weight": "normal"
+    }
+  ],
+  "loadedFonts": [
+    "FontAwesome normal normal",
+    "icomoon normal normal",
+    "Open Sans 300 normal",
+    "Open Sans 400 normal",
+    "Open Sans 600 normal",
+    "Open Sans 700 normal",
+    "Noto Sans KR 400 normal",
+    "iconsmind normal normal"
+  ],
+  "videoCount": 0,
+  "autoplayVideos": 0,
+  "firstScreenVideo": false,
+  "imgCount": 30,
+  "navLinks": [
+    "ABOUT",
+    "WHAT WE DO",
+    "CONTENTS",
+    "VISUAL EFFECT",
+    "VIRTUAL PRODUCTION",
+    "DIGITAL INTERMEDIATE",
+    "IMMERSIVE CONTENTS",
+    "Media Art Exhibit Management",
+    "SOUND DESIGNING & MIXING",
+    "R&D",
+    "COMMERCIAL CREATIVES",
+    "SHOWREELS",
+    "NEWS",
+    "IR",
+    "공시정보"
+  ],
+  "firstText": [
+    "Hit enter to search or ESC to close",
+    "ABOUT",
+    "WHAT WE DO",
+    "SHOWREELS",
+    "NEWS",
+    "IR",
+    "CONTACT",
+    "EN",
+    "KR",
+    "CN",
+    "CONTENTS",
+    "VISUAL EFFECT",
+    "VIRTUAL PRODUCTION",
+    "DIGITAL INTERMEDIATE",
+    "IMMERSIVE CONTENTS",
+    "BUSINESS DEVELOPMENT",
+    "SOUND DESIGNING & MIXING",
+    "R&D",
+    "COMMERCIAL CREATIVES",
+    "‹",
+    "›",
+    "ABOUT",
+    "WHAT WE DO",
+    "CONTENTS",
+    "VISUAL EFFECT"
+  ],
+  "pageHeight": 900
+}

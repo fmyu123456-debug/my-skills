@@ -1,0 +1,95 @@
+{
+  "url": "https://rsafilms.com/",
+  "slug": "gl-rsa",
+  "ok": true,
+  "title": "RSA Films",
+  "bodyBg": "rgb(255, 255, 255)",
+  "bodyColor": "rgb(51, 51, 51)",
+  "body": {
+    "sel": "p",
+    "text": "We've noticed you are in the US. If not, select your region by clicking a pin on",
+    "family": "\"Helvetica Neue\", Helvetica, Arial, sans-serif",
+    "size": "14px",
+    "weight": "400",
+    "lineHeight": "20px",
+    "letterSpacing": "normal",
+    "transform": "none",
+    "color": "rgb(51, 51, 51)"
+  },
+  "h1": {
+    "sel": "h1",
+    "text": "Enter RSA US",
+    "family": "\"Helvetica Neue\", Helvetica, Arial, sans-serif",
+    "size": "36px",
+    "weight": "500",
+    "lineHeight": "39.6px",
+    "letterSpacing": "normal",
+    "transform": "none",
+    "color": "rgb(51, 51, 51)"
+  },
+  "h2": {
+    "sel": "h2",
+    "text": "Jeep x Marvel",
+    "family": "\"Helvetica Neue\", Helvetica, Arial, sans-serif",
+    "size": "30px",
+    "weight": "500",
+    "lineHeight": "33px",
+    "letterSpacing": "normal",
+    "transform": "none",
+    "color": "rgb(51, 122, 183)"
+  },
+  "nav": {
+    "sel": "header a, nav a",
+    "text": "search",
+    "family": "\"Helvetica Neue\", Helvetica, Arial, sans-serif",
+    "size": "14px",
+    "weight": "400",
+    "lineHeight": "20px",
+    "letterSpacing": "normal",
+    "transform": "none",
+    "color": "rgb(51, 122, 183)"
+  },
+  "faces": [
+    {
+      "family": "\"Glyphicons Halflings\"",
+      "src": "url(\"../fonts/glyphicons-halflings-regular.woff2\") format(\"woff2\"), url(\"../fonts/glyphicons-halflings-regular.woff\") format(\"woff\"), url(\"../fonts/glyphicons-halflings-regular.ttf\") format(\"truetype\"",
+      "weight": ""
+    }
+  ],
+  "loadedFonts": [],
+  "videoCount": 17,
+  "autoplayVideos": 17,
+  "firstScreenVideo": false,
+  "imgCount": 7,
+  "navLinks": [
+    "search"
+  ],
+  "firstText": [
+    "Directors",
+    "Photographers",
+    "News",
+    "Contact",
+    "Black Dog",
+    "UK",
+    "EU",
+    "US",
+    "ASIA",
+    "Instagram",
+    "LinkedIn",
+    "We've noticed you are in the US. If not, select your region by clicking a pin on the map.",
+    "Enter RSA US",
+    "Jeep x Marvel",
+    "Dir. Jonny Mass, Creative Dir. Anthony Leonardi III",
+    "Jeep x Marvel",
+    "Dir. Jonny Mass, Creative Dir. Anthony Leonardi III",
+    "KFC",
+    "Dir. Leilani Croucher",
+    "Nordstroms",
+    "Dir. Marie Schuller",
+    "BMW",
+    "Dir. Kacper Larski",
+    "Apple",
+    "Dir. Neels Castillon"
+  ],
+  "pageHeight": 8134
+}

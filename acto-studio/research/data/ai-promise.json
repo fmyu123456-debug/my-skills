@@ -1,0 +1,45 @@
+{
+  "url": "https://promise.studio",
+  "slug": "ai-promise",
+  "ok": true,
+  "title": "Access Denied",
+  "bodyBg": "rgba(0, 0, 0, 0)",
+  "bodyColor": "rgb(0, 0, 0)",
+  "body": {
+    "sel": "p",
+    "text": "Reference #18.cd7c4217.1797690960.43b67f3",
+    "family": "\"Times New Roman\"",
+    "size": "16px",
+    "weight": "400",
+    "lineHeight": "normal",
+    "letterSpacing": "normal",
+    "transform": "none",
+    "color": "rgb(0, 0, 0)"
+  },
+  "h1": {
+    "sel": "h1",
+    "text": "Access Denied",
+    "family": "\"Times New Roman\"",
+    "size": "32px",
+    "weight": "700",
+    "lineHeight": "normal",
+    "letterSpacing": "normal",
+    "transform": "none",
+    "color": "rgb(0, 0, 0)"
+  },
+  "h2": null,
+  "nav": null,
+  "faces": [],
+  "loadedFonts": [],
+  "videoCount": 0,
+  "autoplayVideos": 0,
+  "firstScreenVideo": false,
+  "imgCount": 0,
+  "navLinks": [],
+  "firstText": [
+    "Access Denied",
+    "Reference #18.cd7c4217.1797690960.43b67f3",
+    "https://errors.edgesuite.net/18.cd7c4217.1797690960.43b67f3"
+  ],
+  "pageHeight": 900
+}

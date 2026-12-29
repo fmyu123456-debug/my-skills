@@ -1,0 +1,69 @@
+{
+  "url": "https://www.macrograph.co.kr",
+  "slug": "kr-macrograph",
+  "ok": true,
+  "title": "Macrograph",
+  "bodyBg": "rgb(0, 0, 0)",
+  "bodyColor": "rgb(0, 0, 0)",
+  "body": {
+    "sel": "p",
+    "text": "매크로그래프는 CGI (컴퓨터 그래픽)기술을 활용한 VFX (시각 효과)\n                후반작업을 전문으로 하고 있으며, 콘텐츠 ",
+    "family": "Gulim",
+    "size": "16px",
+    "weight": "400",
+    "lineHeight": "21px",
+    "letterSpacing": "normal",
+    "transform": "none",
+    "color": "rgb(150, 150, 150)"
+  },
+  "h1": {
+    "sel": "h1",
+    "text": "Beyond Your Imagination",
+    "family": "Arial",
+    "size": "48px",
+    "weight": "700",
+    "lineHeight": "57px",
+    "letterSpacing": "normal",
+    "transform": "none",
+    "color": "rgb(255, 255, 255)"
+  },
+  "h2": null,
+  "nav": null,
+  "faces": [
+    {
+      "family": "\"Font Awesome 6 Brands\"",
+      "src": "url(\"fa-brands-400.woff2\") format(\"woff2\"), url(\"fa-brands-400.ttf\") format(\"truetype\")",
+      "weight": "400"
+    },
+    {
+      "family": "\"Font Awesome 6 Free\"",
+      "src": "url(\"fa-solid-900.woff2\") format(\"woff2\"), url(\"fa-solid-900.ttf\") format(\"truetype\")",
+      "weight": "900"
+    },
+    {
+      "family": "\"Font Awesome 6 Free\"",
+      "src": "url(\"fa-regular-400.woff2\") format(\"woff2\"), url(\"fa-regular-400.ttf\") format(\"truetype\")",
+      "weight": "400"
+    }
+  ],
+  "loadedFonts": [
+    "Font Awesome 6 Brands 400 normal",
+    "Font Awesome 6 Free 900 normal"
+  ],
+  "videoCount": 1,
+  "autoplayVideos": 1,
+  "firstScreenVideo": true,
+  "imgCount": 2,
+  "navLinks": [],
+  "firstText": [
+    "Home",
+    "About",
+    "Reels",
+    "Projects",
+    "Contact",
+    "中文",
+    "English",
+    "한국어"
+  ],
+  "pageHeight": 2393
+}

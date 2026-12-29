@@ -1,0 +1,57 @@
+{
+  "url": "https://buck.co",
+  "slug": "ai-buck",
+  "ok": true,
+  "title": "BUCK",
+  "bodyBg": "rgba(0, 0, 0, 0)",
+  "bodyColor": "rgb(0, 0, 0)",
+  "body": {
+    "sel": "p",
+    "text": "BUCK is a global creative company that brings brands, stories, and experiences t",
+    "family": "Mabry, system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, Oxygen, Ubuntu, Cantarell, \"Fira Sans\", \"Droid Sans\", \"Helvetica Neue\", Helvetica, Arial, sans-serif",
+    "size": "30.8736px",
+    "weight": "100",
+    "lineHeight": "43.2231px",
+    "letterSpacing": "normal",
+    "transform": "none",
+    "color": "rgb(0, 0, 0)"
+  },
+  "h1": null,
+  "h2": {
+    "sel": "h2",
+    "text": "J.P. Morgan Payments Creative Expression",
+    "family": "Mabry, system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, Oxygen, Ubuntu, Cantarell, \"Fira Sans\", \"Droid Sans\", \"Helvetica Neue\", Helvetica, Arial, sans-serif",
+    "size": "21.44px",
+    "weight": "100",
+    "lineHeight": "30.016px",
+    "letterSpacing": "normal",
+    "transform": "none",
+    "color": "rgb(0, 0, 0)"
+  },
+  "nav": null,
+  "faces": [
+    {
+      "family": "Mabry",
+      "src": "url(\"/fonts/mabry-light-pro.woff\") format(\"woff\")",
+      "weight": ""
+    }
+  ],
+  "loadedFonts": [
+    "Mabry normal normal"
+  ],
+  "videoCount": 0,
+  "autoplayVideos": 0,
+  "firstScreenVideo": false,
+  "imgCount": 4,
+  "navLinks": [],
+  "firstText": [
+    "Work",
+    "About",
+    "BUCK is a global creative company that brings brands, stories, and experiences to life through art, design, and technology.",
+    "J.P. Morgan Payments Creative Expression",
+    "A unique brand expression for a legendary institution.",
+    "Kia AI Assistant",
+    "An identity for Kia's next-generation AI assistant."
+  ],
+  "pageHeight": 4357
+}

@@ -1,0 +1,43 @@
+{
+  "url": "https://www.mjz.com",
+  "slug": "gl-mjz",
+  "ok": true,
+  "title": "MJZ",
+  "bodyBg": "rgba(0, 0, 0, 0)",
+  "bodyColor": "rgb(0, 0, 0)",
+  "body": null,
+  "h1": null,
+  "h2": null,
+  "nav": null,
+  "faces": [
+    {
+      "family": "UniveCon",
+      "src": "url(\"/_nuxt/fonts/UniveCon.1e32246.woff\") format(\"woff\")",
+      "weight": "400"
+    },
+    {
+      "family": "UniveCon",
+      "src": "url(\"/_nuxt/fonts/UniveConLig.389e089.woff\") format(\"woff\")",
+      "weight": "300"
+    }
+  ],
+  "loadedFonts": [
+    "UniveCon 400 normal",
+    "UniveCon 300 normal"
+  ],
+  "videoCount": 0,
+  "autoplayVideos": 0,
+  "firstScreenVideo": false,
+  "imgCount": 0,
+  "navLinks": [],
+  "firstText": [
+    "MJZ",
+    "Directors",
+    "Contact",
+    "Sales",
+    "Directors",
+    "Contact",
+    "Sales"
+  ],
+  "pageHeight": 900
+}

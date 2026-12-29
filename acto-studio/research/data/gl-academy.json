@@ -1,0 +1,145 @@
+{
+  "url": "https://www.academyfilms.com",
+  "slug": "gl-academy",
+  "ok": true,
+  "title": "Academy Films",
+  "bodyBg": "rgba(0, 0, 0, 0)",
+  "bodyColor": "rgb(0, 0, 0)",
+  "body": null,
+  "h1": null,
+  "h2": {
+    "sel": "h2",
+    "text": "Charlie Bigham's 'Slowly Does It'",
+    "family": "futura-pt, sans-serif",
+    "size": "48px",
+    "weight": "500",
+    "lineHeight": "48px",
+    "letterSpacing": "4px",
+    "transform": "uppercase",
+    "color": "rgb(255, 255, 255)"
+  },
+  "nav": {
+    "sel": "header a, nav a",
+    "text": "Ali Abbasi",
+    "family": "baskerville-display-pt, serif",
+    "size": "18px",
+    "weight": "400",
+    "lineHeight": "25.2px",
+    "letterSpacing": "normal",
+    "transform": "none",
+    "color": "rgb(255, 255, 255)"
+  },
+  "faces": [
+    {
+      "family": "futura-pt",
+      "src": "url(\"https://use.typekit.net/af/309dfe/000000000000000000010091/27/l?primer=7cdcb44be4a7db8877ffa5c0007b8dd865b3bbc383831fe2ea177f62257a9191&fvd=n7&v=3\") format(\"woff2\"), url(\"https://use.typekit.net/",
+      "weight": "700"
+    },
+    {
+      "family": "futura-pt",
+      "src": "url(\"https://use.typekit.net/af/9b05f3/000000000000000000013365/27/l?primer=7cdcb44be4a7db8877ffa5c0007b8dd865b3bbc383831fe2ea177f62257a9191&fvd=n4&v=3\") format(\"woff2\"), url(\"https://use.typekit.net/",
+      "weight": "400"
+    },
+    {
+      "family": "futura-pt-bold",
+      "src": "url(\"https://use.typekit.net/af/053fc9/00000000000000003b9af1e4/27/l?primer=7cdcb44be4a7db8877ffa5c0007b8dd865b3bbc383831fe2ea177f62257a9191&fvd=n7&v=3\") format(\"woff2\"), url(\"https://use.typekit.net/",
+      "weight": "700"
+    },
+    {
+      "family": "futura-pt-bold",
+      "src": "url(\"https://use.typekit.net/af/72575c/00000000000000003b9af1e5/27/l?primer=7cdcb44be4a7db8877ffa5c0007b8dd865b3bbc383831fe2ea177f62257a9191&fvd=i7&v=3\") format(\"woff2\"), url(\"https://use.typekit.net/",
+      "weight": "700"
+    },
+    {
+      "family": "futura-pt",
+      "src": "url(\"https://use.typekit.net/af/2cd6bf/00000000000000000001008f/27/l?primer=7cdcb44be4a7db8877ffa5c0007b8dd865b3bbc383831fe2ea177f62257a9191&fvd=n5&v=3\") format(\"woff2\"), url(\"https://use.typekit.net/",
+      "weight": "500"
+    },
+    {
+      "family": "futura-pt",
+      "src": "url(\"https://use.typekit.net/af/ae4f6c/000000000000000000010096/27/l?primer=7cdcb44be4a7db8877ffa5c0007b8dd865b3bbc383831fe2ea177f62257a9191&fvd=n3&v=3\") format(\"woff2\"), url(\"https://use.typekit.net/",
+      "weight": "300"
+    },
+    {
+      "family": "baskerville-display-pt",
+      "src": "url(\"https://use.typekit.net/af/39a65e/00000000000000003b9b21a9/27/l?primer=7cdcb44be4a7db8877ffa5c0007b8dd865b3bbc383831fe2ea177f62257a9191&fvd=n4&v=3\") format(\"woff2\"), url(\"https://use.typekit.net/",
+      "weight": "400"
+    },
+    {
+      "family": "baskerville-display-pt",
+      "src": "url(\"https://use.typekit.net/af/e6225e/00000000000000003b9b21aa/27/l?primer=7cdcb44be4a7db8877ffa5c0007b8dd865b3bbc383831fe2ea177f62257a9191&fvd=i4&v=3\") format(\"woff2\"), url(\"https://use.typekit.net/",
+      "weight": "400"
+    },
+    {
+      "family": "baskerville-display-pt",
+      "src": "url(\"https://use.typekit.net/af/88225f/00000000000000003b9b21ab/27/l?primer=7cdcb44be4a7db8877ffa5c0007b8dd865b3bbc383831fe2ea177f62257a9191&fvd=n7&v=3\") format(\"woff2\"), url(\"https://use.typekit.net/",
+      "weight": "700"
+    },
+    {
+      "family": "baskerville-display-pt",
+      "src": "url(\"https://use.typekit.net/af/f7c91c/00000000000000003b9b21ac/27/l?primer=7cdcb44be4a7db8877ffa5c0007b8dd865b3bbc383831fe2ea177f62257a9191&fvd=i7&v=3\") format(\"woff2\"), url(\"https://use.typekit.net/",
+      "weight": "700"
+    }
+  ],
+  "loadedFonts": [
+    "futura-pt 700 normal",
+    "futura-pt 400 normal",
+    "futura-pt-bold 700 normal",
+    "futura-pt-bold 700 italic",
+    "futura-pt 500 normal",
+    "futura-pt 300 normal",
+    "baskerville-display-pt 400 normal",
+    "baskerville-display-pt 400 italic",
+    "baskerville-display-pt 700 normal",
+    "baskerville-display-pt 700 italic"
+  ],
+  "videoCount": 12,
+  "autoplayVideos": 12,
+  "firstScreenVideo": true,
+  "imgCount": 7,
+  "navLinks": [
+    "Ali Abbasi",
+    "Ari Aster",
+    "Billy Boyd Cape",
+    "Chris Barrett & Luke Taylor (FKA Us)",
+    "Corin Hardy",
+    "Erin Murray",
+    "Eugen Merher",
+    "Francois Lallier",
+    "Frédéric Planchon",
+    "Frederick Paxton",
+    "GRANDMAS",
+    "Henry Scholfield",
+    "Iris Luz",
+    "Jackson Lee Forsythe",
+    "Jack Driscoll"
+  ],
+  "firstText": [
+    "Ali Abbasi",
+    "Ari Aster",
+    "Billy Boyd Cape",
+    "Chris Barrett & Luke Taylor (FKA Us)",
+    "Corin Hardy",
+    "Erin Murray",
+    "Eugen Merher",
+    "Francois Lallier",
+    "Frédéric Planchon",
+    "Frederick Paxton",
+    "GRANDMAS",
+    "Henry Scholfield",
+    "Iris Luz",
+    "Jackson Lee Forsythe",
+    "Jack Driscoll",
+    "Jared Clayton",
+    "Jonathan Glazer",
+    "Jon + Torey",
+    "Joseph Kahn",
+    "Marcus Söderlund",
+    "Nadia",
+    "Peter Cattaneo",
+    "John Angus Stewart (PHC)",
+    "Romain Chassaing",
+    "Runyararo Mapfumo"
+  ],
+  "pageHeight": 900
+}

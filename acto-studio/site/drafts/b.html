@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>액토 스튜디오 — 초안 B</title>
+<link rel="stylesheet" href="../fonts/fonts.css">
+<style>
+:root{--bg:#f3f3f1;--fg:#111110;--dim:#77756f;--rule:#d6d5d0;--pad:clamp(18px,3vw,44px);
+--sans:"Inter Tight","Pretendard",-apple-system,"Apple SD Gothic Neo",sans-serif}
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:var(--bg);color:var(--fg);font:400 15px/1.5 var(--sans);-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+img{display:block;width:100%;height:100%;object-fit:cover}
+.bar{display:flex;justify-content:space-between;align-items:baseline;padding:20px var(--pad);font-size:14px}
+.bar b{font-weight:700}
+.bar nav{display:flex;gap:24px}
+.lead{padding:0 var(--pad);display:grid;grid-template-columns:repeat(12,1fr);gap:16px;align-items:end;margin-top:8vh}
+.lead .frame{grid-column:1/9;aspect-ratio:21/9;overflow:hidden}
+.lead p{grid-column:9/13;font-size:15px;line-height:1.5;color:var(--fg);word-break:keep-all;max-width:22em}
+.lead small{display:block;color:var(--dim);margin-top:10px;font-size:13px}
+.index{margin:clamp(72px,10vw,140px) var(--pad) 0;border-top:1px solid var(--fg)}
+.item{display:grid;grid-template-columns:1fr auto;align-items:end;border-bottom:1px solid var(--rule);padding:14px 0 10px;position:relative}
+.item h2{font-family:"Archivo","Pretendard",sans-serif;font-weight:800;font-size:clamp(34px,6.4vw,96px);line-height:.95;letter-spacing:-.04em;word-break:keep-all}
+.item span{font-size:14px;color:var(--dim);text-align:right;padding-bottom:6px}
+.item .peek{position:absolute;right:22%;top:50%;width:min(300px,26vw);aspect-ratio:4/5;transform:translateY(-50%);opacity:0;pointer-events:none;transition:opacity .2s}
+.item:hover .peek,.item:focus-within .peek{opacity:1}
+.item:hover h2{color:var(--dim)}
+.kids{margin:clamp(80px,12vw,180px) var(--pad);display:grid;grid-template-columns:repeat(12,1fr);gap:16px}
+.kids .frame{grid-column:1/6;aspect-ratio:16/9;overflow:hidden}
+.kids div{grid-column:7/13}
+.kids h3{font-size:clamp(26px,3vw,40px);letter-spacing:-.03em;font-weight:600;line-height:1.15;word-break:keep-all}
+.kids p{margin-top:16px;max-width:30em;word-break:keep-all}
+.kids a{display:inline-block;margin-top:24px;border-bottom:1px solid;padding-bottom:2px}
+footer{padding:24px var(--pad) 36px;border-top:1px solid var(--rule);display:flex;justify-content:space-between;font-size:13px;color:var(--dim)}
+@media (max-width:760px){.bar nav a:not(.keep){display:none}.lead .frame,.lead p,.kids .frame,.kids div{grid-column:1/13}.item .peek{display:none}.lead .frame{aspect-ratio:4/5}}
+</style>
+</head>
+<body>
+<header class="bar"><b>Acto Studio</b><nav><a href="#work">Work</a><a href="#kids">Acto Kids</a><a href="#studio">Studio</a><a class="keep" href="#contact">Contact</a><a class="keep" href="#">EN</a></nav></header>
+<main>
+  <section class="lead" id="studio">
+    <div class="frame"><img src="../media/hero-stag.jpg" alt="랜턴을 든 아이와 거대한 사슴"></div>
+    <p>액토 스튜디오는 한 사람의 이야기로 짧은 영화를 만듭니다. 연출가가 장면을 짜고, 편집자가 컷을 다듬습니다.<small>숲의 손님, Acto Kids 샘플, 2026</small></p>
+  </section>
+  <section class="index" id="work" aria-label="작업 목록">
+    <a class="item" href="#kids"><h2>숲의 손님</h2><span>Acto Kids 샘플<br>2026</span><div class="peek"><img src="../media/H02.jpg" alt=""></div></a>
+    <a class="item" href="#kids"><h2>불 앞의 아이</h2><span>Acto Kids 샘플<br>2026</span><div class="peek"><img src="../media/still-awe.jpg" alt=""></div></a>
+    <div class="item"><h2>제주, 두 사람</h2><span>웨딩 필름 시안<br>2026</span><div class="peek"><img src="../media/W2.jpg" alt=""></div></div>
+    <div class="item"><h2>일흔의 저녁</h2><span>가족 필름 시안<br>2026</span><div class="peek"><img src="../media/W3.jpg" alt=""></div></div>
+    <div class="item"><h2>손</h2><span>브랜드 필름 시안<br>2026</span><div class="peek"><img src="../media/W4.jpg" alt=""></div></div>
+  </section>
+  <section class="kids" id="kids">
+    <div class="frame"><img src="../media/still-awe.jpg" alt="불빛을 올려다보는 아이" loading="lazy"></div>
+    <div>
+      <h3>Acto Kids, 아이가 주연인 판타지 단편</h3>
+      <p>사진 몇 장과 아이 이름을 보내 주시면, 아이 얼굴이 또렷이 보이는 짧은 영화로 돌려드립니다. 마음에 들 때까지 고쳐 드립니다.</p>
+      <a href="../order.html">주연 신청하기</a>
+    </div>
+  </section>
+</main>
+<footer id="contact"><span>액토 스튜디오</span><a href="#">Instagram</a><span>© 2026</span></footer>
+</body>
+</html>
