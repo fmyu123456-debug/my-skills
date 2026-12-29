@@ -1,6 +1,6 @@
-// 전화·문자 문의. 번호는 여기 한 곳만 고치면 두 페이지에 같이 바뀐다. 비우면 버튼이 안 나온다. (공개 저장소라 번호는 비워 둠. 사이트에 올리는 묶음에만 적는다)
+// 전화·문자 문의. 번호는 여기 한 곳만 고치면 두 페이지에 같이 바뀐다. 비우면 버튼이 안 나온다.
 {
-  const TEL='';
+  const TEL='01045441947';
   if(/^0\d{8,10}$/.test(TEL)){
     const guest=/book/.test(location.pathname),show=TEL.replace(/^(\d{3})(\d+)(\d{4})$/,'$1-$2-$3'),phone=matchMedia('(pointer:coarse)').matches;
     const body=encodeURIComponent(guest?'[몬스터파크 예약 문의]\n':'[몬스터파크 체험단 문의]\n'),sms='sms:'+TEL+(/iPhone|iPad|iPod/.test(navigator.userAgent)?'&':'?')+'body='+body;

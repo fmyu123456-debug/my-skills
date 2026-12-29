@@ -1,6 +1,6 @@
-// 맨 위 포스터: 옆으로 넘기면 11종이 돌아가며 나온다. 가운데 포스터를 누르면 그 수업으로 간다
+// 맨 위 포스터: 옆으로 넘기면 9종이 돌아가며 나온다. 가운데 포스터를 누르면 그 수업으로 간다
 {
-  const L=[['eevee','이브이 스노우돔'],['lamp','피카츄 무드등'],['tree','이상해씨 크리스마스 트리'],['piplup','팽도리 스노우돔'],['wreath','포켓몬 크리스마스 리스'],['ditto','메타몽 섬'],['terra','포켓몬 테라리움'],['card','나만의 포켓몬 카드'],['pressed','포켓몬카드 압화'],['manbo','이끼만보'],['pot','이상해씨 화분']];
+  const L=[['terra','포켓몬 테라리움'],['card','나만의 포켓몬 카드'],['eevee','이브이 스노우돔'],['lamp','피카츄 무드등'],['piplup','팽도리 스노우돔'],['ditto','메타몽 섬'],['pressed','포켓몬카드 압화'],['manbo','이끼만보'],['pot','이상해씨 화분']];
   const F=document.querySelector('.hero figure'),N=L.length;
   if(F){
     const mk=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x)e.textContent=x;return e};
