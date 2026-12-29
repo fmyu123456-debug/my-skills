@@ -1,101 +1,95 @@
 <!DOCTYPE html>
 <html lang="ko"><head><meta charset="utf-8">
-<title>SNS 통계자</title>
-<meta name="claude:search" content="몬스터파크, 플랜테갤러리, 160 사주냥이의 블로그 하루 방문자, 유튜브 조회수, 최근 14일 글 올린 날을 한눈에 보는 SNS 성적표. 인스타그램 릴스 조회수도 함께 보여 준다. 채널 통계, 조회수 보고서, 소셜 미디어 현황판.">
+<title>📊 SNS 분석</title>
+<meta name="claude:search" content="SNS 분석. 몬스터파크, 플랜테갤러리, 160 사주냥이의 블로그 방문자, 올린 글, 다음에 올릴 글, 인스타그램 릴스와 유튜브 조회수를 한 화면에서 본다. SNS 통계자와 정찰 대시보드를 합친 페이지. 채널 통계, 조회수 보고서, 블로그 정찰.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&display=swap">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#fff,#131417);--side:light-dark(#f5f5f3,#1b1d21);--ink:light-dark(#17181c,#f0f0ee);--sub:light-dark(#5f626a,#a7abb4);--line:light-dark(#e3e3e0,#30333a);--red:light-dark(#c81e25,#ff7a7e);--disp:"Black Han Sans","Pretendard Variable",sans-serif}
+:root{color-scheme:light dark;--bg:light-dark(#f3f5f8,#101318);--card:light-dark(#fff,#1a1e25);--ink:light-dark(#141a24,#eef1f6);--sub:light-dark(#586173,#a3acbd);--line:light-dark(#dfe4ec,#2c323d);--key:light-dark(#1f4fd8,#8fb0ff);--keyb:light-dark(#e8eeff,#202b45);--warn:light-dark(#9a4a00,#ffbf7a);--warnb:light-dark(#fff1df,#3a2a18);--ok:light-dark(#17693c,#84d9a8)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
-*{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Pretendard Variable",Pretendard,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;word-break:keep-all;overflow-wrap:anywhere;overflow-x:clip}
-.hero{position:relative;overflow:hidden;background:#0a0a0a;color:#fff}
-.hero>svg{position:absolute;top:0;right:0;height:100%;aspect-ratio:400/212}
-.hin{position:relative;max-width:1080px;margin:auto;min-height:212px;padding:26px 20px;display:flex;flex-direction:column;justify-content:center}
-h1{margin:0 0 8px;font-size:16px;font-weight:600}
-#big{max-width:58%;font:400 clamp(29px,4.6vw,46px)/1.14 var(--disp)}#upd{margin-top:10px;font-size:15px;color:#c4c6cb}
-main{max-width:1080px;margin:auto;padding:28px 20px 72px}
-h2{margin:46px 0 14px;font:400 30px/1.15 var(--disp)}h2:first-child{margin-top:0}
-.sub,time{color:var(--sub);font-size:15px}p{margin:6px 0}
-.new{border:2px solid var(--ink);border-radius:18px;padding:20px 22px;margin-bottom:14px}
-.new h3{font-size:23px;line-height:1.35;margin:2px 0 8px}.new ul{margin:0;padding-left:20px}
-.btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
-.btn,.btns button{display:inline-flex;align-items:center;min-height:50px;padding:0 20px;border:0;border-radius:13px;background:#d81f26;color:#fff;font:700 16px/1 inherit;font-family:inherit;text-decoration:none;cursor:pointer}
-.btns button{background:#ffc81f;color:#17181c}
-pre{white-space:pre-wrap;background:var(--side);border-radius:12px;padding:16px;font:inherit}
-.ask{background:var(--side);border-radius:18px;padding:4px 20px}
-.row{display:flex;justify-content:space-between;align-items:center;gap:14px;min-height:72px;padding:12px 0;border-bottom:1px solid var(--line);color:inherit;text-decoration:none}.row:last-child{border:0}
-.row b{display:block;font-size:18px;line-height:1.4}.row i{flex:none;font-style:normal;font-weight:700;color:var(--red)}
-#tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px}#tabs button{min-height:48px;padding:0 16px;border:2px solid var(--line);border-radius:14px;background:none;color:inherit;font:inherit;font-size:16px;font-weight:700;cursor:pointer}
-#tabs [aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:var(--bg)}
-input{width:100%;height:50px;font:inherit;font-size:16px;padding:0 14px;border:1.5px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink)}::placeholder{color:var(--sub);opacity:1}
-.g{display:flex;align-items:center;gap:10px;margin:28px 0 12px;font-size:20px}
-.g i{width:14px;height:14px;border-radius:50%;background:var(--c)}
-.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:12px}
-.card{display:grid;grid-template-columns:48px minmax(0,1fr);gap:14px;align-items:center;min-height:84px;padding:14px 16px;border:1.5px solid var(--line);border-radius:16px;color:inherit;text-decoration:none}
-.card:hover{border-color:var(--ink)}.card>i{display:grid;place-items:center;width:48px;height:48px;border-radius:13px;background:var(--c);color:#fff;font:400 23px/1 var(--disp)}.card b{display:block;line-height:1.4}
-:focus-visible{outline:3px solid #2f8fe0;outline-offset:2px}
-@media(max-width:640px){.hin{min-height:190px;padding-bottom:52px}.hero>svg{top:auto;bottom:0;width:100%;height:30px;aspect-ratio:auto}.hero .ph{display:none}#big{max-width:none}main{padding-inline:16px}.new{padding:18px}h2{font-size:27px}}
-
-.hero .bars rect{fill:#0a0a0a}
-#hist:not(:empty){margin-top:46px}#big{max-width:54%}#big em{font-style:normal;color:#ffc81f}
-.tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
-.tile{border:1.5px solid var(--line);border-radius:18px;padding:18px 20px;color:inherit;text-decoration:none;display:block}.tile:hover{border-color:var(--ink)}
-.nm{display:flex;align-items:center;gap:9px;font-weight:700}.nm i{width:13px;height:13px;border-radius:50%;background:var(--c);flex:none}
-.num{font-size:52px;font-weight:800;line-height:1.15;margin-top:8px}.num small{font-size:20px;font-weight:700;margin-left:3px}
-.meta{color:var(--sub);font-size:15px}
-.warn{border-left:6px solid #ffc81f;background:var(--side);border-radius:12px;padding:16px 18px;margin-top:14px}.warn b{font-size:18px}
-.days{border-top:1px solid var(--line);padding:16px 0}
-.cols{display:grid;grid-template-columns:repeat(14,1fr);gap:3px;margin-top:10px}
-.cols span{display:grid;grid-template-rows:20px 64px 22px;justify-items:center;align-items:end;font-size:13px;color:var(--sub);font-variant-numeric:tabular-nums}
-.cols u{display:block;width:min(24px,100%);border-radius:4px 4px 0 0;background:var(--c);height:calc(var(--n)*16px)}
-.cols .z u{height:2px;border-radius:0;background:var(--line)}.cols em{font-style:normal;color:var(--ink);font-weight:700}
-.yt{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:16px}.yt div{background:var(--side);border-radius:14px;padding:14px 16px}.yt b{display:block;font-size:27px;line-height:1.3}
-.v{display:block;padding:12px 0;border-bottom:1px solid var(--line);color:inherit;text-decoration:none}.v:hover b{text-decoration:underline}
-.v b{font-weight:600;line-height:1.4}.track{display:grid;grid-template-columns:minmax(0,1fr) 62px;gap:10px;align-items:center;margin-top:6px}
-.track i{display:block;height:14px;border-radius:0 4px 4px 0;background:var(--c);width:calc(var(--p)*1%);min-width:3px}.track span{text-align:right;font-weight:700;font-variant-numeric:tabular-nums}
-.st{display:flex;gap:14px;justify-content:space-between;padding:14px 0;border-bottom:1px solid var(--line)}.st>span:last-child{flex:none;font-weight:700;text-align:right}.ok{color:light-dark(#1d6b40,#7fd3a2)}.no{color:var(--red)}
-details{margin-top:12px}summary{cursor:pointer;min-height:48px;display:flex;align-items:center;font-weight:700}
-@media(max-width:640px){#big{max-width:none}.tiles{grid-template-columns:1fr}.tile{padding:16px 18px}.yt{gap:8px}.yt div{padding:12px}.yt b{font-size:21px}.cols{gap:2px}.cols span{font-size:11px}}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 "Pretendard Variable",Pretendard,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;word-break:keep-all;overflow-wrap:anywhere;overflow-x:clip;font-variant-numeric:tabular-nums}
+.w{max-width:1120px;margin:auto;padding:0 16px}
+header.w{padding-block:26px 18px}h1{margin:0;font-size:17px;font-weight:700;color:var(--sub)}
+#big{font-size:clamp(28px,5.4vw,46px);font-weight:800;line-height:1.2;letter-spacing:-.03em;margin:6px 0 4px;text-wrap:balance}#big em{font-style:normal;color:var(--key)}
+.sub{color:var(--sub);font-size:15px}
+h2{font-size:23px;letter-spacing:-.02em;margin:0 0 4px}h3{font-size:18px;margin:0}
+nav{position:sticky;top:0;z-index:3;background:var(--bg);border-bottom:1px solid var(--line)}nav .w{display:flex;gap:4px}
+nav button{flex:1;max-width:190px;min-height:54px;border:0;background:none;color:var(--sub);font:inherit;font-weight:700;cursor:pointer;border-bottom:4px solid transparent}nav [aria-selected=true]{color:var(--ink);border-color:var(--key)}
+section{padding:24px 0 64px}
+.g3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px}
+a.card{display:block;color:inherit;text-decoration:none}a.card:hover{border-color:var(--ink)}
+.nm{display:flex;align-items:center;gap:10px;font-weight:700}.nm img{width:34px;height:34px;border-radius:10px;object-fit:cover}
+.num{font-size:44px;font-weight:800;line-height:1.1;letter-spacing:-.03em;margin:12px 0 2px}.num small{font-size:19px;margin-left:2px}
+.st{display:inline-block;margin-top:10px;border-radius:9px;padding:4px 10px;font-size:15px;font-weight:700;background:var(--keyb);color:var(--key)}.st.x{background:var(--warnb);color:var(--warn)}
+.bars{display:grid;grid-template-columns:repeat(var(--n,14),1fr);gap:3px;margin-top:14px}.bars span{display:grid;grid-template-rows:18px 48px 18px;align-items:end;justify-items:center;font-size:12px;color:var(--sub)}
+.bars em{white-space:nowrap;font-style:normal;font-weight:700;color:var(--ink)}.bars u{display:block;width:min(20px,86%);height:max(2px,calc(var(--h)*48px));border-radius:4px 4px 0 0;background:var(--c)}.bars .z u{background:var(--line)}
+.block{margin-top:38px}.list{margin-top:14px;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:2px 18px}
+.r{display:grid;grid-template-columns:84px minmax(0,1fr) auto;gap:14px;align-items:start;padding:15px 0;border-bottom:1px solid var(--line)}.r:last-child{border:0}
+.r time{font-weight:800;line-height:1.3}.r time small{display:block;font-weight:500;color:var(--sub);font-size:14px}.r b{display:block;font-size:17px;line-height:1.4}
+.tg{font-size:14px;font-weight:700;color:var(--c)}.r.done b{text-decoration:line-through;opacity:.55}.late{color:var(--warn)!important}
+.act{display:flex;gap:6px}.btn{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:0 15px;border:1px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink);font:inherit;font-size:15px;font-weight:700;text-decoration:none;cursor:pointer;white-space:nowrap}.btn.k{background:var(--key);border-color:var(--key);color:light-dark(#fff,#0f1a33)}.btn[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.f{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.v{display:block;padding:13px 0;border-bottom:1px solid var(--line);color:inherit;text-decoration:none}.v:last-child{border:0}.v:hover b{text-decoration:underline}.v b{font-weight:600}
+.tr{display:grid;grid-template-columns:minmax(0,1fr) 74px;gap:10px;align-items:center;margin-top:5px}.tr i{height:13px;border-radius:4px;background:var(--c);width:max(3px,calc(var(--p)*1%))}.tr span{text-align:right;font-weight:800}
+.p{display:grid;grid-template-columns:62px minmax(0,1fr);gap:12px;padding:11px 0;border-bottom:1px solid var(--line);color:inherit;text-decoration:none}.p:last-child{border:0}.p:hover span:last-child{text-decoration:underline}
+details{margin-top:14px}summary{cursor:pointer;min-height:50px;display:flex;align-items:center;font-weight:700;list-style-position:inside}
+:focus-visible{outline:3px solid var(--key);outline-offset:2px}
+@media(max-width:760px){.g3{grid-template-columns:1fr}nav button{font-size:16px}.r{grid-template-columns:62px minmax(0,1fr)}.r .act{grid-column:2}.two .g3{grid-template-columns:repeat(3,1fr);gap:8px}.two .card{padding:13px 11px}.two .num{font-size:23px;margin:4px 0}}
 </style></head><body>
-<header class="hero"><svg viewBox="0 0 400 212" preserveAspectRatio="xMaxYMid slice" aria-hidden="true"><path d="M132 0h268v50L0 212z" fill="#d81f26"/><path d="M400 74v138H60z" fill="#f4f1ea"/><g class="ph bars"><rect x="232" y="150" width="24" height="62"/><rect x="266" y="128" width="24" height="84"/><rect x="300" y="138" width="24" height="74"/><rect x="334" y="98" width="24" height="114"/><rect x="368" y="62" width="24" height="150" style="fill:#ffc81f"/></g></svg>
-<div class="hin"><h1>SNS 통계자</h1><div id="big"></div><div id="upd"></div></div></header>
-<main>
-<h2 id="bh"></h2><div class="tiles" id="blog"></div>
-<div id="warn"></div>
-<div id="hist"></div>
-<h2>최근 14일 동안 올린 글</h2><p class="meta">막대 위 숫자는 그날 올린 글 수입니다.</p><div id="days"></div>
-<h2>인스타그램 릴스</h2><p class="meta" id="igat"></p><div class="tiles" id="ig"></div><p style="margin-top:22px"><b>많이 본 릴스</b></p><div id="igt"></div>
-<h2>몬스터파크 유튜브</h2><div class="yt"><div><span class="meta">전체 조회수</span><b id="yv"></b></div><div><span class="meta">구독자</span><b id="ys"></b></div><div><span class="meta">영상</span><b id="yc"></b></div></div>
-<div class="days" style="--c:#d81f26;border:0"><b>날짜별 조회수</b> <span class="meta">유튜브 집계는 2~3일 늦게 나옵니다</span><div class="cols" id="ytd"></div></div><p><b>영상마다 하루 평균 조회수</b></p><p class="meta">조회수를 올린 뒤 지난 날수로 나눈 값입니다. 어제 하루 조회수와는 다릅니다.</p><div id="yt" style="--c:#d81f26"></div>
-<details><summary>영상 15개 모두 보기</summary><div id="yt2" style="--c:#d81f26"></div></details>
-<h2>채널 연결 상태</h2><div id="st"></div>
-</main><script>{
+<header class="w"><h1>SNS 분석</h1><div id="big"></div><div class="sub" id="upd"></div></header>
+<nav><div class="w" role="tablist"><button role="tab" data-t="blog">블로그</button><button role="tab" data-t="next">올릴 글</button><button role="tab" data-t="video">영상</button></div></nav>
+<main class="w">
+<section id="blog"><div class="g3" id="tiles"></div>
+<div class="block" id="hist"></div>
+<div class="block"><h2>최근 올린 글</h2><p class="sub" id="pat"></p><div class="f" id="pf"></div><div class="list" id="posts"></div></div></section>
+<section id="next" hidden><h2 id="nh"></h2><p class="sub" id="na"></p><div class="f" id="nf"></div><div class="list" id="nl"></div><details><summary id="rs"></summary><div class="list" id="rest"></div></details></section>
+<section id="video" hidden class="two"><h2>인스타그램 릴스</h2><p class="sub" id="iat"></p><div class="g3" id="ig" style="margin-top:14px"></div><div class="block" style="margin-top:22px"><h3>많이 본 릴스</h3><div class="list" id="igt"></div></div>
+<div class="block"><h2>몬스터파크 유튜브</h2><div class="g3" style="margin-top:14px"><div class="card"><span class="sub">전체 조회수</span><div class="num" id="yv"></div></div><div class="card"><span class="sub">구독자</span><div class="num" id="ys"></div></div><div class="card"><span class="sub">영상</span><div class="num" id="yc"></div></div></div>
+<div class="card" style="margin-top:14px;--c:#d81f26"><h3>날짜별 조회수</h3><span class="sub">유튜브 집계는 2~3일 늦게 나옵니다</span><div class="bars" id="ytd"></div></div>
+<div class="block" style="margin-top:22px"><h3>하루 평균 조회수가 높은 영상</h3><p class="sub">조회수를 올린 뒤 지난 날수로 나눈 값입니다.</p><div class="list" id="yt" style="--c:#d81f26"></div><details><summary>나머지 영상 보기</summary><div class="list" id="yt2" style="--c:#d81f26"></div></details></div></div>
+<details class="block"><summary>숫자를 어디서 읽나요?</summary><div class="list" id="src"></div></details></section>
+</main>
+<script src="data/recon.js"></script>
+<script>{
+/* 매일 밤 12시 작업은 아래 const D 한 줄만 바꾼다. 다음 글 자료는 data/recon.js 에 있다. */
 const D=/*DATA*/;
-const B=[['dolmoa_','몬스터파크','#d81f26'],['fmyu23','플랜테갤러리','#2c8a57'],['160malp','160 사주냥이','#b8720f']];
-const $=i=>document.getElementById(i),e=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';'),n=x=>x.toLocaleString('ko-KR'),md=s=>s.split('-').map(Number).join('/');
-const Y=D.yday,val=id=>Y?Y.v[id]:D.blog[id].day,sum=B.reduce((a,b)=>a+val(b[0]),0),dd=s=>Number(s.slice(5,7))+'월 '+Number(s.slice(8,10))+'일',lab=Y?dd(Y.date):'오늘';
-$('big').innerHTML=lab+' 블로그에<br><em>'+n(sum)+'명</em>이 왔습니다';$('bh').textContent=lab+' 블로그 방문자';
-$('upd').textContent=dd(D.at)+' '+D.at.slice(11)+' 확인. 매일 밤 12시에 새로 고칩니다';
-$('warn').innerHTML=B.filter(b=>D.blog[b[0]].gap>=3).map(b=>`<div class="warn"><b>${b[1]} 블로그에 새 글이 끊겼습니다</b><p>마지막 글이 ${dd(D.blog[b[0]].lastday)}입니다. 예약해 둔 글이 올라갔는지 확인이 필요합니다.</p></div>`).join('');
-if(D.hist.length)$('hist').innerHTML='<h2>날마다 방문자</h2>'+B.map(([id,nm,c])=>{const m=Math.max(1,...D.hist.map(h=>h.v[id]));return `<div class="days" style="--c:${c}"><span class="nm"><i></i>${nm}</span><div class="cols">${D.hist.map(h=>`<span title="${dd(h.date)} ${n(h.v[id])}명" style="--n:${h.v[id]/m*4}"><em>${n(h.v[id])}</em><u></u>${Number(h.date.slice(8,10))}</span>`).join('')}</div></div>`}).join('');
-$('yv').textContent=n(D.ch.views);$('ys').textContent=n(D.ch.subs)+'명';$('yc').textContent=n(D.ch.videos)+'개';
-const G=D.ig,mu=h=>{const m=(G.muse||{})[h];return m?`<div class="meta"><b>${e(m)}</b><br>${dd(G.muse.date)} 뮤즈 보고</div>`:''},man=x=>x>=10000?(x/10000).toFixed(1)+'만':n(x);
-$('igat').textContent=dd(G.date)+'에 읽은 숫자이고, 최근 릴스 조회수를 모두 더한 값입니다.';
-$('ig').innerHTML=[['monster.park_',...B[0].slice(1)],['plantae.gallery',...B[1].slice(1)]].map(([h,nm,c])=>{const v=G.reels[h],g=G.gain[h];return `<a class="tile" style="--c:${c}" target="_blank" rel="noopener" href="https://www.instagram.com/${h}/"><span class="nm"><i></i>${nm}</span><div class="num">${man(v.reduce((a,b)=>a+b[1],0))}<small>회</small></div><div class="meta">${g!=null?'전날 확인 때보다 '+n(g)+'회 늘었습니다<br>':''}최근 릴스 ${v.length}개</div>${mu(h)}</a>`}).join('')+`<a class="tile" style="--c:${B[2][2]}" target="_blank" rel="noopener" href="https://www.instagram.com/160plus.saju/"><span class="nm"><i></i>${B[2][1]}</span><div class="num">${n(G.saju.views)}<small>회</small></div><div class="meta">최근 ${G.saju.days}일 계정 전체 조회수<br>팔로워 ${n(G.saju.followers)}명, 게시물 ${n(G.saju.posts)}개</div>${mu('160plus.saju')}</a>`;
+const R=window.RECON||{blogs:[],next:[],rest:[],checked:''};
+const B=[['dolmoa_','몬스터파크','light-dark(#d81f26,#ff6b70)','mon'],['fmyu23','플랜테갤러리','light-dark(#23804e,#5fc48e)','pla'],['160malp','160 사주냥이','light-dark(#a8650a,#eab05c)','saju']];
+const C=Object.fromEntries(B.map(b=>[b[3],b[2]]));C.pas='light-dark(#5a4bc4,#a99cff)';
+const $=i=>document.getElementById(i),e=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';'),n=x=>Number(x).toLocaleString('ko-KR'),man=x=>x>=10000?(x/10000).toFixed(1)+'만':n(x),dd=s=>Number(s.slice(5,7))+'월 '+Number(s.slice(8,10))+'일',u=s=>/^https:\/\//.test(s||'')?e(s):'';
+const LS={get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch{return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch{}}};
+const now=new Date(Date.now()+9*36e5).toISOString().slice(0,16).replace('T',' '),yr=D.at.slice(0,4);
+const Y=D.yday,val=id=>Y?Y.v[id]:D.blog[id].day,lab=Y?dd(Y.date):'오늘';
+$('big').innerHTML=lab+' 블로그에 <em>'+n(B.reduce((a,b)=>a+val(b[0]),0))+'명</em>이 왔습니다';
+$('upd').textContent=dd(D.at)+' '+D.at.slice(11)+' 확인. 숫자는 매일 밤 12시에 새로 고칩니다.';
+/* 블로그 */
+const bars=(a,m)=>a.map(([l,v,t])=>`<span class="${v?'':'z'}" title="${e(t)}" style="--h:${v/m}"><em>${v?(v>=1000?(v/1000).toFixed(1)+'천':v):''}</em><u></u>${l}</span>`).join('');
+$('tiles').innerHTML=B.map(([id,nm,c,k])=>{const b=D.blog[id],r=R.blogs.find(x=>x.k===k)||{},d=Y&&Y.prev?val(id)-Y.prev[id]:null,s=b.per.reduce((a,x)=>a+x,0);return `<a class="card" style="--c:${c}" target="_blank" rel="noopener" href="https://blog.naver.com/${id}"><span class="nm">${r.logo?`<img src="${e(r.logo)}" alt="">`:''}${nm}</span><div class="num">${n(val(id))}<small>명</small></div><div class="sub">${d==null?'':(d?`전날보다 ${n(Math.abs(d))}명 ${d>0?'늘었습니다':'줄었습니다'}<br>`:'전날과 같습니다<br>')}지금까지 ${n(b.total)}명, 이웃 ${n(b.sub)}명</div><span class="st ${b.gap>=3?'x':''}">${b.gap>=3?`새 글이 ${b.gap}일째 없습니다`:`마지막 글 ${dd(b.lastday)}`}</span><div class="sub" style="margin-top:14px">최근 14일 동안 ${s}개 올림, 모두 ${n(b.posts)}개</div><div class="bars" style="margin-top:4px">${bars(b.per.map((x,i)=>[i%2?Number(D.days[i].slice(3)):'',x,D.days[i]+' '+x+'개']),Math.max(1,...b.per))}</div></a>`}).join('');
+if(D.hist.length>1)$('hist').innerHTML='<h2>날마다 방문자</h2><div class="g3" style="margin-top:14px">'+B.map(([id,nm,c])=>{const H=D.hist.slice(-14),m=Math.max(1,...H.map(h=>h.v[id]));return `<div class="card" style="--c:${c};--n:${Math.max(7,H.length)}"><b>${nm}</b><div class="bars">${bars(H.map(h=>[Number(h.date.slice(8)),h.v[id],dd(h.date)+' '+n(h.v[id])+'명']),m)}</div></div>`}).join('')+'</div>';else $('hist').remove();
+$('pat').textContent=R.checked?dd(R.checked)+' '+R.checked.slice(11)+'에 블로그를 직접 읽은 목록입니다.':'';
+let pk='mon';const drawP=()=>{$('pf').innerHTML=B.map(b=>`<button class="btn" data-k="${b[3]}" aria-pressed="${pk===b[3]}">${b[1]}</button>`).join('');$('posts').innerHTML=(R.blogs.find(b=>b.k===pk)?.posts||[]).slice(0,12).map(p=>`<a class="p" target="_blank" rel="noopener" href="${u(p[2])}"><span class="sub">${Number(p[0].slice(0,2))}/${Number(p[0].slice(3,5))}</span><span>${e(p[1])}</span></a>`).join('')||'<p>목록이 없습니다.</p>'};drawP();$('pf').onclick=x=>{const b=x.target.closest('button');if(b){pk=b.dataset.k;drawP()}};
+/* 올릴 글 */
+let done=LS.get('recon-done',[]),nk='';if(!Array.isArray(done))done=Object.keys(done);
+const full=a=>{const m=Number(a.slice(0,2)),y=Number(R.checked.slice(0,4)||yr);return(m<6&&Number(R.checked.slice(5,7))>6?y+1:y)+'-'+a};
+const drawN=()=>{const L=R.next,left=L.filter(x=>!done.includes(x.id));$('nh').textContent=`다음에 올릴 글 ${left.length}개`;$('na').textContent='순서대로 올리면 됩니다. 올린 글은 "올렸어요"를 누르세요. 표시는 이 기기에만 남습니다.';
+ const ks=[...new Map(L.map(x=>[x.k,x.b])).entries()];$('nf').innerHTML=[['','전부'],...ks].map(([k,b])=>`<button class="btn" data-k="${k}" aria-pressed="${nk===k}">${e(b)} ${k?left.filter(x=>x.k===k).length:left.length}</button>`).join('');
+ $('nl').innerHTML=L.filter(x=>!nk||x.k===nk).sort((a,b)=>done.includes(a.id)-done.includes(b.id)).map(x=>{const f=done.includes(x.id),t=full(x.at),lt=!f&&t<now;return `<div class="r${f?' done':''}" style="--c:${C[x.k]||'var(--key)'}"><time class="${lt?'late':''}">${Number(x.at.slice(0,2))}/${Number(x.at.slice(3,5))}<small class="${lt?'late':''}">${x.at.slice(6)}${lt?' 지남':''}</small></time><div><span class="tg">${e(x.b)}</span><b>${e(x.title)}</b><span class="sub">${e(x.why)}${x.pos?'<br>'+e(x.pos):''}</span></div><div class="act">${u(x.open)?`<a class="btn k" target="_blank" rel="noopener" href="${u(x.open)}">글 열기</a>`:''}<button class="btn" data-id="${e(x.id)}" aria-pressed="${f}">${f?'취소':'올렸어요'}</button></div></div>`}).join('')};
+drawN();$('nf').onclick=x=>{const b=x.target.closest('button');if(b){nk=b.dataset.k;drawN()}};$('nl').onclick=x=>{const i=x.target.dataset?.id;if(i){done=done.includes(i)?done.filter(d=>d!==i):[...done,i];LS.set('recon-done',done);drawN()}};
+$('rs').textContent=`이번에 뺀 글 ${R.rest.length}개와 이유`;$('rest').innerHTML=R.rest.map(x=>`<div class="r" style="grid-template-columns:minmax(0,1fr)"><div><span class="sub">${e(x.b)}</span><b>${e(x.title)}</b><span class="sub">${e(x.why)}</span></div></div>`).join('');
+/* 영상 */
+const G=D.ig,mu=h=>{const m=(G.muse||{})[h];return m?`<div class="sub" style="margin-top:6px">${dd(G.muse.date)} 하루: ${e(m)}</div>`:''};
+$('iat').textContent=dd(G.date)+'에 읽은 최근 릴스 조회수 합계입니다.';
+$('ig').innerHTML=[['monster.park_',B[0]],['plantae.gallery',B[1]]].map(([h,b])=>{const v=G.reels[h],g=G.gain[h];return `<a class="card" target="_blank" rel="noopener" href="https://www.instagram.com/${h}/"><b>${b[1]}</b><div class="num">${man(v.reduce((a,x)=>a+x[1],0))}<small>회</small></div><div class="sub">${g!=null?'전날보다 '+n(g)+'회 늘었습니다. ':''}릴스 ${v.length}개</div>${mu(h)}</a>`}).join('')+`<a class="card" target="_blank" rel="noopener" href="https://www.instagram.com/160plus.saju/"><b>${B[2][1]}</b><div class="num">${n(G.saju.views)}<small>회</small></div><div class="sub">최근 ${G.saju.days}일 계정 전체, 팔로워 ${n(G.saju.followers)}명</div>${mu('160plus.saju')}</a>`;
 const RL=Object.entries(G.reels).flatMap(([h,v])=>v.slice().sort((a,b)=>b[1]-a[1]).slice(0,h==='monster.park_'?5:3).map(x=>[h,...x])),rm=Math.max(...RL.map(x=>x[2]));
-$('igt').innerHTML=RL.map(x=>`<a class="v" style="--c:${x[0]==='monster.park_'?B[0][2]:B[1][2]}" target="_blank" rel="noopener" href="https://www.instagram.com/reel/${e(x[1])}/"><b>${e(x[4])}</b><div class="track"><i style="--p:${x[2]/rm*100}"></i><span>${man(x[2])}</span></div><span class="meta">${x[0]==='monster.park_'?'몬스터파크':'플랜테갤러리'}, ${md(x[3].slice(5))} 올림</span></a>`).join('');
-{const q=G.ytdays.slice(-14),m=Math.max(1,...q.map(x=>x[1]));$('ytd').innerHTML=q.map(x=>`<span title="${dd(x[0])} ${n(x[1])}회" style="--n:${Math.max(0,x[1])/m*4}"><em>${x[1]>=1000?(x[1]/1000).toFixed(1)+"천":x[1]}</em><u></u>${Number(x[0].slice(8))}</span>`).join('')}
-$('blog').innerHTML=B.map(([id,nm,c])=>{const b=D.blog[id];return `<a class="tile" style="--c:${c}" target="_blank" rel="noopener" href="https://blog.naver.com/${id}"><span class="nm"><i></i>${nm}</span><div class="num">${n(val(id))}<small>명</small></div><div class="meta">${Y&&Y.prev?(x=>x?`전날보다 ${n(Math.abs(x))}명 ${x>0?"늘었습니다":"줄었습니다"}<br>`:"전날과 같습니다<br>")(val(id)-Y.prev[id]):""}지금까지 ${n(b.total)}명<br>이웃 ${n(b.sub)}명, 글 ${n(b.posts)}개</div></a>`}).join('');
-$('days').innerHTML=B.map(([id,nm,c])=>{const p=D.blog[id].per;return `<div class="days" style="--c:${c}"><span class="nm"><i></i>${nm}<span class="meta">14일 동안 ${p.reduce((a,b)=>a+b)}개</span></span><div class="cols">${p.map((x,i)=>`<span class="${x?'':'z'}" style="--n:${x}" title="${md(D.days[i])} ${x}개"><em>${x||''}</em><u></u>${i%2?md(D.days[i]).split('/')[1]:''}</span>`).join('')}</div></div>`}).join('');
-const mx=Math.max(...D.yt.map(v=>v[2])),V=[...D.yt].sort((a,b)=>b[2]-a[2]),vr=v=>`<a class="v" target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=${e(v[3])}"><b>${e(v[4])}</b><div class="track"><i style="--p:${v[2]/mx*100}"></i><span>${n(v[2])}회</span></div><span class="meta">${md(v[0])} 올림, 모두 ${n(v[1])}회</span></a>`;
+$('igt').innerHTML=RL.map(x=>`<a class="v" style="--c:${x[0]==='monster.park_'?B[0][2]:B[1][2]}" target="_blank" rel="noopener" href="https://www.instagram.com/reel/${e(x[1])}/"><b>${e(x[4])}</b> <span class="sub">${x[0]==='monster.park_'?'몬스터파크':'플랜테갤러리'}, ${dd(x[3])}</span><div class="tr"><i style="--p:${x[2]/rm*100}"></i><span>${man(x[2])}</span></div></a>`).join('');
+$('yv').textContent=n(D.ch.views);$('ys').textContent=n(D.ch.subs)+'명';$('yc').textContent=n(D.ch.videos)+'개';
+{const q=G.ytdays.slice(-14);$('ytd').style.setProperty('--n',q.length);$('ytd').innerHTML=bars(q.map(x=>[Number(x[0].slice(8)),Math.max(0,x[1]),dd(x[0])+' '+n(x[1])+'회']),Math.max(1,...q.map(x=>x[1])))}
+const mx=Math.max(...D.yt.map(v=>v[2])),V=[...D.yt].sort((a,b)=>b[2]-a[2]),vr=v=>`<a class="v" target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=${e(v[3])}"><b>${e(v[4])}</b> <span class="sub">${Number(v[0].slice(0,2))}/${Number(v[0].slice(3))}, 모두 ${n(v[1])}회</span><div class="tr"><i style="--p:${v[2]/mx*100}"></i><span>${n(v[2])}회</span></div></a>`;
 $('yt').innerHTML=V.slice(0,5).map(vr).join('');$('yt2').innerHTML=V.slice(5).map(vr).join('');
-$('st').innerHTML=[
-['네이버 블로그 3곳','하루 방문자와 전체 방문자를 읽습니다.','보임',1],
-['몬스터파크 유튜브','전체 조회수와 날짜별 조회수를 읽습니다.','보임',1],
-['인스타그램 @160plus.saju','계정에 직접 연결돼 조회수와 팔로워를 읽습니다.','보임',1],
-['인스타그램 @monster.park_, @plantae.gallery','누구나 보는 릴스 조회수를 읽습니다. 계정 전체 하루 조회수는 뮤즈가 보고하면 여기에 넣습니다.','일부 보임',1],
-['플랜테갤러리 틱톡','뮤즈가 밤 11시 50분에 보고하면 밤 12시 보고에 넣습니다.','아직 안 봄',0]
-].map(s=>`<div class="st"><span><b>${s[0]}</b><br><span class="meta">${s[1]}</span></span><span class="${s[3]?'ok':'no'}">${s[2]}</span></div>`).join('');
+$('src').innerHTML=[['네이버 블로그 3곳','하루 방문자와 전체 방문자를 블로그에서 읽습니다.'],['유튜브','몬스터파크 채널의 전체 조회수와 날짜별 조회수를 읽습니다.'],['인스타그램','160 사주냥이는 계정에 직접 연결돼 있고, 나머지 둘은 누구나 보는 릴스 조회수입니다. 하루 숫자는 뮤즈 보고에서 옮깁니다.'],['플랜테갤러리 틱톡','아직 읽지 못합니다. 뮤즈가 보고하면 넣습니다.']].map(s=>`<div class="r" style="grid-template-columns:1fr"><div><b>${s[0]}</b><span class="sub">${s[1]}</span></div></div>`).join('');
+/* 탭 */
+const T=['blog','next','video'],go=t=>{T.forEach(x=>$(x).hidden=x!==t);document.querySelectorAll('nav button').forEach(b=>b.setAttribute('aria-selected',b.dataset.t===t))};
+document.querySelector('nav').onclick=x=>{const t=x.target.dataset?.t;if(t){go(t);LS.set('sns-tab',t)}};go(T.includes(LS.get('sns-tab','blog'))?LS.get('sns-tab','blog'):'blog');
 }</script></body></html>

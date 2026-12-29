@@ -9,10 +9,16 @@
    "dolmoa_": 5975,
    "fmyu23": 72831,
    "160malp": 1417
+  },
+  "2026-12-30": {
+   "dolmoa_": 6089,
+   "fmyu23": 72984,
+   "160malp": 1466
   }
  },
  "yt": {
-  "2026-12-29": 80985
+  "2026-12-29": 80985,
+  "2026-12-30": 81055
  },
  "ig": {
   "2026-12-28": {
@@ -29,6 +35,35 @@
     "DhAUBGMB-_m": 4200,
     "DhQdlKnSO_c": 2300,
     "DhAJU6fMtE_": 1500
+   },
+   "plantae.gallery": {
+    "Dgeo5LbBicH": 6900,
+    "DgtOXCvBxXs": 4000,
+    "DhAD3ivTuYS": 3000,
+    "DgwxDi2B8m1": 2700,
+    "DgtSyUtBn71": 2400,
+    "Dgb2xMTCOre": 2300,
+    "Dg2mjY8TdWV": 2100,
+    "DgZoYhPxOQz": 2000,
+    "DghcG-HNxWo": 1700,
+    "DgzsjY-uRvU": 1300,
+    "Dg4rOhFT_1u": 1200
+   }
+  },
+  "2026-12-30": {
+   "monster.park_": {
+    "DhBgQz4MUjF": 354400,
+    "DhHBF0cyjPo": 96300,
+    "Dg1VxfWsV97": 30400,
+    "DhCzoAKhtlj": 23900,
+    "DgyxH7fBN6K": 9600,
+    "DgxhCTqB9ua": 9200,
+    "DhHA1O5SBvL": 4300,
+    "DhAUBGMB-_m": 4300,
+    "DhQdlKnSO_c": 2600,
+    "DhAJU6fMtE_": 1500,
+    "Dhf1yK7s7ct": 1100,
+    "DhhzuilMwkB": 367
    },
    "plantae.gallery": {
     "Dgeo5LbBicH": 6900,
