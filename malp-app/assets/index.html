@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><title>MALP</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<style>
+@font-face{font-family:'Pretendard Variable';src:url(pretendard.woff2) format('woff2');font-weight:45 920;font-display:swap}
+@font-face{font-family:Han;src:url(han.woff2) format('woff2');font-display:block}
+:root{color-scheme:light;--ink:#121214;--sub:#62656d;--line:#e4e4e0;--red:#d81f26;--ivory:#f5f2ea}
+*{box-sizing:border-box;min-width:0}html,body{height:100%;margin:0}[hidden]{display:none!important}
+body{background:#fff;color:var(--ink);font:500 16px/1.45 'Pretendard Variable',Pretendard,'Apple SD Gothic Neo','Noto Sans KR',system-ui,sans-serif;letter-spacing:-.012em;word-break:keep-all;overflow-x:clip;-webkit-tap-highlight-color:transparent}
+button,a{font:inherit;letter-spacing:inherit;color:inherit}button{border:0;background:none;padding:0;cursor:pointer}
+:focus-visible{outline:3px solid #2f8fe0;outline-offset:3px}
+svg.i{display:block;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+#top{position:relative;height:calc(var(--st,0px) + 318px);background:#0a0a0b url(hero.webp) 60% 42%/cover;color:#fff;clip-path:polygon(0 0,100% 0,100% calc(100% - 46px),0 100%)}
+#top:before{content:"";position:absolute;left:0;top:0;right:0;bottom:0;background:linear-gradient(90deg,#0a0a0bd9,#0a0a0b40 62%,#0a0a0b00)}
+.in{position:relative;max-width:1080px;margin:auto;padding:calc(var(--st,0px) + 22px) 20px 0}
+#top h1{margin:0;font:400 25px/1 Han,sans-serif;letter-spacing:.02em}#top h1:after{content:"";display:block;width:34px;height:5px;margin-top:10px;background:var(--red)}
+#clk{margin:30px 0 0;font:400 clamp(80px,24vw,136px)/.88 Han,sans-serif;letter-spacing:-.02em}
+#now{margin:14px 0 0 3px;font-size:18px;font-weight:650;color:var(--ivory)}
+main{position:relative;max-width:1080px;margin:-34px auto 0;padding:0 16px calc(var(--sb,0px) + 36px)}
+.t{display:block;width:100%;background:#fff;text-align:left;transition:transform .18s cubic-bezier(.2,.8,.2,1)}.t:active{transform:scale(.97)}
+.t img{display:block;mix-blend-mode:multiply}
+.big{display:flex;align-items:center;gap:8px;border:3px solid var(--ink);border-top:12px solid var(--red);border-radius:24px;padding:10px 18px 10px 12px;box-shadow:0 16px 34px -22px #000a}
+.big img{width:116px;height:116px}.big span{flex:1}.big b{display:block;font:400 34px/1.1 Han,sans-serif}.big small{display:block;font-size:16px;color:var(--sub);margin-top:6px}.big svg{flex:none;width:28px;height:28px;stroke-width:2.6;color:var(--red)}
+#grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:12px}
+.s{border:1.5px solid var(--line);border-radius:20px;padding:12px 4px 14px;text-align:center}.s img{width:min(100%,92px);height:auto;margin:auto}.s b{display:block;font-weight:750;font-size:15.5px;line-height:1.25;margin-top:8px}.s small{display:none;font-size:14.5px;color:var(--sub);margin-top:3px}
+@media(hover:hover){.t:hover{transform:translateY(-3px);border-color:var(--ink)}.big:hover{border-top-color:var(--red)}}
+@media(max-width:339px){#grid{grid-template-columns:1fr 1fr}}
+@media(min-width:680px){#top{height:380px}main,.in{padding-left:26px;padding-right:26px}#grid{gap:14px;margin-top:14px}.s{padding:18px 14px 20px}.s img{width:132px}.s b{font-size:19px}.s small{display:block}.big img{width:168px;height:168px}.big b{font-size:46px}.big small{font-size:18px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+#strip{position:fixed;left:0;right:0;top:0;height:var(--st,0px);background:#0f0f11;z-index:5}
+</style></head><body>
+<div id="home">
+<header id="top"><div class="in"><h1>MALP</h1><p id="clk"></p><p id="now"></p></div></header>
+<main><div id="big"></div><div id="grid"></div></main></div>
+<div id="strip" hidden></div>
+<script type="module">
+const L='https://claude.ai/artifact/';
+const A=[
+['malpipi','말피피','예약과 주문 일정','JPCUug9mqXN9RhatCEE7g2'],
+['project','프로젝트','중요한 일의 자료 모음','KpJLc24wTt1usKoBaNEx7X'],
+['board','보고판','통화한 일의 결과','VGP2SYy5vsRhb9SrQPgpL3'],
+['shop','재료 구매','사진 보고 바로 주문','TP4WHyV9JtTFMJBzt3dpFe'],
+['skill','스킬 대시보드','만들기와 업로드 현황','UPXi9gHsk6fV2CBncFaJqG'],
+['sns','SNS 분석','조회수와 방문자','Epc32v7fkAwSN64DhSzhNQ'],
+['news','AI 뉴스','매일 아침 새 소식','LjexuqYZf29cUaoaXARDah'],
+['yugane','유가네 체험단','신청과 방문 기록','Nr6uK7SQ25Tc1s6BPTm4oT'],
+['scout','정찰 대시보드','남들이 하는 것 살피기','541fMqP6G7bnMJsfpBxN6N'],
+['code','코드 레퍼런스','클로드 코드 명령과 쓰는 법','813iSSF7Rcw9uHEc27XZ2w']];
+const $=s=>document.querySelector(s),E=(t,p={})=>Object.assign(document.createElement(t),p),I=(p,c='i')=>`<svg class="${c}" viewBox="0 0 24 24" aria-hidden="true">${p}</svg>`;
+const T=(a,c,x='')=>`<button class="t ${c}" data-id="${a[0]}"><img src="${a[0]}.webp" alt="" width="340" height="340"><span><b>${a[1]}</b><small>${a[2]}</small></span>${x}</button>`;
+$('#big').innerHTML=T(A[0],'big',I('<path d="m9.500 5 7 7-7 7"/>'));
+$('#grid').innerHTML=A.slice(1).map(a=>T(a,'s')).join('');
+const tick=()=>{const d=new Date();$('#clk').textContent=d.getHours()+':'+String(d.getMinutes()).padStart(2,'0');$('#now').textContent=new Intl.DateTimeFormat('ko-KR',{month:'long',day:'numeric',weekday:'long'}).format(d)};tick();setInterval(tick,5000);
+document.addEventListener('click',e=>{const b=e.target.closest('[data-id]');if(b)location.href=L+A.find(x=>x[0]===b.dataset.id)[3]});
+addEventListener('scroll',()=>{$('#strip').hidden=scrollY<$('#top').offsetHeight*.5},{passive:true});
+document.addEventListener('visibilitychange',tick);
+</script></body></html>
