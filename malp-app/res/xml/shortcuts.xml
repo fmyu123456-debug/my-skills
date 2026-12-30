@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<shortcuts xmlns:android="http://schemas.android.com/apk/res/android">
+  <shortcut android:shortcutId="t1" android:enabled="true" android:icon="@mipmap/ic" android:shortcutShortLabel="@string/s1">
+    <intent android:action="android.intent.action.VIEW" android:targetPackage="kr.malp.app" android:targetClass="kr.malp.app.MainActivity" android:data="https://claude.ai/artifact/JPCUug9mqXN9RhatCEE7g2"/>
+  </shortcut>
+  <shortcut android:shortcutId="t2" android:enabled="true" android:icon="@mipmap/ic" android:shortcutShortLabel="@string/s2">
+    <intent android:action="android.intent.action.VIEW" android:targetPackage="kr.malp.app" android:targetClass="kr.malp.app.MainActivity" android:data="https://claude.ai/artifact/VGP2SYy5vsRhb9SrQPgpL3"/>
+  </shortcut>
+  <shortcut android:shortcutId="t3" android:enabled="true" android:icon="@mipmap/ic" android:shortcutShortLabel="@string/s3">
+    <intent android:action="android.intent.action.VIEW" android:targetPackage="kr.malp.app" android:targetClass="kr.malp.app.MainActivity" android:data="https://claude.ai/artifact/UPXi9gHsk6fV2CBncFaJqG"/>
+  </shortcut>
+  <shortcut android:shortcutId="t4" android:enabled="true" android:icon="@mipmap/ic" android:shortcutShortLabel="@string/s4">
+    <intent android:action="android.intent.action.VIEW" android:targetPackage="kr.malp.app" android:targetClass="kr.malp.app.MainActivity" android:data="https://claude.ai/artifact/Epc32v7fkAwSN64DhSzhNQ"/>
+  </shortcut>
+</shortcuts>
