@@ -93,3 +93,5 @@ $('src').innerHTML=[['네이버 블로그 3곳','하루 방문자와 전체 방�
 const T=['blog','next','video'],go=t=>{T.forEach(x=>$(x).hidden=x!==t);document.querySelectorAll('nav button').forEach(b=>b.setAttribute('aria-selected',b.dataset.t===t))};
 document.querySelector('nav').onclick=x=>{const t=x.target.dataset?.t;if(t){go(t);LS.set('sns-tab',t)}};go(T.includes(LS.get('sns-tab','blog'))?LS.get('sns-tab','blog'):'blog');
 }</script></body></html>
+<script>/* 폰에서 화면을 한 번 누르면 꽉 채워서 위쪽 줄을 숨긴다 */
+addEventListener('click',e=>{if(!e.isTrusted||!matchMedia('(pointer:coarse)').matches||document.fullscreenElement||e.target.closest?.('a,input,select,textarea,label'))return;setTimeout(()=>{if(!document.querySelector('dialog[open]')&&!document.hidden)document.documentElement.requestFullscreen?.({navigationUI:'hide'})?.catch(()=>{})},0)})</script>
