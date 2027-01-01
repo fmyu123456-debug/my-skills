@@ -24,7 +24,7 @@ main{max-width:1080px;margin:auto;padding:26px 16px max(36px,calc(var(--sb,0px) 
 .t{display:block;width:100%;background:var(--card);border:1px solid var(--line);border-radius:16px;transition:transform .18s cubic-bezier(.2,.8,.2,1),border-color .18s}.t:active{transform:scale(.97)}
 .t img{display:block}.t b,.t small{display:block}
 #big{display:grid;gap:24px}
-.big{position:relative;min-height:96px;padding:20px 150px 20px 20px;text-align:left}
+.big{position:relative;min-height:96px;padding:20px 136px 20px 20px;text-align:left}
 .big b{font-weight:750;font-size:25px;line-height:1.2}.big small{font-size:16px;color:var(--sub);margin-top:4px}
 .big img{position:absolute;right:20px;bottom:0;height:calc(100% + 14px);width:auto}
 #grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:12px}
@@ -40,10 +40,10 @@ main{max-width:1080px;margin:auto;padding:26px 16px max(36px,calc(var(--sb,0px) 
 <main><div id="big"></div><div id="grid"></div></main></div>
 <div id="strip" hidden></div>
 <script type="module">
-const L='https://claude.ai/artifact/',U=a=>a[3].startsWith('http')?a[3]:L+a[3];
+const L='https://claude.ai/artifact/';
 const A=[
 ['malpipi','말피피','예약과 주문 일정','JPCUug9mqXN9RhatCEE7g2'],
-['review','체험단 후기','누가 글을 올렸는지 보기','@REVIEWS@'],
+['review','몬스터파크 소식','손님 블로그·릴스·클립','NpxhZaykDrEpW81zwCuuJ1'],
 ['skill','스킬 대시보드','만들기와 업로드 현황','UPXi9gHsk6fV2CBncFaJqG'],
 ['sns','SNS 분석','조회수와 방문자','Epc32v7fkAwSN64DhSzhNQ'],
 ['board','보고판','통화한 일의 결과','VGP2SYy5vsRhb9SrQPgpL3'],
@@ -58,7 +58,7 @@ const T=(a,c)=>`<button class="t ${c}" data-id="${a[0]}"><img src="${F[a[0]]||a[
 $('#big').innerHTML=A.slice(0,2).map(a=>T(a,'big')).join('');
 $('#grid').innerHTML=A.slice(2).map(a=>T(a,'s')).join('');
 const tick=()=>{const d=new Date();$('#clk').textContent=d.getHours()+':'+String(d.getMinutes()).padStart(2,'0');$('#now').textContent=new Intl.DateTimeFormat('ko-KR',{month:'long',day:'numeric',weekday:'long'}).format(d)};tick();setInterval(tick,5000);
-document.addEventListener('click',e=>{const b=e.target.closest('[data-id]');if(b)location.href=U(A.find(x=>x[0]===b.dataset.id))});
+document.addEventListener('click',e=>{const b=e.target.closest('[data-id]');if(b)location.href=L+A.find(x=>x[0]===b.dataset.id)[3]});
 addEventListener('scroll',()=>{$('#strip').hidden=scrollY<$('#top').offsetHeight*.5},{passive:true});
 document.addEventListener('visibilitychange',tick);
 </script></body></html>

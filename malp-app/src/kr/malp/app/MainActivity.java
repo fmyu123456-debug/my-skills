@@ -16,7 +16,6 @@ import android.widget.Toast;
 /** 첫 화면은 앱 안의 index.html, 도구는 로그인되어 있는 크롬(커스텀 탭)으로 연다. 권한은 하나도 쓰지 않는다. */
 public class MainActivity extends Activity {
     private static final String TOOL = "https://claude.ai/artifact/";
-    private static final String SHEET = "https://docs.google.com/spreadsheets/";
     private static final String CT = "android.support.customtabs.extra.";
     private WebView web;
     private int top, bottom;
@@ -54,7 +53,7 @@ public class MainActivity extends Activity {
     }
 
     private void openTool(Uri u) {
-        if (u == null || !(u.toString().startsWith(TOOL) || u.toString().startsWith(SHEET))) return;
+        if (u == null || !u.toString().startsWith(TOOL)) return;
         Bundle x = new Bundle();
         x.putBinder(CT + "SESSION", null);
         Intent i = new Intent(Intent.ACTION_VIEW, u).putExtras(x)
