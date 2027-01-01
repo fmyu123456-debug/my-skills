@@ -40,39 +40,41 @@ final class Live {
         return d == null ? c.getAssets().open(name) : new FileInputStream(new File(d, name));
     }
 
-    /** 새 화면을 받았으면 true. 모든 파일이 맞을 때만 바꾼다. */
-    synchronized boolean update(int app) {
+    /** 1 새 화면으로 바꿈, 0 이미 최신, -1 확인 못 함. 모든 파일이 맞을 때만 바꾼다. */
+    synchronized int update(int app) {
         JSONObject best = null;
         String from = null;
+        boolean seen = false;
         for (String ref : REFS) try {
             String base = ROOT + ref + DIR;
-            JSONObject j = new JSONObject(new String(get(base + LIST + "?t=" + System.currentTimeMillis() / 60000), "UTF-8"));
+            JSONObject j = new JSONObject(new String(get(base + LIST + "?t=" + System.currentTimeMillis()), "UTF-8"));
+            seen = true;
             if (j.getInt("v") > (best == null ? version : best.getInt("v")) && j.optInt("app", 1) <= app) { best = j; from = base; }
         } catch (Exception e) { /* 다음 주소로 */ }
-        if (best == null) return false;
+        if (best == null) return seen ? 0 : -1;
         File tmp = new File(root, "tmp");
         try {
             wipe(tmp);
-            if (!tmp.mkdirs()) return false;
+            if (!tmp.mkdirs()) return -1;
             int v = best.getInt("v");
             JSONObject files = best.getJSONObject("files");
-            if (!files.has("index.html")) return false;
+            if (!files.has("index.html")) return -1;
             for (Iterator<String> it = files.keys(); it.hasNext();) {
                 String name = it.next(), want = files.getString(name);
-                if (!name.matches("[a-z0-9_-]+\\.(html|webp|woff2)")) return false;
+                if (!name.matches("[a-z0-9_-]+\\.(html|webp|woff2)")) return -1;
                 byte[] b = null;
                 try { b = read(open(name)); } catch (IOException none) { /* 새 파일 */ }
                 if (b == null || !want.equals(sha(b))) b = get(from + name + "?v=" + v);
-                if (!want.equals(sha(b))) return false;
+                if (!want.equals(sha(b))) return -1;
                 try (FileOutputStream o = new FileOutputStream(new File(tmp, name))) { o.write(b); o.getFD().sync(); }
             }
             File to = new File(root, "v" + v);
             wipe(to);
-            if (!tmp.renameTo(to)) return false;
+            if (!tmp.renameTo(to)) return -1;
             dir = to;
             version = v;
-            return true;
-        } catch (Exception e) { return false; } finally { wipe(tmp); }
+            return 1;
+        } catch (Exception e) { return -1; } finally { wipe(tmp); }
     }
 
     /** 지금 쓰지 않는 예전 화면을 지운다. 화면을 다 연 뒤에 부른다. */

@@ -18,7 +18,7 @@ import java.io.ByteArrayInputStream;
 /** 첫 화면은 Live가 받아 둔 index.html, 도구는 로그인되어 있는 크롬(커스텀 탭)으로 연다. 권한은 인터넷 하나만 쓴다. */
 public class MainActivity extends Activity {
     private static final String TOOL = "https://claude.ai/artifact/";
-    private static final int APP = 4; // AndroidManifest의 versionCode와 같게
+    private static final int APP = 5; // AndroidManifest의 versionCode와 같게
     private static final String CT = "android.support.customtabs.extra.";
     private static final String HOME = "https://malp.invalid/";
     private WebView web;
@@ -36,7 +36,10 @@ public class MainActivity extends Activity {
         web.setBackgroundColor(0);
         web.setOverScrollMode(WebView.OVER_SCROLL_NEVER);
         web.setWebViewClient(new WebViewClient() {
-            @Override public boolean shouldOverrideUrlLoading(WebView v, WebResourceRequest r) { openTool(r.getUrl()); return true; }
+            @Override public boolean shouldOverrideUrlLoading(WebView v, WebResourceRequest r) {
+                if (r.getUrl().toString().equals(HOME + "refresh")) check(true); else openTool(r.getUrl());
+                return true;
+            }
             @Override public void onPageFinished(WebView v, String url) { ready = true; applyInsets(); }
             @Override public WebResourceResponse shouldInterceptRequest(WebView v, WebResourceRequest r) {
                 String u = r.getUrl().toString();
@@ -67,22 +70,32 @@ public class MainActivity extends Activity {
     @Override protected void onStart() {
         super.onStart();
         long now = android.os.SystemClock.elapsedRealtime();
-        if (checked != 0 && now - checked < 60000) return;
-        checked = now;
+        if (checked == 0 || now - checked >= 60000) check(false);
+    }
+
+    /** asked: 새로 고침 단추를 눌렀을 때. 결과를 화면에 알린다. */
+    private void check(boolean asked) {
+        checked = android.os.SystemClock.elapsedRealtime();
         new Thread(() -> {
-            if (live.update(APP)) runOnUiThread(() -> { if (!isDestroyed()) { ready = false; web.clearCache(true); web.reload(); } });
-            else live.clean();
+            int r = live.update(APP);
+            if (r == 0) live.clean();
+            runOnUiThread(() -> {
+                if (isDestroyed()) return;
+                if (r == 1) { ready = false; web.clearCache(true); web.reload(); }
+                else if (asked) web.evaluateJavascript("window.malpDone&&malpDone()", null);
+                if (asked) Toast.makeText(this, r == 1 ? "새 화면으로 바꿨어요" : r == 0 ? "지금이 최신 화면이에요" : "인터넷 연결을 확인해 주세요", Toast.LENGTH_SHORT).show();
+            });
         }).start();
     }
 
     @Override protected void onNewIntent(Intent i) { super.onNewIntent(i); openTool(i.getData()); }
 
     private void applyInsets() {
-        if (ready) web.evaluateJavascript("document.documentElement.style.cssText='--st:" + top + "px;--sb:" + bottom + "px'", null);
+        if (ready) web.evaluateJavascript("document.documentElement.style.cssText='--st:" + top + "px;--sb:" + bottom + "px';document.documentElement.dataset.app=" + APP, null);
     }
 
     private void openTool(Uri u) {
-        if (u == null || !u.toString().startsWith(TOOL)) return;
+        if (u == null || !(u.toString().startsWith(TOOL) || u.toString().startsWith("https://drive.google.com/file/d/"))) return;
         Bundle x = new Bundle();
         x.putBinder(CT + "SESSION", null);
         Intent i = new Intent(Intent.ACTION_VIEW, u).putExtras(x)

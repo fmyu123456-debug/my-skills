@@ -16,10 +16,11 @@ svg.i{display:block;fill:none;stroke:currentColor;stroke-width:1.8;stroke-lineca
 #top img{position:absolute;left:0;bottom:0;height:calc(var(--h)*.78);width:auto}
 #top h1{position:absolute;left:20px;top:calc(var(--t) + 16px);margin:0;font-weight:600;font-size:16px;line-height:1.2}
 #clk{position:absolute;right:20px;top:calc(var(--t) + 10px);margin:0;font-weight:300;font-size:clamp(40px,10.5vw,68px);line-height:1;letter-spacing:-.04em;font-variant-numeric:tabular-nums}
-#wm{position:absolute;left:calc(var(--h)*.76 + 5vw);top:calc(var(--t) + var(--h)*.5)}
+#wm{position:absolute;left:calc(var(--h)*.76 + 5vw);top:calc(var(--t) + var(--h)*.44)}
 #wm b{position:relative;display:block;font-weight:850;font-size:clamp(40px,12.6vw,82px);line-height:1;letter-spacing:-.035em;isolation:isolate}
 #wm b:after{content:"";position:absolute;z-index:-1;right:-.2em;top:-.12em;width:.62em;height:.42em;border-radius:.1em;background:var(--or)}
 #now{margin:10px 0 0 2px;font-size:clamp(15px,4.1vw,20px);font-weight:550;line-height:1.35}
+#re{display:none;position:absolute;right:16px;bottom:7px;align-items:center;gap:7px;min-height:44px;padding:0 16px;border-radius:22px;background:#171514;color:#fff;font-size:15px;font-weight:650}[data-app] #re{display:flex}#re:disabled{opacity:.6}#re:disabled svg{animation:sp 1s linear infinite}@keyframes sp{to{transform:rotate(360deg)}}
 main{max-width:1080px;margin:auto;padding:26px 16px max(36px,calc(var(--sb,0px) + 16px))}
 .t{display:block;width:100%;background:var(--card);border:1px solid var(--line);border-radius:16px;transition:transform .18s cubic-bezier(.2,.8,.2,1),border-color .18s}.t:active{transform:scale(.97)}
 .t img{display:block}.t b,.t small{display:block}
@@ -34,10 +35,10 @@ main{max-width:1080px;margin:auto;padding:26px 16px max(36px,calc(var(--sb,0px) 
 @media(max-width:339px){#grid{grid-template-columns:1fr 1fr}}
 @media(min-width:680px){main{padding-left:26px;padding-right:26px}#top h1{left:26px}#clk{right:26px}#grid{gap:16px;margin-top:16px}.s{padding:22px 14px}.s img{width:112px;height:112px}.s b{font-size:19px}.s small{display:block}.big{padding:32px 240px 32px 32px}.big img{right:44px}.big b{font-size:34px}.big small{font-size:18px}}
 #strip{position:fixed;inset:0 0 auto;height:var(--st,0px);background:#f8f6f3;z-index:5}
-@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style></head><body>
 <div id="home">
-<header id="top"><img src="hero.webp" alt="헤드폰을 쓴 대표님 캐릭터"><h1>MALP</h1><p id="clk"></p><div id="wm"><b aria-hidden="true">MALP</b><p id="now"></p></div></header>
+<header id="top"><img src="hero.webp" alt="헤드폰을 쓴 대표님 캐릭터"><h1>MALP</h1><p id="clk"></p><div id="wm"><b aria-hidden="true">MALP</b><p id="now"></p></div><button id="re" type="button"><svg class="i" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11a8 8 0 1 0-2.3 6.3M20 4v7h-7"/></svg><span>새로 고침</span></button></header>
 <main><div id="big"></div><div id="grid"></div></main></div>
 <div id="strip" hidden></div>
 <script type="module">
@@ -60,6 +61,8 @@ $('#big').innerHTML=A.slice(0,2).map(a=>T(a,'big')).join('');
 $('#grid').innerHTML=A.slice(2).map(a=>T(a,'s')).join('');
 const tick=()=>{const d=new Date();$('#clk').textContent=d.getHours()+':'+String(d.getMinutes()).padStart(2,'0');$('#now').textContent=new Intl.DateTimeFormat('ko-KR',{month:'long',day:'numeric',weekday:'long'}).format(d)};tick();setInterval(tick,5000);
 document.addEventListener('click',e=>{const b=e.target.closest('[data-id]');if(b)location.href=L+A.find(x=>x[0]===b.dataset.id)[3]});
+const re=$('#re');window.malpDone=()=>{re.disabled=false;re.lastChild.textContent='새로 고침'};
+re.onclick=()=>{re.disabled=true;re.lastChild.textContent='받는 중';setTimeout(malpDone,30000);location.href='https://malp.invalid/refresh'};
 addEventListener('scroll',()=>{$('#strip').hidden=scrollY<$('#top').offsetHeight*.5},{passive:true});
 document.addEventListener('visibilitychange',tick);
 </script></body></html>
