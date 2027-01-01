@@ -28,6 +28,8 @@ select{margin-left:auto}
 .item{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px}
 .top{display:flex;flex-wrap:wrap;gap:2px 10px;font-size:14px;color:var(--sub)}
 .top .kind{color:var(--main);font-weight:700}.top .new{color:var(--new);font-weight:700}
+.head{display:flex;gap:14px;align-items:flex-start}.head>div{flex:1;min-width:0}
+.pic{flex:none;display:block;width:112px;border-radius:10px;overflow:hidden;background:var(--soft)}.pic img{display:block;width:112px;height:140px;object-fit:cover}
 .item h2{font-size:18px;line-height:1.45;margin:6px 0}
 .item p{margin:6px 0}
 .tip{padding-left:12px;border-left:3px solid var(--main)}
@@ -62,12 +64,15 @@ const sel=el('select');sel.setAttribute('aria-label','정렬');
 [['date','최신 순'],['views','조회수 높은 순'],['likes','공감 많은 순']].forEach(([v,t])=>{const o=el('option',null,t);o.value=v;sel.append(o)});
 sel.onchange=()=>{order=sel.value;draw()};$('bar').append(sel);
 function card(i){
-  const li=el('li','item'),top=el('div','top');
+  const li=el('li','item'),top=el('div','top'),hd=el('div','head'),box=el('div'),ok=typeof i.url==='string'&&i.url.startsWith('https://');
   top.append(el('span','kind',KIND[i.type]||'글'));
   if(isNew(i))top.append(el('span','new','새 글'));
   top.append(el('span',null,i.date||'날짜 모름'),el('span',null,i.author||i.handle||'이름 모름'));
   if(i.sponsor)top.append(el('span',null,'체험단'));
-  li.append(top,el('h2',null,i.title||'제목 없음'));
+  if(typeof i.img==='string'&&/^data:image\/(webp|jpeg|png);base64,/.test(i.img)){
+    const a=el(ok?'a':'span','pic'),m=el('img');m.src=i.img;m.alt='';m.width=112;m.height=140;m.loading='lazy';a.append(m);
+    if(ok){a.href=i.url;a.target='_blank';a.rel='noopener';a.setAttribute('aria-label',(i.title||'글')+' 열기')}hd.append(a)}
+  box.append(top,el('h2',null,i.title||'제목 없음'));hd.append(box);li.append(hd);
   if(i.summary)li.append(el('p',null,i.summary));
   if(i.tip)li.append(el('p','tip',i.tip));
   const s=el('div','stat'),add=(t,v)=>{const d=el('span',null,t+' ');d.append(el('b',null,v));s.append(d)};
@@ -76,7 +81,7 @@ function card(i){
   if(n(i.likes)!=null)add(i.type==='blog'?'공감':'좋아요',n(i.likes));
   if(n(i.comments)!=null)add('댓글',n(i.comments));
   li.append(s);
-  if(typeof i.url==='string'&&i.url.startsWith('https://')){
+  if(ok){
     const a=el('a','go',(KIND[i.type]||'글')+' 보러 가기');a.href=i.url;a.target='_blank';a.rel='noopener';li.append(a)}
   return li}
 function draw(){
