@@ -16,6 +16,7 @@ import org.json.JSONObject;
 /** 첫 화면을 저장소에서 받아 둔다. 못 받으면 마지막으로 받은 화면, 그것도 없으면 앱에 든 화면을 쓴다. */
 final class Live {
     private static final String ROOT = "https://raw.githubusercontent.com/fmyu123456-debug/my-skills/";
+    private static final String API = "https://api.github.com/repos/fmyu123456-debug/my-skills/commits/";
     private static final String[] REFS = {"main", "claude/great-mendel-aujz6k"};
     private static final String DIR = "/malp-app/assets/", LIST = "live.json";
     private static final int MAX = 4 << 20;
@@ -46,8 +47,8 @@ final class Live {
         String from = null;
         boolean seen = false;
         for (String ref : REFS) try {
-            String base = ROOT + ref + DIR;
-            JSONObject j = new JSONObject(new String(get(base + LIST + "?t=" + System.currentTimeMillis()), "UTF-8"));
+            String base = ROOT + at(ref) + DIR;
+            JSONObject j = new JSONObject(new String(get(base + LIST, null), "UTF-8"));
             seen = true;
             if (j.getInt("v") > (best == null ? version : best.getInt("v")) && j.optInt("app", 1) <= app) { best = j; from = base; }
         } catch (Exception e) { /* 다음 주소로 */ }
@@ -64,7 +65,7 @@ final class Live {
                 if (!name.matches("[a-z0-9_-]+\\.(html|webp|woff2)")) return -1;
                 byte[] b = null;
                 try { b = read(open(name)); } catch (IOException none) { /* 새 파일 */ }
-                if (b == null || !want.equals(sha(b))) b = get(from + name + "?v=" + v);
+                if (b == null || !want.equals(sha(b))) b = get(from + name, null);
                 if (!want.equals(sha(b))) return -1;
                 try (FileOutputStream o = new FileOutputStream(new File(tmp, name))) { o.write(b); o.getFD().sync(); }
             }
@@ -83,11 +84,21 @@ final class Live {
         if (all != null) for (File f : all) if (f.getName().startsWith("v") && !f.equals(dir)) wipe(f);
     }
 
-    private static byte[] get(String u) throws IOException {
+    /** 브랜치 주소는 5분까지 예전 것이 온다. 최신 커밋 번호를 알아내 그 주소로 받고, 못 알아내면 브랜치 이름을 쓴다. */
+    private static String at(String ref) {
+        try {
+            String sha = new String(get(API + ref, "application/vnd.github.sha"), "UTF-8").trim();
+            if (sha.matches("[0-9a-f]{40}")) return sha;
+        } catch (IOException e) { /* 아래 */ }
+        return ref;
+    }
+
+    private static byte[] get(String u, String accept) throws IOException {
         HttpURLConnection h = (HttpURLConnection) new URL(u).openConnection();
         h.setConnectTimeout(8000);
         h.setReadTimeout(15000);
         h.setUseCaches(false);
+        if (accept != null) h.setRequestProperty("Accept", accept);
         try {
             if (h.getResponseCode() != 200) throw new IOException("http");
             return read(h.getInputStream());
