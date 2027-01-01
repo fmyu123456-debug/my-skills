@@ -1,13 +1,15 @@
 """매주 스타일이 바뀌는 대표 포스터 (2027-01-01 대표 지시: "매주 글 작성할 때마다 포스터 스타일을 계속 바꾸자").
 
-- 스타일 6가지가 월요일마다 자동으로 다음 것으로 넘어간다. 6주 뒤에 다시 처음으로 돌아온다.
+- 스타일 6가지가 포스터를 만들 때마다(요청 한 번 = 한 묶음) 자동으로 다음 것으로 넘어간다.
 - 사진은 힉스필드로 만든 1:1 그림을 쓴다. 작품이 잘리지 않게 전체가 보이는 그림만 넣는다.
 
 사용: python3 scripts/poster_weekly.py spec.json OUTDIR [--date 2027-01-04 | --style 3]
 spec = [{"id","photo","kicker","head"(줄바꿈 \\n, 2줄),"key"(강조할 말),"brand","color"(0~7)?,"cx"?,"zoom"?}]
    cx   = 사진에서 주인공의 가로 위치(0~1, 기본 0.5)
    zoom = 사진을 얼마나 줄일지(액자 스타일의 사진 폭, 기본 880)
-이번 주 스타일 확인: python3 scripts/poster_weekly.py --which
+기본은 "지난번에 쓴 것 다음 스타일"이다(2027-01-01 대표 지시: 포스터를 요청할 때마다 스타일을 바꾼다).
+   마지막으로 쓴 번호는 guide/poster-last-style.txt에 적힌다. 만든 뒤 이 파일도 같이 커밋한다.
+   같은 묶음을 다시 뽑을 때만 --style 번호로 고정한다. 다음 차례 확인: --which
 """
 import datetime
 import json
@@ -20,6 +22,7 @@ BLACK, ROUND, DOH = ('BlackHanSans.ttf', 'Jua.ttf', 'DoHyeon-400.ttf')
 BOLD, MID = ('WantedSans-ExtraBlack.ttf', 'WantedSans-Medium.ttf')
 W = 1080
 INK = (33, 28, 23)
+LAST = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'guide', 'poster-last-style.txt')
 START = datetime.date(2026, 12, 28)  # 0번 스타일이 시작된 월요일
 NAMES = ['사진 액자', '꽉 찬 사진과 형광펜', '동그라미 사진', '아래 흰 카드', '비스듬한 색 띠', '폴라로이드']
 # (바탕, 글씨, 강조)
@@ -204,12 +207,17 @@ def make(s, out, style):
 
 if __name__ == '__main__':
     a = sys.argv[1:]
-    day = datetime.date.fromisoformat(a[a.index('--date') + 1]) if '--date' in a else \
-        datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=9))).date()
-    st = int(a[a.index('--style') + 1]) if '--style' in a else style_of(day)
-    print('스타일', st, NAMES[st], day)
+    if '--style' in a:
+        st = int(a[a.index('--style') + 1])
+    elif '--date' in a:
+        st = style_of(datetime.date.fromisoformat(a[a.index('--date') + 1]))
+    else:
+        st = (int(open(LAST).read().split()[0]) + 1) % len(NAMES) if os.path.exists(LAST) else 0
+    print('스타일', st, NAMES[st])
     if '--which' not in a:
         os.makedirs(a[1], exist_ok=True)
         for i, s in enumerate(json.load(open(a[0]))):
             s.setdefault('color', i)
             make(s, os.path.join(a[1], s['id'] + '.jpg'), st)
+        if '--style' not in a and '--date' not in a:
+            open(LAST, 'w').write(f'{st} {NAMES[st]}\n')
