@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>몬스터파크 소식</title>
+<meta name="claude:search" content="부산 양정 몬스터파크 공방을 다른 사람이 올린 블로그 글, 인스타 릴스, 네이버 클립을 12시간마다 모은 페이지">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f4f6f3,#131815);--card:light-dark(#fff,#1d2420);--ink:light-dark(#17211b,#e9efe9);--sub:light-dark(#55635a,#a3b1a8);--line:light-dark(#d9e0da,#323c36);--main:light-dark(#1d6b45,#7fd3a6);--on:light-dark(#fff,#0f1a14);--soft:light-dark(#e3f0e8,#22382c);--new:light-dark(#b3361f,#ff9a80)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 system-ui,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;word-break:keep-all;overflow-wrap:anywhere}
+main{max-width:760px;margin:0 auto;padding:20px 16px 48px}
+h1{font-size:26px;line-height:1.3;margin:0}
+.when{color:var(--sub);font-size:15px;margin:4px 0 16px;white-space:pre-line}
+.nums{display:flex;flex-wrap:wrap;gap:4px 24px;padding:14px 0;border-block:1px solid var(--line);margin-bottom:16px}
+.nums div{font-size:15px;color:var(--sub)}.nums b{font-size:22px;color:var(--ink);font-variant-numeric:tabular-nums;margin-right:4px}
+details{background:var(--soft);border-radius:12px;padding:0 16px;margin-bottom:16px}
+summary{cursor:pointer;min-height:48px;display:flex;align-items:center;font-weight:700}
+summary::after{content:"펼치기";margin-left:auto;font-weight:400;font-size:14px;color:var(--main)}details[open] summary::after{content:"접기"}
+details ul{margin:0 0 14px;padding-left:20px}details li{margin:6px 0}
+.bar{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+button,select{font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:10px;min-height:44px;padding:0 14px;cursor:pointer}
+button[aria-pressed=true]{background:var(--main);color:var(--on);border-color:var(--main);font-weight:700}
+select{margin-left:auto}
+:focus-visible{outline:3px solid var(--main);outline-offset:2px}
+#list{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.item{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px}
+.top{display:flex;flex-wrap:wrap;gap:2px 10px;font-size:14px;color:var(--sub)}
+.top .kind{color:var(--main);font-weight:700}.top .new{color:var(--new);font-weight:700}
+.item h2{font-size:18px;line-height:1.45;margin:6px 0}
+.item p{margin:6px 0}
+.tip{padding-left:12px;border-left:3px solid var(--main)}
+.stat{display:flex;flex-wrap:wrap;gap:2px 16px;font-size:15px;color:var(--sub);margin:10px 0 12px}
+.stat b{color:var(--ink);font-variant-numeric:tabular-nums}
+a.go{display:flex;align-items:center;justify-content:center;min-height:48px;border-radius:10px;background:var(--main);color:var(--on);font-weight:700;text-decoration:none}
+.msg{padding:32px 0;text-align:center;color:var(--sub)}
+.foot{margin-top:24px;font-size:14px;color:var(--sub)}
+@media(max-width:480px){select{margin-left:0;flex:1}}
+</style>
+</head>
+<body>
+<main>
+<h1>몬스터파크 소식</h1>
+<p class="when" id="when">불러오는 중입니다</p>
+<div class="nums" id="nums" hidden></div>
+<details id="sum" hidden><summary>한눈에 보는 분석</summary><ul id="points"></ul></details>
+<div class="bar" id="bar" role="group" aria-label="종류 고르기"></div>
+<ul id="list"></ul>
+<p class="msg" id="msg" hidden></p>
+<p class="foot">대표님 계정과 이름이 같은 키즈카페 글은 뺐습니다. 네이버 블로그는 글마다의 조회수를 공개하지 않아서, 그 블로그의 하루 방문자 수를 대신 적었습니다. 글 내용은 각 작성자가 쓴 것입니다.</p>
+</main>
+<script>
+const $=id=>document.getElementById(id), KIND={blog:'블로그',reel:'릴스',clip:'클립'};
+let items=[], status={}, kind='all', order='date', loaded=false;
+const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
+const n=v=>typeof v==='number'?v.toLocaleString('ko-KR'):null;
+const isNew=i=>!i.seed&&i.found&&Date.now()-Date.parse(i.found.replace(' ','T')+':00+09:00')<864e5;
+const tabs=[['all','전체'],['blog','블로그'],['reel','릴스'],['clip','클립']].map(([k,t])=>{
+  const b=el('button');b.type='button';b.onclick=()=>{kind=k;draw()};b.dataset.k=k;b.dataset.t=t;$('bar').append(b);return b});
+const sel=el('select');sel.setAttribute('aria-label','정렬');
+[['date','최신 순'],['views','조회수 높은 순'],['likes','공감 많은 순']].forEach(([v,t])=>{const o=el('option',null,t);o.value=v;sel.append(o)});
+sel.onchange=()=>{order=sel.value;draw()};$('bar').append(sel);
+function card(i){
+  const li=el('li','item'),top=el('div','top');
+  top.append(el('span','kind',KIND[i.type]||'글'));
+  if(isNew(i))top.append(el('span','new','새 글'));
+  top.append(el('span',null,i.date||'날짜 모름'),el('span',null,i.author||i.handle||'이름 모름'));
+  if(i.sponsor)top.append(el('span',null,'체험단'));
+  li.append(top,el('h2',null,i.title||'제목 없음'));
+  if(i.summary)li.append(el('p',null,i.summary));
+  if(i.tip)li.append(el('p','tip',i.tip));
+  const s=el('div','stat'),add=(t,v)=>{const d=el('span',null,t+' ');d.append(el('b',null,v));s.append(d)};
+  if(i.type==='blog'){add('조회수','비공개');if(n(i.daily))add('블로그 하루 방문',n(i.daily)+'명')}
+  else add('조회수',n(i.views)??'안 보임');
+  if(n(i.likes)!=null)add(i.type==='blog'?'공감':'좋아요',n(i.likes));
+  if(n(i.comments)!=null)add('댓글',n(i.comments));
+  li.append(s);
+  if(typeof i.url==='string'&&i.url.startsWith('https://')){
+    const a=el('a','go',(KIND[i.type]||'글')+' 보러 가기');a.href=i.url;a.target='_blank';a.rel='noopener';li.append(a)}
+  return li}
+function draw(){
+  tabs.forEach(b=>{const k=b.dataset.k;b.textContent=b.dataset.t+' '+items.filter(i=>k==='all'||i.type===k).length;b.setAttribute('aria-pressed',k===kind)});
+  const rows=items.filter(i=>kind==='all'||i.type===kind).sort((a,b)=>(order==='date'?0:(b[order]??-1)-(a[order]??-1))||(b.date||'').localeCompare(a.date||'')||(b.found||'').localeCompare(a.found||''));
+  $('list').replaceChildren(...rows.map(card));
+  if(loaded){$('msg').hidden=rows.length>0;$('msg').textContent='아직 모인 글이 없습니다'}
+  const v=items.reduce((s,i)=>s+(i.views||0),0),box=$('nums');box.hidden=!items.length;
+  box.replaceChildren(...[[items.filter(isNew).length,'하루 안에 찾은 새 글'],[items.length,'모은 글 전체'],[v,'릴스·클립 조회수 합']].map(([x,t])=>{const d=el('div');d.append(el('b',null,n(x)),t);return d}))}
+function head(){
+  $('when').textContent=status.checked?'마지막 확인 '+status.checked+(status.next?'\n다음 확인 '+status.next:'')+(status.note?' · '+status.note:''):'아직 확인한 기록이 없습니다';
+  const p=Array.isArray(status.points)?status.points:[];$('sum').hidden=!p.length;$('points').replaceChildren(...p.map(t=>el('li',null,t)))}
+const fail=t=>{if(!loaded){$('msg').hidden=false;$('msg').textContent=t;$('when').textContent=''}};
+draw();
+const timer=setTimeout(()=>fail('자료를 불러오지 못했습니다. 클로드에 로그인한 상태로 다시 열어 주세요.'),10000);
+(async()=>{
+  const db=await window.claude?.use?.('db');
+  if(!db){fail('자료를 불러오지 못했습니다. 클로드에 로그인한 상태로 다시 열어 주세요.');return}
+  const bad=()=>fail('자료를 읽는 중 문제가 생겼습니다. 잠시 뒤 다시 열어 주세요.');
+  db.collection('items').onSnapshot(q=>{clearTimeout(timer);loaded=true;items=q.docs.map(d=>({...d.data(),id:d.id}));draw()},bad);
+  db.doc('meta/status').onSnapshot(d=>{status=d.exists?d.data():{};head()},bad);
+})().catch(()=>fail('자료를 불러오지 못했습니다.'));
+</script>
+</body>
+</html>
