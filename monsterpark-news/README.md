@@ -25,7 +25,8 @@
    - 공방 이야기가 맞는지 확인하고, 아니면 뺀다.
 7. `db_write`로 넣는다. 새 글은 `set items/<id>`, 숫자만 바뀐 글은 `merge`(ifVersion 필요). 한 번에 50개까지.
    필드: type(blog·reel·clip), title, author, handle, url, date(YYYY-MM-DD), likes, comments, views, daily, sponsor(체험단이면 true), summary, tip, found("YYYY-MM-DD HH:MM" 한국 시간). `seed`는 넣지 않는다.
-   - 방문자 리뷰와 카페 글도 type은 blog로 넣고 title 앞에 [방문자 리뷰], [카페]를 붙인다.
+   - 네이버 플레이스 방문자 리뷰는 넣지 않는다(2027-01-01 대표 지시: 방문자 리뷰 말고 릴스, 클립, 다른 사람이 써 준 글만). 피클 문서에 있어도 넘기고, 개수와 points에도 쓰지 않는다. 페이지도 방문자 리뷰를 숨긴다.
+   - 카페 글은 type을 blog로 넣고 title 앞에 [카페]를 붙인다.
    - summary: 무슨 수업이고 무엇을 좋아했는지 1~2문장. tip: 대표님이 고치거나 알아 둘 점이 있을 때만 "참고:"나 "확인 필요:"로 시작하는 한 문장.
    - sponsor: 본문에 '제공받', '협찬', '체험단'이 있거나 그림 주소에 dinnerqueen.net, tqueens.net 이 있으면 true.
    - 릴스 `views`를 검색에 나온 더 작은 숫자로 덮지 않는다.
