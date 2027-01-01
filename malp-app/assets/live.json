@@ -1,11 +1,11 @@
 {
- "v": 1,
+ "v": 2,
  "app": 4,
  "files": {
   "board.webp": "fd0c4d3991bce92f6f41f98590c544b7d82d2187bbced2e69651356fb7733e57",
   "code.webp": "24d28622030e3b2a5c7e00d3b8bf333024d06b5ffd0d2ced36edb6817a37d0fa",
   "hero.webp": "d4c1335faec82274a58bcc7a2ea7ab97364c1596efa8cb38dec7cc2b6e27d01b",
-  "index.html": "d78a005a1805556ea2fbf1fc52566bd525b5335053f1f047fb6d1faeb1fb1b98",
+  "index.html": "38778e0437b70ec50e4e9e2ad1ddfcbe220658e7937627db820b3bbba5302ae8",
   "malpipi.webp": "be23d5584d59b0398c09da41090169a539fc35a4fdf75938d62a4b2a3c4742f0",
   "news.webp": "7ad8d71aff8850ee623e5dfabed69bc63e788259c7423f7d57b7eb9164722945",
   "pretendard.woff2": "bbdca5bee731d5a247fd439b0be87edba7e9fdeac363930acfc0ae4486adbfff",
