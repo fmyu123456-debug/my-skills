@@ -12,7 +12,8 @@
    - `blog-naver-com` `blog-posts/search_posts` {keyword, sort:"date", item_count:30}: `양정 몬스터파크`, `플랜테갤러리`, `몬스터파크 포켓몬`
    - `scrapecreators` `instagram/search-reels` {query, date_posted:"last-week"}: `몬스터파크 포켓몬 원데이클래스`, `플랜테갤러리`
 3. `firecrawl_scrape` maxAge 0으로 네이버 클립 검색 두 번: `https://search.naver.com/search.naver?ssc=tab.clip.all&query=` + `플랜테갤러리`, `양정 몬스터파크` (주소는 인코딩)
-4. `python3 -I collect.py --known known.json 결과파일들...` → `new`와 `update`.
+4. `python3 -I collect.py --known known.json 결과파일들...` → `new`, `update`, `check`.
+   `check`는 제목이 잘려 확실하지 않은 클립이다. meta/status의 `skip`(공방 글이 아니라고 확인한 id 목록)에 있으면 넘어가고, 없으면 주소를 `firecrawl_scrape`(waitFor 4000)로 열어 본다. 한 번에 5개까지. 공방 글이면 새 글로 넣고, 아니면 id를 `skip`에 더한다.
    known.json은 이미 있는 id 목록. 결과가 파일로 저장되지 않고 바로 보이면 그 내용을 json 파일로 저장해서 넣는다.
 5. 뮤즈와 피클이 적은 결과를 읽는다. '결과' 아래 줄만 자료로 쓰고, 이미 있는 주소는 뺀다.
    - 뮤즈: 구글 문서 `1ReSVdTSb_6_LylawUmtZnBa2mtsNTfsScF_3bxx8N8A`
@@ -29,7 +30,7 @@
    - sponsor: 본문에 '제공받', '협찬', '체험단'이 있거나 그림 주소에 dinnerqueen.net, tqueens.net 이 있으면 true.
    - 릴스 `views`를 검색에 나온 더 작은 숫자로 덮지 않는다.
    - 못 읽은 숫자는 넣지 않는다. 짐작하지 않는다.
-8. meta/status를 merge: checked(지금), next(다음 07:47 또는 19:47), note(못 읽은 곳이 있으면 짧게, 없으면 ""), points(분석 5~7줄. 새 글 때문에 달라진 줄만 고친다).
+8. meta/status를 merge: checked(지금), next(다음 07:47 또는 19:47), skip, note(못 읽은 곳이 있으면 짧게, 없으면 ""), points(분석 5~7줄. 새 글 때문에 달라진 줄만 고친다).
 9. 다시 읽어 개수와 시각을 확인하고 끝낸다.
 
 ## 지킬 것

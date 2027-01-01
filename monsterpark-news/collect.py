@@ -4,7 +4,7 @@
 쓰는 법: python3 -I collect.py --known known.json 결과파일1 결과파일2 ...
   결과파일 = Firecrawl alexandria_library_read 결과(json) 또는 네이버 클립 검색을 firecrawl_scrape 한 결과(json)
   known.json = 이미 올린 글 번호(id) 목록 ["b_xxx", ...]  (없으면 생략)
-출력: {"new": [...새 글], "update": [...이미 있는 글의 바뀐 숫자]}
+출력: {"new": [...새 글], "update": [...이미 있는 글의 바뀐 숫자], "check": [...제목이 잘려 직접 열어 봐야 하는 클립]}
 키즈카페 체인 '몬스터파크'(해운대·신도림·일산 등)와 대표님 계정은 뺀다.
 """
 import argparse, base64, json, re, urllib.parse as U
@@ -15,6 +15,7 @@ OWN = {'dolmoa_', 'fmyu23', '160malp', 'monster.park_', 'plantae.gallery', '160p
 SHOP = re.compile(r'플랜테\s?갤러리|부산.{0,60}포켓몬\s?원데이|포켓몬\s?원데이.{0,60}부산|양정.{0,40}((?<!포켓)몬스터파크|포켓몬)|((?<!포켓)몬스터파크|포켓몬).{0,60}양정|이끼\s?만보|메타몽\s?섬'
                   r'|(?<!포켓)몬스터파크.{0,200}(포켓몬|원데이)|(포켓몬|원데이).{0,200}(?<!포켓)몬스터파크', re.S)
 KIDS = re.compile(r'키즈\s?카페|아케이드|신도림|구월점|일산점|놀이기구')
+MAYBE = re.compile(r'포켓몬|플랜테|원데이|공방|(?<!포켓)몬스터파크|방학|크리스마스')
 
 
 def num(s):
@@ -56,15 +57,20 @@ def from_alexandria(doc, out):
                               views=p.get('video_play_count') or p.get('video_view_count'), text=text[:400])
 
 
-def from_clip(md, out):
+def from_clip(md, out, known, check):
     for b in re.split(r'\n(?=\[!\[클립 이미지\])', md)[1:]:
         h = re.search(r'clip\.naver\.com/@([\w.-]+)', b)
         h = h[1] if h else ''
         mid = re.search(r'seedMediaId=(\w+)', b)
         t = [x.strip('\\ \n') for x in re.findall(r'\[([^\[\]]*?)\\?\n새 창 열림\]\(https://m\.naver', b)]
         title = ' '.join(x for x in t if x)
-        if h in OWN or not mid or not ours(title):
+        if h in OWN or not mid:
             continue
+        sure = ours(title) or 'c_' + mid[1] in known
+        if not sure and (not MAYBE.search(title) or KIDS.search(title)):
+            continue
+        box = out if sure else check
+        kind = re.search(r'mediaType=(\w+)', b)
         src = re.search(r'src=([^&)]+)', b)
         th = U.unquote(src[1]) if src else ''
         d = re.search(r'/(20\d{6})_', th)
@@ -74,10 +80,10 @@ def from_clip(md, out):
         a = re.search(r'프로필 이미지\]\([^)]*\)\\\n\\\n(.*?)\\\n', b, re.S)
         v = re.search(r'조회 ([\d.,]+[천만]?)', b)
         i = 'c_' + mid[1]
-        if i in out and len(out[i]['text']) >= len(title):
+        if i in box and len(box[i]['text']) >= len(title):
             continue
-        out[i] = dict(id=i, type='clip', title=title[:110], author=a[1] if a else h, handle=h,
-                      url='https://m.naver.com/shorts?serviceType=MOMENT&mediaType=VOD&seedMediaId=%s&recType=CLIP_PC' % mid[1],
+        box[i] = dict(id=i, type='clip', title=title[:110], author=a[1] if a else h, handle=h,
+                      url='https://m.naver.com/shorts?serviceType=MOMENT&mediaType=%s&seedMediaId=%s&recType=CLIP_PC' % (kind[1] if kind else 'VOD', mid[1]),
                       date='%s-%s-%s' % (d[1][:4], d[1][4:6], d[1][6:]) if d else '', views=num(v[1]) if v else None, text=title)
 
 
@@ -87,14 +93,15 @@ def main():
     ap.add_argument('files', nargs='+')
     a = ap.parse_args()
     known = set(json.load(open(a.known))) if a.known else set()
-    out = {}
+    out, check = {}, {}
     for f in a.files:
         doc = json.load(open(f))
-        from_clip(doc['markdown'], out) if 'markdown' in doc else from_alexandria(doc, out)
+        from_clip(doc['markdown'], out, known, check) if 'markdown' in doc else from_alexandria(doc, out)
     rows = sorted(out.values(), key=lambda r: r['date'], reverse=True)
     print(json.dumps({'new': [r for r in rows if r['id'] not in known],
                       'update': [{k: r.get(k) for k in ('id', 'likes', 'comments', 'views') if r.get(k) is not None}
-                                 for r in rows if r['id'] in known]}, ensure_ascii=False, indent=1))
+                                 for r in rows if r['id'] in known],
+                      'check': [r for i, r in check.items() if i not in out and i not in known]}, ensure_ascii=False, indent=1))
 
 
 if __name__ == '__main__':
