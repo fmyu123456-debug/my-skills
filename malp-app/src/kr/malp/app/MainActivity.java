@@ -9,21 +9,28 @@ import android.os.Bundle;
 import android.view.WindowInsets;
 import android.view.WindowInsetsController;
 import android.webkit.WebResourceRequest;
+import android.webkit.WebResourceResponse;
 import android.webkit.WebView;
 import android.webkit.WebViewClient;
 import android.widget.Toast;
+import java.io.ByteArrayInputStream;
 
-/** 첫 화면은 앱 안의 index.html, 도구는 로그인되어 있는 크롬(커스텀 탭)으로 연다. 권한은 하나도 쓰지 않는다. */
+/** 첫 화면은 Live가 받아 둔 index.html, 도구는 로그인되어 있는 크롬(커스텀 탭)으로 연다. 권한은 인터넷 하나만 쓴다. */
 public class MainActivity extends Activity {
     private static final String TOOL = "https://claude.ai/artifact/";
+    private static final int APP = 4; // AndroidManifest의 versionCode와 같게
     private static final String CT = "android.support.customtabs.extra.";
+    private static final String HOME = "https://malp.invalid/";
     private WebView web;
+    private Live live;
+    private long checked;
     private int top, bottom;
     private boolean ready;
 
     @Override protected void onCreate(Bundle state) {
         super.onCreate(state);
         getWindow().setDecorFitsSystemWindows(false);
+        live = new Live(getApplicationContext());
         web = new WebView(this);
         web.getSettings().setJavaScriptEnabled(true);
         web.setBackgroundColor(0);
@@ -31,6 +38,15 @@ public class MainActivity extends Activity {
         web.setWebViewClient(new WebViewClient() {
             @Override public boolean shouldOverrideUrlLoading(WebView v, WebResourceRequest r) { openTool(r.getUrl()); return true; }
             @Override public void onPageFinished(WebView v, String url) { ready = true; applyInsets(); }
+            @Override public WebResourceResponse shouldInterceptRequest(WebView v, WebResourceRequest r) {
+                String u = r.getUrl().toString();
+                if (u.startsWith("data:")) return null;
+                String f = u.startsWith(HOME) ? r.getUrl().getLastPathSegment() : null;
+                String type = f == null ? "text/plain" : f.endsWith(".html") ? "text/html" : f.endsWith(".webp") ? "image/webp" : "font/woff2";
+                try { if (f != null) return new WebResourceResponse(type, f.endsWith(".html") ? "UTF-8" : null, live.open(f)); }
+                catch (java.io.IOException none) { /* 아래에서 빈 답 */ }
+                return new WebResourceResponse("text/plain", "UTF-8", 404, "Not Found", null, new ByteArrayInputStream(new byte[0]));
+            }
         });
         web.setOnApplyWindowInsetsListener((v, in) -> {
             Insets b = in.getInsets(WindowInsets.Type.systemBars() | WindowInsets.Type.displayCutout());
@@ -42,8 +58,21 @@ public class MainActivity extends Activity {
         setContentView(web);
         int light = WindowInsetsController.APPEARANCE_LIGHT_STATUS_BARS; // 맨 위 사진이 늘 밝다
         getWindow().getInsetsController().setSystemBarsAppearance(light, light);
-        web.loadUrl("file:///android_asset/index.html");
+        web.getSettings().setCacheMode(android.webkit.WebSettings.LOAD_NO_CACHE);
+        web.loadUrl(HOME + "index.html");
         if (state == null) openTool(getIntent().getData());
+    }
+
+    /** 앱을 열거나 돌아올 때마다 새 화면이 있는지 본다(1분에 한 번까지). */
+    @Override protected void onStart() {
+        super.onStart();
+        long now = android.os.SystemClock.elapsedRealtime();
+        if (checked != 0 && now - checked < 60000) return;
+        checked = now;
+        new Thread(() -> {
+            if (live.update(APP)) runOnUiThread(() -> { if (!isDestroyed()) { ready = false; web.clearCache(true); web.reload(); } });
+            else live.clean();
+        }).start();
     }
 
     @Override protected void onNewIntent(Intent i) { super.onNewIntent(i); openTool(i.getData()); }
