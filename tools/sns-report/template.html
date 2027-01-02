@@ -43,6 +43,7 @@ details{margin-top:14px}summary{cursor:pointer;min-height:50px;display:flex;alig
 <main class="w">
 <section id="blog"><div class="g3" id="tiles"></div>
 <div class="block" id="hist"></div>
+<div class="block" id="site"></div>
 <div class="block"><h2>최근 올린 글</h2><p class="sub" id="pat"></p><div class="f" id="pf"></div><div class="list" id="posts"></div></div></section>
 <section id="next" hidden><h2 id="nh"></h2><p class="sub" id="na"></p><div class="f" id="nf"></div><div class="list" id="nl"></div><details><summary id="rs"></summary><div class="list" id="rest"></div></details></section>
 <section id="video" hidden class="two"><h2>인스타그램 릴스</h2><p class="sub" id="iat"></p><div class="g3" id="ig" style="margin-top:14px"></div><div class="block" style="margin-top:22px"><h3>많이 본 릴스</h3><div class="list" id="igt"></div></div>
@@ -92,6 +93,6 @@ $('src').innerHTML=[['네이버 블로그 3곳','하루 방문자와 전체 방�
 /* 탭 */
 const T=['blog','next','video'],go=t=>{T.forEach(x=>$(x).hidden=x!==t);document.querySelectorAll('nav button').forEach(b=>b.setAttribute('aria-selected',b.dataset.t===t))};
 document.querySelector('nav').onclick=x=>{const t=x.target.dataset?.t;if(t){go(t);LS.set('sns-tab',t)}};go(T.includes(LS.get('sns-tab','blog'))?LS.get('sns-tab','blog'):'blog');
-}</script></body></html>
+}</script><script src="data/site.js"></script></body></html>
 <script>/* 폰에서 화면을 한 번 누르면 꽉 채워서 위쪽 줄을 숨긴다 */
 addEventListener('click',e=>{if(!e.isTrusted||!matchMedia('(pointer:coarse)').matches||document.fullscreenElement||e.target.closest?.('a,input,select,textarea,label'))return;setTimeout(()=>{if(!document.querySelector('dialog[open]')&&!document.hidden)document.documentElement.requestFullscreen?.({navigationUI:'hide'})?.catch(()=>{})},0)})</script>
